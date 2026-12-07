@@ -9,7 +9,7 @@ import { PLANS, type Plan } from "@/lib/pricing";
 // screen. The site launches free first: Free links to the tool, Pro and Studio
 // show their price and their list with a "Coming soon" status in place of a buy
 // control (owner-accounts.md). The change that opens sign-in and payments adds
-// that control, carrying data-shipsite-checkout and its /api/pay/checkout href.
+// that control, carrying the checkout mark and its /api/pay/checkout href.
 //
 // Pro is the entry offer: $1 for the first month for a new customer, then the
 // regular price, so its block leads with the intro and keeps the regular price
@@ -55,7 +55,7 @@ function Cta({ plan, strings }: { plan: Plan; strings: UiStrings }) {
   }
   // The site launches free first: the paid plans keep their price and their list on this page, but nothing buys
   // them yet, so there is no buy control at all (owner-accounts.md). The change that opens sign-in and payments
-  // puts the buy link back here, carrying data-shipsite-checkout, data-product and its /api/pay/checkout href.
+  // puts the buy link back here, carrying the checkout mark, data-product and its /api/pay/checkout href.
   return (
     <p className="plan-cta is-soon" data-shipsite-soon="">
       {strings.planComingSoon}
