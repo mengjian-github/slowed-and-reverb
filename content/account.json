@@ -1,0 +1,88 @@
+{
+  "title": "Your Account — Slowed and Reverb",
+  "description": "Your plan and when it renews, the exports you have made today, the presets you saved, and how to close the account.",
+  "h1": "Your account at Slowed and Reverb",
+  "heroText": "Everything a signed-in visitor needs is on this page: the plan, the exports made today, the presets saved from earlier takes, and the two controls that change or end the plan.",
+  "ctas": [
+    {
+      "label": "Open the generator",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what each plan includes",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-this-page-shows",
+      "title": "What this page shows",
+      "body": "Four lines sit at the top of the account, and each one answers a question a visitor asks before making anything else.",
+      "items": [
+        {
+          "title": "The plan",
+          "body": "Its name, the date the current period ends, and what the next charge will be."
+        },
+        {
+          "title": "Exports today",
+          "body": "How many the account has made today, set against the plan's daily limit."
+        },
+        {
+          "title": "Presets",
+          "body": "The saved settings, each a speed, a pitch shift and a reverb value that comes back in one click."
+        },
+        {
+          "title": "The address",
+          "body": "The email that signs in, which is also where every receipt goes."
+        }
+      ]
+    },
+    {
+      "id": "presets-across-styles",
+      "title": "Presets, and the names for the styles",
+      "body": "A preset earns its place when the same shape of edit comes back: the fast, high nightcore take of one track and the slower, lower daycore take of the same track are two presets rather than two guesses."
+    },
+    {
+      "id": "change-or-cancel",
+      "title": "Changing or cancelling",
+      "body": "Changing plan and cancelling both happen here and both take effect at the next renewal. The [refunds page](/refunds/) says what happens to the period already paid for, and the [pricing page](/pricing/) what each plan includes."
+    },
+    {
+      "id": "closing-the-account",
+      "title": "Closing the account",
+      "body": "Closing is a message through the [contact form](/contact/) from the address on the account. It deletes the plan, the presets and the export counts, and the [privacy policy](/privacy/) names what still has to stay."
+    },
+    {
+      "id": "your-files",
+      "title": "Your files stay with you",
+      "body": "No audio file is ever stored here, so closing an account costs you no export. Copy the ones worth keeping somewhere else before a device is replaced."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://slowed-and-reverb.com/account/#webpage",
+        "url": "https://slowed-and-reverb.com/account/",
+        "name": "Your Account — Slowed and Reverb",
+        "description": "Your plan and when it renews, the exports you have made today, the presets you saved, and how to close the account.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://slowed-and-reverb.com/#website",
+          "name": "Slowed and Reverb",
+          "url": "https://slowed-and-reverb.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://slowed-and-reverb.com/#organization",
+          "name": "Slowed and Reverb",
+          "url": "https://slowed-and-reverb.com/"
+        }
+      }
+    ]
+  }
+}

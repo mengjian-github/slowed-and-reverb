@@ -1,0 +1,259 @@
+{
+  "title": "Slowed and Reverb — Slow Any Song Free in Your Browser",
+  "description": "Make a slowed and reverb version of any song in your browser: slower speed, pitch to match, reverb you dial in. Free whole-track WAV, no sign-up, nothing uploaded.",
+  "h1": "Slowed and reverb, from your own song",
+  "heroText": "Choose a song from your phone or laptop and the browser does the work: it slows the song and adds the reverb you set. The audio is processed on-device and never uploaded ([privacy policy](/privacy/)); the free plan exports the whole track as a WAV, with no sign-in.",
+  "ctas": [
+    {
+      "label": "Choose a song",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what Pro adds",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-slowed-and-reverb-means",
+      "title": "What slowed and reverb means",
+      "body": "Slowed and reverb is a song played back slower with a wash of reverb over the top. The phrase names a sound, not a label, a platform or a club you have to join.",
+      "items": [
+        {
+          "title": "Playback speed sets the weight",
+          "body": "At 85% the drums land late and heavy; below 70% the voice stops carrying words and starts carrying texture."
+        },
+        {
+          "title": "Reverb mix is the room",
+          "body": "A short tail thickens one snare hit. Past about 60% the tail runs into the next line, which is the blur most slowed edits are after."
+        },
+        {
+          "title": "Pitch can stay or be lifted",
+          "body": "Left alone, pitch falls with the speed the way a tape reel does. Lifted back, the vocal stays in its original register over a slower beat."
+        },
+        {
+          "title": "Chopped and screwed came first",
+          "body": "Houston's DJ Screw slowed records on turntables for his mixtapes in the 1990s, and the [Bullock Texas State History Museum](https://www.thestoryoftexas.com/artifacts/dj-screw-track-list-steve) holds a track list in his hand."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use-the-tool",
+      "title": "How to slow a song",
+      "body": "The panel at the top of this page is the whole tool: one file, four directions, a preview and an export. Nothing to install, and no account before the first listen.",
+      "steps": [
+        {
+          "title": "Choose the song",
+          "body": "MP3, WAV or M4A from your phone or laptop. It is read on your device, so bring audio you have the right to change, as the [terms](/terms/) require."
+        },
+        {
+          "title": "Pick a direction",
+          "body": "Slowed, nightcore, sped up or daycore sets speed and pitch together; after that, speed, pitch and reverb mix are three separate settings."
+        },
+        {
+          "title": "Listen to the chorus",
+          "body": "Playback applies the effect as it runs, so what you hear is what the file will hold. The chorus is where a long reverb tail blurs a line first."
+        },
+        {
+          "title": "Export the track",
+          "body": "One click renders the song from the first bar to the last, with no clip and no watermark, and saves it wherever your browser keeps downloads."
+        }
+      ]
+    },
+    {
+      "id": "four-versions",
+      "title": "Four directions from one song",
+      "body": "One song, four directions. Each is a starting point, and the settings stay movable, so the same file can leave as a slow ballad and as a bright edit.",
+      "items": [
+        {
+          "title": "Slowed",
+          "body": "Speed down, pitch falling with it, reverb up. Start here for the heavy, dragging version most edits mean."
+        },
+        {
+          "title": "Sped up",
+          "body": "Quicker, with the pitch rising alongside: the cut short-form video edits reach for when a hook has to land in seconds."
+        },
+        {
+          "title": "Nightcore",
+          "body": "Faster and higher than sped up, the sound a Norwegian duo put on anime edits in the early 2000s, as [Enharmonic Magazine](https://www.enharmonicmagazine.com/post/a-shift-of-pitch-nightcore-slowed-reverb-and-the-evolution-of-altered-speed-and-tone) traces it."
+        },
+        {
+          "title": "Daycore",
+          "body": "Slower, with a gentler pitch drop than a straight slowed pass, so the beat drags while the vocal stays easy to follow."
+        }
+      ]
+    },
+    {
+      "id": "formats-and-limits",
+      "title": "Formats and limits",
+      "body": "What comes out is a WAV, 16-bit on the free plan and 24-bit on the paid ones, opening in any editor and uploading anywhere without a conversion step.",
+      "items": [
+        {
+          "title": "Length follows the speed",
+          "body": "The export is the source length divided by the speed factor: a 3:00 song at 85% comes back at 3:32, and a 4:00 song at 60% at 6:40."
+        },
+        {
+          "title": "What the tool leaves alone",
+          "body": "No library to search, no vocals to strip, no cutting: it changes timing, pitch and space in the file you bring, and nothing else about it."
+        },
+        {
+          "title": "Long files on a phone",
+          "body": "An hour of decoded audio is heavy work for a tab. A phone a few years old renders a ten-minute track far slower than a laptop does."
+        }
+      ]
+    },
+    {
+      "id": "free-and-paid",
+      "title": "Free and paid",
+      "body": "Ten exports a day, tracks up to ten minutes, and a three-second pause before the free file starts rendering, with no account and no watermark at any point.",
+      "items": [
+        {
+          "title": "What Pro and Studio add",
+          "body": "Four versions out of one export, presets that stay saved, longer tracks and a higher daily cap. The [pricing page](/pricing/) has the figure behind each."
+        },
+        {
+          "title": "The day's count and the plan",
+          "body": "The free plan needs no sign-in, so there is no account page: the exports left today are counted in this browser, and a plan you buy shows its renewal date on the receipt Stripe emails."
+        },
+        {
+          "title": "If a charge looks wrong",
+          "body": "The [refunds page](/refunds/) covers failed exports, duplicate charges and what a cancellation changes."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Your song, slowed",
+      "body": "Everything on this page is one file away from being your track. [Slow a song now](/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this the same as a chopped and screwed mix?",
+      "answer": "No. A chopped and screwed mix also cuts and repeats parts of the track; this tool keeps every bar in order."
+    },
+    {
+      "question": "Can I download an MP3 instead of a WAV?",
+      "answer": "Exports are WAV only. A converter or any audio editor turns the file into MP3 afterwards, and the WAV itself opens in anything that accepts audio."
+    },
+    {
+      "question": "How long does an export take?",
+      "answer": "It depends on the device and the track length. A three-minute song usually finishes in seconds on a recent phone and takes noticeably longer on an older one, so keep the tab open until the file lands."
+    },
+    {
+      "question": "Can I use the free export commercially?",
+      "answer": "The free plan is for personal use. The commercial licence comes with Pro and Studio, and the [pricing page](/pricing/) says what it covers."
+    },
+    {
+      "question": "What if a song will not open?",
+      "answer": "A corrupt file, or one with copy protection, cannot be decoded. Try the same track as a WAV or a plain MP3, and if it still fails, send the details through the [contact page](/contact/)."
+    },
+    {
+      "question": "Does the tool need a connection while it works?",
+      "answer": "Only to load the page. Decoding, the preview and the render all run in the tab, so a dropped connection does not stop an export already under way."
+    },
+    {
+      "question": "What happens to my settings if I close the tab?",
+      "answer": "They go with the tab. The WAV you already exported stays in your downloads, and the next session starts from the default settings."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://slowed-and-reverb.com/#app",
+        "name": "Slowed and Reverb",
+        "url": "https://slowed-and-reverb.com/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "description": "Slows a song, shifts its pitch and adds reverb in the browser, then exports the whole track as a WAV.",
+        "featureList": [
+          "Slowed, sped up, nightcore and daycore directions",
+          "Adjustable speed, pitch and reverb mix",
+          "Processing on the visitor's device",
+          "Whole-track WAV export"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Free plan: ten exports a day, tracks up to ten minutes."
+        },
+        "publisher": {
+          "@id": "https://slowed-and-reverb.com/#org"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://slowed-and-reverb.com/#org",
+        "name": "Slowed and Reverb",
+        "url": "https://slowed-and-reverb.com/"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://slowed-and-reverb.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this the same as a chopped and screwed mix?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A chopped and screwed mix also cuts and repeats parts of the track; this tool keeps every bar in order."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I download an MP3 instead of a WAV?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Exports are WAV only. A converter or any audio editor turns the file into MP3 afterwards, and the WAV itself opens in anything that accepts audio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does an export take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on the device and the track length. A three-minute song usually finishes in seconds on a recent phone and takes noticeably longer on an older one, so keep the tab open until the file lands."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the free export commercially?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free plan is for personal use. The commercial licence comes with Pro and Studio, and the pricing page says what it covers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a song will not open?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A corrupt file, or one with copy protection, cannot be decoded. Try the same track as a WAV or a plain MP3, and if it still fails, send the details through the contact page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the tool need a connection while it works?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only to load the page. Decoding, the preview and the render all run in the tab, so a dropped connection does not stop an export already under way."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to my settings if I close the tab?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They go with the tab. The WAV you already exported stays in your downloads, and the next session starts from the default settings."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

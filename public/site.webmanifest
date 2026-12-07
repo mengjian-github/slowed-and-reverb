@@ -1,0 +1,16 @@
+{
+  "name": "Slowed and Reverb",
+  "short_name": "Slowed and Reverb",
+  "description": "Upload a song, hear it slowed with reverb on your own device, then export the whole track as a free WAV. Slow, sped up, nightcore and daycore in one panel.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#1a5a6a",
+  "theme_color": "#1a5a6a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

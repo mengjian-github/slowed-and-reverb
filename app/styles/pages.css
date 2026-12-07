@@ -1,0 +1,503 @@
+/* ============================================================
+   Inner pages: pricing, contact, the legal documents.
+   One edge, one type scale, one card tone — each page's own
+   parts arranged for the job its visitor came to do.
+   ============================================================ */
+
+.page-head {
+  padding-top: clamp(26px, 4vw, 52px);
+  padding-bottom: var(--space-4);
+  display: grid;
+  gap: var(--space-2);
+  max-width: 62ch;
+}
+
+.page-head h1 {
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+}
+
+.page-head .lede {
+  max-width: 56ch;
+}
+
+.eyebrowless {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* ---------- pricing ---------- */
+
+.billing {
+  display: inline-flex;
+  gap: 4px;
+  padding: 5px;
+  background: var(--surface);
+  border-radius: var(--radius-pill);
+  margin-bottom: var(--space-4);
+}
+
+.billing button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.billing button:hover {
+  color: var(--ink);
+}
+
+.billing button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: var(--pad);
+  border: 2px solid transparent;
+}
+
+.plan.is-featured {
+  border-color: var(--accent);
+  background: var(--surface-raised);
+}
+
+.plan-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0;
+}
+
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 4vw, 3.4rem);
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-price .per {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.plan-terms {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.plan-terms s {
+  color: var(--muted);
+}
+
+.plan-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+  font-size: 0.98rem;
+}
+
+.plan-list li {
+  position: relative;
+  padding-left: 24px;
+  line-height: 1.4;
+}
+
+.plan-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.55em;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.plan-cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.plan-cta:hover {
+  background: #ffb954;
+  color: var(--on-accent);
+}
+
+.plan-cta.is-free {
+  background: transparent;
+  border: 2px solid var(--line-strong);
+  color: var(--ink);
+}
+
+.plan-cta.is-free:hover {
+  background: rgba(111, 188, 203, 0.16);
+  color: var(--ink);
+}
+
+.plan-note {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0;
+  text-align: center;
+}
+
+/* the one comparison table */
+.compare {
+  margin: var(--space-5) 0 0;
+}
+
+.compare h2 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  margin-bottom: var(--space-2);
+}
+
+.compare .tablewrap {
+  max-width: none;
+}
+
+.compare th {
+  white-space: nowrap;
+}
+
+.compare td,
+.compare th {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- contact ---------- */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: var(--space-4);
+  align-items: start;
+  padding-top: var(--space-3);
+}
+
+.contact-form {
+  display: grid;
+  gap: var(--space-3);
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: var(--pad);
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+.field-label {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.field-hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: #08222a;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  padding: 11px 14px;
+  min-height: 46px;
+}
+
+.textarea {
+  min-height: 156px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: #9fbdc4;
+}
+
+.input:hover,
+.select:hover,
+.textarea:hover {
+  border-color: #9fd8e2;
+}
+
+.input:focus-visible,
+.select:focus-visible,
+.textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.contact-submit {
+  justify-self: start;
+  min-height: 50px;
+  min-width: 200px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 24px;
+}
+
+.contact-submit:hover {
+  background: #ffb954;
+  border-color: #ffb954;
+}
+
+.contact-submit[aria-busy="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-soft);
+  cursor: progress;
+}
+
+.contact-status {
+  margin: 0;
+  min-height: 24px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.contact-status[data-state="ok"] {
+  color: #b9f0cf;
+}
+
+.contact-status[data-state="error"] {
+  color: #ffcfc7;
+}
+
+.contact-aside {
+  display: grid;
+  gap: var(--space-3);
+  background: var(--surface-soft);
+  border-radius: var(--radius-card);
+  padding: var(--pad);
+}
+
+.contact-aside h2 {
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+}
+
+.contact-aside p {
+  color: var(--muted);
+}
+
+.contact-aside a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.contact-aside dl {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.contact-aside dt {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.contact-aside dd {
+  margin: 0;
+}
+
+/* ---------- legal documents ---------- */
+
+.legal {
+  display: grid;
+  grid-template-columns: minmax(0, 22ch) minmax(0, 1fr);
+  column-gap: clamp(24px, 4vw, 56px);
+  padding-top: var(--space-3);
+  align-items: start;
+}
+
+.legal-toc {
+  position: sticky;
+  top: 88px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.95rem;
+}
+
+.legal-toc h2 {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.legal-toc a {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.legal-toc a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.legal-body {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 70ch;
+}
+
+.legal-body section {
+  display: grid;
+  gap: 10px;
+}
+
+.legal-body h2 {
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+}
+
+.legal-body p,
+.legal-body li {
+  color: var(--ink);
+}
+
+.legal-body ul {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+}
+
+.legal-updated {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.legal-updated time {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- account / shared empty states ---------- */
+
+.panel {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: var(--pad);
+  display: grid;
+  gap: var(--space-3);
+  max-width: 68ch;
+}
+
+.panel h2 {
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+}
+
+.panel p {
+  color: var(--muted);
+}
+
+@media (max-width: 1000px) {
+  .plans {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .plans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-grid,
+  .legal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .legal-toc {
+    position: static;
+    padding-bottom: var(--space-2);
+  }
+
+  .compare {
+    margin-top: var(--space-4);
+  }
+}
+/* Secondary closing link: the label reads as ink on the accent ground. */
+.backtotool,
+.link-quiet {
+  color: #08202a;
+  background: var(--accent);
+  border-radius: var(--radius-pill);
+  min-height: 48px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  text-decoration: none;
+}
+.backtotool:hover,
+.link-quiet:hover {
+  background: #ffc063;
+}
+
+/* the aside on contact is a narrow column: its section reads single-column */
+.contact-aside .sec-body { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
+.contact-aside .sec-body > * { grid-column: 1; }

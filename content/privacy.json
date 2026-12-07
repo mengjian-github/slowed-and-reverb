@@ -1,0 +1,98 @@
+{
+  "title": "Privacy Policy — Slowed and Reverb",
+  "description": "Your song is slowed, shifted in pitch and given reverb in your browser and never uploaded. Here is what Slowed and Reverb does hold: email, plan, payments.",
+  "h1": "Privacy policy at Slowed and Reverb",
+  "heroText": "Your song is read, slowed and given reverb inside your browser, so the file never reaches this site. What Slowed and Reverb holds is short: the messages you send through the contact form, a count of the renders that ran on this browser, and — once a plan is bought — the payment record Stripe returns. This page lists all of it.",
+  "ctas": [
+    {
+      "label": "Slow a song in your browser",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Write about your data",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "your-audio",
+      "title": "Your song stays on your device",
+      "body": "The tool reads your file locally, changes its playback speed, applies a pitch shift when you ask for one and adds reverb, then draws the waveform you see; none of that needs a server, and closing the tab clears the audio from memory."
+    },
+    {
+      "id": "what-we-hold",
+      "title": "What we keep",
+      "body": "Nothing here needs an account or a sign-in, so nothing is held until you write to us or a plan is bought. Each item below is the whole list.",
+      "items": [
+        {
+          "title": "Your messages",
+          "body": "What you write through the [contact form](/contact/), the email you give for the reply, and the reply that goes back."
+        },
+        {
+          "title": "The render count",
+          "body": "How many exports ran on this browser today, kept as a number against the free plan's daily limit. It carries no song, no file name and no audio."
+        },
+        {
+          "title": "Your presets",
+          "body": "Settings you save, if you save any: a speed, a pitch shift and a reverb decay value, meaning how long the tail rings after a note stops. Never the audio behind them."
+        },
+        {
+          "title": "The payment record",
+          "body": "Once a plan is bought: an amount, a date, the card's last four digits and a receipt, kept by Stripe and matched to the email used at checkout."
+        }
+      ]
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "Checkout runs on Stripe's own pages, so a card number is never typed into this site and never reaches its server. What comes back is an amount, a date, the last four digits and a receipt."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies and saved settings",
+      "body": "No cookie keeps anyone signed in, because there is no account. The tool keeps its last settings in this browser's own storage, and Stripe sets its own cookies on its payment pages while a purchase finishes. The [cookie page](/cookies/) lists both."
+    },
+    {
+      "id": "your-choices",
+      "title": "Seeing your data, or deleting it",
+      "body": "Write through the [contact form](/contact/) to see what is held, correct it, or have it deleted. Deletion takes the messages and the saved settings with it; receipts stay at Stripe, where tax rules require them."
+    },
+    {
+      "id": "who-is-responsible",
+      "title": "Who is responsible, and changes",
+      "body": "The site is run by its owner, as the [terms of use](/terms/) set out. When this policy changes, the date at the top changes with it and the new text applies from then."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://slowed-and-reverb.com/privacy/#webpage",
+        "url": "https://slowed-and-reverb.com/privacy/",
+        "name": "Privacy Policy — Slowed and Reverb",
+        "description": "Your song is slowed, shifted in pitch and given reverb in your browser and never uploaded. Here is what Slowed and Reverb does hold: email, plan, payments.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://slowed-and-reverb.com/#website",
+          "name": "Slowed and Reverb",
+          "url": "https://slowed-and-reverb.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://slowed-and-reverb.com/#organization",
+          "name": "Slowed and Reverb",
+          "url": "https://slowed-and-reverb.com/"
+        }
+      }
+    ]
+  }
+}

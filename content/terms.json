@@ -1,0 +1,104 @@
+{
+  "title": "Terms of Use — Slowed and Reverb",
+  "description": "The rules for using Slowed and Reverb: your own track and your own rights, one account, how a plan renews, and what the exported WAV file is.",
+  "h1": "Terms of use for Slowed and Reverb",
+  "heroText": "These are the rules for using Slowed and Reverb. You keep the recording and the edit you make from it, you need the right to use the track you open, and the tool returns a WAV file you can copy and keep.",
+  "ctas": [
+    {
+      "label": "Slow a song in your browser",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-tool-does",
+      "title": "What the tool does",
+      "body": "Slowed and Reverb slows a song you supply, applies a pitch shift when you choose one, adds reverb and plays the result back in the browser; the export is a WAV file whose length is the source length divided by the speed you picked."
+    },
+    {
+      "id": "your-track-your-rights",
+      "title": "Your track, your rights",
+      "body": "The recording you open stays yours and so does the edit made from it. Nothing here grants a licence to publish, stream or sell the result, and clearing the rights to a slowed version of someone else's song is your own job."
+    },
+    {
+      "id": "one-account",
+      "title": "No account needed",
+      "body": "The tool runs in this browser and needs no account. A plan, once one is on sale, is bought with an email address and a card on Stripe's checkout; whatever is bought that way is your purchase."
+    },
+    {
+      "id": "plans-and-renewal",
+      "title": "Plans and renewal",
+      "body": "Prices and what each plan includes are on the [pricing page](/pricing/). A plan renews until it is cancelled, and what cancelling or a refund does is set out on [refunds and cancellation](/refunds/)."
+    },
+    {
+      "id": "what-you-may-not-do",
+      "title": "What you may not do",
+      "body": "Three lines in this section are the ones access is closed for, and the tool cannot check any of them for you.",
+      "items": [
+        {
+          "title": "Use a track you have no right to use",
+          "body": "Opening a bootleg or a leaked file is your risk, and using this site to work on one breaks these terms."
+        },
+        {
+          "title": "Work around a plan limit",
+          "body": "Do not clear this browser's storage or move to another device to get past a daily export limit, and do not resell the tool or its output as your own service."
+        },
+        {
+          "title": "Reach for what is not yours",
+          "body": "Do not try to read another person's data, overload the site or copy its code."
+        }
+      ]
+    },
+    {
+      "id": "when-the-browser-cannot-finish",
+      "title": "When the browser cannot finish",
+      "body": "The work happens on your device, so an old phone, a tab that sleeps or a browser blocking audio can stop an export. Features can change or go, and no one promises the site is never down."
+    },
+    {
+      "id": "keep-a-copy",
+      "title": "Keep your own copy",
+      "body": "An export lands on your own device and nowhere else, so it is not a backup. Keep the source track and the finished file somewhere you trust before you close the tab."
+    },
+    {
+      "id": "who-runs-this-site",
+      "title": "Who runs this site",
+      "body": "Slowed and Reverb is an independent site run by its owner. It has no tie to any label, artist, publisher or streaming service, and style names such as chopped and screwed are used only to describe a sound."
+    },
+    {
+      "id": "questions-about-these-terms",
+      "title": "Questions about these terms",
+      "body": "A question about these terms goes through the [contact form](/contact/), and the [privacy policy](/privacy/) covers what the site holds about you."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://slowed-and-reverb.com/terms/#webpage",
+        "url": "https://slowed-and-reverb.com/terms/",
+        "name": "Terms of Use — Slowed and Reverb",
+        "description": "The rules for using Slowed and Reverb: your own track and your own rights, one account, how a plan renews, and what the exported WAV file is.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://slowed-and-reverb.com/#website",
+          "name": "Slowed and Reverb",
+          "url": "https://slowed-and-reverb.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://slowed-and-reverb.com/#organization",
+          "name": "Slowed and Reverb",
+          "url": "https://slowed-and-reverb.com/"
+        }
+      }
+    ]
+  }
+}

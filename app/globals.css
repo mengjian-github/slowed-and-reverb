@@ -1,0 +1,588 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Karla:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+@import "./styles/console.css";
+@import "./styles/sections.css";
+@import "./styles/pages.css";
+
+/* ============================================================
+   Slowed and Reverb — the site's own design system.
+   A petroleum field, one lit console card, and a dark room that
+   the card sits on. Instrument Serif speaks, Karla explains.
+   ============================================================ */
+
+:root {
+  --bg: #1a5a6a;
+  --bg-deep: #12414d;
+  --surface: #0b2a32;
+  --surface-raised: #12414d;
+  --surface-soft: #0f3a45;
+  --ink: #f3f8f7;
+  --muted: #c3d9dd;
+  --line: #2f7c8c;
+  --line-strong: #6fbccb;
+  --accent: #f0a63a;
+  --accent-deep: #c9822a;
+  --accent-soft: #b98a4a;
+  --on-accent: #1a1206;
+  --danger-bg: #58201c;
+  --danger-ink: #ffe4df;
+  --danger-line: #e0938a;
+
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-body: "Karla", "Helvetica Neue", Arial, sans-serif;
+
+  --radius-card: 22px;
+  --radius-panel: 16px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 18px;
+  --space-4: 26px;
+  --space-5: 38px;
+  --space-6: 56px;
+  --space-7: 80px;
+
+  --pad: clamp(20px, 2.6vw, 34px);
+  --edge: clamp(18px, 4vw, 32px);
+  --measure: 66ch;
+  --content: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+a {
+  color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+strong {
+  font-weight: 700;
+}
+
+code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.92em;
+  background: rgba(0, 0, 0, 0.28);
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 60;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  padding: 12px 18px;
+  border-radius: var(--radius-control);
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+
+.skip:focus {
+  top: 12px;
+  color: var(--on-accent);
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--content);
+  margin-inline: auto;
+  padding-inline: var(--edge);
+}
+
+/* ---------- buttons ---------- */
+
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.12s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  background: #ffb954;
+  border-color: #ffb954;
+  color: var(--on-accent);
+}
+
+.btn-primary:active {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  transform: translateY(1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.btn-secondary:hover {
+  background: rgba(111, 188, 203, 0.16);
+  color: var(--ink);
+}
+
+.btn-quiet {
+  background: transparent;
+  color: var(--muted);
+  border-color: transparent;
+  padding: 0 10px;
+  min-height: 44px;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.btn-quiet:hover {
+  color: var(--ink);
+}
+
+/* ---------- header ---------- */
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: #0c313a;
+}
+
+.bar-in {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  min-height: 66px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  flex: 0 0 auto;
+}
+
+.brand img {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.navlinks {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.navlinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.98rem;
+  padding: 0 2px;
+}
+
+.navlinks a:hover {
+  color: var(--ink);
+}
+
+.navlinks a[aria-current="page"] {
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 0 var(--accent);
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-inline-start: auto;
+}
+
+.top-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.top-cta:hover {
+  background: #ffb954;
+  color: var(--on-accent);
+}
+
+.menu-btn {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-control);
+  border: 2px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menu-btn:hover {
+  background: rgba(111, 188, 203, 0.16);
+}
+
+.menu-btn span[aria-hidden="true"] {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.phone-menu {
+  background: #0a2830;
+  padding: 10px 0 18px;
+}
+
+.phone-menu[hidden] {
+  display: none;
+}
+
+.phone-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.phone-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: var(--radius-control);
+  padding: 0 8px;
+}
+
+.phone-menu a:hover {
+  background: rgba(111, 188, 203, 0.14);
+}
+
+@media (max-width: 900px) {
+  .navlinks {
+    display: none;
+  }
+
+  .menu-btn {
+    display: inline-flex;
+  }
+
+  .bar-in {
+    gap: 14px;
+  }
+
+  .top-cta {
+    display: none;
+  }
+}
+
+@media (min-width: 901px) {
+  .phone-menu {
+    display: none;
+  }
+}
+
+/* ---------- footer ---------- */
+
+.f {
+  background: #0c313a;
+  padding: var(--space-6) 0 28px;
+  margin-top: var(--space-7);
+}
+
+.fin {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.fgroups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-4);
+  align-items: start;
+}
+
+.fgroup h2 {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.fgroup ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.fgroup a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.98rem;
+}
+
+.fgroup a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.fbrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fbrand img {
+  width: 28px;
+  height: 28px;
+}
+
+.fbrand p {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.fnote {
+  max-width: 72ch;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.fsmall {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 760px) {
+  .fgroups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- the first screen ---------- */
+
+.hero {
+  padding-top: clamp(26px, 4vw, 52px);
+  padding-bottom: var(--space-4);
+}
+
+.hero-head {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 34ch;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 5.4vw, 4.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+}
+
+.hero-lede,
+.lede {
+  max-width: 58ch;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.5vw, 1.22rem);
+  line-height: 1.5;
+}
+
+.hero-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.hero-note li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.hero-note li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: 0 0 auto;
+}
+
+/* the dark room the console sits on */
+.room {
+  position: relative;
+  padding-bottom: 0;
+}
+
+.room-band {
+  margin: 0;
+  height: 156px;
+  overflow: hidden;
+  position: relative;
+  border-radius: 0;
+}
+
+.room-band img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.82;
+  filter: saturate(0.75) contrast(1.02);
+}
+
+.room-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(11, 42, 50, 0.85), rgba(11, 42, 50, 0.15));
+}
+
+.console-slot {
+  margin-top: calc(-0.5 * var(--space-4));
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- about the print ---------- */
+
+.about {
+  padding-top: var(--space-6);
+}
+
+@media (max-width: 720px) {
+  .hero-head {
+    max-width: none;
+  }
+
+  .room-band {
+    height: 104px;
+  }
+}

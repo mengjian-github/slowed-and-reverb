@@ -1,0 +1,70 @@
+{
+  "title": "Cookies — Slowed and Reverb",
+  "description": "The cookies Slowed and Reverb sets — none of its own, and Stripe’s on checkout — why the audio work needs none, and how to clear them.",
+  "h1": "Cookies at Slowed and Reverb",
+  "heroText": "Slowed and Reverb sets no cookie of its own. Nothing here follows you around the web, and the edit itself needs no cookie at all.",
+  "ctas": [
+    {
+      "label": "Slow a song in your browser",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "which-cookies-exist",
+      "title": "Which cookies exist",
+      "body": "The site sets no cookie of its own. Two other things are kept, and each is listed below with the job it does.",
+      "items": [
+        {
+          "title": "Settings in this browser",
+          "body": "The console remembers the speed, pitch and reverb you last used in this browser's local storage. It is not a cookie, it is not sent with the audio, and clearing site data removes it."
+        },
+        {
+          "title": "Checkout, when it opens",
+          "body": "Stripe sets its own cookies on its payment pages so a purchase finishes without being typed a second time."
+        }
+      ]
+    },
+    {
+      "id": "what-needs-none",
+      "title": "What needs no cookie",
+      "body": "The slowing, the pitch shift and the reverb run on your device. Clear every cookie and the tool still opens; what you lose is the last settings the tool remembered in this browser."
+    },
+    {
+      "id": "turning-them-off",
+      "title": "Turning cookies off",
+      "body": "Every browser blocks or clears cookies in its own settings. Clearing them signs you out and leaves the plan untouched, so signing back in restores it, and the [privacy policy](/privacy/) says what is held once you are."
+    },
+    {
+      "id": "questions",
+      "title": "Questions",
+      "body": "If a cookie here is doing something the [privacy policy](/privacy/) does not explain, write through the [contact form](/contact/) and name the browser you are using."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://slowed-and-reverb.com/cookies/#webpage",
+        "url": "https://slowed-and-reverb.com/cookies/",
+        "name": "Cookies — Slowed and Reverb",
+        "description": "The cookies Slowed and Reverb sets — none of its own, and Stripe’s on checkout — why the audio work needs none, and how to clear them.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://slowed-and-reverb.com/#website",
+          "name": "Slowed and Reverb",
+          "url": "https://slowed-and-reverb.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://slowed-and-reverb.com/#organization",
+          "name": "Slowed and Reverb",
+          "url": "https://slowed-and-reverb.com/"
+        }
+      }
+    ]
+  }
+}

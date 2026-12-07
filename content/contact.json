@@ -1,0 +1,82 @@
+{
+  "title": "Contact Slowed and Reverb — help with an export or a plan",
+  "description": "Write to Slowed and Reverb about an export that came back wrong, a plan or billing question, or a privacy request — and what to put in the message.",
+  "h1": "Contact Slowed and Reverb",
+  "heroText": "The form on this page is how you reach Slowed and Reverb. One person reads what arrives and replies by email to the address you give, so a message that carries the details listed below gets an answer instead of a question back.",
+  "ctas": [
+    {
+      "label": "Slow a song in your browser",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the refunds page",
+      "href": "/refunds/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Five kinds of message cover what arrives here, and each one is answered faster with the details below.",
+      "items": [
+        {
+          "title": "A result that came back wrong",
+          "body": "Give the file type and bitrate of the track you opened, the speed and reverb settings you used, and the length you expected the exported WAV to be."
+        },
+        {
+          "title": "A paid export that failed",
+          "body": "Give the date, the plan the account was on, and whether the saved file was empty or the export simply never started."
+        },
+        {
+          "title": "A feature the tool is missing",
+          "body": "Describe the edit you were trying to make and the point where the tool stopped being able to make it. A daycore or sped up version of the same track is useful as an example."
+        },
+        {
+          "title": "A plan or billing question",
+          "body": "Most are answered on the [pricing page](/pricing/), and cancelling is on [refunds and cancellation](/refunds/). If yours is not there, give the email on the account and the date of the charge."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Write from the address on the account and say whether you want a copy of what is held about you or all of it deleted. The [privacy policy](/privacy/) lists what that covers."
+        }
+      ]
+    },
+    {
+      "id": "what-this-site-cannot-answer",
+      "title": "What this site cannot answer",
+      "body": "The tool processes a file; it cannot advise on rights. Whether your slowed version of a DJ Screw mixtape, a chart single or a film score is fair to publish is a question for a lawyer in your country. Nor can anyone here look at a track you think was lost — the [privacy policy](/privacy/) explains why no audio ever arrives."
+    },
+    {
+      "id": "when-a-reply-arrives",
+      "title": "When a reply arrives",
+      "body": "There is no phone line and no live chat. A message that carries the account, the date and the details listed above is settled in one exchange rather than three."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "@id": "https://slowed-and-reverb.com/contact/#webpage",
+        "url": "https://slowed-and-reverb.com/contact/",
+        "name": "Contact Slowed and Reverb — help with an export or a plan",
+        "description": "Write to Slowed and Reverb about an export that came back wrong, a plan or billing question, or a privacy request — and what to put in the message.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://slowed-and-reverb.com/#website",
+          "name": "Slowed and Reverb",
+          "url": "https://slowed-and-reverb.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://slowed-and-reverb.com/#organization",
+          "name": "Slowed and Reverb",
+          "url": "https://slowed-and-reverb.com/"
+        }
+      }
+    ]
+  }
+}

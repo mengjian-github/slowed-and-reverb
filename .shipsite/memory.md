@@ -1,0 +1,23 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+- 2026-12-07 · 手机（390）上已读入状态的次序必须是：文件行 → 结果卡（读数、波形、Play/Pause、唯一一颗琥珀 Export WAV）→ 一个折叠的 Settings 收纳方向芯片与三根滑轨。不要把滑轨摆在结果卡之前。 — why: 首屏草稿把三根滑轨放在结果卡前面，手机上主按钮被推到 1083px、低于首屏；平台规则要求工具主操作在 390 宽的首屏上半部。 (from run_a38010e0-213-design)
+
+## Product decisions
+- 2026-12-07 · 首页首屏是整幅石油青（#1a5a6a）色场 + 一块更暗的控制台卡片（#0b2a32），卡片底边压住一条暗房间照片带 44px；卡片下方是「抬升的室内声」方向，标题 Instrument Serif、正文 Karla。 — why: 竞品 Guitar Tool Hub / Slowed Studio 都是白底极简（截图 8、12），SongUp 是深色+广告侧栏；暗场里一台被打亮的工具是本站在品类里唯一不撞的外观，且照片融进版面而不是孤零零放在旁边（站长原则 P28）。 (from run_a38010e0-213-design)
+
+## Open issues
+- 2026-12-07 · 次按钮（Play）的 2px 边线在结果卡底色 #12414d 上必须用 #6fbccb（5.2:1），不能用 --line #2f7c8c（只有 2.3:1）；滑轨的 disabled 态要整条不透明度 .42，不能只换 accent-color。 — why: 首屏渲染实测：controls:contrast 报次按钮边线 2.3:1、slider 未就绪态与静止态 ΔE 0.0，Q​A 会按同一把尺子量成品页。 (from run_a38010e0-213-design)
+
+## Lessons
+_(none yet)_

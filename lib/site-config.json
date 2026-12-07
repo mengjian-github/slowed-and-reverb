@@ -1,0 +1,1812 @@
+{
+  "title": "Slowed and Reverb — Slow a Song in Your Browser",
+  "description": "Upload a song, hear it slowed with reverb on your own device, then export the whole track as a free WAV. Slow, sped up, nightcore and daycore in one panel.",
+  "brandName": "Slowed and Reverb",
+  "domain": "slowed-and-reverb.com",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Slowed and Reverb — Slow Any Song Free in Your Browser",
+      "description": "Make a slowed and reverb version of any song in your browser: slower speed, pitch to match, reverb you dial in. Free whole-track WAV, no sign-up, nothing uploaded.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Slowed and Reverb",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "c49fc31faa40e9060f9f12a4dd9badbc6622186dcf180876992fe394c0f76d2a",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:40a36695d71e45b2a6a8af747a29763590a8161b13404825c4e33ab8e69f342c",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Slowed and Reverb Premium Pricing — Free, Pro and Studio",
+      "description": "Pro is $6 a month, Studio $12, and Pro's first month is $1. Compare exports a day, track length, presets and WAV quality in the Slowed and Reverb premium plans.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "327dfc951e513f1960749083b1bab4b1288d873704bb1abf2ed26d6aeb3c9202",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:fa6185adb5741f3b01cc51ebe7cc8a022ab6230513811b1f2f43223555b74d68",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Slowed and Reverb — help with an export or a plan",
+      "description": "Write to Slowed and Reverb about an export that came back wrong, a plan or billing question, or a privacy request — and what to put in the message.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "8bee58d62e120fd3109794e7a98844337edb918368fbf7358c32259fc72b3705",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:99d6df9c9dccae3c7685c9987bcba1bc4b1a42b2f06b8d828ccec12fa7b3cc81",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Slowed and Reverb",
+      "description": "Your song is slowed, shifted in pitch and given reverb in your browser and never uploaded. Here is what Slowed and Reverb does hold: email, plan, payments.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "0abe8f88d3267e79d66bcc74ccae3a69375ecbe4e24eff9a029e654b131c9e26",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:1d9747682c8dd78d4efd820d055164c710f1e65211f64ba6feb2b35b3b7b0cca",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use — Slowed and Reverb",
+      "description": "The rules for using Slowed and Reverb: your own track and your own rights, one account, how a plan renews, and what the exported WAV file is.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d2dafbcc80e56cd2a238466763f7f0d3deb6126af807d5190ef4f3cae9245359",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:4cbad8f51aa860c892c1deeebb59e52b27eb896dcf0c97f0bede1bd5ac56a99e",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/refunds/",
+      "contentKey": "refunds",
+      "title": "Refunds and Cancellation — Slowed and Reverb",
+      "description": "How to cancel a Slowed and Reverb plan, which charges are refunded and which cannot be, and how to ask through the contact form.",
+      "index": true,
+      "canonical": "/refunds/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refunds/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e0c6adc4fa6d899d46b76cb625a4ef01a646428ca9b9ec03d87205471bea2fe7",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:4ccf554043bddd8c7ae0d940642ac510e3897252e79ac923ce394ad39631d63f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookies — Slowed and Reverb",
+      "description": "The cookies Slowed and Reverb sets for sign-in and checkout, why the audio work needs none, and how to clear them.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "74656e89e49ef7d3488fed0b8b4f839ce08db77fa3d17074fb7c0823d339b178",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:6f2840112c2528b8bd72940f6c731df214a886c9aefaa04662226979b44ec699",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Slowed and Reverb",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#1a5a6a",
+    "surface": "#0b2a32",
+    "text": "#f6f1e6",
+    "accent": "#f0a63a",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "One content edge and one 12-column grid at 1200px. The first",
+    "navigationModel": "A top bar on the field: mark and wordmark at the left, Prici",
+    "heroComposition": "Petrol field, display headline on the left content edge with",
+    "radiusFamily": "Cards 16px, wells and inputs 10px, buttons and controls 8px;",
+    "buttonGeometry": "Primary 52px tall, 24px side padding, 8px radius, flat amber",
+    "surfaceTreatment": "Two grounds only: the petrol field and surfaces a few steps",
+    "backgroundTexture": "None. The colour field is flat; the only photographic textur",
+    "dataDisplay": "Every number sits next to the control or the object it descr",
+    "iconLanguage": "2px round-capped line icons on a 20px grid: upload tray, pla",
+    "sectionSequence": [
+      "first-screen-headline-lede-console-card",
+      "room-photograph-band",
+      "what-slowed-and-reverb-means",
+      "how-to-use-the-tool",
+      "four-versions-on-the-tempo-rail",
+      "formats-and-limits",
+      "free-and-paid-band",
+      "questions",
+      "closing-back-to-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "the waveform draws in once as the file is read",
+      "the playhead crosses the waveform while a take plays",
+      "one progress bar fills under a line that names the render st"
+    ],
+    "typeScale": 1.45,
+    "headingWeight": 400,
+    "headingCase": "none",
+    "contentMeasure": 68,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#1a5a6a",
+      "surface": "#0b2a32",
+      "text": "#f6f1e6",
+      "accent": "#f0a63a",
+      "secondary": "#b7d2d5",
+      "gradient": {
+        "angle": 180,
+        "from": "#346364",
+        "to": "#5a715c"
+      },
+      "font": "'Karla', ui-sans-serif, system-ui, 'Segoe UI', sans-serif",
+      "headingFont": "'Instrument Serif', ui-serif, Georgia, serif"
+    },
+    "variantDefaults": {
+      "hero": "Display headline in Instrument Serif on the left content edg",
+      "tool": "One console card across the content width, darker than the f",
+      "cards": "Definition rows, not boxes: heading at 22px over one sentenc",
+      "faq": "Two columns with the question at 22px on the left and the an",
+      "steps": "A real sequence numbered at body size in a narrow left colum",
+      "media": "No frame: the picture fills its column's width, caption at 1",
+      "nav": "Mark and wordmark left, links grouped 28px apart, Account at",
+      "table": "One rule under the header only, the first column as row name",
+      "primaryButton": ".btn-primary is the only solid accent button on screen: 52px",
+      "secondaryButton": ".btn-secondary takes a 44px minimum height, a 2px edge in #6",
+      "notReady": "A control that cannot act yet (Export WAV before a file, a s",
+      "uploadWell": ".well is the upload area: a 2px edge #2f7c8c, a 10px radius,"
+    },
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1.05,
+        "section": 1.2
+      },
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0.28,
+      "motion": {
+        "duration": 0.9,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.32,0.72,0,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Slowed and reverb, from your own song",
+      "lede": "Choose a song from your phone or laptop and the browser does the work: it slows the song and adds the reverb you set."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "one bar sitting on the field: mark plus wordmark at the left"
+        },
+        {
+          "type": "row",
+          "variant": "the first screen: one full-bleed petrol field, everything on",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "display h1 in Instrument Serif on the left content edge, one",
+                  "emphasis": "lead"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "one console card across the full content width, darker than",
+                  "capability": "slowed-reverb-render",
+                  "motion": "the waveform draws in once when the file is read, the playhe"
+                },
+                {
+                  "type": "toast",
+                  "variant": "one live line inside the card under the controls: names the"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "variant": "the room band: a full-bleed photograph whose top edge the co",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "a 21:9 photograph, full-bleed to both viewport edges, scrimm"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "variant": "what it means: 4/8 split",
+          "children": [
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "h2 at the 30px step over one paragraph at 68ch, nothing else",
+                  "source": "what-slowed-and-reverb-means"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "four definition rows in two columns: heading at 22px over on",
+                  "source": "what-slowed-and-reverb-means"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "variant": "how to: steps left, one photograph right",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "four steps numbered plainly at body size in a narrow left co",
+                  "source": "how-to-use-the-tool"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "a 4:5 photograph at the column's width, no frame, caption at"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "variant": "four directions: the tempo rail",
+          "children": [
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "h2 and one paragraph, no action",
+                  "source": "four-versions"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "four direction stops laid along one code-drawn tempo rail ru",
+                  "source": "four-versions"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "variant": "formats and limits: 8/4 split",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "h2 and one paragraph at 68ch",
+                  "source": "formats-and-limits"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "three spec rows: label in the muted step, one sentence under",
+                  "source": "formats-and-limits"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "variant": "free and paid on a raised tone band that runs full-bleed",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "h2 and one paragraph at 68ch inside the band",
+                  "source": "free-and-paid"
+                },
+                {
+                  "type": "cards",
+                  "variant": "three columns of heading and one sentence across the band, t",
+                  "source": "free-and-paid"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "faq",
+                  "variant": "two columns with the question at 22px on the left and the an"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "h2 at 36px over one paragraph whose single link says the too",
+                  "source": "closing"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "page head on the field: h1 in Instrument Serif, one lede at",
+                    "emphasis": "lead"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "a Monthly/Yearly toggle above three plan columns side by sid",
+                    "source": "plans"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "the copy's six rows with the first column as the row name, f",
+                    "source": "comparison",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "h2 over one paragraph, the two items as definition rows unde",
+                    "source": "billing-and-cancellation"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "the trust line in a raised tone, h2 at the body-heading step",
+                    "source": "checkout"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "faq",
+                    "variant": "the same two-column question and answer pattern as the home,"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "h1 and one lede on the field, the copy's two actions under i",
+                    "emphasis": "lead"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "five definition rows in two columns, heading at 22px over on",
+                    "source": "what-to-write-about"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "h2 and one paragraph at 68ch",
+                    "source": "what-this-site-cannot-answer"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "h2 and one paragraph in the muted ink, no action",
+                    "source": "when-a-reply-arrives"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/account/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "h1 and one lede on the field, the copy's two actions as one",
+                    "emphasis": "lead"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "statusStrip",
+                    "variant": "four labelled values across the width in one raised band: Pl",
+                    "source": "what-this-page-shows"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "four definition rows that explain the four values above, hea",
+                    "source": "what-this-page-shows"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "h2 and one paragraph at 68ch beside the rows",
+                    "source": "presets-across-styles"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "h2 and one paragraph, no action of its own: the two controls",
+                    "source": "change-or-cancel"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "h2 and one paragraph",
+                    "source": "closing-the-account"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "h2 and one paragraph at 68ch",
+                    "source": "your-files"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "a plain document head: h1 at the 36px step and one lede, on",
+                    "emphasis": "lead"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "document section: h2 at 22px, body at 17px and 68ch, 28px be",
+                    "source": "your-audio"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "what-we-hold"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "payments"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "cookies"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "your-choices"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "who-is-responsible"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "a plain document head: h1 at the 36px step and one lede, on",
+                    "emphasis": "lead"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "document section: h2 at 22px, body at 17px and 68ch",
+                    "source": "what-the-tool-does"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "your-track-your-rights"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "one-account"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "plans-and-renewal"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "what-you-may-not-do"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "when-the-browser-cannot-finish"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "keep-a-copy"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "who-runs-this-site"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "questions-about-these-terms"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refunds/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "a plain document head: h1 at the 36px step and one lede, on",
+                    "emphasis": "lead"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "document section: h2 at 22px, body at 17px and 68ch",
+                    "source": "cancelling-a-plan"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "when-we-refund"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "when-we-cannot"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "how-to-ask"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "how-the-money-comes-back"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "yearly-plans"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "a plain document head: h1 at the 36px step and one lede, on",
+                    "emphasis": "lead"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "document section: h2 at 22px, body at 17px and 68ch",
+                    "source": "which-cookies-exist"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "what-needs-none"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "turning-them-off"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "questions"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "one bar sitting on the field: mark plus wordmark at the left"
+          },
+          {
+            "type": "row",
+            "variant": "the first screen: one full-bleed petrol field, everything on",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "display h1 in Instrument Serif on the left content edge, one",
+                    "emphasis": "lead"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "one console card across the full content width, darker than",
+                    "capability": "slowed-reverb-render",
+                    "motion": "the waveform draws in once when the file is read, the playhe"
+                  },
+                  {
+                    "type": "toast",
+                    "variant": "one live line inside the card under the controls: names the"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "the room band: a full-bleed photograph whose top edge the co",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "a 21:9 photograph, full-bleed to both viewport edges, scrimm"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "what it means: 4/8 split",
+            "children": [
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "h2 at the 30px step over one paragraph at 68ch, nothing else",
+                    "source": "what-slowed-and-reverb-means"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "four definition rows in two columns: heading at 22px over on",
+                    "source": "what-slowed-and-reverb-means"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "how to: steps left, one photograph right",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "four steps numbered plainly at body size in a narrow left co",
+                    "source": "how-to-use-the-tool"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "a 4:5 photograph at the column's width, no frame, caption at"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "four directions: the tempo rail",
+            "children": [
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "h2 and one paragraph, no action",
+                    "source": "four-versions"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "four direction stops laid along one code-drawn tempo rail ru",
+                    "source": "four-versions"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "formats and limits: 8/4 split",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "h2 and one paragraph at 68ch",
+                    "source": "formats-and-limits"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "three spec rows: label in the muted step, one sentence under",
+                    "source": "formats-and-limits"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "free and paid on a raised tone band that runs full-bleed",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "h2 and one paragraph at 68ch inside the band",
+                    "source": "free-and-paid"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "three columns of heading and one sentence across the band, t",
+                    "source": "free-and-paid"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "faq",
+                    "variant": "two columns with the question at 22px on the left and the an"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "h2 at 36px over one paragraph whose single link says the too",
+                    "source": "closing"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "slowed-reverb-render",
+      "title": "Slow, pitch and reverb the song you bring, then export the whole track as a WAV",
+      "jtbd": "Slow or speed a visitor-supplied song with chosen pitch shift and adjustable reverb, play the processed version back in the browser, and export the whole track as a WAV whose length equals the source length divided by the speed factor.",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "file",
+          "label": "Your song",
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "a complete 3-5 minute MP3 or M4A with vocals, 4-10 MB, already on the phone or laptop"
+          }
+        },
+        {
+          "id": "preset",
+          "kind": "select",
+          "label": "Direction",
+          "required": true,
+          "options": [
+            {
+              "value": "slowed",
+              "label": "Slowed — 0.85x, pitch falling with it"
+            },
+            {
+              "value": "daycore",
+              "label": "Daycore — 0.80x, a gentler drop"
+            },
+            {
+              "value": "spedup",
+              "label": "Sped up — 1.20x"
+            },
+            {
+              "value": "nightcore",
+              "label": "Nightcore — 1.25x and lifted"
+            }
+          ]
+        },
+        {
+          "id": "speed",
+          "kind": "number",
+          "label": "Speed (0.5 to 2.0, the factor the length is divided by)",
+          "required": true
+        },
+        {
+          "id": "pitch",
+          "kind": "number",
+          "label": "Pitch shift in semitones (-12 to +12)"
+        },
+        {
+          "id": "reverb",
+          "kind": "number",
+          "label": "Reverb amount, dry to wet (0 to 100)"
+        },
+        {
+          "id": "size",
+          "kind": "number",
+          "label": "Reverb size in seconds (0.2 to 4), behind More options"
+        }
+      ],
+      "output": {
+        "label": "The processed track, played back in the card and saved as a WAV",
+        "description": "Reading the file draws its waveform in the take card and prints the new length as m:ss (source length divided by the speed factor, e.g. a 3:00 song at 0.85 reads 3:32) with the speed as a two-decimal"
+      },
+      "acceptance": [
+        {
+          "id": "daycore-whole-take",
+          "given": {
+            "preset": "daycore",
+            "speed": "0.80",
+            "pitch": "-2",
+            "reverb": "70",
+            "size": "2.0"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "0:05"
+            },
+            {
+              "kind": "contains",
+              "value": "0.80"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        },
+        {
+          "id": "nightcore-whole-take",
+          "given": {
+            "preset": "nightcore",
+            "speed": "1.25",
+            "pitch": "5",
+            "reverb": "30",
+            "size": "1.0"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "0:03"
+            },
+            {
+              "kind": "contains",
+              "value": "1.25"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        },
+        {
+          "id": "no-file-yet",
+          "given": {
+            "preset": "slowed",
+            "speed": "0.85"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Choose a song first"
+            }
+          ],
+          "files": {
+            "source": null
+          },
+          "expectedState": "error"
+        },
+        {
+          "id": "export-and-hear",
+          "given": {
+            "preset": "slowed",
+            "speed": "0.85",
+            "pitch": "0",
+            "reverb": "60",
+            "size": "1.6"
+          },
+          "expect": [],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "source",
+              "fixture": "music-wav"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 4000
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "download",
+              "target": "Download WAV",
+              "minBytes": 2000,
+              "type": "wav",
+              "minSeconds": 3
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The file is decoded, resampled, run through a convolution reverb built in the page, and encoded inside the tab. No audio leaves the device and the page never uploads the track; only the page's own cod"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Slow or speed a visitor-supplied song with chosen pitch shift and adjustable reverb, play the processed version back in the browser, and export the whole track as a WAV whose length equals the source length divided by the speed factor."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": true,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "7051ae00a11b2a264a83756c462d34375cef862f1d7f8cf5fe15cbefc743ac46",
+  "assetPlan": [
+    {
+      "path": "/images/room-at-night.png",
+      "subject": "A dim room at night with one lamp on and a phone and headphones left on the desk",
+      "purpose": "",
+      "alt": "A dim room at night lit by one warm lamp, with headphones and a phone lying on the desk beside a closed laptop",
+      "source": "https://images.pexels.com/photos/7098113/pexels-photo-7098113.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/man-in-white-longsleeve-shirt-sitting-on-chair-in-front-of-computer-7098113/",
+      "license": "pexels-license",
+      "attribution": "cottonbro studio via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set as a full-bleed 21:9 band under the console card, scrimmed 28% into the petrol field so its top edge joins the colour above and the card's bottom edge overl",
+      "shape": "full-bleed band, 21:9, both viewport edges"
+    },
+    {
+      "path": "/images/cassette-j-card.png",
+      "subject": "A cassette tape with a handwritten label resting on a wooden surface in daylight",
+      "purpose": "",
+      "alt": "A clear cassette tape with a handwritten paper label lying on a scratched wooden table",
+      "source": "https://images.pexels.com/photos/2749585/pexels-photo-2749585.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-photo-of-two-cassette-tapes-2749585/",
+      "license": "pexels-license",
+      "attribution": "Wallace Chuck via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "what-slowed-and-reverb-means",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "A 3:2 figure filling the left column's width, no frame, sitting beside the four definition rows; daylight kept soft so the amber of the label sits close to the",
+      "shape": "3:2 rectangle, unframed, filling its column",
+      "caption": "A cassette and its handwritten label: the tape these edits were first passed around on."
+    },
+    {
+      "path": "/images/earbuds-on-the-commute.png",
+      "subject": "A phone with wired earbuds on a train seat in daylight",
+      "purpose": "",
+      "alt": "A phone with wired earbuds lying on a train seat, daylight from the window across it",
+      "source": "https://images.pexels.com/photos/7217311/pexels-photo-7217311.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/bearded-man-sitting-inside-a-bus-listening-to-music-7217311/",
+      "license": "pexels-license",
+      "attribution": "Uprising production via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-to-use-the-tool",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "A 4:5 photograph standing beside the four numbered steps, unframed, its caption at 13px under it; the seat's colour kept muted so the earbud cable's line is the",
+      "shape": "4:5 portrait, unframed, filling its column",
+      "caption": "The chorus is where a long reverb tail blurs a line first, so that is the part to play."
+    },
+    {
+      "path": "/images/phone-filming-at-night.png",
+      "subject": "Two hands holding a phone up to film a crowd at night",
+      "purpose": "",
+      "alt": "Two hands holding a phone up to film a crowded room at night, the screen lighting the hands",
+      "source": "https://images.pexels.com/photos/106400/pexels-photo-106400.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/black-smartphone-turned-on-106400/",
+      "license": "pexels-license",
+      "attribution": "vee terzy via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "four-versions",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "A 16:9 figure running under the four direction stops, full column width, unframed, scrimmed 20% into the field at its left edge so the rail above it keeps the e",
+      "shape": "16:9 rectangle, full column width, unframed",
+      "caption": "The sped up and nightcore takes exist for this: a hook that has to land in a few seconds."
+    },
+    {
+      "path": "/images/entities/exports-a-day.svg",
+      "subject": "Exports a day",
+      "purpose": "",
+      "alt": "Exports a day",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Exports a day",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/longest-track.svg",
+      "subject": "Longest track",
+      "purpose": "",
+      "alt": "Longest track",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Longest track",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/versions-per-export.svg",
+      "subject": "Versions per export",
+      "purpose": "",
+      "alt": "Versions per export",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Versions per export",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/saved-presets.svg",
+      "subject": "Saved presets",
+      "purpose": "",
+      "alt": "Saved presets",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Saved presets",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/wav-resolution.svg",
+      "subject": "WAV resolution",
+      "purpose": "",
+      "alt": "WAV resolution",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "WAV resolution",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/commercial-licence.svg",
+      "subject": "Commercial licence",
+      "purpose": "",
+      "alt": "Commercial licence",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Commercial licence",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{\n  --background:#1a5a6a; --surface:#0b2a32; --surface-raised:#12414d; --surface-hover:#17505c;\n  --text:#f6f1e6; --muted:#b7d2d5; --accent:#f0a63a; --accent-ink:#12242a;\n  --accent-bright:#ffbe5a; --accent-press:#d18a1f; --line:#2f7c8c; --line-strong:#6fbccb; --line-quiet:#3a5f68;\n  --focus:#ffd27a; --notready-fill:#69552f; --notready-ink:#151a1b;\n  --radius-card:16px; --radius-well:10px; --radius-control:8px;\n  --step--1:13px; --step-0:17px; --step-1:22px; --step-2:30px; --display:clamp(2.35rem,3.9vw,3.25rem);\n  --space-1:8px; --space-2:12px; --space-3:18px; --space-4:28px; --space-5:44px; --space-6:72px;\n  --measure:68ch; --page:1200px;\n  --font-heading:'Instrument Serif',ui-serif,Georgia,'Times New Roman',serif;\n  --font:'Karla',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;\n}\n*,*::before,*::after{box-sizing:border-box}\nhtml{background:var(--background);color:var(--text);font:var(--step-0)/1.6 var(--font);-webkit-text-size-adjust:100%}\nbody{margin:0;background:var(--background);color:var(--text)}\nh1,h2,h3{font-family:var(--font-heading);font-weight:400;text-wrap:balance;margin:0 0 var(--space-2);color:var(--text)}\nh1{font-size:var(--display);line-height:1.06}\nh2{font-size:var(--step-2);line-height:1.18}\nh3{font-family:var(--font);font-weight:600;font-size:var(--step-1);line-height:1.3}\np,ul,ol{max-width:var(--measure);margin:0 0 var(--space-3);text-wrap:pretty}\nsmall,.small{font-size:var(--step--1);color:var(--muted)}\na{color:var(--text);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}\na:hover{color:var(--accent)}\n:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}\n.page{max-width:var(--page);margin:0 auto;padding:0 32px}\n \n.site-header{display:flex;align-items:center;gap:28px;min-height:68px}\n.site-header .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-heading);font-size:20px;text-decoration:none}\n.site-header nav{display:flex;gap:28px}\n.site-header .account{margin-left:auto}\n \n.btn-primary{min-height:52px;padding:0 24px;border:0;border-radius:var(--radius-control);background:var(--accent);color:var(--accent-ink);font:600 17px/1 var(--font);cursor:pointer}\n.btn-primary:hover{background:var(--accent-bright)}\n.btn-primary:active{background:var(--accent-press);transform:translateY(1px)}\n.btn-primary[aria-disabled=\"true\"],.btn-primary:disabled{background:var(--notready-fill);color:var(--notready-ink);cursor:not-allowed}\n \n.btn-secondary{min-height:44px;padding:0 18px;border:2px solid var(--line-strong);border-radius:var(--radius-control);background:transparent;color:var(--text);font:600 16px/1 var(--font);cursor:pointer}\n.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}\n.btn-secondary:active{background:#173f49;border-color:var(--accent)}\n.btn-secondary[aria-disabled=\"true\"],.btn-secondary:disabled{border-color:var(--line-quiet);color:#8ea9ae;cursor:not-allowed}\n.btn-secondary[data-playing=\"true\"]{background:#123f49;border-color:var(--accent);color:var(--accent)}\n \n.quiet{display:inline-flex;align-items:center;min-height:24px;background:none;border:0;padding:0;color:var(--text);font:600 15px/1.4 var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer}\n.quiet:hover{color:var(--accent)}\n.quiet:active{color:var(--accent);text-decoration-thickness:2px}\n \n.card{background:var(--surface);border-radius:var(--radius-card);padding:24px}\n \n.well{background:var(--surface-raised);border:2px solid var(--line);border-radius:var(--radius-well);padding:26px}\n.well:hover{background:var(--surface-hover)}\n.well.is-dragging{border-color:var(--accent);background:var(--surface-hover)}\n.well.is-error{border-color:var(--accent)}\n \n.chip{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:var(--radius-control);background:transparent;color:var(--text);font:600 15px/1 var(--font);cursor:pointer}\n.chip:hover{border-color:var(--accent);color:var(--accent)}\n.chip:active{background:#0a333c;border-color:var(--accent)}\n.chip[aria-pressed=\"true\"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}\n \n.field input,.field textarea,.field select{width:100%;min-height:44px;padding:11px 12px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:var(--radius-control);font:400 16px/1.5 var(--font)}\n.field input:hover,.field textarea:hover,.field select:hover{border-color:var(--accent)}\n.field input:disabled,.field textarea:disabled,.field select:disabled{border-color:var(--line-quiet);color:#8ea9ae}\n.field.is-error input,.field.is-error textarea,.field.is-error select{border-color:var(--accent)}\n.field select{appearance:none;padding-right:40px}\n.field input:focus-visible,.field textarea:focus-visible,.field select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}\n \n.slider input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:34px;background:transparent;cursor:pointer}\n.slider input[type=range]::-webkit-slider-runnable-track{height:8px;background:var(--surface-raised);border:1px solid var(--line);border-radius:4px}\n.slider input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}\n.slider input[type=range]::-moz-range-track{height:8px;background:var(--surface-raised);border:1px solid var(--line);border-radius:4px}\n.slider input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}\n.slider input[type=range]:hover::-webkit-slider-thumb{background:var(--accent-bright)}\n.slider input[type=range]:hover::-moz-range-thumb{background:var(--accent-bright)}\n.slider input[type=range]:disabled{opacity:.42;cursor:not-allowed}\n.slider output{font-variant-numeric:tabular-nums;color:var(--text)}\n \n.take{background:var(--surface-raised);border-radius:var(--radius-well);padding:20px}\n.take .figures{font-variant-numeric:tabular-nums}\n.wave{display:block;width:100%;height:auto}\n \n.progress{height:8px;background:#0a333c;border-radius:4px;overflow:hidden}\n.progress span{display:block;height:100%;background:var(--accent)}\n.status{font-size:15px;color:var(--muted);margin:var(--space-3) 0 0}\n.status[data-tone=\"error\"]{color:var(--accent)}\n \n.st{display:none}\nhtml:not([data-state]) .st-empty{display:block}\nhtml[data-state=\"ready\"] .st-ready{display:block}\nhtml[data-state=\"working\"] .st-working{display:block}\nhtml[data-state=\"result\"] .st-result{display:block}\nhtml[data-state=\"error\"] .st-error{display:block}\n \n@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}\nhtml[data-state=\"result\"] .take .figures,html[data-state=\"result\"] .take .wave{animation:rise 320ms cubic-bezier(.32,.72,0,1) both}\n \n.room-band{display:block;width:100%;height:180px;object-fit:cover;object-position:center 62%;margin-top:-44px;position:relative;z-index:0}\n \n.section{padding:var(--space-6) 0;border:0}\n.section + .section{padding-top:0}\n@media (max-width:900px){\n  .page{padding:0 20px}\n  .site-header{gap:16px;min-height:56px}\n  .site-header nav{display:none}\n  h1{font-size:30px;line-height:1.1}\n  .lede{font-size:15px;line-height:1.5;max-width:none}\n  .card{padding:14px}\n  .well{padding:16px}\n  .take{padding:14px}\n  .room-band{height:140px;margin-top:0}\n}\n@media (prefers-reduced-motion:reduce){\n  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}\n}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "slowed-reverb-render"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap"
+  ],
+  "ogImage": "/images/room-at-night.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "The tool",
+      "links": [
+        {
+          "label": "Slow a song",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Help",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Refunds and cancellation",
+          "href": "/refunds/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Slowed and Reverb is an independent site, not affiliated with any label, streaming service or artist whose music you bring. Your audio is processed in your browser and never uploaded; paid plans renew until you cancel, and the refunds page says what can come back.",
+  "requiresBilling": true,
+  "analyticsTags": {
+    "ga4": "G-R3NNXJN6KF",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "slowed-and-reverb.com"
+    }
+  }
+}

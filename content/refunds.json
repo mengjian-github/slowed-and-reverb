@@ -1,0 +1,93 @@
+{
+  "title": "Refunds and Cancellation — Slowed and Reverb",
+  "description": "How to cancel a Slowed and Reverb plan, which charges are refunded and which cannot be, and how to ask through the contact form.",
+  "h1": "Refunds and cancellation at Slowed and Reverb",
+  "heroText": "A plan can be cancelled whenever you like and keeps working until the period you paid for ends. When a charge was wrong, or a whole-song export you paid for never arrived, one message through the [contact form](/contact/) starts the refund.",
+  "ctas": [
+    {
+      "label": "Open your account",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "Write to us",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancelling-a-plan",
+      "title": "Cancelling a plan",
+      "body": "Cancelling happens in one message through the [contact form](/contact/), with the plan in front of you. The plan stops renewing at the end of the current month or year and everything it includes stays until that date; the [pricing page](/pricing/) lists what that is."
+    },
+    {
+      "id": "when-we-refund",
+      "title": "When we refund",
+      "body": "Four charges are refunded without an argument, and each is settled faster when the message carries the details below.",
+      "items": [
+        {
+          "title": "A charge that came after you cancelled",
+          "body": "Send the date and the card's last four digits; the money goes back the way it came."
+        },
+        {
+          "title": "The same charge twice",
+          "body": "A duplicate is refunded in full once the two receipts are matched."
+        },
+        {
+          "title": "A paid export that failed twice",
+          "body": "If a whole-song WAV you paid for did not finish and the next attempt failed as well, that period is refunded."
+        },
+        {
+          "title": "A charge you did not expect",
+          "body": "Write within 14 days of it and say which plan you were on; a renewal left running by mistake is refunded on request."
+        }
+      ]
+    },
+    {
+      "id": "when-we-cannot",
+      "title": "When we cannot",
+      "body": "A whole-song export already downloaded and used cannot be refunded, and neither can an unused plan claimed back after weeks of access. Where no money changed hands there is nothing to send back, though a fault in the tool is still worth reporting."
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask",
+      "body": "One message through the [contact form](/contact/) is enough. The email you paid with, the date and amount of the charge and a line about what went wrong let it be matched to a payment without a second round."
+    },
+    {
+      "id": "how-the-money-comes-back",
+      "title": "How the money comes back",
+      "body": "Refunds go to the card that paid, through Stripe, and usually show within a few business days. The reply to your message confirms the amount that was sent back."
+    },
+    {
+      "id": "yearly-plans",
+      "title": "Yearly plans",
+      "body": "A yearly plan is charged once for the year and follows the same rules. Cancelling before the year ends stops the next charge and leaves the months already paid for in place."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://slowed-and-reverb.com/refunds/#webpage",
+        "url": "https://slowed-and-reverb.com/refunds/",
+        "name": "Refunds and Cancellation — Slowed and Reverb",
+        "description": "How to cancel a Slowed and Reverb plan, which charges are refunded and which cannot be, and how to ask through the contact form.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://slowed-and-reverb.com/#website",
+          "name": "Slowed and Reverb",
+          "url": "https://slowed-and-reverb.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://slowed-and-reverb.com/#organization",
+          "name": "Slowed and Reverb",
+          "url": "https://slowed-and-reverb.com/"
+        }
+      }
+    ]
+  }
+}
