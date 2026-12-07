@@ -1,1 +1,106 @@
-{}
+{
+  "/images/cassette-j-card.png": {
+    "width": 867,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/cassette-j-card.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/cassette-j-card.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/earbuds-on-the-commute.png": {
+    "width": 865,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/earbuds-on-the-commute.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/earbuds-on-the-commute.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/phone-filming-at-night.png": {
+    "width": 1880,
+    "height": 1253,
+    "variants": [
+      {
+        "src": "/images/derived/phone-filming-at-night.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/phone-filming-at-night.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/phone-filming-at-night.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/phone-filming-at-night.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/phone-filming-at-night.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/phone-filming-at-night.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/room-at-night.png": {
+    "width": 1880,
+    "height": 1253,
+    "variants": [
+      {
+        "src": "/images/derived/room-at-night.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/room-at-night.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/room-at-night.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/room-at-night.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/room-at-night.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/room-at-night.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  }
+}

@@ -1,2 +1,7 @@
 
 tsconfig.tsbuildinfo
+
+# build-time and scratch output
+public/__shipsite/
+shots/
+.cache/

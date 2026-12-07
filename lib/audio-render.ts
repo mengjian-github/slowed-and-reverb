@@ -178,8 +178,8 @@ export async function addReverb(
   return await ctx.startRendering();
 }
 
-/** 16-bit PCM WAV, peak-safe (never above -0.2 dBFS). */
-export function encodeWav(buffer: AudioBuffer): { blob: Blob; peak: number } {
+/** PCM WAV (16-bit, or 24-bit for a paid plan), peak-safe (never above -0.2 dBFS). */
+export function encodeWav(buffer: AudioBuffer, bitDepth: 16 | 24 = 16): { blob: Blob; peak: number } {
   const channels = Math.min(2, buffer.numberOfChannels);
   const left = buffer.getChannelData(0);
   const right = channels > 1 ? buffer.getChannelData(1) : left;
@@ -194,7 +194,7 @@ export function encodeWav(buffer: AudioBuffer): { blob: Blob; peak: number } {
   }
   const gain = peak > 0.978 ? 0.978 / peak : 1;
 
-  const bytesPerSample = 2;
+  const bytesPerSample = bitDepth === 24 ? 3 : 2;
   const dataBytes = frames * channels * bytesPerSample;
   const view = new DataView(new ArrayBuffer(44 + dataBytes));
   const writeString = (offset: number, text: string) => {
@@ -211,7 +211,7 @@ export function encodeWav(buffer: AudioBuffer): { blob: Blob; peak: number } {
   view.setUint32(24, buffer.sampleRate, true);
   view.setUint32(28, buffer.sampleRate * channels * bytesPerSample, true);
   view.setUint16(32, channels * bytesPerSample, true);
-  view.setUint16(34, 16, true);
+  view.setUint16(34, bitDepth, true);
   writeString(36, "data");
   view.setUint32(40, dataBytes, true);
 
@@ -220,8 +220,16 @@ export function encodeWav(buffer: AudioBuffer): { blob: Blob; peak: number } {
     for (let ch = 0; ch < channels; ch += 1) {
       const sample = (ch === 0 ? left[i] : right[i]) * gain;
       const clamped = Math.max(-1, Math.min(1, sample));
-      view.setInt16(offset, clamped < 0 ? clamped * 0x8000 : clamped * 0x7fff, true);
-      offset += 2;
+      if (bitDepth === 24) {
+        const value = Math.round(clamped < 0 ? clamped * 0x800000 : clamped * 0x7fffff);
+        view.setUint8(offset, value & 0xff);
+        view.setUint8(offset + 1, (value >> 8) & 0xff);
+        view.setUint8(offset + 2, (value >> 16) & 0xff);
+        offset += 3;
+      } else {
+        view.setInt16(offset, clamped < 0 ? clamped * 0x8000 : clamped * 0x7fff, true);
+        offset += 2;
+      }
     }
   }
 
