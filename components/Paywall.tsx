@@ -48,8 +48,16 @@ export type PaywallOffer = {
   button: string;
   /** The terms line under it: "then $9/month"; null when nothing follows today's price. */
   terms: string | null;
-  /** Straight to the plan's checkout: "/api/pay/checkout?plan=studio". */
-  href: string;
+  /**
+   * Straight to the plan's checkout: "/api/pay/checkout?plan=studio". Null while the plan is not for sale (the
+   * site launches free first): the card keeps its moment and its words, drops the price and the buy control, and
+   * says the plan opens later.
+   */
+  href: string | null;
+  /** Where the buy button would be while nothing is for sale: "Coming soon". */
+  soon?: string;
+  /** The one line under it, in place of the terms. */
+  soonNote?: string;
 };
 
 export type PaywallExperiment = { id: string; variant: string };
@@ -65,7 +73,10 @@ const TAG = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
 
 /** Whether an offer can be shown: words for its button, a funnel id, and a link straight to checkout. */
 export function offerIsShowable(offer: PaywallOffer | null | undefined): offer is PaywallOffer {
-  return Boolean(offer && TAG.test(offer.id) && TAG.test(offer.tierId) && offer.button.trim() && /^\/api\/pay\/checkout(?:[/?#]|$)/.test(offer.href));
+  if (!offer || !TAG.test(offer.id) || !TAG.test(offer.tierId) || !offer.button.trim()) return false;
+  // A null href keeps the card while the plan is not for sale: it names what the plan adds and says it opens later,
+  // with no price and nothing that buys.
+  return offer.href === null || /^\/api\/pay\/checkout(?:[/?#]|$)/.test(offer.href);
 }
 
 // ---- One offer per moment: the page-level registry ----
@@ -156,7 +167,9 @@ function cardMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Re
 }
 
 function ctaMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Record<string, string> {
-  const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id, "data-shipsite-checkout": "", "data-product": offer.tierId };
+  // The buy control's own mark, data-shipsite-checkout, is added by the change that puts the site's plans on sale:
+  // today nothing is for sale, so no control on any page claims to start a checkout.
+  const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id, "data-product": offer.tierId };
   if (marks.variant && TAG.test(marks.variant)) out["data-shipsite-variant"] = marks.variant;
   return out;
 }
@@ -180,6 +193,8 @@ const look = {
   link: { color: "var(--accent, inherit)", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: "2px", overflowWrap: "anywhere" },
   close: { marginInlineStart: "auto", minWidth: "32px", minHeight: "32px", padding: 0, border: "none", background: "transparent", color: "inherit", font: "inherit", fontSize: "1.125rem", lineHeight: 1, cursor: "pointer" },
   dismiss: { boxSizing: "border-box", width: "100%", minHeight: "44px", padding: "10px 16px", border: "1px solid var(--line, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", fontWeight: 600, cursor: "pointer" },
+  soon: { margin: "6px 0 0", display: "grid", gap: "4px", width: "100%", textAlign: "left" },
+  soonLabel: { margin: 0, fontSize: "1rem", fontWeight: 700, lineHeight: 1.3, color: "var(--text, inherit)" },
 } satisfies Record<string, CSSProperties>;
 
 const fill = (share: number): CSSProperties => ({ display: "block", height: "100%", width: `${Math.max(4, Math.min(100, Math.round(share * 100)))}%`, background: "var(--accent, currentColor)", borderRadius: "999px" });
@@ -200,6 +215,15 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 }
 
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
+  if (offer.href === null) {
+    // Nothing is for sale today (the site launches free first), so the card carries no price and no control that buys.
+    return (
+      <div data-shipsite-soon="" style={look.soon}>
+        {offer.soon?.trim() ? <p style={look.soonLabel}>{offer.soon}</p> : null}
+        {offer.soonNote?.trim() ? <p style={{ ...look.terms, textAlign: "left" }}>{offer.soonNote}</p> : null}
+      </div>
+    );
+  }
   return (
     <>
       <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
@@ -281,7 +305,8 @@ export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel,
   const mine = useMomentSlot("wait", marks.experiment);
   const titleId = useTitleId();
   const [hidden, setHidden] = useState(false);
-  if (hidden || !mine || !offerIsShowable(offer) || !title.trim() || !waitIsComparable(freeSeconds, paidSeconds)) return null;
+  // The comparison promises a faster paid path, so it needs a plan that can actually be bought: none today.
+  if (hidden || !mine || !offerIsShowable(offer) || offer.href === null || !title.trim() || !waitIsComparable(freeSeconds, paidSeconds)) return null;
   const free = freeSeconds as number;
   const paid = paidSeconds as number;
   const say = formatSeconds ?? ((seconds: number) => formatWait(seconds, lang));

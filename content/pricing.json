@@ -109,7 +109,7 @@
       "items": [
         {
           "title": "Where the billing lives",
-          "body": "Stripe emails a receipt with the plan, the renewal date and every invoice. This site keeps no billing page of its own while the plans are off sale."
+          "body": "Stripe emails a receipt with the plan, the renewal date and every invoice. To cancel or change the card, write through the [contact page](/contact/); a cancelled plan runs to the end of the period already paid for."
         },
         {
           "title": "Card details",
@@ -120,7 +120,7 @@
     {
       "id": "checkout",
       "title": "Checkout",
-      "body": "Pro and Studio are not on sale yet: the free plan is open now, with no account and no card. When checkout opens it runs through Stripe, and a plan can be cancelled at any time."
+      "body": "Pro and Studio are not on sale yet: the free plan is open now, with no account and no card. When checkout opens it runs through Stripe — a card, no account to create — with Pro at $1 for the first month for a new customer, then $6 a month or $60 a year, and Studio at $12 a month or $120 a year. You can cancel at any time, and a cancelled plan runs to the end of the period you have already paid for."
     }
   ],
   "faq": [
@@ -130,7 +130,7 @@
     },
     {
       "question": "Do I need an account to pay?",
-      "answer": "Yes. A plan bills month to month or year to year and can be cancelled at any time; after you cancel it runs to the end of the period already paid for, and nothing renews."
+      "answer": "No. Checkout takes a card and Stripe emails the receipt; the plan is tied to this browser, so there is no password to remember. It bills month to month or year to year, can be cancelled at any time, and after a cancellation it runs to the end of the period already paid for."
     },
     {
       "question": "Is tax included in the price?",
@@ -209,7 +209,7 @@
             "name": "Do I need an account to pay?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. A plan bills month to month or year to year and can be cancelled at any time; after you cancel it runs to the end of the period already paid for, and nothing renews."
+              "text": "No. Checkout takes a card and Stripe emails the receipt; the plan is tied to this browser, so there is no password to remember. It bills month to month or year to year, can be cancelled at any time, and after a cancellation it runs to the end of the period already paid for."
             }
           },
           {

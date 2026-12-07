@@ -38,7 +38,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
         <div className="wrap page-sections">
           <PageSections content={content} />
           <p className="backtotool">
-            <a className="link-quiet" href="#tool">{strings.backToTool}</a>
+            <a className="link-quiet" href="#console-bay">{strings.backToTool}</a>
           </p>
         </div>
       </main>

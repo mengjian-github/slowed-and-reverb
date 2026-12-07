@@ -70,6 +70,25 @@ const primary = {
   toolFreeLine: "Free plan: whole-track WAV, 10 exports a day, no watermark.",
   toolWaitLine: "Free renders pause three seconds before they start.",
 
+  // The header and the paywall moments inside the tool
+  navContact: "Contact",
+  navCta: "Slow a song",
+  waitTitle: "The free lane pauses three seconds before it starts",
+  waitFreeLabel: "Free, here",
+  waitPaidLabel: "Pro, here",
+  waitNoPause: "no pause",
+  waitDismiss: "Not now",
+  resultOfferTitle: "Keep the long versions, in 24-bit",
+  resultWorkaround: "Free exports stay 16-bit WAV, ten a day. Nothing you rendered is locked.",
+  limitTitle: "This song is longer than the free plan renders",
+  limitWorkaround: "A song under ten minutes renders free.",
+  limitExportTitle: "You have used today’s {count} free exports",
+  limitExportUsed: "That was the last of today’s ten free exports.",
+  limitExportWorkaround: "Free exports start again at midnight UTC, no account needed.",
+  limitExportUnit: "exports a day",
+  planNameFree: "Free",
+  planNamePro: "Pro",
+
   // Pricing
   planBillingAria: "Billing period",
   planMonthly: "Monthly",
@@ -77,6 +96,9 @@ const primary = {
   planFeatured: "Most popular",
   planCtaFree: "Slow a song free",
   planCtaCheckout: "Get {plan}",
+  // Where a buy control would be, while the site launches free first and nothing is for sale yet.
+  planComingSoon: "Coming soon",
+  planComingSoonNote: "Pro and Studio open later. Everything the tool does today is free — no card, no account, nothing uploaded.",
 
   // Contact
   contactEmailLabel: "Your email",

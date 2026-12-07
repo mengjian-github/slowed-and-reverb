@@ -86,9 +86,12 @@ const PLAN_ROWS = {
   "studio-year": { tierId: "studio", period: "year", amount: 12000, interval: "year" },
 };
 
-function planRowFor(planId) {
+function planRowFor(planId, period) {
   if (!planId) return null;
-  const key = String(planId).toLowerCase().replace(/_/g, "-");
+  let key = String(planId).toLowerCase().replace(/_/g, "-");
+  // A yearly checkout names its period: ?plan=pro&period=year charges pro-year,
+  // never the monthly row.
+  if (period === "year" && !key.endsWith("-year")) key = `${key}-year`;
   if (PLAN_ROWS[key]) return { key, ...PLAN_ROWS[key] };
   if (key === "pro") return { key: "pro-month", ...PLAN_ROWS["pro-month"] };
   if (key === "studio") return { key: "studio-month", ...PLAN_ROWS["studio-month"] };
@@ -181,6 +184,32 @@ function visitorCookie(id) {
   return `sr_visitor=${id}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax; Secure`;
 }
 
+// The tables this Worker reads, as the migration creates them: a database
+// that has not had migrations/ applied yet (a fresh preview, a local dev D1)
+// gets them on the first API call instead of answering 500.
+const SCHEMA = [
+  "CREATE TABLE IF NOT EXISTS visitors (id TEXT PRIMARY KEY, tier TEXT NOT NULL DEFAULT 'free', status TEXT NOT NULL DEFAULT 'free', plan_id TEXT, period TEXT, stripe_customer_id TEXT, stripe_subscription_id TEXT, current_period_end TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)",
+  "CREATE INDEX IF NOT EXISTS visitors_customer ON visitors (stripe_customer_id)",
+  "CREATE TABLE IF NOT EXISTS export_usage (visitor_id TEXT NOT NULL, day TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (visitor_id, day))",
+  "CREATE TABLE IF NOT EXISTS presets (id TEXT PRIMARY KEY, visitor_id TEXT NOT NULL, name TEXT NOT NULL, settings TEXT NOT NULL, created_at TEXT NOT NULL)",
+  "CREATE INDEX IF NOT EXISTS presets_visitor ON presets (visitor_id, created_at DESC)",
+  "CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at TEXT NOT NULL)",
+  "CREATE TABLE IF NOT EXISTS events (id TEXT PRIMARY KEY, visitor_id TEXT, name TEXT NOT NULL, props TEXT, created_at TEXT NOT NULL)",
+  "CREATE INDEX IF NOT EXISTS events_name ON events (name, created_at DESC)",
+  "CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, path TEXT, payload TEXT NOT NULL, created_at TEXT NOT NULL)",
+];
+
+let schemaReady = false;
+async function ensureSchema(env) {
+  if (schemaReady) return;
+  try {
+    for (const sql of SCHEMA) await env.DB.prepare(sql).run();
+    schemaReady = true;
+  } catch (err) {
+    console.error("ensureSchema failed", err);
+  }
+}
+
 async function ensureVisitor(env, id) {
   const found = await env.DB.prepare("SELECT id, tier, plan_id, period, status FROM visitors WHERE id = ?1").bind(id).first();
   if (found) return found;
@@ -233,18 +262,23 @@ async function stripeList(env, path) {
 // The price for a plan is the active USD price of that product and interval.
 async function findPrice(env, tierId, interval, amount) {
   const products = await stripeList(env, "products?active=true&limit=100");
-  const product = (products.data ?? []).find(
-    (item) => item?.metadata?.shipsite_tier_id === tierId || item?.metadata?.tier === tierId,
+  // An annual tier is its own product in the pricing contract (pro-annual), so
+  // a yearly row looks there as well as at the monthly product.
+  const wanted = interval === "year" ? [tierId, `${tierId}-annual`] : [tierId];
+  const candidates = (products.data ?? []).filter(
+    (item) => wanted.includes(item?.metadata?.shipsite_tier_id) || wanted.includes(item?.metadata?.tier),
   );
-  if (!product) return null;
-  const prices = await stripeList(env, `prices?active=true&limit=100&product=${encodeURIComponent(product.id)}`);
-  const match = (prices.data ?? []).find(
-    (price) =>
-      price?.currency === "usd" &&
-      price?.unit_amount === amount &&
-      (price?.recurring?.interval ?? "") === interval,
-  );
-  return match ? { priceId: match.id, productId: product.id } : null;
+  for (const product of candidates) {
+    const prices = await stripeList(env, `prices?active=true&limit=100&product=${encodeURIComponent(product.id)}`);
+    const match = (prices.data ?? []).find(
+      (price) =>
+        price?.currency === "usd" &&
+        price?.unit_amount === amount &&
+        (price?.recurring?.interval ?? "") === interval,
+    );
+    if (match) return { priceId: match.id, productId: product.id };
+  }
+  return null;
 }
 
 // A first-time-buyer intro price: $1 for the first month of Pro. Stripe's
@@ -298,6 +332,7 @@ async function handleApi(request, env, url) {
   const method = request.method.toUpperCase();
 
   if (!env.DB) return json({ error: "db_missing" }, 503);
+  await ensureSchema(env);
 
   const visitor = visitorIdFrom(request);
   const cookie = visitor.fresh ? { "Set-Cookie": visitorCookie(visitor.id) } : {};
@@ -412,7 +447,7 @@ async function handleApi(request, env, url) {
   }
 
   if (path === "/api/pay/checkout" && method === "GET") {
-    const row = planRowFor(url.searchParams.get("plan"));
+    const row = planRowFor(url.searchParams.get("plan"), url.searchParams.get("period"));
     if (!row) return redirect(`${siteOrigin(env, request)}/pricing/?checkout=invalid`);
     if (!stripeKey(env)) return redirect(`${siteOrigin(env, request)}/pricing/?checkout=unavailable`);
     try {

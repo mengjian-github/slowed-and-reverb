@@ -19,144 +19,144 @@
     {
       "id": "what-slowed-and-reverb-means",
       "title": "What slowed and reverb means",
-      "body": "Slowed and reverb is a song played back slower with a wash of reverb over the top. The phrase names a sound, not a label, a platform or a club you have to join.",
+      "body": "Slowed and reverb is a song played back slower, with a wash of reverb over the top. Both halves are audible: the beat drags behind where it used to sit, and the room around the vocal grows longer than the room it was recorded in. The phrase names a sound, not a platform or a club you have to join.",
       "items": [
         {
           "title": "Playback speed sets the weight",
-          "body": "At 85% the drums land late and heavy; below 70% the voice stops carrying words and starts carrying texture."
+          "body": "At 85% the drums land late and heavy; below 70% the voice stops carrying words and starts carrying texture. The speed slider in the console runs from 0.5× to 2×, so the whole range between those two is one drag away."
         },
         {
           "title": "Reverb mix is the room",
-          "body": "A short tail thickens one snare hit. Past about 60% the tail runs into the next line, which is the blur most slowed edits are after."
+          "body": "A short tail thickens one snare hit. Past about 60% the tail runs into the next line, which is the blur most slowed edits are after. Reverb size decides how long that tail hangs there, from a small room to a long hall."
         },
         {
           "title": "Pitch can stay or be lifted",
-          "body": "Left alone, pitch falls with the speed the way a tape reel does. Lifted back, the vocal stays in its original register over a slower beat."
+          "body": "Left alone, pitch falls with the speed the way a tape reel does, which is the low, tired voice a straight slow-down gives you. Lifted back in semitones, the vocal stays in its original register over a slower beat."
         },
         {
           "title": "Chopped and screwed came first",
-          "body": "Houston's DJ Screw slowed records on turntables for his mixtapes in the 1990s, and the [Bullock Texas State History Museum](https://www.thestoryoftexas.com/artifacts/dj-screw-track-list-steve) holds a track list in his hand."
+          "body": "Houston's DJ Screw slowed records on turntables for his mixtapes in the 1990s, and the [Bullock Texas State History Museum](https://www.thestoryoftexas.com/artifacts/dj-screw-track-list-steve) holds a track list in his hand. The chopping — cutting and repeating bars — came with that; this tool slows and reverbs, and leaves every bar in order."
         }
       ]
     },
     {
       "id": "how-to-use-the-tool",
       "title": "How to slow a song",
-      "body": "The panel at the top of this page is the whole tool: one file, four directions, a preview and an export. Nothing to install, and no account before the first listen.",
+      "body": "The console at the top of this page is the whole tool: one file, one direction, a render, a player for the result and a WAV at the end. Nothing is installed and no account is needed for the first export.",
       "steps": [
         {
           "title": "Choose the song",
-          "body": "MP3, WAV or M4A from your phone or laptop. It is read on your device, so bring audio you have the right to change, as the [terms](/terms/) require."
+          "body": "MP3, WAV or M4A from this device. The file is decoded inside the tab, never uploaded, so a 3:44 track is read in about a second and stays on your machine — the [privacy policy](/privacy/) says what that means for your file."
         },
         {
           "title": "Pick a direction",
-          "body": "Slowed, nightcore, sped up or daycore sets speed and pitch together; after that, speed, pitch and reverb mix are three separate settings."
+          "body": "Slowed, daycore, sped up or nightcore set speed, pitch and reverb together. Custom is there when you want to move one of the three on its own instead of taking a preset's numbers."
         },
         {
-          "title": "Listen to the chorus",
-          "body": "Playback applies the effect as it runs, so what you hear is what the file will hold. The chorus is where a long reverb tail blurs a line first."
+          "title": "Render and listen",
+          "body": "The render builds the whole file and the player under it plays and seeks through that file. What you hear before downloading is the export itself rather than the effect applied on the fly to the original."
         },
         {
-          "title": "Export the track",
-          "body": "One click renders the song from the first bar to the last, with no clip and no watermark, and saves it wherever your browser keeps downloads."
+          "title": "Take the WAV",
+          "body": "One button saves the rendered audio: a 16-bit WAV on the free plan, the whole song from the first bar to the last, with no watermark and nothing trimmed off the end."
         }
       ]
     },
     {
       "id": "four-versions",
       "title": "Four directions from one song",
-      "body": "One song, four directions. Each is a starting point, and the settings stay movable, so the same file can leave as a slow ballad and as a bright edit.",
+      "body": "Each direction is a starting point rather than a lock: the sliders stay movable afterwards, so one song can leave as a slow ballad and as a bright edit without loading the file twice.",
       "items": [
         {
           "title": "Slowed",
-          "body": "Speed down, pitch falling with it, reverb up. Start here for the heavy, dragging version most edits mean."
+          "body": "0.85×, two semitones down, 60% reverb: the heavy, dragging version most edits mean when they say slowed and reverb."
         },
         {
           "title": "Sped up",
-          "body": "Quicker, with the pitch rising alongside: the cut short-form video edits reach for when a hook has to land in seconds."
+          "body": "1.25× and four semitones up with a lighter tail — the cut short-form video edits reach for when a hook has to land in seconds."
         },
         {
           "title": "Nightcore",
-          "body": "Faster and higher than sped up, the sound a Norwegian duo put on anime edits in the early 2000s, as [Enharmonic Magazine](https://www.enharmonicmagazine.com/post/a-shift-of-pitch-nightcore-slowed-reverb-and-the-evolution-of-altered-speed-and-tone) traces it."
+          "body": "1.35× at six semitones up with a short reverb: the sound a Norwegian duo put on anime edits in the early 2000s, as [Enharmonic Magazine](https://www.enharmonicmagazine.com/post/a-shift-of-pitch-nightcore-slowed-reverb-and-the-evolution-of-altered-speed-and-tone) traces it."
         },
         {
           "title": "Daycore",
-          "body": "Slower, with a gentler pitch drop than a straight slowed pass, so the beat drags while the vocal stays easy to follow."
+          "body": "0.8× with the pitch left where it was: slower, but the vocal stays easy to follow because no semitones are dropped out from under it."
         }
       ]
     },
     {
       "id": "formats-and-limits",
       "title": "Formats and limits",
-      "body": "What comes out is a WAV, 16-bit on the free plan and 24-bit on the paid ones, opening in any editor and uploading anywhere without a conversion step.",
+      "body": "What comes out is a WAV — 16-bit on the free plan and 24-bit on the paid ones — which opens in any editor and uploads anywhere without a conversion step. It is the whole track, not a preview with the effect printed on part of it.",
       "items": [
         {
           "title": "Length follows the speed",
-          "body": "The export is the source length divided by the speed factor: a 3:00 song at 85% comes back at 3:32, and a 4:00 song at 60% at 6:40."
+          "body": "The export is the source length divided by the speed factor: a 3:00 song at 85% comes back at 3:32, and a 4:00 song at 60% at 6:40. The console shows the new length as you change a setting, before anything is rendered."
         },
         {
-          "title": "What the tool leaves alone",
-          "body": "No library to search, no vocals to strip, no cutting: it changes timing, pitch and space in the file you bring, and nothing else about it."
+          "title": "The ten-minute ceiling",
+          "body": "The free plan renders tracks up to ten minutes; Pro takes thirty and Studio sixty. A longer file is refused with its own length named, rather than half-rendered and handed back short."
         },
         {
           "title": "Long files on a phone",
-          "body": "An hour of decoded audio is heavy work for a tab. A phone a few years old renders a ten-minute track far slower than a laptop does."
+          "body": "An hour of decoded audio is heavy work for a tab, and the render is arithmetic on every sample. A phone a few years old takes far longer over a ten-minute track than a laptop, so keep the tab in front until the WAV lands."
         }
       ]
     },
     {
       "id": "free-and-paid",
       "title": "Free and paid",
-      "body": "Ten exports a day, tracks up to ten minutes, and a three-second pause before the free file starts rendering, with no account and no watermark at any point.",
+      "body": "The free plan needs no account: ten exports a day counted in this browser, tracks up to ten minutes, a three-second pause before the render starts, and a 16-bit WAV with no watermark on it.",
       "items": [
         {
           "title": "What Pro and Studio add",
-          "body": "Four versions out of one export, presets that stay saved, longer tracks and a higher daily cap. The [pricing page](/pricing/) has the figure behind each."
+          "body": "Pro takes the pause out and raises the cap to 200 exports a day and 30-minute tracks, writes 24-bit WAVs, saves 20 presets and carries the commercial licence. Studio runs to 600 exports and 60 minutes. The [pricing page](/pricing/) has the figure behind each of them."
         },
         {
-          "title": "The day's count and the plan",
-          "body": "The free plan needs no sign-in, so there is no account page: the exports left today are counted in this browser, and a plan you buy shows its renewal date on the receipt Stripe emails."
+          "title": "Where the day's count lives",
+          "body": "With no sign-in there is no account page: the exports left today are counted in this browser, and a plan you buy renews until you cancel it, with the renewal date on the receipt Stripe emails."
         },
         {
           "title": "If a charge looks wrong",
-          "body": "The [refunds page](/refunds/) covers failed exports, duplicate charges and what a cancellation changes."
+          "body": "The [refunds page](/refunds/) covers failed exports, duplicate charges and what a cancellation changes about a plan you already paid for."
         }
       ]
     },
     {
       "id": "closing",
       "title": "Your song, slowed",
-      "body": "Everything on this page is one file away from being your track. [Slow a song now](/)."
+      "body": "One file in, a full-length WAV out, and the whole of it happens in the tab you are reading this in. [Slow a song now](#console-bay)."
     }
   ],
   "faq": [
     {
       "question": "Is this the same as a chopped and screwed mix?",
-      "answer": "No. A chopped and screwed mix also cuts and repeats parts of the track; this tool keeps every bar in order."
+      "answer": "No. A chopped and screwed mix also cuts and repeats parts of the track; this tool keeps every bar in order, and only changes the speed, the pitch and the reverb over the top."
     },
     {
       "question": "Can I download an MP3 instead of a WAV?",
-      "answer": "Exports are WAV only. A converter or any audio editor turns the file into MP3 afterwards, and the WAV itself opens in anything that accepts audio."
+      "answer": "Exports are WAV only, because a WAV is what the render writes and it loses nothing on the way out. A converter or any audio editor turns the file into MP3 afterwards, and the WAV itself opens in anything that accepts audio."
     },
     {
       "question": "How long does an export take?",
-      "answer": "It depends on the device and the track length. A three-minute song usually finishes in seconds on a recent phone and takes noticeably longer on an older one, so keep the tab open until the file lands."
+      "answer": "It depends on the device and the track length: the browser does the arithmetic on every sample, so a three-minute song finishes in seconds on a recent phone and takes noticeably longer on an older one. The progress bar names the stage it is in, and the tab has to stay open until the file lands."
     },
     {
       "question": "Can I use the free export commercially?",
-      "answer": "The free plan is for personal use. The commercial licence comes with Pro and Studio, and the [pricing page](/pricing/) says what it covers."
+      "answer": "The free plan is for personal use. The commercial licence comes with Pro and Studio, and the [pricing page](/pricing/) says what it covers when you post a track on a channel that earns."
     },
     {
       "question": "What if a song will not open?",
-      "answer": "A corrupt file, or one with copy protection, cannot be decoded. Try the same track as a WAV or a plain MP3, and if it still fails, send the details through the [contact page](/contact/)."
+      "answer": "A corrupt file, or one with copy protection, cannot be decoded in the browser. Try the same track as a WAV or a plain MP3, and if it still fails, send the details through the [contact page](/contact/) with the file's name and the settings you used."
     },
     {
       "question": "Does the tool need a connection while it works?",
-      "answer": "Only to load the page. Decoding, the preview and the render all run in the tab, so a dropped connection does not stop an export already under way."
+      "answer": "Only to load the page. Decoding, the render and the export all run in the tab, so a dropped connection does not stop an export already under way."
     },
     {
       "question": "What happens to my settings if I close the tab?",
-      "answer": "They go with the tab. The WAV you already exported stays in your downloads, and the next session starts from the default settings."
+      "answer": "They go with the tab. The WAV you already exported stays in your downloads, and the next session starts again from the default direction and sliders."
     }
   ],
   "schema": {

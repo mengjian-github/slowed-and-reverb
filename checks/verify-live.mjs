@@ -126,15 +126,26 @@ async function waitReady(page, wallMs) {
 }
 
 async function loadSong(page, file) {
-  await page.locator('input[data-tool-input="source"]').setInputFiles(file);
-  await page.waitForFunction(
-    () => {
+  const input = page.locator('input[data-tool-input="source"]');
+  await input.waitFor({ state: "attached", timeout: 30000 });
+  // The tool is a hydrated client component: if the file lands before React has
+  // attached its change handler it sits in the input and nothing reads it.
+  await page.waitForTimeout(1500);
+  const ready = () =>
+    page.evaluate(() => {
       const b = document.querySelector("[data-tool-primary]");
-      return b && b.getAttribute("data-not-ready") !== "true";
-    },
-    null,
-    { timeout: 240000 },
-  );
+      return Boolean(b) && b.getAttribute("data-not-ready") !== "true";
+    });
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    await input.setInputFiles(file);
+    const deadline = Date.now() + 60000;
+    while (Date.now() < deadline) {
+      if (await ready()) return;
+      await page.waitForTimeout(400);
+    }
+  }
+  const shown = await page.evaluate(() => document.querySelector(".console-hint")?.textContent || "");
+  throw new Error(`the tool did not take the chosen file (${shown.slice(0, 80)})`);
 }
 
 async function renderTake(page, wallMs = 480000) {
@@ -297,6 +308,13 @@ async function main() {
     if (second.ok) {
       const readout2 = (await page.locator("[data-tool-readout]").first().innerText()).trim();
       control("preset changes the result", readout2 !== readout1, `${readout1} -> ${readout2}`);
+    }
+    // The fine controls live behind the tool's own "More options" control: a
+    // visitor presses it, then drags or arrows a slider.
+    const settingsToggle = page.locator('button[aria-controls="tool-settings"]');
+    if ((await settingsToggle.getAttribute("aria-expanded")) !== "true") {
+      await settingsToggle.click();
+      await page.waitForTimeout(300);
     }
     const speed = page.locator("#speed");
     await speed.focus();

@@ -4,6 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { formatMessage } from "@/lib/ui-strings";
 import { addReverb, encodeWav, formatLength, peaks, resamplePitch, timeStretch } from "@/lib/audio-render";
+import { LimitCard, OfferCard, WaitCompare } from "@/components/Paywall";
+import { ENTRY_OFFER, PLANS } from "@/lib/pricing";
 
 type Status = "idle" | "decoding" | "ready" | "working" | "done" | "error";
 
@@ -28,7 +30,12 @@ const PRESETS: Record<Exclude<Preset, "custom">, { speed: number; pitch: number;
   nightcore: { speed: 1.35, pitch: 6, reverb: 15, size: 1 },
 };
 
-const MAX_SECONDS = 600;
+type Tier = "free" | "pro" | "studio";
+
+/** The contract's numbers for the visitor's plan: length, quality and the pause. */
+function planFor(tier: Tier) {
+  return PLANS.find((plan) => plan.id === tier) ?? PLANS[0];
+}
 
 function sleep(ms: number) {
   return new Promise<void>((resolve) => setTimeout(resolve, ms));
@@ -52,10 +59,17 @@ export default function SlowedReverbTool({ strings }: { strings: UiStrings }) {
   const [playing, setPlaying] = useState(false);
   const [current, setCurrent] = useState(0);
   const [optionsOpen, setOptionsOpen] = useState(false);
+  const [tier, setTier] = useState<Tier>("free");
+  const [tooLong, setTooLong] = useState(false);
+  const [remaining, setRemaining] = useState<number | null>(null);
+  const [dailyLimit, setDailyLimit] = useState<number | null>(null);
+  // The time this render has taken so far, for the wait line's own estimate.
+  const [elapsedSec, setElapsedSec] = useState(0);
 
   const bufferRef = useRef<AudioBuffer | null>(null);
   const ctxRef = useRef<AudioContext | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const startedAtRef = useRef(0);
   const audioRef = useRef<HTMLAudioElement>(null);
   const takeRef = useRef<Take | null>(null);
 
@@ -66,6 +80,27 @@ export default function SlowedReverbTool({ strings }: { strings: UiStrings }) {
   useEffect(() => {
     takeRef.current = take;
   }, [take]);
+
+  // The visitor's plan decides the render's depth, the length it takes and the
+  // free lane's pause. The free plan needs no account, so a lookup that fails
+  // simply leaves the visitor on free.
+  useEffect(() => {
+    let alive = true;
+    type Usage = { tier?: string; remaining?: number; daily_limit?: number };
+    fetch("/api/export/usage", { headers: { accept: "application/json" } })
+      .then((res) => (res.ok ? (res.json() as Promise<Usage>) : null))
+      .then((data) => {
+        if (!alive || !data) return;
+        const id = data.tier;
+        if (id === "pro" || id === "studio") setTier(id);
+        if (typeof data.remaining === "number") setRemaining(data.remaining);
+        if (typeof data.daily_limit === "number") setDailyLimit(data.daily_limit);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -109,6 +144,7 @@ export default function SlowedReverbTool({ strings }: { strings: UiStrings }) {
       setPlaying(false);
       setCurrent(0);
       setSourceSeconds(0);
+      setTooLong(false);
       setSourceWave([]);
       bufferRef.current = null;
       setTake((old) => {
@@ -119,10 +155,11 @@ export default function SlowedReverbTool({ strings }: { strings: UiStrings }) {
         const bytes = await picked.arrayBuffer();
         const ctx = audioContext();
         const decoded = await ctx.decodeAudioData(bytes);
-        if (decoded.duration > MAX_SECONDS) {
+        if (decoded.duration > planFor(tier).limits.trackMinutes * 60) {
           setFile(picked);
           setSourceSeconds(decoded.duration);
           setStatus("error");
+          setTooLong(true);
           setError(formatMessage(strings.toolErrorTooLong, { length: formatLength(decoded.duration) }));
           return;
         }
@@ -138,7 +175,7 @@ export default function SlowedReverbTool({ strings }: { strings: UiStrings }) {
         setError(strings.toolErrorDecode);
       }
     },
-    [audioContext, strings],
+    [audioContext, strings, tier],
   );
 
   const render = useCallback(async () => {
@@ -153,11 +190,16 @@ export default function SlowedReverbTool({ strings }: { strings: UiStrings }) {
     setStatus("working");
     setStage(strings.toolPreparing);
     setPercent(0);
-    const started = Date.now();
+    startedAtRef.current = Date.now();
+    setElapsedSec(0);
+    const started = startedAtRef.current;
+    const plan = planFor(tier);
     try {
-      // The free plan's three-second pause before a render starts.
-      while (Date.now() - started < 3000) {
-        setPercent(Math.min(9, ((Date.now() - started) / 3000) * 9));
+      // The free plan's three-second pause before a render starts; a paid plan
+      // starts at once.
+      const pauseMs = plan.limits.waitSeconds * 1000;
+      while (Date.now() - started < pauseMs) {
+        setPercent(Math.min(9, ((Date.now() - started) / (pauseMs || 1)) * 9));
         await sleep(120);
       }
 
@@ -175,7 +217,7 @@ export default function SlowedReverbTool({ strings }: { strings: UiStrings }) {
 
       setStage(strings.toolEncodeStage);
       setPercent(92);
-      const { blob } = encodeWav(reverbed);
+      const { blob } = encodeWav(reverbed, plan.limits.bitDepth);
       setPercent(100);
 
       const url = URL.createObjectURL(blob);
@@ -203,7 +245,25 @@ export default function SlowedReverbTool({ strings }: { strings: UiStrings }) {
       setStatus("error");
       setError(strings.toolErrorGeneric);
     }
-  }, [file, pitch, reverb, size, speed, strings]);
+  }, [file, pitch, reverb, size, speed, strings, tier]);
+
+  // The free plan gives ten exports a day; the count lives on the site's own
+  // server, one row per visitor per day. A claim that cannot be stored never
+  // stops the visitor's download.
+  const claimExport = useCallback((seconds: number) => {
+    fetch("/api/export/claim", {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/json" },
+      body: JSON.stringify({ seconds }),
+    })
+      .then((res) => (res.ok ? (res.json() as Promise<{ remaining?: number; daily_limit?: number }>) : null))
+      .then((data) => {
+        if (!data) return;
+        if (typeof data.remaining === "number") setRemaining(data.remaining);
+        if (typeof data.daily_limit === "number") setDailyLimit(data.daily_limit);
+      })
+      .catch(() => undefined);
+  }, []);
 
   const togglePlay = useCallback(async () => {
     const audio = audioRef.current;
@@ -225,6 +285,14 @@ export default function SlowedReverbTool({ strings }: { strings: UiStrings }) {
   const hasSource = Boolean(file) && sourceSeconds > 0;
   const notReady = !hasSource;
   const cardRef = useRef<HTMLDivElement | null>(null);
+
+  // The wait line's estimate is this job's own: the time it has taken so far,
+  // projected from the progress the render reported.
+  useEffect(() => {
+    if (status !== "working") return;
+    const timer = setInterval(() => setElapsedSec((Date.now() - startedAtRef.current) / 1000), 400);
+    return () => clearInterval(timer);
+  }, [status]);
 
   // On a phone the result lands below the fold: bring it into view the
   // moment it exists, without moving a desktop screen that already holds it.
@@ -360,6 +428,22 @@ export default function SlowedReverbTool({ strings }: { strings: UiStrings }) {
             {stage} · {Math.round(percent)}% {strings.toolProgressOf}
           </p>
           <p className="progress-hint">{strings.toolWaitLine}</p>
+          {(() => {
+            const pauseSeconds = planFor(tier).limits.waitSeconds;
+            const estimate = percent >= 10 && elapsedSec > 0.5 ? elapsedSec / (percent / 100) : 0;
+            if (tier !== "free" || !(estimate > pauseSeconds + 1)) return null;
+            return (
+              <WaitCompare
+                offer={ENTRY_OFFER}
+                title={strings.waitTitle}
+                freeSeconds={estimate}
+                paidSeconds={estimate - pauseSeconds}
+                freeLabel={strings.waitFreeLabel}
+                paidLabel={strings.waitPaidLabel}
+                dismissLabel={strings.waitDismiss}
+              />
+            );
+          })()}
         </div>
       ) : null}
 
@@ -477,10 +561,32 @@ export default function SlowedReverbTool({ strings }: { strings: UiStrings }) {
             </div>
           </div>
 
-          <a className="btn-primary export-btn" href={take.url} download={take.name} data-tool-download>
+          <a
+            className="btn-primary export-btn"
+            href={take.url}
+            download={take.name}
+            data-tool-download
+            onClick={() => claimExport(take.seconds)}
+          >
             {strings.toolExport}
           </a>
           <p className="take-ready">{stale ? strings.toolStale : strings.toolReady}</p>
+          {remaining !== null && remaining <= 0 ? (
+            <LimitCard
+              offer={ENTRY_OFFER}
+              title={formatMessage(strings.limitExportTitle, {
+                count: dailyLimit ?? planFor("free").limits.exportsPerDay,
+              })}
+              limit={{
+                free: dailyLimit ?? planFor("free").limits.exportsPerDay,
+                paid: planFor("pro").limits.exportsPerDay,
+                unit: strings.limitExportUnit,
+              }}
+              freeLabel={planFor("free").name}
+              paidLabel={planFor("pro").name}
+              workaround={strings.limitExportWorkaround}
+            />
+          ) : null}
 
           <audio
             ref={audioRef}
@@ -496,6 +602,16 @@ export default function SlowedReverbTool({ strings }: { strings: UiStrings }) {
           />
         </div>
       ) : null}
+      {take && !stale ? (
+        <OfferCard
+          moment="result"
+          offer={ENTRY_OFFER}
+          title={strings.resultOfferTitle}
+          bullets={planFor("pro").entitlements.slice(0, 3)}
+          workaround={strings.resultWorkaround}
+        />
+      ) : null}
+
       <div className="console-settings">
         <div className="field direction-field">
           <label className="field-label" htmlFor="preset">

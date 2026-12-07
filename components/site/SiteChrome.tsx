@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
+import { uiStringsFor } from "@/lib/ui-strings";
 
 // The site's header and footer. Every page renders both, so the chrome is one
 // edge, one set of links and one phone menu across the whole site.
@@ -11,7 +13,9 @@ export type ChromeProps = {
   currentPath?: string;
 };
 
-const EXTRA_LINKS = [{ label: "Contact", href: "/contact/" }];
+// Pages the design adds to the nav after the config: the label is the site's
+// own word, the address is the page.
+const EXTRA_HREFS = ["/contact/"];
 
 function isCurrent(href: string, currentPath: string) {
   if (!currentPath) return false;
@@ -20,11 +24,18 @@ function isCurrent(href: string, currentPath: string) {
   return a === b;
 }
 
-export function SiteHeader({ config, currentPath = "/" }: ChromeProps) {
+export function SiteHeader({ config, currentPath = "/", language }: ChromeProps) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const strings = uiStringsFor(language ?? config.language ?? "en");
+  // The address the browser is on is the truth; the prop is the fallback for a
+  // render where the router has no path yet.
+  const activePath = pathname || currentPath;
   const navLinks = [
     ...(config.nav ?? []).filter((l) => l.href !== "/"),
-    ...EXTRA_LINKS.filter((l) => !(config.nav ?? []).some((n) => n.href === l.href)),
+    ...EXTRA_HREFS.map((href) => ({ href, label: strings.navContact })).filter(
+      (l) => !(config.nav ?? []).some((n) => n.href === l.href),
+    ),
   ].slice(0, 4);
   const menuLinks = [
     ...navLinks,
@@ -38,12 +49,12 @@ export function SiteHeader({ config, currentPath = "/" }: ChromeProps) {
           <img src={config.brandLogo ?? "/brand/logo.svg"} alt="" width={30} height={30} />
           <span className="wordmark">{config.brandName}</span>
         </a>
-        <nav className="navlinks" aria-label="Main">
+        <nav className="navlinks" aria-label={strings.navAria}>
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              aria-current={isCurrent(link.href, currentPath) ? "page" : undefined}
+              aria-current={isCurrent(link.href, activePath) ? "page" : undefined}
             >
               {link.label}
             </a>
@@ -51,7 +62,7 @@ export function SiteHeader({ config, currentPath = "/" }: ChromeProps) {
         </nav>
         <div className="right">
           <a className="top-cta" href="/#tool">
-            Slow a song
+            {strings.navCta}
           </a>
           <button
             type="button"
@@ -61,7 +72,7 @@ export function SiteHeader({ config, currentPath = "/" }: ChromeProps) {
             onClick={() => setOpen((v) => !v)}
           >
             <span aria-hidden="true">{open ? "×" : "☰"}</span>
-            <span className="menu-word">Menu</span>
+            <span className="menu-word">{open ? strings.menuClose : strings.menuOpen}</span>
           </button>
         </div>
       </div>
@@ -71,7 +82,7 @@ export function SiteHeader({ config, currentPath = "/" }: ChromeProps) {
             <li key={link.href}>
               <a
                 href={link.href}
-                aria-current={isCurrent(link.href, currentPath) ? "page" : undefined}
+                aria-current={isCurrent(link.href, activePath) ? "page" : undefined}
                 onClick={() => setOpen(false)}
               >
                 {link.label}

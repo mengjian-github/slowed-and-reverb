@@ -586,3 +586,27 @@ code {
     height: 104px;
   }
 }
+/* The paid plans keep their price and their list, but nothing buys them while the site launches free first:
+   the CTA reads as a status line, not as a button. */
+.plan-cta.is-soon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--text);
+  cursor: default;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.plan-soon-note {
+  max-width: 58ch;
+  margin: 24px auto 0;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  text-align: center;
+}

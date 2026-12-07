@@ -2,18 +2,31 @@
 
 import { useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
-import { PLANS, checkoutHref, checkoutPlan, type Plan } from "@/lib/pricing";
+import { PLANS, type Plan } from "@/lib/pricing";
 
 // The three plans side by side, with the month/year switch above them. Both
-// price sets are in the HTML; the switch only decides which one is on screen,
-// so a visitor who never touches it still reads a price.
+// price sets are in the HTML and the switch only decides which set is on
+// screen. The site launches free first: Free links to the tool, Pro and Studio
+// show their price and their list with a "Coming soon" status in place of a buy
+// control (owner-accounts.md). The change that opens sign-in and payments adds
+// that control, carrying data-shipsite-checkout and its /api/pay/checkout href.
+//
+// Pro is the entry offer: $1 for the first month for a new customer, then the
+// regular price, so its block leads with the intro and keeps the regular price
+// struck through beside it.
+type Cycle = "month" | "year";
+
+const CYCLES: Cycle[] = ["month", "year"];
+
 type Props = {
   strings: UiStrings;
   /** One line per plan, in the order Free, Pro month, Pro year, Studio month, Studio year. */
   descriptions: string[];
 };
 
-function Price({ plan, cycle }: { plan: Plan; cycle: "month" | "year" }) {
+
+
+function Price({ plan, cycle }: { plan: Plan; cycle: Cycle }) {
   return (
     <div className="plan-price-view" data-cycle={cycle}>
       <p className="plan-price">
@@ -32,7 +45,7 @@ function Price({ plan, cycle }: { plan: Plan; cycle: "month" | "year" }) {
   );
 }
 
-function Cta({ plan, cycle, strings }: { plan: Plan; cycle: "month" | "year"; strings: UiStrings }) {
+function Cta({ plan, strings }: { plan: Plan; strings: UiStrings }) {
   if (plan.id === "free") {
     return (
       <a className="plan-cta is-free" href="/#tool">
@@ -40,21 +53,18 @@ function Cta({ plan, cycle, strings }: { plan: Plan; cycle: "month" | "year"; st
       </a>
     );
   }
-  const tier = checkoutPlan(plan, cycle);
+  // The site launches free first: the paid plans keep their price and their list on this page, but nothing buys
+  // them yet, so there is no buy control at all (owner-accounts.md). The change that opens sign-in and payments
+  // puts the buy link back here, carrying data-shipsite-checkout, data-product and its /api/pay/checkout href.
   return (
-    <a
-      className="plan-cta"
-      href={checkoutHref(tier)}
-      data-shipsite-checkout
-      data-product={tier}
-    >
-      {strings.planCtaCheckout.replace("{plan}", plan.name)}
-    </a>
+    <p className="plan-cta is-soon" data-shipsite-soon="">
+      {strings.planComingSoon}
+    </p>
   );
 }
 
 export function PricingTiers({ strings, descriptions }: Props) {
-  const [cycle, setCycle] = useState<"month" | "year">("month");
+  const [cycle, setCycle] = useState<Cycle>("month");
 
   return (
     <div className="tiers" data-billing={cycle}>
@@ -81,7 +91,11 @@ export function PricingTiers({ strings, descriptions }: Props) {
                 {plan.featured ? <p className="plan-badge">{strings.planFeatured}</p> : null}
               </div>
 
-              <Price plan={plan} cycle={cycle} />
+              {CYCLES.map((c) => (
+                <div className="plan-cycle" data-cycle={c} key={`price-${c}`}>
+                  <Price plan={plan} cycle={c} />
+                </div>
+              ))}
 
               <p className="plan-for">{descriptions[offset] ?? ""}</p>
 
@@ -97,16 +111,21 @@ export function PricingTiers({ strings, descriptions }: Props) {
                 {plan.limits.presets > 0 ? ` · ${plan.limits.presets} saved presets` : null}
               </p>
 
-              <div className="plan-cta-view" data-cycle="month">
-                <Cta plan={plan} cycle="month" strings={strings} />
-              </div>
-              <div className="plan-cta-view" data-cycle="year">
-                <Cta plan={plan} cycle="year" strings={strings} />
-              </div>
+              {plan.id === "free" ? (
+                <Cta plan={plan} strings={strings} />
+              ) : (
+                CYCLES.map((c) => (
+                  <div className="plan-cycle" data-cycle={c} key={`cta-${c}`}>
+                    <Cta plan={plan} strings={strings} />
+                  </div>
+                ))
+              )}
             </article>
           );
         })}
       </div>
+
+      <p className="plan-soon-note">{strings.planComingSoonNote}</p>
     </div>
   );
 }

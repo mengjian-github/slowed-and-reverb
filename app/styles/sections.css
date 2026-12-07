@@ -184,7 +184,9 @@
 
 /* the page ends at the tool */
 .closing {
-  padding: clamp(44px, 6vw, 76px) 0 0;
+  /* Only the top edge: the closing block sits on the same left edge as the
+     sections above it, so .wrap's inline padding stays. */
+  padding-top: clamp(44px, 6vw, 76px);
 }
 
 .closing-inner {
@@ -193,9 +195,6 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  background: var(--surface);
-  border-radius: var(--radius-card);
-  padding: var(--pad);
 }
 
 .closing-inner h2 {

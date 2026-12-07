@@ -4,13 +4,23 @@
 
 export type TierId = "free" | "pro" | "pro-annual" | "studio" | "studio-annual";
 
-/** The lowest-friction paid way in: Pro's first month, charged today. */
+/**
+ * A paid plan's entry offer: Pro's first month. The site launches free first (owner-accounts.md), so nothing is
+ * for sale: `href` is null, no control links to a checkout, and the card shows the offer's "Coming soon" status
+ * instead. Turning that on is the later change that opens sign-in and payments; it sets `href` to
+ * `/api/pay/checkout?plan=pro` and the Worker starts serving that route.
+ */
 export const ENTRY_OFFER = {
   id: "pro-first-month",
   tierId: "pro" as TierId,
   button: "$1 for your first month",
   terms: "then $6 a month — new customers only, cancel anytime",
-  href: "/api/pay/checkout?plan=pro",
+  /** Pro's checkout while the plan is for sale; null while the site launches free first. */
+  href: null as string | null,
+  /** Where the buy button would be while nothing is for sale. */
+  soon: "Coming soon",
+  /** The one line under it, in place of the terms. */
+  soonNote: "Pro and Studio open later — everything the tool does today stays free.",
 };
 
 export type PlanLimits = {
@@ -19,6 +29,8 @@ export type PlanLimits = {
   trackMinutes: number;
   presets: number;
   formats: string;
+  /** The WAV's depth: the free plan writes 16-bit, the paid plans 24-bit. */
+  bitDepth: 16 | 24;
   waitSeconds: number;
   commercial: boolean;
 };
@@ -55,6 +67,7 @@ export const PLANS: Plan[] = [
       trackMinutes: 10,
       presets: 0,
       formats: "16-bit WAV",
+      bitDepth: 16,
       waitSeconds: 3,
       commercial: false,
     },
@@ -81,6 +94,7 @@ export const PLANS: Plan[] = [
       trackMinutes: 30,
       presets: 20,
       formats: "24-bit WAV",
+      bitDepth: 24,
       waitSeconds: 0,
       commercial: true,
     },
@@ -108,6 +122,7 @@ export const PLANS: Plan[] = [
       trackMinutes: 60,
       presets: 100,
       formats: "24-bit WAV",
+      bitDepth: 24,
       waitSeconds: 0,
       commercial: true,
     },
@@ -119,17 +134,6 @@ export const PLANS: Plan[] = [
     ],
   },
 ];
-
-/** The tier a card's checkout opens, for the billing cycle on screen. */
-export function checkoutPlan(plan: Plan, cycle: "month" | "year"): TierId {
-  if (plan.id === "free") return "free";
-  if (plan.id === "pro") return cycle === "year" ? "pro-annual" : "pro";
-  return cycle === "year" ? "studio-annual" : "studio";
-}
-
-export function checkoutHref(tier: TierId): string {
-  return `/api/pay/checkout?plan=${tier}`;
-}
 
 /** "$1" and "$6" side by side, for the price anchor. */
 export function stub(plan: Plan) {

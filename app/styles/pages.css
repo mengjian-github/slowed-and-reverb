@@ -84,6 +84,28 @@
   background: var(--surface-raised);
 }
 
+/* The head keeps one height whether or not the card carries the featured
+   badge, so the three prices start on the same line across the row. */
+.plan-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 30px;
+}
+
+.plan-badge {
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
 .plan-name {
   font-family: var(--font-display);
   font-size: 1.35rem;
@@ -111,7 +133,10 @@
   font-weight: 600;
 }
 
+/* Two lines reserved: a one-line set of terms does not lift its price block
+   above the neighbours'. */
 .plan-terms {
+  min-height: 3em;
   color: var(--muted);
   font-size: 0.95rem;
   line-height: 1.45;
@@ -501,3 +526,14 @@
 /* the aside on contact is a narrow column: its section reads single-column */
 .contact-aside .sec-body { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
 .contact-aside .sec-body > * { grid-column: 1; }
+
+/* One plan card carries both billing periods; the switch only decides which
+   price and which checkout link are on screen. */
+.plan-cycle {
+  display: none;
+}
+
+.tiers[data-billing="month"] .plan-cycle[data-cycle="month"],
+.tiers[data-billing="year"] .plan-cycle[data-cycle="year"] {
+  display: block;
+}
