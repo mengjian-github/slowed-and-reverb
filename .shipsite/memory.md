@@ -11,6 +11,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
+- 2026-12-08 · While the site launches free first, no /account/ page, route, content file or link may exist: the build check's free_first_entry_points removes them and fails the version, so a refunds/account CTA points at /contact/ (an — why: The owner asked for a real /account/ page and QA blocked three rounds on a refunds CTA targeting the unconfigured /account/; the platform's free-first rule refuses the route, so the CTA promise, not the route, is what gets fixed. (from run_fc78ee30-aca)
 - 2026-12-07 · 手机（390）上已读入状态的次序必须是：文件行 → 结果卡（读数、波形、Play/Pause、唯一一颗琥珀 Export WAV）→ 一个折叠的 Settings 收纳方向芯片与三根滑轨。不要把滑轨摆在结果卡之前。 — why: 首屏草稿把三根滑轨放在结果卡前面，手机上主按钮被推到 1083px、低于首屏；平台规则要求工具主操作在 390 宽的首屏上半部。 (from run_a38010e0-213-design)
 
 ## Product decisions

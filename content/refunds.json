@@ -7,12 +7,14 @@
     {
       "label": "Ask for a refund",
       "href": "/contact/",
-      "primary": true
+      "primary": true,
+      "action": "link"
     },
     {
-      "label": "Write to us",
-      "href": "/contact/",
-      "primary": false
+      "label": "See what each plan includes",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "link"
     }
   ],
   "sections": [
