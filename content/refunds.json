@@ -1,0 +1,75 @@
+{
+  "title": "Refunds and Cancellation — Slowed and Reverb",
+  "description": "How refunds and cancellations work at Slowed and Reverb: the window for a refund, how a renewal is stopped, and why one message through the contact form does both.",
+  "h1": "Refunds and Cancellation",
+  "heroText": "Refunds and cancellations at Slowed and Reverb are handled by a person rather than a dashboard: one message through the [contact form](/contact/) starts either one. The rules for each case are on this page.",
+  "ctas": [
+    {
+      "label": "Ask for a refund",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See what each plan includes",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "ask-for-a-refund",
+      "title": "Asking for a refund",
+      "body": "A charge made in the last 14 days can be refunded: send one message with the email address on your receipt and what went wrong. The money goes back to the card that paid it.",
+      "items": [
+        {
+          "title": "A renewal you did not mean to keep",
+          "body": "The same window runs from the renewal date, so a renewal you did not expect is still refundable after it was charged."
+        },
+        {
+          "title": "A charge you do not recognise",
+          "body": "Send the email address and the date on your statement; the charge is traced through Stripe and reversed if it came from here."
+        },
+        {
+          "title": "An export that did not work",
+          "body": "Say what came out — a file shorter than the waveform you saw on screen, silence, or a pitch that sounded wrong. That is usually fixed, which is faster than a refund."
+        }
+      ]
+    },
+    {
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "Cancelling stops the next renewal and nothing else: the month or year you paid for runs to its end. One message before the renewal date is enough.",
+      "items": [
+        {
+          "title": "Monthly and yearly",
+          "body": "Both stop the same way. A yearly plan is one charge for the year, so stopping it prevents the next year rather than shortening this one."
+        },
+        {
+          "title": "What stays yours",
+          "body": "Files already exported sit on your device, and cancelling does not recall or lock them."
+        }
+      ]
+    },
+    {
+      "id": "where-your-plan-lives",
+      "title": "Where your plan lives",
+      "body": "There are no accounts here yet, so the plan, the amount and the renewal date sit on the Stripe receipt emailed at purchase. A change of plan is a message through the contact form, the same as a refund.",
+      "items": [
+        {
+          "title": "Keeping the receipt",
+          "body": "The email shows the card's last four digits, the amount and the next charge date, and it is what a refund or a cancellation is matched against. If it is missing, the [pricing page](/pricing/) lists what each plan costs."
+        },
+        {
+          "title": "The agreement",
+          "body": "The [terms of use](/terms/) hold the rest of what you agreed to at checkout."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refunds and Cancellation — Slowed and Reverb",
+    "url": "https://slowed-and-reverb.com/refunds/"
+  }
+}

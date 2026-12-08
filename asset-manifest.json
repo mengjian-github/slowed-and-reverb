@@ -1,0 +1,15 @@
+{
+  "available": [
+    "/images/cassette-j-card.png",
+    "/images/desk-with-a-notebook.png",
+    "/images/earbuds-on-the-commute.png",
+    "/images/late-night-export.png",
+    "/images/phone-filming-at-night.png",
+    "/images/room-at-night.png",
+    "/images/vision-manifest.json",
+    "/images/entities/exports-a-day.svg",
+    "/images/entities/longest-track.svg",
+    "/images/entities/saved-presets.svg"
+  ],
+  "missing": []
+}

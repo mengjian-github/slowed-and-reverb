@@ -1,0 +1,41 @@
+{
+  "title": "Cookies — Slowed and Reverb",
+  "description": "Which cookies Slowed and Reverb sets: none for advertising or tracking, one stored count of today's exports, and Stripe's cookies on the checkout page.",
+  "h1": "Cookies",
+  "heroText": "This page lists everything Slowed and Reverb and its payment provider leave in a browser, and none of it follows you around the web. If something here does more than this page describes, the [contact form](/contact/) is where to say so.",
+  "ctas": [
+    {
+      "label": "Slow a song free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-export-count",
+      "title": "The export count",
+      "body": "The daily limit works without a sign-in, so this browser keeps a small record of how many exports you have made today. It holds a number and a date, not a file, and clearing site data erases it."
+    },
+    {
+      "id": "stripe-on-checkout",
+      "title": "Stripe on the checkout page",
+      "body": "The payment page is Stripe's, and it sets the cookies it needs to take a payment and to block fraud. Those cookies belong to Stripe, and the [privacy policy](/privacy/) says what reaches this site from a purchase."
+    },
+    {
+      "id": "turning-them-off",
+      "title": "Turning them off",
+      "body": "Every browser has a setting for cookies and site data, and clearing it removes the export count and Stripe's cookies; [the tool](/) keeps working afterwards. Blocking Stripe's cookies stops checkout, because that page cannot run without them."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookies — Slowed and Reverb",
+    "url": "https://slowed-and-reverb.com/cookies/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Slowed and Reverb",
+      "url": "https://slowed-and-reverb.com/"
+    }
+  }
+}

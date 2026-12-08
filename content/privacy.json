@@ -1,0 +1,35 @@
+{
+  "title": "Privacy Policy — Slowed and Reverb",
+  "description": "What Slowed and Reverb keeps and what it does not: songs are processed in your browser and never uploaded, plus the export count, payments and messages.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy covers the song you process, the small record this browser keeps, the payment Stripe handles and the messages you send. It is short because the site holds very little.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "songs",
+      "title": "The songs you open",
+      "body": "A file you pick is read and rendered by the browser itself, and no copy of it is uploaded or kept after the tab closes. [The tool](/) does that work on-device, which is also why render time and export length depend on your device."
+    },
+    {
+      "id": "what-this-browser-keeps",
+      "title": "What this browser keeps",
+      "body": "One small record sits in this browser's storage: how many exports you have made today, so the daily limit applies without an account. The [cookies page](/cookies/) lists everything else that is set, and none of it is your audio."
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "Checkout is Stripe's page: Stripe receives the card details and the email address you give there. Slowed and Reverb receives the receipt and the plan bought, and never a card number."
+    },
+    {
+      "id": "your-requests",
+      "title": "Requests about your data",
+      "body": "A message sent through the [contact form](/contact/) is kept so it can be answered, and deleted when you ask. The same form handles a request to see, correct or delete anything else held about you."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy — Slowed and Reverb",
+    "url": "https://slowed-and-reverb.com/privacy/"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Terms of Use — Slowed and Reverb",
+  "description": "The rules for using Slowed and Reverb: what you may edit, what an export is yours to publish, how plans are charged, and who runs the site.",
+  "h1": "Terms of Use",
+  "heroText": "These terms cover the tool, its plans and the files it produces, and using the site means accepting them. They sit alongside the [privacy policy](/privacy/) and the [refund policy](/refunds/), which handle data and money.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-the-tool-does",
+      "title": "What the tool does",
+      "body": "Slowed and Reverb changes the speed, pitch and reverb of a song you provide and renders the result on-device, in your browser. The site supplies the processing, not the music: you bring the recording and you hold the rights to it."
+    },
+    {
+      "id": "what-an-export-is-yours-to-publish",
+      "title": "What an export is yours to publish",
+      "body": "A speed, pitch and reverb change makes a new version of a recording, and the rights in that recording stay with whoever made and released it. A daycore or slowed edit of a song you do not own is not yours to publish, however different it sounds."
+    },
+    {
+      "id": "plans-and-money",
+      "title": "Plans and money",
+      "body": "Paid plans set out their exports, track length and presets on the [pricing page](/pricing/), and a plan is charged through Stripe at the moment of purchase. Refunds and cancellations follow the refund policy, which is part of these terms."
+    },
+    {
+      "id": "what-the-site-owes-you",
+      "title": "What the site owes you",
+      "body": "The tool is provided as it is: a render takes longer on an older phone, and a browser that cannot decode a file format will refuse that file. No plan promises a musical outcome, and an export writes a plain WAV of the track as processed."
+    },
+    {
+      "id": "who-runs-this-site",
+      "title": "Who runs this site",
+      "body": "Slowed and Reverb is an independent site run by its owner. It is not affiliated with, endorsed by or sponsored by any artist, label, streaming service or record company whose songs it edits."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "These terms change when the tool, the plans or the law require it, and the version published here is the one that applies."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Use — Slowed and Reverb",
+    "url": "https://slowed-and-reverb.com/terms/"
+  }
+}

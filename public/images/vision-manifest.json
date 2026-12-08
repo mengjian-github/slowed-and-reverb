@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-08T15:46:37.060Z",
+  "assets": {
+    "/images/cassette-j-card.png": {
+      "path": "/images/cassette-j-card.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#262728",
+        "#352c2b",
+        "#473532",
+        "#543d36",
+        "#363534"
+      ],
+      "contentDescription": "Two cassette tapes rest on a wooden surface, one clear with a handwritten label and one dark Sony tape.",
+      "subjectTags": [
+        "cassette-tape",
+        "sony",
+        "wooden-table",
+        "vintage",
+        "handwritten-label",
+        "close-up"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "some",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T16:18:33.020Z",
+      "sourceEtag": "29326ae2315c1014e2dfba3f38fb4e4a"
+    },
+    "/images/desk-with-a-notebook.png": {
+      "path": "/images/desk-with-a-notebook.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#e5e6ea",
+        "#030509",
+        "#d4d3d7",
+        "#aaa8aa",
+        "#323538"
+      ],
+      "contentDescription": "A silver laptop with a black screen sits open on a white desk next to a spiral notebook and a wooden block on a metal tray.",
+      "subjectTags": [
+        "laptop",
+        "notebook",
+        "desk",
+        "minimal",
+        "workspace",
+        "still-life"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T15:46:37.060Z",
+      "sourceEtag": "f8ff81138a84bcfbde98b6d6cf83d365"
+    },
+    "/images/earbuds-on-the-commute.png": {
+      "path": "/images/earbuds-on-the-commute.png",
+      "width": 865,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#374955",
+        "#283c45",
+        "#23373e",
+        "#1b3949",
+        "#929daa"
+      ],
+      "contentDescription": "A man sits by a train window holding a phone, with an earbud in his ear and daylight across the seat.",
+      "subjectTags": [
+        "man",
+        "train",
+        "smartphone",
+        "earbud",
+        "commute",
+        "daylight"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 89,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T16:18:33.020Z",
+      "sourceEtag": "b6067321380d537a4cec5368102b3e7a"
+    },
+    "/images/late-night-export.png": {
+      "path": "/images/late-night-export.png",
+      "width": 1880,
+      "height": 1254,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#231c14",
+        "#645548",
+        "#877167",
+        "#3c3d33",
+        "#796456"
+      ],
+      "contentDescription": "An open laptop sits on a dark wooden desk at night, its screen displaying a webpage and casting blue light onto the surface; a small statue and warm lights are nearby.",
+      "subjectTags": [
+        "laptop",
+        "desk",
+        "night",
+        "screen-glow",
+        "statue",
+        "workspace"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T15:46:37.060Z",
+      "sourceEtag": "639e1acc671d3229954b4753df02cff4"
+    },
+    "/images/phone-filming-at-night.png": {
+      "path": "/images/phone-filming-at-night.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#141927",
+        "#0e1523",
+        "#2a3546",
+        "#4a5566",
+        "#384455"
+      ],
+      "contentDescription": "Two hands hold a phone horizontally to record a stage; the screen shows silhouetted crowd and lights against blurred bokeh.",
+      "subjectTags": [
+        "hands",
+        "smartphone",
+        "filming",
+        "concert",
+        "night",
+        "bokeh"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T16:18:33.020Z",
+      "sourceEtag": "60ee4c46233a78ba4a9be8fe1103c3a6"
+    },
+    "/images/room-at-night.png": {
+      "path": "/images/room-at-night.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#060707",
+        "#161717",
+        "#383734",
+        "#151e23",
+        "#38332c"
+      ],
+      "contentDescription": "A person sits at a computer desk in a dim room; through an open doorway, a bedroom is lit by a hanging lamp.",
+      "subjectTags": [
+        "night",
+        "desk",
+        "computer",
+        "person",
+        "lamp",
+        "doorway"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T16:18:33.020Z",
+      "sourceEtag": "9f6cb73d9a0154144ae034ef41cac3b4"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-08T15:46:37.060Z"
+  }
+}

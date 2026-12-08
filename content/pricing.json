@@ -1,0 +1,233 @@
+{
+  "title": "Slowed and Reverb Premium Pricing — Free, Pro and Studio",
+  "description": "What Slowed and Reverb Premium costs: Free, Pro and Studio, monthly or yearly, exports a day, longest track, saved presets, billing, cancelling and refunds.",
+  "h1": "Slowed and Reverb Premium: Free, Pro and Studio Plans",
+  "heroText": "Free gives ten exports a day, one version per export and tracks up to 10 minutes. Pro is $1 for your first month, then $6 a month for new customers, with four versions per export, 30-minute tracks and 24-bit WAV; Studio is $12 a month for 600 exports a day and 60-minute tracks; yearly plans are $60 and $120. Every plan runs the same tool in your browser.",
+  "ctas": [
+    {
+      "label": "Get Pro",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-yearly",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Every plan runs the same on-device tool in your browser, and the paid ones write four versions of each export. Pro and Studio differ in export volume and track length.",
+      "items": [
+        {
+          "title": "Free — start without paying",
+          "body": "$0 and no sign-up. Slow a song, set its reverb and pitch, and export a WAV before you decide about paying."
+        },
+        {
+          "title": "Pro — for finishing whole tracks",
+          "body": "$1 for your first month, then $6 a month; new customers only. Whole-track WAV exports and saved presets for the speed, reverb mix and pitch you reuse."
+        },
+        {
+          "title": "Pro yearly — the same plan, paid once",
+          "body": "$5 a month, billed $60 yearly: 17% below twelve monthly payments of Pro. It renews on the same date next year."
+        },
+        {
+          "title": "Studio — for long mixes and full sets",
+          "body": "$12 a month. For people who export all day and bring in full DJ sets and long mixes rather than single songs."
+        },
+        {
+          "title": "Studio yearly — for a year of long exports",
+          "body": "$10 a month, billed $120 yearly, which is $24 less than twelve monthly payments. Renews once a year on the date you bought it."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "The tool is the same on every plan; these are the limits that change.",
+      "table": {
+        "caption": "Exports, track length and presets by plan",
+        "columns": [
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Exports a day",
+              "200"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Longest track",
+              "30 minutes"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Saved presets",
+              "20"
+            ],
+            "status": "working"
+          }
+        ],
+        "lastCheckedAt": "2026-12-07"
+      }
+    },
+    {
+      "id": "billing-and-cancellation",
+      "title": "Billing and cancellation",
+      "body": "Stripe takes the payment and emails a receipt at purchase; that receipt carries your plan, the amount and the next renewal date, because the site has no account page. A change to your plan is a request through the [contact form](/contact/), not a settings page.",
+      "items": [
+        {
+          "title": "Changing plans",
+          "body": "Move between Pro and Studio, or from monthly to yearly. The change starts at your next renewal, so nothing is charged twice."
+        },
+        {
+          "title": "Paying",
+          "body": "Card payment on Stripe's secure checkout. Card details go to Stripe and never reach this site."
+        },
+        {
+          "title": "A declined renewal",
+          "body": "If a renewal fails, the plan stops at the end of the period you paid for; buy again with another card when you want the exports back."
+        },
+        {
+          "title": "Cancelling",
+          "body": "One message before the renewal date stops it. The period you paid for runs to its end, and exports already on your device stay there."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "When am I charged?",
+      "answer": "At checkout through Stripe, then on the same date each month or year; a yearly plan is a single charge for the year."
+    },
+    {
+      "question": "Do I pay per export?",
+      "answer": "No. A plan is a flat monthly or yearly charge, so a heavy day of exporting costs the same as a quiet one; the export count in a plan is a ceiling, not a meter."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Yes, within 14 days of a charge: one message through the [contact form](/contact/) with the email on your receipt, and the money goes back to the card that paid. The [refunds and cancellation page](/refunds/) has the detail."
+    },
+    {
+      "question": "Can I publish an export commercially?",
+      "answer": "That depends on the recording, not the plan: an export of a song you do not own is a derivative work, and the [terms of use](/terms/) say what is yours to publish."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "@id": "https://slowed-and-reverb.com/pricing/#premium",
+        "name": "Slowed and Reverb Premium",
+        "description": "Paid plans for whole-track slowed and reverb WAV exports made in the browser.",
+        "brand": {
+          "@type": "Organization",
+          "name": "Slowed and Reverb"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "6.00",
+            "priceCurrency": "USD",
+            "url": "https://slowed-and-reverb.com/pricing/",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "60.00",
+            "priceCurrency": "USD",
+            "url": "https://slowed-and-reverb.com/pricing/",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "12.00",
+            "priceCurrency": "USD",
+            "url": "https://slowed-and-reverb.com/pricing/",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio yearly",
+            "price": "120.00",
+            "priceCurrency": "USD",
+            "url": "https://slowed-and-reverb.com/pricing/",
+            "availability": "https://schema.org/InStock"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://slowed-and-reverb.com/pricing/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When am I charged?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At checkout through Stripe, then on the same date each month or year; a yearly plan is a single charge for the year."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I pay per export?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A plan is a flat monthly or yearly charge, so a heavy day of exporting costs the same as a quiet one; the export count in a plan is a ceiling, not a meter."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, within 14 days of a charge: one message through the contact form with the email on your receipt, and the money goes back to the card that paid. The refunds and cancellation page has the detail."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I publish an export commercially?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "That depends on the recording, not the plan: an export of a song you do not own is a derivative work, and the terms of use say what is yours to publish."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

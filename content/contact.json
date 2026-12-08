@@ -1,0 +1,69 @@
+{
+  "title": "Contact Slowed and Reverb — Help With an Export or a Plan",
+  "description": "Write to Slowed and Reverb about an export that sounds wrong, a missing feature, a plan or charge, or a privacy and deletion request. One form, read by the owner.",
+  "h1": "Contact Slowed and Reverb",
+  "heroText": "Every message through the form below is read by the person who runs this site, and a reply goes to the address you type there. Use it for an export that came out wrong, a plan or a charge, or a request about your data.",
+  "ctas": [
+    {
+      "label": "Compare the plans",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Four kinds of message arrive most often, and each needs a little different detail to be answered well.",
+      "items": [
+        {
+          "title": "An export that sounds wrong",
+          "body": "Say the speed, reverb mix and pitch you set, how long the track was, and what you heard instead. A file that comes out the wrong length is usually a speed setting."
+        },
+        {
+          "title": "A sound the tool does not make",
+          "body": "Describe what you were after — a daycore edit at 0.7x with a long, dark reverb, for example — and what the tool did instead."
+        },
+        {
+          "title": "A plan, a charge or a refund",
+          "body": "Include the email address on the Stripe receipt and the date of the charge. Refunds and cancellations are handled from this same form; the [refund policy](/refunds/) says what applies."
+        },
+        {
+          "title": "A privacy, deletion or copyright request",
+          "body": "Say what the request concerns and what you want done. What this browser keeps, and how to clear it, is in the [privacy policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "when-an-answer-comes",
+      "title": "When an answer comes",
+      "body": "Replies come from the site's owner, usually within two working days, to the address in the form. There is no ticket number and no support queue to check."
+    },
+    {
+      "id": "what-this-site-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "A few requests land here that belong elsewhere, and saying so saves a round trip.",
+      "items": [
+        {
+          "title": "A file you lost",
+          "body": "Exports are made in your browser and never stored on a server, so there is no copy to resend. Run the song through [the tool](/) again with the same settings."
+        },
+        {
+          "title": "Someone else's slowed version",
+          "body": "A slowed version posted on another site is that site's to remove: its copyright host handles the notice, not this one."
+        },
+        {
+          "title": "A charge from another tool",
+          "body": "Payments here are taken by Stripe for Slowed and Reverb plans only. A charge from a different tool has to be refunded by that tool."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Slowed and Reverb",
+    "url": "https://slowed-and-reverb.com/contact/",
+    "description": "How to write to Slowed and Reverb about an export, a plan, a charge or a data request."
+  }
+}

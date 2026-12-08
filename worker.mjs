@@ -1,0 +1,725 @@
+// The site's Worker: the exported pages, the /api routes the site's tool,
+// contact form, presets and billing use, and the transport rules (https,
+// trailing slash, hashed-asset cache, preview noindex, security headers).
+//
+// Everything the site stores lives in D1 (binding DB, see wrangler.toml and
+// migrations/). Payments are Stripe; the key is chosen by the environment the
+// Worker runs in, never by which key happens to be bound.
+
+const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
+
+function json(body, status = 200, extra = {}) {
+  return new Response(JSON.stringify(body), { status, headers: { ...JSON_HEADERS, ...extra } });
+}
+
+function redirect(location, status = 302, extra = {}) {
+  return new Response(null, { status, headers: { Location: location, "Cache-Control": "no-store", ...extra } });
+}
+
+function isProduction(env) {
+  return String(env.SHIPSITE_ENVIRONMENT ?? "").toLowerCase() === "production";
+}
+
+function siteOrigin(env, request) {
+  const configured = String(env.NEXT_PUBLIC_SITE_URL ?? "").trim();
+  if (configured) return configured.replace(/\/+$/, "");
+  return new URL(request.url).origin;
+}
+
+function stripeKey(env) {
+  return isProduction(env)
+    ? String(env.PAYMENT_SECRET_KEY ?? "").trim()
+    : String(env.PAYMENT_TEST_SECRET_KEY ?? env.PAYMENT_SECRET_KEY ?? "").trim();
+}
+
+function stripeMode(env) {
+  const key = stripeKey(env);
+  if (/^(sk|rk)_live_/.test(key)) return "live";
+  return "test";
+}
+
+// ---- the plans the site sells (the pricing contract, one place) ------------
+
+const TIERS = {
+  free: {
+    id: "free",
+    name: "Free",
+    price: 0,
+    period: "month",
+    exportsPerDay: 10,
+    longestMinutes: 10,
+    versionsPerExport: 1,
+    bitDepth: 16,
+    formats: ["wav"],
+  },
+  pro: {
+    id: "pro",
+    name: "Pro",
+    price: 6,
+    period: "month",
+    introPrice: 1,
+    annualPrice: 60,
+    exportsPerDay: 200,
+    longestMinutes: 30,
+    versionsPerExport: 4,
+    bitDepth: 24,
+    formats: ["wav"],
+  },
+  studio: {
+    id: "studio",
+    name: "Studio",
+    price: 12,
+    period: "month",
+    annualPrice: 120,
+    exportsPerDay: 600,
+    longestMinutes: 60,
+    versionsPerExport: 4,
+    bitDepth: 24,
+    formats: ["wav"],
+  },
+};
+
+const PLAN_ROWS = {
+  "pro-month": { tierId: "pro", period: "month", amount: 600, interval: "month" },
+  "pro-year": { tierId: "pro", period: "year", amount: 6000, interval: "year" },
+  "studio-month": { tierId: "studio", period: "month", amount: 1200, interval: "month" },
+  "studio-year": { tierId: "studio", period: "year", amount: 12000, interval: "year" },
+};
+
+function planRowFor(planId, period) {
+  if (!planId) return null;
+  let key = String(planId).toLowerCase().replace(/_/g, "-");
+  // A yearly checkout names its period: ?plan=pro&period=year charges pro-year,
+  // never the monthly row.
+  if (period === "year" && !key.endsWith("-year")) key = `${key}-year`;
+  if (PLAN_ROWS[key]) return { key, ...PLAN_ROWS[key] };
+  if (key === "pro") return { key: "pro-month", ...PLAN_ROWS["pro-month"] };
+  if (key === "studio") return { key: "studio-month", ...PLAN_ROWS["studio-month"] };
+  return null;
+}
+
+function tierLimits(tierId) {
+  const plan = TIERS[tierId] ?? TIERS.free;
+  return {
+    tier: plan.id,
+    exportsPerDay: plan.exportsPerDay,
+    longestMinutes: plan.longestMinutes,
+    versionsPerExport: plan.versionsPerExport,
+    bitDepth: plan.bitDepth,
+    formats: plan.formats,
+  };
+}
+
+function plansPayload(env) {
+  return {
+    mode: stripeMode(env),
+    currency: "usd",
+    plans: [
+      {
+        id: "free",
+        name: "Free",
+        price: 0,
+        period: "month",
+        ...tierLimits("free"),
+        checkout: null,
+      },
+      {
+        id: "pro",
+        name: "Pro",
+        price: 6,
+        period: "month",
+        annualPrice: 60,
+        introPrice: 1,
+        introPeriod: "month",
+        ...tierLimits("pro"),
+        checkout: "/api/pay/checkout?plan=pro",
+        checkoutAnnual: "/api/pay/checkout?plan=pro&period=year",
+      },
+      {
+        id: "studio",
+        name: "Studio",
+        price: 12,
+        period: "month",
+        annualPrice: 120,
+        ...tierLimits("studio"),
+        checkout: "/api/pay/checkout?plan=studio",
+        checkoutAnnual: "/api/pay/checkout?plan=studio&period=year",
+      },
+    ],
+  };
+}
+
+// ---- D1 helpers ------------------------------------------------------------
+
+function nowIso() {
+  return new Date().toISOString();
+}
+
+function todayKey() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function resetsAt() {
+  const next = new Date();
+  next.setUTCHours(24, 0, 0, 0);
+  return next.toISOString();
+}
+
+function readCookie(request, name) {
+  const header = request.headers.get("Cookie") ?? "";
+  for (const part of header.split(";")) {
+    const [key, ...rest] = part.trim().split("=");
+    if (key === name) return rest.join("=");
+  }
+  return null;
+}
+
+function visitorIdFrom(request) {
+  const existing = readCookie(request, "sr_visitor");
+  if (existing && /^v_[a-f0-9]{16,}$/.test(existing)) return { id: existing, fresh: false };
+  return { id: `v_${crypto.randomUUID().replace(/-/g, "")}`, fresh: true };
+}
+
+function visitorCookie(id) {
+  return `sr_visitor=${id}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax; Secure`;
+}
+
+// The tables this Worker reads, as the migration creates them: a database
+// that has not had migrations/ applied yet (a fresh preview, a local dev D1)
+// gets them on the first API call instead of answering 500.
+const SCHEMA = [
+  "CREATE TABLE IF NOT EXISTS visitors (id TEXT PRIMARY KEY, tier TEXT NOT NULL DEFAULT 'free', status TEXT NOT NULL DEFAULT 'free', plan_id TEXT, period TEXT, stripe_customer_id TEXT, stripe_subscription_id TEXT, current_period_end TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)",
+  "CREATE INDEX IF NOT EXISTS visitors_customer ON visitors (stripe_customer_id)",
+  "CREATE TABLE IF NOT EXISTS export_usage (visitor_id TEXT NOT NULL, day TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (visitor_id, day))",
+  "CREATE TABLE IF NOT EXISTS presets (id TEXT PRIMARY KEY, visitor_id TEXT NOT NULL, name TEXT NOT NULL, settings TEXT NOT NULL, created_at TEXT NOT NULL)",
+  "CREATE INDEX IF NOT EXISTS presets_visitor ON presets (visitor_id, created_at DESC)",
+  "CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at TEXT NOT NULL)",
+  "CREATE TABLE IF NOT EXISTS events (id TEXT PRIMARY KEY, visitor_id TEXT, name TEXT NOT NULL, props TEXT, created_at TEXT NOT NULL)",
+  "CREATE INDEX IF NOT EXISTS events_name ON events (name, created_at DESC)",
+  "CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, path TEXT, payload TEXT NOT NULL, created_at TEXT NOT NULL)",
+];
+
+let schemaReady = false;
+async function ensureSchema(env) {
+  if (schemaReady) return;
+  try {
+    for (const sql of SCHEMA) await env.DB.prepare(sql).run();
+    schemaReady = true;
+  } catch (err) {
+    console.error("ensureSchema failed", err);
+  }
+}
+
+async function ensureVisitor(env, id) {
+  const found = await env.DB.prepare("SELECT id, tier, plan_id, period, status FROM visitors WHERE id = ?1").bind(id).first();
+  if (found) return found;
+  const at = nowIso();
+  await env.DB.prepare(
+    "INSERT INTO visitors (id, tier, status, created_at, updated_at) VALUES (?1, 'free', 'free', ?2, ?2)",
+  ).bind(id, at).run();
+  return { id, tier: "free", plan_id: null, period: null, status: "free" };
+}
+
+async function usageFor(env, id) {
+  const row = await env.DB.prepare("SELECT count FROM export_usage WHERE visitor_id = ?1 AND day = ?2").bind(id, todayKey()).first();
+  return row?.count ?? 0;
+}
+
+// ---- Stripe ---------------------------------------------------------------
+
+async function stripe(env, path, params) {
+  const body = new URLSearchParams();
+  for (const [key, value] of Object.entries(params ?? {})) {
+    if (value !== undefined && value !== null) body.append(key, String(value));
+  }
+  const response = await fetch(`https://api.stripe.com/v1/${path}`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${stripeKey(env)}`,
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Stripe-Version": "2024-06-20",
+    },
+    body,
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const message = data?.error?.message ?? `stripe_${response.status}`;
+    throw new Error(message);
+  }
+  return data;
+}
+
+async function stripeList(env, path) {
+  const response = await fetch(`https://api.stripe.com/v1/${path}`, {
+    headers: { Authorization: `Bearer ${stripeKey(env)}`, "Stripe-Version": "2024-06-20" },
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data?.error?.message ?? `stripe_${response.status}`);
+  return data;
+}
+
+// The site's products carry metadata.shipsite_project_id / shipsite_tier_id.
+// The price for a plan is the active USD price of that product and interval.
+async function findPrice(env, tierId, interval, amount) {
+  const products = await stripeList(env, "products?active=true&limit=100");
+  // An annual tier is its own product in the pricing contract (pro-annual), so
+  // a yearly row looks there as well as at the monthly product.
+  const wanted = interval === "year" ? [tierId, `${tierId}-annual`] : [tierId];
+  const candidates = (products.data ?? []).filter(
+    (item) => wanted.includes(item?.metadata?.shipsite_tier_id) || wanted.includes(item?.metadata?.tier),
+  );
+  for (const product of candidates) {
+    const prices = await stripeList(env, `prices?active=true&limit=100&product=${encodeURIComponent(product.id)}`);
+    const match = (prices.data ?? []).find(
+      (price) =>
+        price?.currency === "usd" &&
+        price?.unit_amount === amount &&
+        (price?.recurring?.interval ?? "") === interval,
+    );
+    if (match) return { priceId: match.id, productId: product.id };
+  }
+  return null;
+}
+
+// A first-time-buyer intro price: $1 for the first month of Pro. Stripe's
+// promotion code carries the first_time_transaction restriction, so a buyer
+// who cancels does not get it again. Stored once per mode in D1.
+async function introPromo(env) {
+  const mode = stripeMode(env);
+  const key = `intro_promo:pro-month:${mode}`;
+  const row = await env.DB.prepare("SELECT value FROM settings WHERE key = ?1").bind(key).first();
+  if (row?.value) return row.value;
+  const coupon = await stripe(env, "coupons", {
+    amount_off: 500,
+    currency: "usd",
+    duration: "once",
+    name: "Pro: $1 first month",
+    "metadata[shipsite_project_id]": String(env.SHIPSITE_PROJECT_ID ?? ""),
+    "metadata[shipsite_tier_id]": "pro",
+  });
+  const promo = await stripe(env, "promotion_codes", {
+    coupon: coupon.id,
+    "restrictions[first_time_transaction]": "true",
+  });
+  await env.DB.prepare("INSERT OR REPLACE INTO settings (key, value, updated_at) VALUES (?1, ?2, ?3)")
+    .bind(key, promo.id, nowIso())
+    .run();
+  return promo.id;
+}
+
+function verifyStripeSignature(payload, header, secret) {
+  if (!header || !secret) return false;
+  const parts = Object.fromEntries(
+    header.split(",").map((chunk) => {
+      const [k, v] = chunk.split("=");
+      return [k, v];
+    }),
+  );
+  if (!parts.t || !parts.v1) return false;
+  return hmacHex(secret, `${parts.t}.${payload}`).then((expected) => expected === parts.v1);
+}
+
+async function hmacHex(secret, message) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message));
+  return [...new Uint8Array(signature)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// ---- API ------------------------------------------------------------------
+
+async function handleApi(request, env, url) {
+  const path = url.pathname.replace(/\/+$/, "");
+  const method = request.method.toUpperCase();
+
+  if (!env.DB) return json({ error: "db_missing" }, 503);
+  await ensureSchema(env);
+
+  const visitor = visitorIdFrom(request);
+  const cookie = visitor.fresh ? { "Set-Cookie": visitorCookie(visitor.id) } : {};
+
+  if (path === "/api/export/claim" && method === "POST") {
+    const body = await request.json().catch(() => ({}));
+    const seconds = Number(body?.seconds ?? 0);
+    const record = await ensureVisitor(env, visitor.id);
+    const tierId = TIERS[record.tier] ? record.tier : "free";
+    const limits = tierLimits(tierId);
+    const used = await usageFor(env, visitor.id);
+    const withinLength = !Number.isFinite(seconds) || seconds <= limits.longestMinutes * 60;
+    if (!withinLength) {
+      return json(
+        {
+          allowed: false,
+          reason: "length_limit",
+          ...limits,
+          remaining: Math.max(0, limits.exportsPerDay - used),
+          daily_limit: limits.exportsPerDay,
+          resets_at: resetsAt(),
+        },
+        200,
+        cookie,
+      );
+    }
+    if (used >= limits.exportsPerDay) {
+      return json(
+        {
+          allowed: false,
+          reason: "daily_limit",
+          ...limits,
+          remaining: 0,
+          daily_limit: limits.exportsPerDay,
+          resets_at: resetsAt(),
+        },
+        200,
+        cookie,
+      );
+    }
+    await env.DB.prepare(
+      "INSERT INTO export_usage (visitor_id, day, count) VALUES (?1, ?2, 1) ON CONFLICT(visitor_id, day) DO UPDATE SET count = count + 1",
+    ).bind(visitor.id, todayKey()).run();
+    return json(
+      {
+        allowed: true,
+        ...limits,
+        remaining: Math.max(0, limits.exportsPerDay - (used + 1)),
+        daily_limit: limits.exportsPerDay,
+        resets_at: resetsAt(),
+      },
+      200,
+      cookie,
+    );
+  }
+
+  if (path === "/api/export/usage" && method === "GET") {
+    const record = await ensureVisitor(env, visitor.id);
+    const tierId = TIERS[record.tier] ? record.tier : "free";
+    const limits = tierLimits(tierId);
+    const used = await usageFor(env, visitor.id);
+    return json(
+      {
+        ...limits,
+        used,
+        remaining: Math.max(0, limits.exportsPerDay - used),
+        daily_limit: limits.exportsPerDay,
+        resets_at: resetsAt(),
+      },
+      200,
+      cookie,
+    );
+  }
+
+  if (path === "/api/presets") {
+    if (method === "GET") {
+      const rows = await env.DB.prepare(
+        "SELECT id, name, settings, created_at FROM presets WHERE visitor_id = ?1 ORDER BY created_at DESC LIMIT 200",
+      ).bind(visitor.id).all();
+      return json({ presets: (rows.results ?? []).map((row) => ({ ...row, settings: safeJson(row.settings) })) }, 200, cookie);
+    }
+    if (method === "POST") {
+      const body = await request.json().catch(() => ({}));
+      const name = String(body?.name ?? "").trim().slice(0, 80);
+      if (!name) return json({ error: "name_required" }, 400, cookie);
+      const record = await ensureVisitor(env, visitor.id);
+      const limit = record.tier === "studio" ? 100 : record.tier === "pro" ? 20 : 0;
+      if (limit === 0) return json({ error: "presets_not_in_plan", limit: 0 }, 403, cookie);
+      const count = await env.DB.prepare("SELECT COUNT(*) AS n FROM presets WHERE visitor_id = ?1").bind(visitor.id).first();
+      if ((count?.n ?? 0) >= limit) return json({ error: "preset_limit", limit }, 403, cookie);
+      const id = `p_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+      await env.DB.prepare("INSERT INTO presets (id, visitor_id, name, settings, created_at) VALUES (?1, ?2, ?3, ?4, ?5)")
+        .bind(id, visitor.id, name, JSON.stringify(body?.settings ?? {}), nowIso())
+        .run();
+      return json({ id, name, settings: body?.settings ?? {}, created_at: nowIso() }, 201, cookie);
+    }
+  }
+
+  if (path.startsWith("/api/presets/") && method === "DELETE") {
+    const id = path.slice("/api/presets/".length);
+    const result = await env.DB.prepare("DELETE FROM presets WHERE id = ?1 AND visitor_id = ?2").bind(id, visitor.id).run();
+    if (!result.meta?.changes) return json({ error: "not_found" }, 404, cookie);
+    return json({ deleted: id }, 200, cookie);
+  }
+
+  if (path === "/api/pay/plan" && method === "GET") {
+    return json(plansPayload(env), 200, cookie);
+  }
+
+  if (path === "/api/pay/status" && method === "GET") {
+    return json({ keysBound: Boolean(stripeKey(env)), mode: stripeMode(env), provider: "stripe" }, 200, cookie);
+  }
+
+  if (path === "/api/pay/checkout" && method === "GET") {
+    const row = planRowFor(url.searchParams.get("plan"), url.searchParams.get("period"));
+    if (!row) return redirect(`${siteOrigin(env, request)}/pricing/?checkout=invalid`);
+    if (!stripeKey(env)) return redirect(`${siteOrigin(env, request)}/pricing/?checkout=unavailable`);
+    try {
+      const found = await findPrice(env, row.tierId, row.interval, row.amount);
+      if (!found) return redirect(`${siteOrigin(env, request)}/pricing/?checkout=unavailable`);
+      const params = {
+        mode: "subscription",
+        success_url: `${siteOrigin(env, request)}/api/pay/return?status=success&session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${siteOrigin(env, request)}/api/pay/return?status=cancelled`,
+        "line_items[0][price]": found.priceId,
+        "line_items[0][quantity]": 1,
+        "subscription_data[metadata][shipsite_tier_id]": row.tierId,
+        "subscription_data[metadata][shipsite_period]": row.interval,
+        "metadata[shipsite_tier_id]": row.tierId,
+        "metadata[shipsite_period]": row.interval,
+        "metadata[shipsite_project_id]": String(env.SHIPSITE_PROJECT_ID ?? ""),
+        client_reference_id: visitor.id,
+        allow_promotion_codes: "true",
+      };
+      if (row.key === "pro-month") {
+        try {
+          params["discounts[0][promotion_code]"] = await introPromo(env);
+          delete params.allow_promotion_codes;
+        } catch (error) {
+          console.warn(`intro-promo-unavailable: ${error?.message ?? error}`);
+        }
+      }
+      const session = await stripe(env, "checkout/sessions", params);
+      return redirect(session.url, 303, { "Set-Cookie": visitorCookie(visitor.id) });
+    } catch (error) {
+      console.warn(`checkout-failed: ${error?.message ?? error}`);
+      return redirect(`${siteOrigin(env, request)}/pricing/?checkout=error`);
+    }
+  }
+
+  if (path === "/api/pay/return" && method === "GET") {
+    const status = url.searchParams.get("status") === "success" ? "success" : "cancelled";
+    return redirect(`${siteOrigin(env, request)}/?checkout=${status}`, 303);
+  }
+
+  if (path === "/api/pay/portal" && method === "GET") {
+    const record = await ensureVisitor(env, visitor.id);
+    const customer = record?.stripe_customer_id;
+    if (!customer || !stripeKey(env)) return redirect(`${siteOrigin(env, request)}/pricing/?portal=unavailable`);
+    try {
+      const session = await stripe(env, "billing_portal/sessions", {
+        customer,
+        return_url: `${siteOrigin(env, request)}/pricing/`,
+      });
+      return redirect(session.url, 303);
+    } catch (error) {
+      console.warn(`portal-failed: ${error?.message ?? error}`);
+      return redirect(`${siteOrigin(env, request)}/pricing/?portal=error`);
+    }
+  }
+
+  if (path === "/api/pay/webhook" && method === "POST") {
+    const raw = await request.text();
+    const secret = String(env.PAYMENT_WEBHOOK_SECRET ?? "").trim();
+    const signatureOk = secret ? await verifyStripeSignature(raw, request.headers.get("Stripe-Signature"), secret) : false;
+    if (secret && !signatureOk) return json({ error: "bad_signature" }, 400);
+    let event = {};
+    try {
+      event = JSON.parse(raw);
+    } catch {
+      return json({ error: "bad_json" }, 400);
+    }
+    const type = String(event.type ?? "");
+    const object = event?.data?.object ?? {};
+    const customer = typeof object.customer === "string" ? object.customer : object?.customer?.id;
+    const tierId = object?.metadata?.shipsite_tier_id ?? object?.subscription_details?.metadata?.shipsite_tier_id ?? null;
+    const period = object?.metadata?.shipsite_period ?? object?.subscription_details?.metadata?.shipsite_period ?? null;
+    const visitorRef = object?.client_reference_id ?? object?.metadata?.visitor_id ?? null;
+    const amount = Number(object?.amount_total ?? object?.amount_paid ?? object?.amount ?? 0) / 100;
+
+    if (type === "checkout.session.completed" && (tierId || visitorRef)) {
+      const id = visitorRef;
+      if (id) {
+        await ensureVisitor(env, id);
+        await env.DB.prepare(
+          "UPDATE visitors SET tier = ?2, plan_id = ?3, period = ?4, status = 'active', stripe_customer_id = ?5, stripe_subscription_id = ?6, updated_at = ?7 WHERE id = ?1",
+        )
+          .bind(id, tierId ?? "pro", tierId ?? "pro", period ?? "month", customer ?? null, object?.subscription ?? null, nowIso())
+          .run();
+      }
+    } else if (type === "customer.subscription.updated" || type === "customer.subscription.deleted") {
+      const active = type === "customer.subscription.updated" && ["active", "trialing"].includes(String(object.status));
+      const tier = active ? tierId ?? "pro" : "free";
+      await env.DB.prepare(
+        "UPDATE visitors SET tier = ?2, status = ?3, current_period_end = ?4, updated_at = ?5 WHERE stripe_customer_id = ?1",
+      ).bind(customer ?? "", tier, active ? "active" : "cancelled", object?.current_period_end ? new Date(object.current_period_end * 1000).toISOString() : null, nowIso()).run();
+    } else if (type === "invoice.paid" || type === "charge.refunded") {
+      await env.DB.prepare("INSERT INTO events (id, visitor_id, name, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)")
+        .bind(`e_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`, visitorRef, type, JSON.stringify({ amount_usd: amount, tier: tierId }), nowIso())
+        .run();
+    }
+    return json({ received: true, type });
+  }
+
+  if ((path === "/api/contact" || path === "/api/_site/contact") && method === "POST") {
+    const body = await request.json().catch(() => ({}));
+    const email = String(body?.email ?? "").trim();
+    const message = String(body?.message ?? "").trim();
+    if (!email || !message) return json({ error: "email_and_message_required" }, 400, cookie);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "email_invalid" }, 400, cookie);
+    const id = `msg_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?1, ?2, ?3, ?4)")
+      .bind(id, url.pathname, JSON.stringify({ name: String(body?.name ?? "").slice(0, 120), email: email.slice(0, 200), message: message.slice(0, 4000) }), nowIso())
+      .run();
+    return json({ ok: true, stored: true, id }, 201, cookie);
+  }
+
+  if ((path === "/api/_site/event" || path === "/api/event") && method === "POST") {
+    const body = await request.json().catch(() => ({}));
+    const name = String(body?.name ?? "").slice(0, 80);
+    if (!name) return json({ error: "name_required" }, 400, cookie);
+    await env.DB.prepare("INSERT INTO events (id, visitor_id, name, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)")
+      .bind(`e_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`, visitor.id, name, JSON.stringify(body?.props ?? {}).slice(0, 4000), nowIso())
+      .run();
+    return json({ ok: true }, 201, cookie);
+  }
+
+  return json({ error: "not_found", path }, 404);
+}
+
+function safeJson(text) {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return {};
+  }
+}
+
+// ---- transport: the parts this Worker answers itself ----------------------
+
+export function cspRouteKey(pathname) {
+  let path = pathname;
+  if (path.endsWith("/index.html")) path = path.slice(0, -"/index.html".length);
+  else if (path.endsWith(".html")) path = path.slice(0, -".html".length);
+  while (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
+  return path === "" ? "/" : path;
+}
+
+export function referrerPolicyFor(requestUrl) {
+  let host = "";
+  try {
+    host = new URL(requestUrl).hostname.toLowerCase();
+  } catch {
+    return "same-origin";
+  }
+  return host === "workers.dev" || host.endsWith(".workers.dev") ? "same-origin" : "strict-origin-when-cross-origin";
+}
+
+export function httpsRedirectFor(requestUrl) {
+  let url;
+  try {
+    url = new URL(requestUrl);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== "http:") return null;
+  const host = url.hostname.toLowerCase();
+  if (host === "localhost" || host.endsWith(".localhost") || /^[\d.]+$/.test(host) || host.startsWith("[")) return null;
+  url.protocol = "https:";
+  return url.toString();
+}
+
+export function httpsRedirectStatus(method) {
+  return method === "GET" || method === "HEAD" ? 301 : 308;
+}
+
+export function permanentRedirectStatus(status) {
+  return status === 307 ? 308 : status;
+}
+
+export function cacheControlFor(pathname, status) {
+  return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/"))
+    ? "public, max-age=31536000, immutable"
+    : null;
+}
+
+// A page asked for without its trailing slash answers 308 to the slash form.
+// Files (a dot in the last segment) and API routes are left alone; a redirect
+// the site's own code sends keeps its own status.
+export function slashRedirectFor(pathname, search, method) {
+  if (method !== "GET" && method !== "HEAD") return null;
+  if (pathname === "/" || pathname.endsWith("/")) return null;
+  if (pathname.startsWith("/api/") || pathname.startsWith("/_next/") || pathname.startsWith("/__shipsite/")) return null;
+  const last = pathname.slice(pathname.lastIndexOf("/") + 1);
+  if (last.includes(".")) return null;
+  return `${pathname}/${search}`;
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const secureUrl = httpsRedirectFor(request.url);
+    if (secureUrl) {
+      return new Response(null, {
+        status: httpsRedirectStatus(request.method),
+        headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" },
+      });
+    }
+
+    const preview = !isProduction(env);
+    const noindex = (headers) => {
+      if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
+      return headers;
+    };
+
+    // Production answers its workers.dev host with a permanent move to the
+    // site's own address (a preview never redirects).
+    if (isProduction(env)) {
+      const configured = String(env.NEXT_PUBLIC_SITE_URL ?? "").trim();
+      if (configured) {
+        const target = new URL(configured);
+        if (target.host && target.host !== url.host && url.host.endsWith(".workers.dev")) {
+          return new Response(null, {
+            status: 301,
+            headers: { Location: `${target.origin}${url.pathname}${url.search}`, "Cache-Control": "public, max-age=3600" },
+          });
+        }
+      }
+    }
+
+    if (url.pathname.startsWith("/api/")) {
+      let response;
+      try {
+        response = await handleApi(request, env, url);
+      } catch (error) {
+        console.error(`api_failed:${url.pathname}: ${error?.stack ?? error}`);
+        response = json({ error: "internal_error" }, 500);
+      }
+      const headers = noindex(new Headers(response.headers));
+      headers.set("X-Content-Type-Options", "nosniff");
+      headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+      return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+    }
+
+    const slash = slashRedirectFor(url.pathname, url.search, request.method);
+    if (slash) {
+      return new Response(null, {
+        status: 308,
+        headers: noindex(new Headers({ Location: slash, "Cache-Control": "public, max-age=3600" })),
+      });
+    }
+
+    const response = await env.ASSETS.fetch(request);
+    const headers = new Headers(response.headers);
+    const cacheControl = cacheControlFor(url.pathname, response.status);
+    if (cacheControl) headers.set("Cache-Control", cacheControl);
+    else if ((headers.get("Content-Type") ?? "").includes("text/html")) headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+    if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
+
+    headers.set(
+      "Content-Security-Policy",
+      `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com; connect-src 'self' https://api.stripe.com https://www.google-analytics.com https://region1.google-analytics.com https://plausible.io; img-src 'self' data: blob: https:; media-src 'self' blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com`,
+    );
+    headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+    headers.set("X-Content-Type-Options", "nosniff");
+    if (!preview) headers.set("X-Frame-Options", "DENY");
+    else headers.delete("X-Frame-Options");
+    headers.set("Referrer-Policy", referrerPolicyFor(request.url));
+    headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
+    if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
+    noindex(headers);
+
+    const status = permanentRedirectStatus(response.status);
+    return new Response(response.body, {
+      status,
+      statusText: status === response.status ? response.statusText : "Permanent Redirect",
+      headers,
+    });
+  },
+};
