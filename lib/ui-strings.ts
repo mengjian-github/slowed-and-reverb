@@ -1,54 +1,105 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+/**
+ * Every word the site's own code writes for a visitor: tool labels, states,
+ * errors, aria labels and the chrome. Pages read it with uiStringsFor(language)
+ * and hand it to client components as a prop.
+ */
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
+const en = {
+  skipToContent: "Skip to content",
+  menu: "Menu",
+  closeMenu: "Close menu",
+  navHome: "Slowed and reverb tool",
+  navPricing: "Pricing",
+  navContact: "Contact",
+  footerHeading: "Slowed and Reverb",
+  footerSmallprint:
+    "A browser tool for slowing songs down. No account, no upload, no queue.",
 
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
+  toolTitle: "Song to slow",
+  chooseFile: "Choose file",
+  chooseAnother: "Choose another song",
+  fileHint: "MP3, WAV, M4A or OGG · up to 40 MB",
+  noFile: "No song picked yet.",
+  dropHere: "Drop a song here",
+  fileDuration: "length",
+  filePrivacy: "Runs in this tab. Nothing is uploaded.",
+  presets: "Sound",
+  presetSlowed: "Slowed and reverb",
+  presetDaycore: "Daycore",
+  presetChopped: "Chopped and screwed",
+  presetNightcore: "Nightcore",
+  presetDeep: "Deep room",
+  speedLabel: "Speed",
+  pitchLabel: "Pitch",
+  reverbLabel: "Reverb",
+  settings: "Settings",
+  startNotReady: "Add a song to begin",
+  startReady: "Slow it down",
+  startWorking: "Slowing it down",
+  startAgain: "Slow again",
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+  statusArrive: "Pick a song from your device. It plays here and is never sent anywhere.",
+  statusLoaded: "Ready. Press Slow it down to render this song in this tab.",
+  statusDecode: "Reading the song…",
+  statusSpeed: "Changing the speed…",
+  statusPitch: "Shifting the pitch…",
+  statusReverb: "Adding the reverb…",
+  statusWave: "Drawing the waveform…",
+  statusDone: "Done. Press Play to hear it, or export the WAV.",
+  statusPlaying: "Playing. Press Pause to stop where you are.",
+  statusPaused: "Paused.",
+  statusExporting: "Writing the WAV in this tab…",
+  statusExported: "Saved to your downloads.",
+  statusAgain: "Settings changed. Press Slow again to render the new version.",
 
-/** The strings of one language, the primary text filling any key it lacks. */
-export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
-}
+  resultRuntime: "New run time",
+  resultSettingsLabel: "Settings used",
+  play: "Play",
+  pause: "Pause",
+  seek: "Seek through the rendered song",
+  exportWav: "Export WAV",
+  waveformLabel: "Waveform of the rendered song",
+  resultFile: "16-bit WAV · whole track",
+  progressLabel: "Rendering progress",
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
+  errorNotAudio: "That file is not audio this browser can read. Try an MP3, WAV, M4A or OGG file.",
+  errorTooLarge: "That file is over 40 MB. Use a shorter file or a smaller bitrate.",
+  errorDecode: "This browser could not decode that file. Try another copy of the song.",
+  errorNoSong: "Pick a song first — the Slow it down button needs one.",
+  errorRender: "The render stopped before the result. Try the song again, or a shorter file.",
+  limitReached:
+    "You have used today's 10 free exports. The count resets tomorrow; your renders still play here.",
 
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
+  contactEmailLabel: "Your email",
+  contactEmailHint: "The reply comes here. No newsletter, no account.",
+  contactMessageLabel: "What do you need help with?",
+  contactMessageHint:
+    "For an export: the speed, reverb and pitch you set, and what you heard instead.",
+  contactSubmit: "Send message",
+  contactSending: "Sending…",
+  contactSent: "Sent. Your message is stored and a reply comes to your address.",
+  contactFailed: "Not sent. Try again in a moment.",
+  contactRequired: "Add your email and a message.",
 
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+  comparePlans: "Compare the plans",
+  onThisPage: "On this page",
+  backToTool: "Back to the tool",
+  slowASong: "Slow a song",
+  startFree: "Start free",
+  salesPaused: "Plans are not on sale in this preview yet.",
+
+  perMonth: "Monthly",
+  perYear: "Yearly",
+  plansSoon:
+    "Paid plans are not on sale yet: every export is free for now, and the prices above are what the plans will carry when they open.",
+  languageName: "English",
+} as const;
+
+export type UiStrings = typeof en;
+
+const byLanguage: Record<string, UiStrings> = { en };
+
+export function uiStringsFor(language?: string): UiStrings {
+  if (language && byLanguage[language]) return byLanguage[language];
+  return en;
 }

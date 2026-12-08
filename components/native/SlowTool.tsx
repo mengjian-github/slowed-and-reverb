@@ -1,0 +1,644 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { UiStrings } from "@/lib/ui-strings";
+import {
+  PITCH,
+  REVERB,
+  SPEED,
+  encodeWav16,
+  formatBytes,
+  formatClock,
+  pitchShiftChannel,
+  renderReverb,
+  renderSpeed,
+  scaleToPeak,
+  waveformPeaks,
+  type SlowSettings,
+} from "@/lib/audio/engine";
+
+type Phase = "arrive" | "working" | "result" | "error";
+
+type Preset = {
+  id: string;
+  label: string;
+  settings: SlowSettings;
+};
+
+const LIMIT_BYTES = 40 * 1024 * 1024;
+const DAILY_EXPORTS = 10;
+const EXPORT_KEY = "slowed-and-reverb-exports";
+
+function today(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function readExportCount(): number {
+  try {
+    const raw = window.localStorage.getItem(EXPORT_KEY);
+    if (!raw) return 0;
+    const parsed = JSON.parse(raw) as { date?: string; count?: number };
+    if (parsed.date !== today()) return 0;
+    return typeof parsed.count === "number" ? parsed.count : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function writeExportCount(count: number): void {
+  try {
+    window.localStorage.setItem(EXPORT_KEY, JSON.stringify({ date: today(), count }));
+  } catch {
+    /* a browser with storage off still renders; the count simply is not kept */
+  }
+}
+
+function tick(ms = 24): Promise<void> {
+  return new Promise((resolve) => window.setTimeout(resolve, ms));
+}
+
+function isAudioName(name: string): boolean {
+  return /\.(mp3|wav|wave|m4a|aac|ogg|oga|opus|flac|webm)$/i.test(name);
+}
+
+export function SlowTool({ strings }: { strings: UiStrings }) {
+  const [file, setFile] = useState<File | null>(null);
+  const [phase, setPhase] = useState<Phase>("arrive");
+  const [settings, setSettings] = useState<SlowSettings>({ speed: 0.85, pitch: -2, reverb: 35 });
+  const [presetId, setPresetId] = useState("slowed");
+  const [status, setStatus] = useState<string>(strings.statusArrive);
+  const [error, setError] = useState<string | null>(null);
+  const [progress, setProgress] = useState(0);
+  const [result, setResult] = useState<{ buffer: AudioBuffer; peaks: number[]; seconds: number } | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [position, setPosition] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const [dragOver, setDragOver] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [exported, setExported] = useState(false);
+
+  const contextRef = useRef<AudioContext | null>(null);
+  const sourceRef = useRef<AudioBufferSourceNode | null>(null);
+  const playStartRef = useRef(0);
+  const playOffsetRef = useRef(0);
+  const decodeRef = useRef<Promise<AudioBuffer | null> | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const rafRef = useRef<number | null>(null);
+
+  const presets = useMemo<Preset[]>(
+    () => [
+      { id: "slowed", label: strings.presetSlowed, settings: { speed: 0.85, pitch: -2, reverb: 35 } },
+      { id: "daycore", label: strings.presetDaycore, settings: { speed: 0.7, pitch: -3, reverb: 55 } },
+      { id: "chopped", label: strings.presetChopped, settings: { speed: 0.75, pitch: -4, reverb: 45 } },
+      { id: "nightcore", label: strings.presetNightcore, settings: { speed: 1, pitch: 5, reverb: 15 } },
+      { id: "deep", label: strings.presetDeep, settings: { speed: 0.6, pitch: -1, reverb: 80 } },
+    ],
+    [strings],
+  );
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.matchMedia("(min-width: 900px)").matches) {
+      setSettingsOpen(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
+      sourceRef.current?.stop();
+      if (contextRef.current && contextRef.current.state !== "closed") void contextRef.current.close();
+    };
+  }, []);
+
+  const audioContext = useCallback((): AudioContext => {
+    if (!contextRef.current) {
+      const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      contextRef.current = new Ctor();
+    }
+    return contextRef.current;
+  }, []);
+
+  const stopPlayback = useCallback(() => {
+    const context = contextRef.current;
+    if (!context) return;
+    if (sourceRef.current) {
+      playOffsetRef.current = Math.min(
+        playOffsetRef.current + (context.currentTime - playStartRef.current),
+        result?.seconds ?? 0,
+      );
+      try {
+        sourceRef.current.onended = null;
+        sourceRef.current.stop();
+      } catch {
+        /* already stopped */
+      }
+      sourceRef.current.disconnect();
+      sourceRef.current = null;
+    }
+    if (rafRef.current) {
+      window.cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+    setPlaying(false);
+  }, [result]);
+
+  const startPlayback = useCallback(
+    async (from: number) => {
+      const context = audioContext();
+      await context.resume();
+      if (!result) return;
+      stopPlayback();
+      const node = context.createBufferSource();
+      node.buffer = result.buffer;
+      node.connect(context.destination);
+      const offset = Math.max(0, Math.min(from, Math.max(0, result.seconds - 0.05)));
+      node.start(0, offset);
+      sourceRef.current = node;
+      playOffsetRef.current = offset;
+      playStartRef.current = context.currentTime;
+      setPlaying(true);
+      setStatus(strings.statusPlaying);
+      node.onended = () => {
+        if (sourceRef.current === node) {
+          sourceRef.current = null;
+          playOffsetRef.current = 0;
+          setPlaying(false);
+          setPosition(0);
+          setStatus(strings.statusDone);
+        }
+      };
+      const loop = () => {
+        const ctx = contextRef.current;
+        if (!ctx || sourceRef.current !== node) return;
+        setPosition(Math.min(playOffsetRef.current + (ctx.currentTime - playStartRef.current), result.seconds));
+        rafRef.current = window.requestAnimationFrame(loop);
+      };
+      rafRef.current = window.requestAnimationFrame(loop);
+    },
+    [audioContext, result, stopPlayback, strings],
+  );
+
+  const togglePlay = useCallback(async () => {
+    if (!result) return;
+    if (playing) {
+      stopPlayback();
+      setStatus(strings.statusPaused);
+      return;
+    }
+    await startPlayback(position >= result.seconds - 0.05 ? 0 : position);
+  }, [playing, position, result, startPlayback, stopPlayback, strings]);
+
+  const seekTo = useCallback(
+    async (value: number) => {
+      if (!result) return;
+      setPosition(value);
+      if (playing) await startPlayback(value);
+      else if (sourceRef.current) stopPlayback();
+    },
+    [playing, result, startPlayback],
+  );
+
+  const decodeFile = useCallback(
+    (chosen: File): Promise<AudioBuffer | null> => {
+      const promise = (async () => {
+        try {
+          setStatus(strings.statusDecode);
+          setProgress(6);
+          const context = audioContext();
+          const bytes = await chosen.arrayBuffer();
+          const decoded = await context.decodeAudioData(bytes.slice(0));
+          setProgress(18);
+          return decoded;
+        } catch {
+          setError(strings.errorNotAudio);
+          setStatus(strings.statusArrive);
+          setProgress(0);
+          setPhase("error");
+          return null;
+        }
+      })();
+      decodeRef.current = promise;
+      return promise;
+    },
+    [audioContext, strings],
+  );
+
+  const chooseFile = useCallback(
+    async (chosen: File | null | undefined) => {
+      if (!chosen) return;
+      setError(null);
+      setResult(null);
+      setPosition(0);
+      stopPlayback();
+      setExported(false);
+      if (!isAudioName(chosen.name) && !chosen.type.startsWith("audio/")) {
+        setFile(chosen);
+        decodeRef.current = null;
+        setDecodeFailed(strings.errorNotAudio);
+        return;
+      }
+      if (chosen.size > LIMIT_BYTES) {
+        setFile(chosen);
+        decodeRef.current = null;
+        setDecodeFailed(strings.errorTooLarge);
+        return;
+      }
+      setFile(chosen);
+      setPhase("working");
+      const decoded = await decodeFile(chosen);
+      if (decoded) {
+        setPhase("arrive");
+        setStatus(strings.statusLoaded);
+      }
+    },
+    [decodeFile, stopPlayback, strings],
+  );
+
+  function setDecodeFailed(message: string) {
+    setError(message);
+    setProgress(0);
+    setPhase("error");
+    setStatus(strings.statusArrive);
+  }
+
+  const run = useCallback(async () => {
+    if (!file) {
+      setError(strings.errorNoSong);
+      fileInputRef.current?.focus();
+      return;
+    }
+    setError(null);
+    stopPlayback();
+    setPhase("working");
+    setResult(null);
+    setPosition(0);
+    setExported(false);
+    try {
+      const source = decodeRef.current ? await decodeRef.current : await decodeFile(file);
+      if (!source) return;
+      setProgress(24);
+      setStatus(strings.statusSpeed);
+      await tick();
+      const sped = await renderSpeed(source, settings.speed);
+      setProgress(40);
+      let channels: Float32Array[] = [];
+      for (let channel = 0; channel < sped.numberOfChannels; channel += 1) {
+        channels.push(new Float32Array(sped.getChannelData(channel)));
+      }
+      if (channels.length === 1) channels = [channels[0], channels[0].slice()];
+      setStatus(strings.statusPitch);
+      setProgress(48);
+      await tick();
+      if (Math.abs(settings.pitch) > 0.01) {
+        for (let channel = 0; channel < channels.length; channel += 1) {
+          channels[channel] = pitchShiftChannel(channels[channel], settings.pitch);
+          setProgress(48 + Math.round((24 * (channel + 1)) / channels.length));
+          await tick();
+        }
+      }
+      setStatus(strings.statusReverb);
+      setProgress(76);
+      await tick();
+      const reverbed = await renderReverb(channels, sped.sampleRate, settings.reverb);
+      setProgress(92);
+      const finalChannels: Float32Array[] = [];
+      for (let channel = 0; channel < reverbed.numberOfChannels; channel += 1) {
+        finalChannels.push(new Float32Array(reverbed.getChannelData(channel)));
+      }
+      scaleToPeak(finalChannels);
+      setStatus(strings.statusWave);
+      await tick();
+      const seconds = Math.round((finalChannels[0].length / reverbed.sampleRate) * 100) / 100;
+      const peaks = waveformPeaks(finalChannels, 96);
+      setResult({ buffer: reverbed, peaks, seconds });
+      setPhase("result");
+      setProgress(100);
+      setStatus(strings.statusDone);
+    } catch {
+      setError(strings.errorRender);
+      setPhase(file ? "arrive" : "arrive");
+      setProgress(0);
+      setStatus(strings.statusLoaded);
+    }
+  }, [decodeFile, file, settings, stopPlayback, strings]);
+
+  const changeSetting = useCallback(
+    (patch: Partial<SlowSettings>) => {
+      setSettings((current) => ({ ...current, ...patch }));
+      setPresetId("custom");
+      if (result) setStatus(strings.statusAgain);
+    },
+    [result, strings],
+  );
+
+  const exportWav = useCallback(async () => {
+    if (!result) return;
+    const used = readExportCount();
+    if (used >= DAILY_EXPORTS) {
+      setError(strings.limitReached);
+      return;
+    }
+    setStatus(strings.statusExporting);
+    await tick(30);
+    const buffer = result.buffer;
+    const channels: Float32Array[] = [];
+    for (let channel = 0; channel < buffer.numberOfChannels; channel += 1) {
+      channels.push(buffer.getChannelData(channel));
+    }
+    const blob = encodeWav16(channels, buffer.sampleRate);
+    writeExportCount(used + 1);
+    const base = (file?.name ?? "song").replace(/\.[^.]+$/, "").replace(/[^a-z0-9-_]+/gi, "-").slice(0, 60);
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${base || "song"}-slowed-${Math.round(settings.speed * 100)}pct.wav`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 20000);
+    setExported(true);
+    setStatus(strings.statusExported);
+  }, [file, result, settings.speed, strings]);
+
+  const ready = Boolean(file);
+  const settingsSummary = `${settings.speed.toFixed(2).replace(/0$/, "")}× · ${
+    settings.pitch > 0 ? "+" : ""
+  }${settings.pitch} st · ${settings.reverb}%`;
+  const activePreset = presets.find((preset) => preset.id === presetId);
+  const wavBytes = result ? (44 + result.buffer.length * 2 * Math.min(2, result.buffer.numberOfChannels)) : 0;
+  const playhead = result && result.seconds > 0 ? Math.min(100, (position / result.seconds) * 100) : 0;
+
+return (
+    <div
+      className="console"
+      data-state={
+        phase === "error"
+          ? "validation_error"
+          : phase === "working"
+            ? "working"
+            : result
+              ? "result"
+              : phase === "arrive"
+                ? "ready"
+                : "idle"
+      }
+      data-playing={playing ? "true" : "false"}
+      data-capability="slow-a-song"
+      data-operation="tool-spec"
+      id="tool"
+    >
+      <div className="console-top">
+        <input
+          ref={fileInputRef}
+          id="song-file"
+          className="native-file"
+          type="file"
+          accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac"
+          aria-label={strings.chooseFile}
+          data-tool-input="song"
+          onChange={(event) => void chooseFile(event.target.files?.[0])}
+        />
+        {file ? (
+          <div
+            className="filerow"
+            data-drag={dragOver ? "true" : "false"}
+            onDragOver={(event) => {
+              event.preventDefault();
+              setDragOver(true);
+            }}
+            onDragLeave={() => setDragOver(false)}
+            onDrop={(event) => {
+              event.preventDefault();
+              setDragOver(false);
+              void chooseFile(event.dataTransfer.files?.[0]);
+            }}
+          >
+            <span className="file-dot" aria-hidden="true" />
+            <span className="fileline">
+              <span className="file-name">{file.name}</span>
+              <span className="file-meta">{formatBytes(file.size)}</span>
+            </span>
+            <label className="file-pick file-pick-small" htmlFor="song-file">
+              {strings.chooseAnother}
+            </label>
+          </div>
+        ) : (
+          <div
+            className="drop"
+            data-drag={dragOver ? "true" : "false"}
+            onDragOver={(event) => {
+              event.preventDefault();
+              setDragOver(true);
+            }}
+            onDragLeave={() => setDragOver(false)}
+            onDrop={(event) => {
+              event.preventDefault();
+              setDragOver(false);
+              void chooseFile(event.dataTransfer.files?.[0]);
+            }}
+          >
+            <svg className="drop-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M12 16V4m0 0L7 9m5-5 5 5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <p className="drop-title">{strings.dropHere}</p>
+            <label className="file-pick" htmlFor="song-file">
+              {strings.chooseFile}
+            </label>
+            <p className="hint">{strings.fileHint}</p>
+          </div>
+        )}
+        <p className="file-note">{strings.filePrivacy}</p>
+      </div>
+
+      <details
+        className="settings"
+        open={settingsOpen}
+        onToggle={(event) => setSettingsOpen((event.currentTarget as HTMLDetailsElement).open)}
+      >
+        <summary className="settings-summary">
+          <span>{strings.settings}</span>
+          <span className="settings-value">{settingsSummary}</span>
+        </summary>
+        <div className="settings-body">
+          <div className="presets" role="group" aria-label={strings.presets}>
+            {presets.map((preset) => (
+              <button
+                key={preset.id}
+                type="button"
+                className="chip"
+                aria-pressed={presetId === preset.id}
+                onClick={() => {
+                  setSettings(preset.settings);
+                  setPresetId(preset.id);
+                  if (result) setStatus(strings.statusAgain);
+                }}
+              >
+                <span className="chip-name">{preset.label}</span>
+                <span className="chip-value">
+                  {preset.settings.speed}× · {preset.settings.pitch > 0 ? "+" : ""}
+                  {preset.settings.pitch} st
+                </span>
+              </button>
+            ))}
+          </div>
+          <div className="sliders">
+            <div className="slider">
+              <label htmlFor="speed">
+                <span>{strings.speedLabel}</span>
+                <output htmlFor="speed" id="speed-out">
+                  {settings.speed.toFixed(2).replace(/0$/, "")}×
+                </output>
+              </label>
+              <input
+                id="speed"
+                type="range"
+                min={SPEED.min}
+                max={SPEED.max}
+                step={SPEED.step}
+                value={settings.speed}
+                data-tool-input="speed"
+                onChange={(event) => changeSetting({ speed: Number(event.target.value) })}
+              />
+            </div>
+            <div className="slider">
+              <label htmlFor="pitch">
+                <span>{strings.pitchLabel}</span>
+                <output htmlFor="pitch" id="pitch-out">
+                  {settings.pitch > 0 ? "+" : ""}
+                  {settings.pitch} st
+                </output>
+              </label>
+              <input
+                id="pitch"
+                type="range"
+                min={PITCH.min}
+                max={PITCH.max}
+                step={PITCH.step}
+                value={settings.pitch}
+                data-tool-input="pitch"
+                onChange={(event) => changeSetting({ pitch: Number(event.target.value) })}
+              />
+            </div>
+            <div className="slider">
+              <label htmlFor="reverb">
+                <span>{strings.reverbLabel}</span>
+                <output htmlFor="reverb" id="reverb-out">
+                  {settings.reverb}%
+                </output>
+              </label>
+              <input
+                id="reverb"
+                type="range"
+                min={REVERB.min}
+                max={REVERB.max}
+                step={REVERB.step}
+                value={settings.reverb}
+                data-tool-input="reverb"
+                onChange={(event) => changeSetting({ reverb: Number(event.target.value) })}
+              />
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div className="go">
+        <button
+          type="button"
+          className="start"
+          onClick={() => void run()}
+          aria-disabled={ready ? "false" : "true"}
+          aria-busy={phase === "working" ? "true" : "false"}
+          data-tool-primary=""
+          data-jtbd-action=""
+        >
+          {phase === "working" ? strings.startWorking : result ? strings.startAgain : ready ? strings.startReady : strings.startNotReady}
+        </button>
+        {phase === "working" ? (
+          <div
+            className="progress"
+            role="progressbar"
+            aria-label={strings.progressLabel}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={progress}
+          >
+            <span className="progress-fill" style={{ width: `${progress}%` }} />
+          </div>
+        ) : null}
+      </div>
+
+      {error ? (
+        <p className="tool-error" role="alert">
+          {error}
+        </p>
+      ) : null}
+
+      <p className="status" role="status" aria-live="polite">
+        {status}
+      </p>
+
+      {result ? (
+        <section className="result" data-tool-output="" data-state="result" aria-label={strings.resultRuntime}>
+          <div className="result-head">
+            <div className="result-figure">
+              <p className="label">{strings.resultRuntime}</p>
+              <p className="runtime">{formatClock(result.seconds)}</p>
+            </div>
+            <div className="result-figure">
+              <p className="label">{strings.resultSettingsLabel}</p>
+              <p className="used">{settingsSummary}</p>
+            </div>
+          </div>
+          <div className="wave" role="img" aria-label={strings.waveformLabel}>
+            {result.peaks.map((peak, index) => (
+              <span key={index} style={{ height: `${Math.round(peak * 100)}%` }} />
+            ))}
+            <span className="playhead" style={{ left: `${playhead}%` }} />
+          </div>
+          <div className="transport">
+            <button
+              type="button"
+              className="play"
+              onClick={() => void togglePlay()}
+              aria-label={playing ? strings.pause : strings.play}
+              data-tool-play=""
+            >
+              <span aria-hidden="true">{playing ? "❚❚" : "▶"}</span>
+              {playing ? strings.pause : strings.play}
+            </button>
+            <input
+              className="seek"
+              type="range"
+              min={0}
+              max={Math.max(0.1, result.seconds)}
+              step={0.01}
+              value={Math.min(position, result.seconds)}
+              aria-label={strings.seek}
+              data-tool-input="seek"
+              onChange={(event) => void seekTo(Number(event.target.value))}
+              onPointerDown={() => setDragging(true)}
+              onPointerUp={() => setDragging(false)}
+            />
+            <span className="clock" aria-hidden={dragging ? "true" : undefined}>
+              {formatClock(position)}
+            </span>
+            <button type="button" className="export" onClick={() => void exportWav()}>
+              {strings.exportWav}
+            </button>
+          </div>
+          <p className="file-meta result-file">
+            {strings.resultFile} · {formatBytes(wavBytes)} · {formatClock(result.seconds)}
+            {exported ? ` · ${strings.statusExported}` : ""}
+          </p>
+        </section>
+      ) : null}
+    </div>
+  );
+}

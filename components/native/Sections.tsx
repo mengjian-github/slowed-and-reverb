@@ -1,0 +1,156 @@
+import { Rich } from "@/components/site/Rich";
+import type { PageContent } from "@/lib/content";
+
+type Section = PageContent["sections"][number];
+type Item = { title?: string; body?: string };
+type Step = string | { title?: string; body?: string };
+
+export type SectionArt = { src: string; alt: string; caption?: string; layout: "split" | "band" };
+
+function Art({ art }: { art: SectionArt }) {
+  return (
+    <figure className="figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={art.src} alt={art.alt} loading="lazy" decoding="async" />
+      {art.caption ? <figcaption>{art.caption}</figcaption> : null}
+    </figure>
+  );
+}
+
+export function SectionBody({ section }: { section: Section }) {
+  const items = (section.items ?? []) as Item[];
+  const steps = (section.steps ?? []) as Step[];
+  return (
+    <>
+      {section.body ? (
+        <div className="body">
+          <p>
+            <Rich text={section.body} />
+          </p>
+        </div>
+      ) : null}
+      {items.length ? (
+        <ul className="item-list">
+          {items.map((item, index) => (
+            <li key={index}>
+              {item.title ? <strong>{item.title}</strong> : null}
+              {item.body ? (
+                <span>
+                  <Rich text={item.body} />
+                </span>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {steps.length ? (
+        <ol className="steps">
+          {steps.map((step, index) => (
+            <li key={index}>
+              {typeof step === "string" ? (
+                step
+              ) : (
+                <>
+                  {step.title ? <strong>{step.title}</strong> : null}{" "}
+                  {step.body ? <Rich text={step.body} /> : null}
+                </>
+              )}
+            </li>
+          ))}
+        </ol>
+      ) : null}
+    </>
+  );
+}
+
+/**
+ * Sections render in the order content.<page>.sections stores, so the owner can
+ * reorder them from the Studio. A section with artwork becomes the page's
+ * stopping place: a two-column spread, or a full-bleed band.
+ */
+export function Sections({
+  sections,
+  art = {},
+}: {
+  sections: PageContent["sections"];
+  art?: Record<string, SectionArt>;
+}) {
+  return (
+    <>
+      {sections.map((section) => {
+        const picture = art[section.id];
+        if (picture && picture.layout === "band") {
+          return (
+            <section className="band" id={section.id} key={section.id}>
+              <div className="band-inner">
+                <div className="band-copy">
+                  <h2>{section.title}</h2>
+                  <SectionBody section={section} />
+                </div>
+                <Art art={picture} />
+              </div>
+            </section>
+          );
+        }
+        if (picture) {
+          return (
+            <section className="section split" id={section.id} key={section.id}>
+              <div className="split-copy">
+                <h2>{section.title}</h2>
+                <SectionBody section={section} />
+              </div>
+              <Art art={picture} />
+            </section>
+          );
+        }
+        return (
+          <section className="section" id={section.id} key={section.id}>
+            <h2>{section.title}</h2>
+            <SectionBody section={section} />
+          </section>
+        );
+      })}
+    </>
+  );
+}
+
+export function Faq({ entries }: { entries: PageContent["faq"] }) {
+  if (!entries?.length) return null;
+  return (
+    <section className="section" id="faq">
+      <h2>Questions</h2>
+      <div className="faq">
+        {entries.map((entry) => (
+          <details key={entry.question}>
+            <summary>{entry.question}</summary>
+            <p>
+              <Rich text={entry.answer} />
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function Closing({
+  title,
+  body,
+  actionLabel,
+  actionHref,
+}: {
+  title: string;
+  body?: string;
+  actionLabel: string;
+  actionHref: string;
+}) {
+  return (
+    <section className="closing">
+      <h2>{title}</h2>
+      {body ? <p>{body}</p> : null}
+      <a className="btn btn-primary" href={actionHref}>
+        {actionLabel}
+      </a>
+    </section>
+  );
+}

@@ -1,1 +1,8 @@
-{}
+{
+  "/images/room-at-night.png": {
+    "src": "/images/derived/share/room-at-night.31da838a.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "31da838a6e418d3759036264bd34eb04e2b431dbb98ad3533c727ea8ff1be8c1"
+  }
+}

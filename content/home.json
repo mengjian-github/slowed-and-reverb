@@ -8,11 +8,6 @@
       "label": "Slow it down",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Read the walkthrough",
-      "href": "/how-to-make-slowed-and-reverb/",
-      "primary": false
     }
   ],
   "sections": [
