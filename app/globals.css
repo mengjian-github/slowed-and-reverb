@@ -955,8 +955,10 @@ a {
   margin: 0 auto;
   padding: 0 var(--gutter);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(1.4rem, 4vw, 3rem);
+  /* The same two column lines as .split: every two-column block on the page
+     starts its second column at the same x. */
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.4rem, 3.5vw, 2.8rem);
   align-items: center;
 }
 
@@ -2531,13 +2533,16 @@ a {
 }
 
 .console .start[aria-disabled="true"] {
-  background: #6d5a35;
-  color: #ece6d6;
+  /* Not ready yet: the same solid primary button, only dimmed — the label
+     stays readable (5.6:1 on the console) so the arrow is never a button
+     that looks broken or vanishes into the dark card. */
+  background: #c9954a;
+  color: var(--console);
   cursor: not-allowed;
 }
 
 .console .start[aria-disabled="true"]:hover {
-  background: #6d5a35;
+  background: #c9954a;
 }
 
 .console[data-state="result"] .start {

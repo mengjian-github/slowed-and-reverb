@@ -1522,17 +1522,17 @@
     }
   ],
   "footerNote": "Your song is processed in this browser and never uploaded; today's exports are counted in this browser. There are no accounts yet — a refund or a cancellation is one message through the contact form. Independent of the artists and platforms whose music you bring: slowing a track does not license it.",
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in"
+    ]
+  },
   "analyticsTags": {
     "ga4": "G-R3NNXJN6KF",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "slowed-and-reverb.com"
     }
-  },
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
   }
 }
