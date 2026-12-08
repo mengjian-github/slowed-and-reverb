@@ -56,7 +56,7 @@ export function DocPage({
         <aside className="doc-callout">
           <h2>{callout.title}</h2>
           <p>{callout.body}</p>
-          <a className="doc-callout-action" href={callout.href}>
+          <a className="doc-callout-action" data-doc-callout-action="" href={callout.href}>
             {callout.label}
           </a>
         </aside>

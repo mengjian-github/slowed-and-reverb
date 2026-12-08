@@ -7,6 +7,7 @@
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import type { UiStrings } from "@/lib/ui-strings";
+import { EventBeacon } from "./EventBeacon";
 
 export type ChromeConfig = {
   brandLogo?: string | null;
@@ -64,6 +65,7 @@ export function SiteHeader({
       <a className="skip-link" href="#main">
         {strings.skipToContent}
       </a>
+      <EventBeacon />
       <div className="site-header-inner" data-node="nav">
         <a className="brand" href="/" aria-label={strings.navHome}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -95,18 +97,23 @@ export function SiteHeader({
         </div>
       </div>
       <div className="site-menu" id="site-menu" hidden={!open}>
-        <nav aria-label="Menu">
-          {nav.concat(SECONDARY).map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              aria-current={isCurrent(item.href, here) ? "page" : undefined}
-              onClick={() => setOpen(false)}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
+        {/* The menu's links exist only while it is open: a closed menu leaves no
+            hidden copies of /contact/ and the other legal pages earlier in the
+            document than the real links a visitor can see and click. */}
+        {open ? (
+          <nav aria-label="Menu">
+            {nav.concat(SECONDARY).map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={isCurrent(item.href, here) ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        ) : null}
       </div>
     </header>
   );

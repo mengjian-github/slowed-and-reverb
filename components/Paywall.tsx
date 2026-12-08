@@ -34,6 +34,7 @@
 // data-experiment and data-variant (lib/experiments.ts applyExperimentAttributes shows the assigned one).
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
+import { trackEvent } from "@/components/site/EventBeacon";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
@@ -202,7 +203,7 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
   return (
     <>
-      <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
+      <a href={offer.href} {...ctaMarks(moment, offer, marks)} onClick={() => trackEvent("cta_click", { moment, offer_id: offer.id, variant: marks.variant })} style={look.button}>{offer.button}</a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
     </>
   );
@@ -226,6 +227,13 @@ export type OfferCardProps = Marks & {
 export function OfferCard({ moment = "result", offer, title, bullets, workaround, headingLevel = 3, ...marks }: OfferCardProps) {
   const mine = useMomentSlot(moment, marks.experiment);
   const titleId = useTitleId();
+  // The card becoming visible is the paywall moment: report it once per mount, on the beacon's own path.
+  const reported = useRef(false);
+  useEffect(() => {
+    if (reported.current || !mine || !offerIsShowable(offer) || !title.trim()) return;
+    reported.current = true;
+    trackEvent("paywall_shown", { moment, offer_id: offer.id, variant: marks.variant });
+  }, [moment, offer, marks.variant, mine, title]);
   if (!mine || !offerIsShowable(offer) || !title.trim()) return null;
   const shown = bullets.map((line) => line.trim()).filter(Boolean).slice(0, 3);
   return (
@@ -357,6 +365,14 @@ export type LimitCardProps = Marks & {
 export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimitedLabel, workaround, lang, formatValue, id, ...marks }: LimitCardProps) {
   const mine = useMomentSlot("limit", marks.experiment);
   const titleId = useTitleId();
+  // The limit card becoming visible is its paywall moment: report it once per mount, on the beacon's own path.
+  const reported = useRef(false);
+  useEffect(() => {
+    if (reported.current || !mine || !offerIsShowable(offer) || !title.trim() || !allowanceIsComparable(limit)) return;
+    if (limit.paid === null && !unlimitedLabel?.trim()) return;
+    reported.current = true;
+    trackEvent("paywall_shown", { moment: "limit", offer_id: offer.id, variant: marks.variant });
+  }, [offer, marks.variant, mine, title, limit, unlimitedLabel]);
   if (!mine || !offerIsShowable(offer) || !title.trim() || !allowanceIsComparable(limit)) return null;
   if (limit.paid === null && !unlimitedLabel?.trim()) return null;
   const say = formatValue ?? ((value: number) => formatAllowance(value, limit.unit, lang));

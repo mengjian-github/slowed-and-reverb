@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { trackEvent } from "@/components/site/EventBeacon";
 import type { UiStrings } from "@/lib/ui-strings";
 import {
   PITCH,
@@ -298,6 +299,7 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
     const token = runTokenRef.current;
     stopPlayback();
     setPhase("working");
+    trackEvent("tool_start", { tool: "slow-a-song", file_type: file.type, file_bytes: file.size });
     setResult(null);
     setPosition(0);
     setExported(false);
@@ -341,6 +343,7 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
       if (runTokenRef.current !== token) return;
       setResult({ buffer: reverbed, peaks, seconds });
       setPhase("result");
+      trackEvent("result", { tool: "slow-a-song", seconds });
       setProgress(100);
       setStatus(strings.statusDone);
     } catch {
