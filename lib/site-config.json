@@ -189,7 +189,7 @@
       "path": "/cookies/",
       "contentKey": "cookies",
       "title": "Cookies — Slowed and Reverb",
-      "description": "The cookies Slowed and Reverb sets for sign-in and checkout, why the audio work needs none, and how to clear them.",
+      "description": "Slowed and Reverb cookies: none set by the site today, the paid plan is coming soon, the audio work needs none, and here is how to clear what your browser holds.",
       "index": false,
       "canonical": "/cookies/",
       "navLabel": "Cookies",
@@ -716,104 +716,6 @@
                     "type": "prose",
                     "variant": "h2 and one paragraph in the muted ink, no action",
                     "source": "when-a-reply-arrives"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/account/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "hero",
-                    "variant": "h1 and one lede on the field, the copy's two actions as one",
-                    "emphasis": "lead"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "statusStrip",
-                    "variant": "four labelled values across the width in one raised band: Pl",
-                    "source": "what-this-page-shows"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "four definition rows that explain the four values above, hea",
-                    "source": "what-this-page-shows"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "prose",
-                    "variant": "h2 and one paragraph at 68ch beside the rows",
-                    "source": "presets-across-styles"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "prose",
-                    "variant": "h2 and one paragraph, no action of its own: the two controls",
-                    "source": "change-or-cancel"
-                  },
-                  {
-                    "type": "prose",
-                    "variant": "h2 and one paragraph",
-                    "source": "closing-the-account"
-                  },
-                  {
-                    "type": "prose",
-                    "variant": "h2 and one paragraph at 68ch",
-                    "source": "your-files"
                   }
                 ]
               }
@@ -1533,14 +1435,7 @@
     "requiresAuth": true,
     "requiresBilling": false
   },
-  "publicSalesAllowed": true,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
+  "publicSalesAllowed": false,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1802,6 +1697,13 @@
   ],
   "footerNote": "Slowed and Reverb is an independent site, not affiliated with any label, streaming service or artist whose music you bring. Your audio is processed in your browser and never uploaded; paid plans renew until you cancel, and the refunds page says what can come back.",
   "requiresBilling": true,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
   "analyticsTags": {
     "ga4": "G-R3NNXJN6KF",
     "plausible": {

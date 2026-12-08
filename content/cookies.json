@@ -1,6 +1,6 @@
 {
   "title": "Cookies — Slowed and Reverb",
-  "description": "The cookies Slowed and Reverb sets — none of its own, and Stripe’s on checkout — why the audio work needs none, and how to clear them.",
+  "description": "Slowed and Reverb cookies: none set by the site today, the paid plan is coming soon, the audio work needs none, and here is how to clear what your browser holds.",
   "h1": "Cookies at Slowed and Reverb",
   "heroText": "Slowed and Reverb sets no cookie of its own. Nothing here follows you around the web, and the edit itself needs no cookie at all.",
   "ctas": [
@@ -34,7 +34,7 @@
     {
       "id": "turning-them-off",
       "title": "Turning cookies off",
-      "body": "Every browser blocks or clears cookies in its own settings. Clearing them signs you out and leaves the plan untouched, so signing back in restores it, and the [privacy policy](/privacy/) says what is held once you are."
+      "body": "Every browser blocks or clears cookies in its own settings. Clearing them removes the last settings this browser remembered for the console; nothing else is lost, and the [privacy policy](/privacy/) says what will be held once paid plans arrive."
     },
     {
       "id": "questions",
@@ -50,7 +50,7 @@
         "@id": "https://slowed-and-reverb.com/cookies/#webpage",
         "url": "https://slowed-and-reverb.com/cookies/",
         "name": "Cookies — Slowed and Reverb",
-        "description": "The cookies Slowed and Reverb sets — none of its own, and Stripe’s on checkout — why the audio work needs none, and how to clear them.",
+        "description": "Slowed and Reverb cookies: none set by the site today, the paid plan is coming soon, the audio work needs none, and here is how to clear what your browser holds.",
         "inLanguage": "en",
         "isPartOf": {
           "@type": "WebSite",

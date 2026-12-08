@@ -262,22 +262,24 @@
   justify-self: start;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--line-strong);
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 168px;
+  padding: 0 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+  color: var(--ink);
   font: inherit;
   font-size: var(--text-sm);
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 4px;
   cursor: pointer;
 }
 
 .more-options:hover {
-  color: var(--ink);
+  border-color: var(--ink);
+  background: #1a5361;
 }
 
 @media (max-width: 700px) {
@@ -324,7 +326,7 @@
 .render-btn[aria-disabled="true"] {
   background: #a97f45;
   color: #17120a;
-  cursor: not-allowed;
+  cursor: pointer;
 }
 
 .render-btn.is-secondary {
