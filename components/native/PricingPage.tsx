@@ -99,7 +99,7 @@ const COMPARE: { label: string; free: string; pro: string; studio: string }[] = 
   { label: "Exports a day", free: "10", pro: "200", studio: "600" },
   { label: "Longest track", free: "10 minutes", pro: "30 minutes", studio: "60 minutes" },
   { label: "Versions per export", free: "1", pro: "4", studio: "4" },
-  { label: "Saved presets", free: "—", pro: "20", studio: "Unlimited" },
+  { label: "Saved presets", free: "—", pro: "20", studio: "100" },
   { label: "Download", free: "16-bit WAV", pro: "24-bit WAV", studio: "24-bit WAV" },
 ];
 
