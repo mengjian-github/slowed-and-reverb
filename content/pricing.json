@@ -5,36 +5,19 @@
   "heroText": "Free gives ten exports a day, one version per export and tracks up to 10 minutes. Pro is $1 for your first month, then $6 a month for new customers, with four versions per export, 30-minute tracks and 24-bit WAV; Studio is $12 a month for 600 exports a day and 60-minute tracks; yearly plans are $60 and $120. Every plan runs the same tool in your browser.",
   "ctas": [
     {
-      "label": "Get Pro",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "label": "Slow a song free",
+      "href": "/",
+      "primary": true
     },
     {
-      "label": "Get Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-yearly",
-      "provider": "stripe"
+      "label": "Ask about Pro",
+      "href": "/contact/",
+      "primary": false
     },
     {
-      "label": "Get Studio",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-yearly",
-      "provider": "stripe"
+      "label": "Ask about Studio",
+      "href": "/contact/",
+      "primary": false
     }
   ],
   "sections": [

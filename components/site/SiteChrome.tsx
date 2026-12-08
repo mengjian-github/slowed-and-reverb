@@ -5,24 +5,24 @@
  * navigation and the small print are one piece of code for the whole site.
  */
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import type { UiStrings } from "@/lib/ui-strings";
-
-type NavItem = { label: string; href: string };
-type FooterGroup = {
-  title?: string;
-  heading?: string;
-  links?: NavItem[];
-  items?: NavItem[];
-};
 
 export type ChromeConfig = {
   brandLogo?: string | null;
-  nav?: NavItem[];
-  footerGroups?: FooterGroup[];
+  nav?: { label: string; href: string }[];
+  footerGroups?: {
+    title?: string;
+    heading?: string;
+    links?: { label: string; href: string }[];
+    items?: { label: string; href: string }[];
+  }[];
   footerNote?: string | null;
 };
 
-const SECONDARY: NavItem[] = [
+type NavLink = { label: string; href: string };
+
+const SECONDARY: NavLink[] = [
   { label: "Contact", href: "/contact/" },
   { label: "Privacy", href: "/privacy/" },
   { label: "Terms", href: "/terms/" },
@@ -36,24 +36,26 @@ function isCurrent(href: string, currentPath: string): boolean {
   return a === b;
 }
 
-function groupLinks(group: FooterGroup): NavItem[] {
+function groupLinks(group: NonNullable<ChromeConfig["footerGroups"]>[number]): NavLink[] {
   return group.links ?? group.items ?? [];
 }
 
-function groupTitle(group: FooterGroup): string {
+function groupTitle(group: NonNullable<ChromeConfig["footerGroups"]>[number]): string {
   return group.title ?? group.heading ?? "";
 }
 
 export function SiteHeader({
   config,
   strings,
-  currentPath = "/",
+  currentPath,
 }: {
   config: ChromeConfig;
   strings: UiStrings;
   currentPath?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const here = pathname || currentPath || "/";
   const nav = config.nav ?? [];
   const brandMark = config.brandLogo || "/brand/logo.svg";
 
@@ -73,7 +75,7 @@ export function SiteHeader({
             <a
               key={item.href}
               href={item.href}
-              aria-current={isCurrent(item.href, currentPath) ? "page" : undefined}
+              aria-current={isCurrent(item.href, here) ? "page" : undefined}
             >
               {item.label}
             </a>
@@ -98,7 +100,7 @@ export function SiteHeader({
             <a
               key={item.href}
               href={item.href}
-              aria-current={isCurrent(item.href, currentPath) ? "page" : undefined}
+              aria-current={isCurrent(item.href, here) ? "page" : undefined}
               onClick={() => setOpen(false)}
             >
               {item.label}
