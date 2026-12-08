@@ -299,6 +299,8 @@ a {
 }
 
 .footer-base {
+  max-width: calc(var(--content) - 2 * var(--gutter));
+  margin-inline: auto;
   margin-top: clamp(1.6rem, 3vw, 2.4rem);
   padding-top: 1rem;
   display: flex;
@@ -397,7 +399,7 @@ a {
 .hero {
   background: var(--field);
   position: relative;
-  padding: clamp(1.5rem, 3vw, 2.4rem) 0 0;
+  padding: clamp(0.9rem, 2vw, 1.5rem) 0 0;
   overflow: hidden;
 }
 
@@ -594,13 +596,13 @@ a {
   background: #1f6373;
 }
 
-.presets button[aria-pressed="true"],
+.presets button[aria-checked="true"],
 .presets button[data-active="true"] {
   background: var(--amber);
   color: var(--on-amber);
 }
 
-.presets button[aria-pressed="true"]:hover {
+.presets button[aria-checked="true"]:hover {
   background: var(--amber-hi);
 }
 
@@ -1048,7 +1050,7 @@ a {
 }
 
 .closing {
-  max-width: var(--content);
+  max-width: calc(var(--content) - 2 * var(--gutter));
   margin: var(--gap) auto 0;
   padding: clamp(1.8rem, 3.5vw, 2.6rem) var(--gutter);
   background: var(--field-deep);
@@ -2394,13 +2396,13 @@ a {
   color: var(--ink);
 }
 
-.console .chip[aria-pressed="true"] {
+.console .chip[aria-checked="true"] {
   border-color: var(--amber);
   background: var(--amber);
   color: var(--on-amber);
 }
 
-.console .chip[aria-pressed="true"] .chip-value {
+.console .chip[aria-checked="true"] .chip-value {
   color: #3c2a10;
 }
 
@@ -2781,5 +2783,62 @@ a {
 
   .console .clock {
     margin-left: auto;
+  }
+}
+/* Desktop first screen: keep the tool's start inside a 900px-tall viewport. */
+@media (min-width: 900px) {
+  .site-header {
+    padding-top: 0.72rem;
+    padding-bottom: 0.72rem;
+  }
+}
+
+/* Desktop first screen keeps the start inside 900px: the recipe's 24px header
+   padding is trimmed here (specificity beats the injected recipe sheet). */
+@media (min-width: 900px) {
+  header.site-header {
+    padding-top: 0.3rem;
+    padding-bottom: 0.3rem;
+  }
+}
+
+/* A caption over a photograph needs its own ground to stay legible. */
+.band .band-inner > figure > figcaption {
+  display: inline-block;
+  background: rgba(4, 24, 32, 0.94);
+  color: #edf5f4;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+}
+
+/* ---- desktop: compact chrome, one-screen tool (two columns: controls | result) ---- */
+@media (min-width: 900px) {
+  html body header.site-header {
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+  }
+  .hero h1 {
+    max-width: none;
+    font-size: clamp(2.6rem, 3.4vw, 3.3rem);
+  }
+  .hero-lede {
+    max-width: 72ch;
+  }
+  .console {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: clamp(1rem, 2vw, 1.75rem);
+    align-items: start;
+  }
+  .console > * {
+    grid-column: 1;
+    min-width: 0;
+  }
+  .console > .result {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    display: grid;
+    margin-top: 0;
   }
 }

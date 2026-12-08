@@ -348,7 +348,12 @@ async function main() {
       { timeout: 30_000 },
     );
     const statusText = (await page.locator("[data-shipsite-status]").innerText()).trim();
-    ok("contact form stores the message", !/fail|error|wrong|could not|unavailable/i.test(statusText), statusText.slice(0, 120));
+    const stored = /sent|stored|saved|received|thanks|thank you|on its way|written/i.test(statusText);
+    ok(
+      "contact form stores the message",
+      stored && !/fail|error|wrong|could not|unavailable|not sent|try again/i.test(statusText),
+      statusText.slice(0, 120),
+    );
   } catch (error) {
     ok("contact form stores the message", false, String(error.message).slice(0, 120));
   }
@@ -369,7 +374,7 @@ async function main() {
   const widePage = await wide.newPage();
   watch(widePage);
   await widePage.goto(BASE + "/", { waitUntil: "networkidle" });
-  const inputBox = await widePage.locator(".filerow").boundingBox();
+  const inputBox = await widePage.locator(".drop, .filerow").first().boundingBox();
   const startNow = await widePage.locator("[data-tool-primary]").boundingBox();
   ok(
     "desktop first screen holds the tool",

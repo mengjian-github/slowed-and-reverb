@@ -80,7 +80,9 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
   const contextRef = useRef<AudioContext | null>(null);
   const sourceRef = useRef<AudioBufferSourceNode | null>(null);
   const playStartRef = useRef(0);
+  const playWallRef = useRef(0);
   const playOffsetRef = useRef(0);
+  const runTokenRef = useRef(0);
   const decodeRef = useRef<Promise<AudioBuffer | null> | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const rafRef = useRef<number | null>(null);
@@ -123,7 +125,7 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
     if (!context) return;
     if (sourceRef.current) {
       playOffsetRef.current = Math.min(
-        playOffsetRef.current + (context.currentTime - playStartRef.current),
+        playOffsetRef.current + (performance.now() - playWallRef.current) / 1000,
         result?.seconds ?? 0,
       );
       try {
@@ -156,6 +158,7 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
       sourceRef.current = node;
       playOffsetRef.current = offset;
       playStartRef.current = context.currentTime;
+      playWallRef.current = performance.now();
       setPlaying(true);
       setStatus(strings.statusPlaying);
       node.onended = () => {
@@ -168,9 +171,16 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
         }
       };
       const loop = () => {
-        const ctx = contextRef.current;
-        if (!ctx || sourceRef.current !== node) return;
-        setPosition(Math.min(playOffsetRef.current + (ctx.currentTime - playStartRef.current), result.seconds));
+        if (sourceRef.current !== node) return;
+        const next = playOffsetRef.current + (performance.now() - playWallRef.current) / 1000;
+        if (next >= result.seconds - 0.02) {
+          stopPlayback();
+          playOffsetRef.current = 0;
+          setPosition(0);
+          setStatus(strings.statusDone);
+          return;
+        }
+        setPosition(next);
         rafRef.current = window.requestAnimationFrame(loop);
       };
       rafRef.current = window.requestAnimationFrame(loop);
@@ -243,10 +253,12 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
         setDecodeFailed(strings.errorTooLarge);
         return;
       }
+      runTokenRef.current += 1;
+      const token = runTokenRef.current;
       setFile(chosen);
       setPhase("working");
       const decoded = await decodeFile(chosen);
-      if (decoded) {
+      if (decoded && runTokenRef.current === token) {
         setPhase("arrive");
         setStatus(strings.statusLoaded);
       }
@@ -267,7 +279,23 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
       fileInputRef.current?.focus();
       return;
     }
+    if (!isAudioName(file.name) && !file.type.startsWith("audio/")) {
+      setError(strings.errorNotAudio);
+      setPhase("error");
+      setProgress(0);
+      setStatus(strings.statusArrive);
+      return;
+    }
+    if (file.size > LIMIT_BYTES) {
+      setError(strings.errorTooLarge);
+      setPhase("error");
+      setProgress(0);
+      setStatus(strings.statusArrive);
+      return;
+    }
     setError(null);
+    runTokenRef.current += 1;
+    const token = runTokenRef.current;
     stopPlayback();
     setPhase("working");
     setResult(null);
@@ -310,6 +338,7 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
       await tick();
       const seconds = Math.round((finalChannels[0].length / reverbed.sampleRate) * 100) / 100;
       const peaks = waveformPeaks(finalChannels, 96);
+      if (runTokenRef.current !== token) return;
       setResult({ buffer: reverbed, peaks, seconds });
       setPhase("result");
       setProgress(100);
@@ -373,7 +402,7 @@ return (
       className="console"
       data-state={
         phase === "error"
-          ? "validation_error"
+          ? "error"
           : phase === "working"
             ? "working"
             : result
@@ -467,13 +496,13 @@ return (
           <span className="settings-value">{settingsSummary}</span>
         </summary>
         <div className="settings-body">
-          <div className="presets" role="group" aria-label={strings.presets}>
+          <div className="presets" role="radiogroup" aria-label={strings.presets}>
             {presets.map((preset) => (
               <button
                 key={preset.id}
                 type="button"
                 className="chip"
-                aria-pressed={presetId === preset.id}
+                role="radio" aria-checked={presetId === preset.id}
                 onClick={() => {
                   setSettings(preset.settings);
                   setPresetId(preset.id);
