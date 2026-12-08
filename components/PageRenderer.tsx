@@ -1,4 +1,6 @@
 import type { Route, SiteConfig, SiteLocale } from "../lib/site-config";
+import AnalyticsTags from "./site/AnalyticsTags";
+import SiteEvents from "./site/SiteEvents";
 import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
 import type { PageContent } from "../lib/content";
 import { recipeStyles } from "./native/recipe-styles";
@@ -425,6 +427,8 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             notice, sign-in, checkout, analytics and ads are the site's own
             code (owner 2026-11-20); QA measures each outcome. */}
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
+        <SiteEvents />
+        <AnalyticsTags />
       </body>
     </html>
   );

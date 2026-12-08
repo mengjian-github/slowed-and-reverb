@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
+import { reportSiteEvent } from "@/lib/site-events";
 import {
   PITCH,
   REVERB,
@@ -195,7 +196,9 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
       setStatus(strings.statusPaused);
       return;
     }
-    await startPlayback(position >= result.seconds - 0.05 ? 0 : position);
+    const from = position >= result.seconds - 0.05 ? 0 : position;
+    await startPlayback(from);
+    reportSiteEvent("preview_play", { from });
   }, [playing, position, result, startPlayback, stopPlayback, strings]);
 
   const seekTo = useCallback(
@@ -301,6 +304,13 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
     setResult(null);
     setPosition(0);
     setExported(false);
+    reportSiteEvent("task_start", {
+      speed: settings.speed,
+      pitch: settings.pitch,
+      reverb: settings.reverb,
+      bytes: file.size,
+      type: file.type || file.name.split(".").pop() || "",
+    });
     try {
       const source = decodeRef.current ? await decodeRef.current : await decodeFile(file);
       if (!source) return;
@@ -343,6 +353,7 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
       setPhase("result");
       setProgress(100);
       setStatus(strings.statusDone);
+      reportSiteEvent("task_complete", { seconds, speed: settings.speed });
     } catch {
       setError(strings.errorRender);
       setPhase(file ? "arrive" : "arrive");
@@ -364,6 +375,7 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
     if (!result) return;
     const used = readExportCount();
     if (used >= DAILY_EXPORTS) {
+      reportSiteEvent("limit_reached", { kind: "export", used, limit: DAILY_EXPORTS });
       setError(strings.limitReached);
       return;
     }
@@ -387,6 +399,7 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
     window.setTimeout(() => URL.revokeObjectURL(url), 20000);
     setExported(true);
     setStatus(strings.statusExported);
+    reportSiteEvent("export", { format: "wav", seconds: buffer.duration, exports_today: used + 1 });
   }, [file, result, settings.speed, strings]);
 
   const ready = Boolean(file);

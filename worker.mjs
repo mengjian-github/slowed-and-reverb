@@ -197,6 +197,9 @@ const SCHEMA = [
   "CREATE TABLE IF NOT EXISTS events (id TEXT PRIMARY KEY, visitor_id TEXT, name TEXT NOT NULL, props TEXT, created_at TEXT NOT NULL)",
   "CREATE INDEX IF NOT EXISTS events_name ON events (name, created_at DESC)",
   "CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, path TEXT, payload TEXT NOT NULL, created_at TEXT NOT NULL)",
+  "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL)",
+  "CREATE INDEX IF NOT EXISTS shipsite_events_name ON shipsite_events (name, occurred_at DESC)",
+  "CREATE INDEX IF NOT EXISTS shipsite_events_occurred ON shipsite_events (occurred_at DESC)",
 ];
 
 let schemaReady = false;
@@ -560,14 +563,32 @@ async function handleApi(request, env, url) {
     return json({ ok: true, stored: true, id }, 201, cookie);
   }
 
-  if ((path === "/api/_site/event" || path === "/api/event") && method === "POST") {
+  // The site's event record (read_plan("owner-accounts.md") "Events"): one row
+  // per visit or key action in shipsite_events, id "evt_" + 16 hex, the page it
+  // happened on, its props and when it happened.
+  if ((path === "/api/_site/events" || path === "/api/_site/event" || path === "/api/event") && method === "POST") {
     const body = await request.json().catch(() => ({}));
-    const name = String(body?.name ?? "").slice(0, 80);
+    const name = String(body?.name ?? "").trim().slice(0, 80);
     if (!name) return json({ error: "name_required" }, 400, cookie);
-    await env.DB.prepare("INSERT INTO events (id, visitor_id, name, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)")
-      .bind(`e_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`, visitor.id, name, JSON.stringify(body?.props ?? {}).slice(0, 4000), nowIso())
-      .run();
-    return json({ ok: true }, 201, cookie);
+    let pagePath = String(body?.path ?? "").slice(0, 300);
+    if (!pagePath) {
+      try {
+        pagePath = new URL(request.headers.get("Referer") ?? "", url.origin).pathname;
+      } catch {
+        pagePath = "";
+      }
+    }
+    const rawProps = body?.props && typeof body.props === "object" ? body.props : {};
+    const id = `evt_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+    try {
+      await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?1, ?2, ?3, ?4, ?5)")
+        .bind(id, name, pagePath || null, JSON.stringify(rawProps).slice(0, 4000), nowIso())
+        .run();
+    } catch (error) {
+      console.error("event-insert-failed", error);
+      return json({ error: "event_not_stored" }, 500);
+    }
+    return json({ ok: true, id }, 201, cookie);
   }
 
   return json({ error: "not_found", path }, 404);
@@ -704,7 +725,7 @@ export default {
 
     headers.set(
       "Content-Security-Policy",
-      `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com; connect-src 'self' https://api.stripe.com https://www.google-analytics.com https://region1.google-analytics.com https://plausible.io; img-src 'self' data: blob: https:; media-src 'self' blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com`,
+      `base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.clarity.ms https://static.cloudflareinsights.com https://cloudflareinsights.com https://plausible.shipsolo.io; frame-src 'self' https://www.youtube-nocookie.com https://www.googletagmanager.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com; connect-src 'self' https://api.stripe.com https://www.google-analytics.com https://*.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms https://cloudflareinsights.com https://plausible.io https://plausible.shipsolo.io; img-src 'self' data: blob: https:; media-src 'self' blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com`,
     );
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
