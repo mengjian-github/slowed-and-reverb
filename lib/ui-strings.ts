@@ -41,7 +41,7 @@ const primary = {
   toolSizeUnit: "s",
   toolRender: "Render this version",
   toolNeedSong: "Add a song to start",
-  toolRenderHint: "One file, one render: you hear it before you export it.",
+  toolRenderHint: "You hear the render before you export it.",
   toolRenderAgain: "Render with new settings",
   toolRendering: "Rendering…",
   toolSourceLength: "Source",

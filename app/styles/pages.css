@@ -239,10 +239,10 @@
 
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
-  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
   align-items: start;
-  padding-top: var(--space-3);
+  padding-top: 0;
 }
 
 .contact-form {

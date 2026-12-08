@@ -24,4 +24,4 @@ _(none yet)_
 - 2026-12-07 · 次按钮（Play）的 2px 边线在结果卡底色 #12414d 上必须用 #6fbccb（5.2:1），不能用 --line #2f7c8c（只有 2.3:1）；滑轨的 disabled 态要整条不透明度 .42，不能只换 accent-color。 — why: 首屏渲染实测：controls:contrast 报次按钮边线 2.3:1、slider 未就绪态与静止态 ΔE 0.0，Q​A 会按同一把尺子量成品页。 (from run_a38010e0-213-design)
 
 ## Lessons
-_(none yet)_
+- 2026-12-08 · content/*.json writes every table row as {"cells": [...]}; components/native/PageSections.tsx Table() must read row.cells (a header-keyed lookup renders every cell empty and the table looks broken-but-present). — why: Four tables (home "four-versions"/"free-and-paid", pricing "comparison") shipped with blank cells for rounds because the renderer treated {cells:[...]} rows as records; 390px and 1440px screenshots showed empty boxes. (from run_ef515237-302)

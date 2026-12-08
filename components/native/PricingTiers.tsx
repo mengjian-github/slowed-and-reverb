@@ -106,9 +106,9 @@ export function PricingTiers({ strings, descriptions }: Props) {
               </ul>
 
               <p className="plan-specs">
-                {plan.limits.exportsPerDay} exports a day · {plan.limits.trackMinutes}-minute
-                tracks · {plan.limits.formats}
-                {plan.limits.presets > 0 ? ` · ${plan.limits.presets} saved presets` : null}
+                {plan.limits.exportsPerDay} exports a day, tracks up to {plan.limits.trackMinutes}{" "}
+                minutes, {plan.limits.formats}
+                {plan.limits.presets > 0 ? `, ${plan.limits.presets} saved presets` : null}.
               </p>
 
               {plan.id === "free" ? (

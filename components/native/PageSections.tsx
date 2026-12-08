@@ -19,15 +19,26 @@ function itemText(item: unknown): string {
 
 function Table({ table }: { table: NonNullable<Section["table"]> }) {
   const t = table as unknown as {
+    caption?: string;
     headers?: string[];
     columns?: string[];
-    rows?: (string | number)[][] | Record<string, string>[];
+    rows?: ((string | number)[] | { cells: (string | number)[] } | Record<string, string>)[];
   };
   const headers = t.headers ?? t.columns ?? [];
   const rows = t.rows ?? [];
+  // The content files write rows as { cells: [...] } (lib/content PageTable);
+  // reading them as header-keyed records left every cell empty.
+  const cellsOf = (row: (typeof rows)[number]): (string | number)[] => {
+    if (Array.isArray(row)) return row;
+    if (row && typeof row === "object" && Array.isArray((row as { cells?: unknown }).cells)) {
+      return (row as { cells: (string | number)[] }).cells;
+    }
+    return headers.map((h) => String((row as Record<string, string>)[h] ?? ""));
+  };
   return (
     <div className="tablewrap">
       <table>
+        {t.caption ? <caption>{t.caption}</caption> : null}
         {headers.length > 0 && (
           <thead>
             <tr>
@@ -42,19 +53,11 @@ function Table({ table }: { table: NonNullable<Section["table"]> }) {
         <tbody>
           {rows.map((row, ri) => (
             <tr key={ri}>
-              {Array.isArray(row) ? (
-                row.map((cell, ci) => (
-                  <td key={ci} data-label={headers[ci] ?? ""}>
-                    {String(cell)}
-                  </td>
-                ))
-              ) : (
-                headers.map((h) => (
-                  <td key={h} data-label={h}>
-                    {String((row as Record<string, string>)[h] ?? "")}
-                  </td>
-                ))
-              )}
+              {cellsOf(row).map((cell, ci) => (
+                <td key={ci} data-label={headers[ci] ?? ""}>
+                  {String(cell)}
+                </td>
+              ))}
             </tr>
           ))}
         </tbody>

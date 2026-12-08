@@ -2,7 +2,7 @@
   "title": "Slowed and Reverb — Slow Any Song Free in Your Browser",
   "description": "Make a slowed and reverb version of any song in your browser: slower speed, pitch to match, reverb you dial in. Free whole-track WAV, no sign-up, nothing uploaded.",
   "h1": "Slowed and reverb, from your own song",
-  "heroText": "Choose a song from your phone or laptop and the browser does the work: it slows the song and adds the reverb you set. The audio is processed on-device and never uploaded ([privacy policy](/privacy/)); the free plan exports the whole track as a WAV, with no sign-in.",
+  "heroText": "Pick a song from this device and the browser slows it and adds the reverb you set. Your audio never leaves the machine ([privacy policy](/privacy/)).",
   "ctas": [
     {
       "label": "Choose a song",
@@ -42,7 +42,7 @@
     {
       "id": "how-to-use-the-tool",
       "title": "How to slow a song",
-      "body": "The console at the top of this page is the whole tool: one file, one direction, a render, a player for the result and a WAV at the end. Nothing is installed and no account is needed for the first export.",
+      "body": "The console at the top of this page is the whole tool: one file, one direction, a render, a player for the result and a WAV at the end. Nothing is installed.",
       "steps": [
         {
           "title": "Choose the song",
@@ -58,7 +58,7 @@
         },
         {
           "title": "Take the WAV",
-          "body": "One button saves the rendered audio: a 16-bit WAV on the free plan, the whole song from the first bar to the last, with no watermark and nothing trimmed off the end."
+          "body": "One button saves the rendered audio: the whole song from the first bar to the last, with nothing trimmed off the end."
         }
       ]
     },
@@ -83,7 +83,45 @@
           "title": "Daycore",
           "body": "0.8× with the pitch left where it was: slower, but the vocal stays easy to follow because no semitones are dropped out from under it."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The four directions and their starting speed and pitch",
+        "columns": [
+          "Direction",
+          "Starting speed",
+          "Pitch"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Slowed",
+              "0.85×",
+              "Two semitones down"
+            ]
+          },
+          {
+            "cells": [
+              "Sped up",
+              "1.25×",
+              "Four semitones up"
+            ]
+          },
+          {
+            "cells": [
+              "Nightcore",
+              "1.35×",
+              "Six semitones up"
+            ]
+          },
+          {
+            "cells": [
+              "Daycore",
+              "0.8×",
+              "Kept where it was"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "formats-and-limits",
@@ -121,7 +159,42 @@
           "title": "If a charge looks wrong",
           "body": "The [refunds page](/refunds/) covers failed exports, duplicate charges and what a cancellation changes about a plan you already paid for."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What each plan carries",
+        "columns": [
+          "",
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Exports a day",
+              "10",
+              "200",
+              "600"
+            ]
+          },
+          {
+            "cells": [
+              "Longest track",
+              "10 minutes",
+              "30 minutes",
+              "60 minutes"
+            ]
+          },
+          {
+            "cells": [
+              "WAV",
+              "16-bit",
+              "24-bit",
+              "24-bit"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "closing",

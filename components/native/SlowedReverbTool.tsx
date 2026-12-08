@@ -326,7 +326,7 @@ export default function SlowedReverbTool({ strings }: { strings: UiStrings }) {
         <h2 id="console-title" className="console-title">
           {strings.toolTitle}
         </h2>
-        <p className="console-note">{strings.toolFreeLine}</p>
+        {file && status === "done" ? <p className="console-note">{strings.toolFreeLine}</p> : null}
       </div>
 
       <div className="file-row">
@@ -403,7 +403,7 @@ export default function SlowedReverbTool({ strings }: { strings: UiStrings }) {
                 ? strings.toolRenderAgain
                 : strings.toolRender}
         </button>
-        <p className="console-hint">{status === "working" ? stage : strings.toolRenderHint}</p>
+        {status === "working" ? <p className="console-hint">{stage}</p> : null}
       </div>
 
       {error ? (
