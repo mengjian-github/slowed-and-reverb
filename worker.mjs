@@ -197,6 +197,9 @@ const SCHEMA = [
   "CREATE TABLE IF NOT EXISTS events (id TEXT PRIMARY KEY, visitor_id TEXT, name TEXT NOT NULL, props TEXT, created_at TEXT NOT NULL)",
   "CREATE INDEX IF NOT EXISTS events_name ON events (name, created_at DESC)",
   "CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, path TEXT, payload TEXT NOT NULL, created_at TEXT NOT NULL)",
+  "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL)",
+  "CREATE INDEX IF NOT EXISTS shipsite_events_occurred_at ON shipsite_events (occurred_at)",
+  "CREATE INDEX IF NOT EXISTS shipsite_events_name ON shipsite_events (name, occurred_at)",
 ];
 
 let schemaReady = false;
@@ -207,6 +210,20 @@ async function ensureSchema(env) {
     schemaReady = true;
   } catch (err) {
     console.error("ensureSchema failed", err);
+  }
+}
+
+/** One row in the site's event record, written by the Worker itself ("evs_"): a
+ *  purchase or refund the browser could only claim, a checkout the Worker started. */
+async function recordSiteEvent(env, name, pathname, props) {
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?1, ?2, ?3, ?4, ?5)",
+    )
+      .bind(`evs_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`, name, pathname ?? null, JSON.stringify(props ?? {}).slice(0, 4000), nowIso())
+      .run();
+  } catch (err) {
+    console.error("recordSiteEvent failed", err);
   }
 }
 
@@ -507,6 +524,7 @@ async function handleApi(request, env, url) {
         }
       }
       const session = await stripe(env, "checkout/sessions", params);
+      await recordSiteEvent(env, "checkout", "/pricing/", { plan: row.tierId, period: row.interval });
       return redirect(session.url, 303, { "Set-Cookie": visitorCookie(visitor.id) });
     } catch (error) {
       console.warn(`checkout-failed: ${error?.message ?? error}`);
@@ -577,6 +595,13 @@ async function handleApi(request, env, url) {
         .bind(`e_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`, visitorRef, type, JSON.stringify({ amount_usd: amount, tier: tierId }), nowIso())
         .run();
     }
+    if (type === "checkout.session.completed") {
+      await recordSiteEvent(env, "purchase", "/api/pay/webhook", { plan: tierId ?? "pro", amount_usd: amount });
+    } else if (type === "invoice.paid") {
+      await recordSiteEvent(env, "purchase", "/api/pay/webhook", { plan: tierId ?? "pro", amount_usd: amount });
+    } else if (type === "charge.refunded") {
+      await recordSiteEvent(env, "refund", "/api/pay/webhook", { plan: tierId ?? "pro", amount_usd: amount });
+    }
     return json({ received: true, type });
   }
 
@@ -593,14 +618,25 @@ async function handleApi(request, env, url) {
     return json({ ok: true, stored: true, id }, 201, cookie);
   }
 
-  if ((path === "/api/_site/event" || path === "/api/event") && method === "POST") {
+  if ((path === "/api/_site/events" || path === "/api/_site/event" || path === "/api/event") && method === "POST") {
     const body = await request.json().catch(() => ({}));
-    const name = String(body?.name ?? "").slice(0, 80);
+    const name = String(body?.name ?? "").trim().slice(0, 60);
     if (!name) return json({ error: "name_required" }, 400, cookie);
-    await env.DB.prepare("INSERT INTO events (id, visitor_id, name, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)")
-      .bind(`e_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`, visitor.id, name, JSON.stringify(body?.props ?? {}).slice(0, 4000), nowIso())
+    // Payments are the Worker's own record: a browser can send anything, and a
+    // payment the page reported is no payment (owner-accounts.md, "Events").
+    const RESERVED = ["purchase", "refund", "checkout_started", "checkout_completed"];
+    if (RESERVED.includes(name)) return json({ error: "reserved_event" }, 400, cookie);
+    const props = body?.props && typeof body.props === "object" ? body.props : {};
+    const pathname = String(body?.path ?? props?.path ?? url.pathname ?? "/").slice(0, 300);
+    const id = `evt_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+    const occurredAt = nowIso();
+    await ensureSchema(env);
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?1, ?2, ?3, ?4, ?5)",
+    )
+      .bind(id, name, pathname, JSON.stringify(props).slice(0, 4000), occurredAt)
       .run();
-    return json({ ok: true }, 201, cookie);
+    return json({ ok: true, stored: true, id }, 201, cookie);
   }
 
   return json({ error: "not_found", path }, 404);
@@ -737,7 +773,7 @@ export default {
 
     headers.set(
       "Content-Security-Policy",
-      `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com; connect-src 'self' https://api.stripe.com https://www.google-analytics.com https://region1.google-analytics.com https://plausible.io; img-src 'self' data: blob: https:; media-src 'self' blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com`,
+      `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com; connect-src 'self' https://api.stripe.com https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms https://static.cloudflareinsights.com https://cloudflareinsights.com https://plausible.io https://plausible.shipsolo.io; img-src 'self' data: blob: https:; media-src 'self' blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com`,
     );
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");

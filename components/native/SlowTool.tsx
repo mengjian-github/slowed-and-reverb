@@ -2,6 +2,20 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { trackEvent } from "@/components/site/EventBeacon";
+
+// The attempt is one page load's try at the core job: kept in memory, never in a
+// cookie or storage, so the site's event record groups a first start with its
+// complete or error and counts a later start as a retry.
+let attemptCount = 0;
+let attemptId = "";
+function attemptIdForLoad(): string {
+  if (!attemptId) {
+    const bytes = new Uint8Array(8);
+    if (typeof crypto !== "undefined" && crypto.getRandomValues) crypto.getRandomValues(bytes);
+    attemptId = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  }
+  return attemptId;
+}
 import type { UiStrings } from "@/lib/ui-strings";
 import {
   PITCH,
@@ -161,6 +175,7 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
       playStartRef.current = context.currentTime;
       playWallRef.current = performance.now();
       setPlaying(true);
+      trackEvent("preview_play", { tool: "slow-a-song" });
       setStatus(strings.statusPlaying);
       node.onended = () => {
         if (sourceRef.current === node) {
@@ -221,6 +236,7 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
           setProgress(18);
           return decoded;
         } catch {
+          trackEvent("task_error", { tool: "slow-a-song", reason: "unsupported_format", attempt_id: attemptIdForLoad() });
           setError(strings.errorNotAudio);
           setStatus(strings.statusArrive);
           setProgress(0);
@@ -299,7 +315,15 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
     const token = runTokenRef.current;
     stopPlayback();
     setPhase("working");
-    trackEvent("tool_start", { tool: "slow-a-song", file_type: file.type, file_bytes: file.size });
+    const retry = attemptCount > 0;
+    attemptCount += 1;
+    trackEvent("task_start", {
+      tool: "slow-a-song",
+      attempt_id: attemptIdForLoad(),
+      file_type: file.type,
+      file_bytes: file.size,
+      ...(retry ? { retry: true } : {}),
+    });
     setResult(null);
     setPosition(0);
     setExported(false);
@@ -343,10 +367,11 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
       if (runTokenRef.current !== token) return;
       setResult({ buffer: reverbed, peaks, seconds });
       setPhase("result");
-      trackEvent("result", { tool: "slow-a-song", seconds });
+      trackEvent("task_complete", { tool: "slow-a-song", seconds, attempt_id: attemptIdForLoad() });
       setProgress(100);
       setStatus(strings.statusDone);
     } catch {
+      trackEvent("task_error", { tool: "slow-a-song", reason: "render_failed", attempt_id: attemptIdForLoad() });
       setError(strings.errorRender);
       setPhase(file ? "arrive" : "arrive");
       setProgress(0);
@@ -367,6 +392,7 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
     if (!result) return;
     const used = readExportCount();
     if (used >= DAILY_EXPORTS) {
+      trackEvent("limit_reached", { tool: "slow-a-song", limit: "daily_export" });
       setError(strings.limitReached);
       return;
     }
@@ -389,6 +415,7 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 20000);
     setExported(true);
+    trackEvent("export", { tool: "slow-a-song", format: "wav", seconds: result.seconds });
     setStatus(strings.statusExported);
   }, [file, result, settings.speed, strings]);
 

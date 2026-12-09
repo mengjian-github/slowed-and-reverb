@@ -9,7 +9,7 @@ import { usePathname } from "next/navigation";
 /** Module scope, so two mounts of the chrome in one document still send once. */
 let lastSentPath: string | null = null;
 
-const EVENT_PATH = "/api/_site/event";
+const EVENT_PATH = "/api/_site/events";
 
 export type EventProps = Record<string, string | number | boolean | null | undefined>;
 
@@ -72,7 +72,8 @@ export function trackEvent(name: string, props: EventProps = {}): void {
       if (value === undefined || value === null) continue;
       clean[key] = value;
     }
-    const body = JSON.stringify({ name, props: clean });
+    const path = window.location.pathname || "/";
+    const body = JSON.stringify({ name, path, props: clean });
     if (typeof navigator.sendBeacon === "function") {
       const blob = new Blob([body], { type: "application/json" });
       if (navigator.sendBeacon(EVENT_PATH, blob)) return;
