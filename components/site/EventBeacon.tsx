@@ -67,6 +67,13 @@ export function siteEnvironment(): "production" | "preview" {
 export function trackEvent(name: string, props: EventProps = {}): void {
   if (typeof window === "undefined") return;
   try {
+    // Microsoft Clarity: one named event per event recorded here, then the funnel step
+    // its recordings are filtered on in Studio (task_start, checkout, ...). Both calls
+    // are written literally so the live scripts carry them; the queue stub in
+    // components/site/AnalyticsTags.tsx holds them until the tag arrives, and on a
+    // preview (no tag) window.clarity is simply undefined.
+    window.clarity?.("event", name);
+    window.clarity?.("set", "funnel_step", name);
     const clean: Record<string, string | number | boolean> = {};
     for (const [key, value] of Object.entries(props)) {
       if (value === undefined || value === null) continue;
