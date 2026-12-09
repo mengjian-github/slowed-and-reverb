@@ -38,7 +38,7 @@ const en = {
   startWorking: "Slowing it down",
   startAgain: "Slow again",
 
-  statusArrive: "Pick a song from your device. It plays here and is never sent anywhere.",
+  statusArrive: "Pick a song from your device.",
   statusLoaded: "Ready. Press Slow it down to render this song in this tab.",
   statusDecode: "Reading the song…",
   statusSpeed: "Changing the speed…",
@@ -74,7 +74,7 @@ const en = {
   contactEmailHint: "The reply comes here. No newsletter, no account.",
   contactMessageLabel: "What do you need help with?",
   contactMessageHint:
-    "For an export: the speed, reverb and pitch you set, and what you heard instead.",
+    "For an export: the file name, and the length it ran before you slowed it.",
   contactSubmit: "Send message",
   contactSending: "Sending…",
   contactSent: "Sent. Your message is stored and a reply comes to your address.",

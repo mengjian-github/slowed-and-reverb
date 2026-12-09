@@ -406,7 +406,9 @@ a {
 .hero-inner {
   max-width: var(--content);
   margin: 0 auto;
-  padding: 0 var(--gutter);
+  /* the photo band is pulled up under the tool; this keeps that overlap in
+     empty space so the sentence after the tool is never covered by it */
+  padding: 0 var(--gutter) 2.4rem;
 }
 
 .hero h1 {
@@ -1794,7 +1796,7 @@ a {
   max-width: 62ch;
   font-size: 1.05rem;
   color: var(--ink-soft);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .hero-rest {
   max-width: 62ch;
@@ -2846,4 +2848,109 @@ a {
     display: grid;
     margin-top: 0;
   }
+}
+
+/* ---- repair: one measure for reading text, rows for long items,
+   equal plan cards, balanced headings (QA advisories) */
+:root {
+  --measure: 76ch;
+}
+
+/* A section with no picture beside it centres its prose column in the
+   container, so its reading measure matches the split sections' and the page
+   never leaves an unused half on the right. */
+.section:not(.split):not(.band) > h2,
+.section:not(.split):not(.band) > .body,
+.section:not(.split):not(.band) > .item-list,
+.section:not(.split):not(.band) > .steps,
+.section:not(.split):not(.band) > .faq {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+.band-copy,
+.split-copy {
+  max-width: var(--measure);
+}
+
+/* Titles and leads break between phrases; body text fills its last line. */
+h1,
+h2,
+h3,
+.hero-lede,
+.section-lede,
+.doc-lede {
+  text-wrap: balance;
+}
+p,
+li,
+figcaption,
+summary {
+  text-wrap: pretty;
+}
+
+/* Long items read as rows: the lead phrase in a rail of its own, the
+   explanation beside it, so a list of four items is scanned, not waded. */
+.item-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.55rem;
+}
+.item-list li {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, 13rem) minmax(0, 1fr);
+  gap: 0.2rem 1.5rem;
+  align-items: baseline;
+  padding: 0.9rem 1.15rem;
+}
+.item-list li strong {
+  margin-bottom: 0;
+}
+@media (max-width: 720px) {
+  .item-list li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+  }
+}
+
+/* One row of plan cards shares one height. */
+.plans {
+  align-items: stretch;
+}
+.plans > .plan {
+  height: 100%;
+}
+
+/* The paragraph inside a section's body fills the one measure its section
+   was given, instead of adding a second, narrower width of its own. */
+.section .body p,
+.section .item-list li span,
+.split-copy .body p {
+  max-width: none;
+}
+
+/* The contact page's two columns start at the same distance from the block
+   above as every other section on the site. */
+.contact-grid {
+  padding-top: var(--gap);
+}
+
+/* ---- repair: item lists read as scan rows, one measure per line ---- */
+.item-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.item-list li span {
+  max-width: 70ch;
+}
+
+/* A narrow split or band column stacks its label over its line, so the line keeps its measure. */
+.split-copy .item-list li,
+.band-copy .item-list li,
+.split .item-list li {
+  display: block;
+}
+
+.split-copy .item-list li strong,
+.band-copy .item-list li strong,
+.split .item-list li strong {
+  margin-bottom: 0.2rem;
 }
