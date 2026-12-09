@@ -189,7 +189,7 @@
       "path": "/cookies/",
       "contentKey": "cookies",
       "title": "Cookies — Slowed and Reverb",
-      "description": "Which cookies Slowed and Reverb sets: none for advertising or tracking, just one stored count of today's exports, and how to clear them. Paid plans are coming soon and are not on sale yet.",
+      "description": "Which cookies Slowed and Reverb sets: none for advertising or tracking, one stored count of today's exports, and Stripe's cookies on the checkout page.",
       "index": false,
       "canonical": "/cookies/",
       "navLabel": "Cookies",
