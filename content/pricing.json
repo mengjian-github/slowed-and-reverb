@@ -24,7 +24,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every plan runs the same on-device tool in your browser, and the paid ones write four versions of each export. Pro and Studio differ in export volume and track length.",
+      "body": "Every plan runs the same on-device tool in your browser, and the paid ones write four versions of each export. Pro and Studio differ in export volume and track length. The same free panel also runs the [daycore maker](/daycore-maker/), which slows a song right down and sets a reverb tail behind it.",
       "items": [
         {
           "title": "Free — start without paying",

@@ -1,0 +1,85 @@
+{
+  "title": "Daycore Maker — Slow Any Song With Reverb in Your Browser",
+  "description": "Make a daycore edit in your browser: slow the song, add reverb, hear the exact export, then download the full WAV free. No sign-up; audio stays on your device.",
+  "h1": "Daycore Maker: Slow Down a Song and Add Reverb in Your Browser",
+  "heroText": "The panel below is the whole tool, and it is already set to daycore: choose the song you own and it loads into the panel slowed, with the reverb on, so the result plays inline before you decide anything. Nothing to install, no account.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-daycore-is",
+      "title": "What daycore is",
+      "body": "Daycore is the slowed, reverb-heavy counterpart of nightcore: the tempo and the pitch go down instead of up, and a heavy reverb sits over the result. It is for the person who wants a calmer, heavier edit of a song they already own — something to cut a clip to, or to hear the same track at half its energy. Nightcore and sped up go the other way and have their own pages on this site."
+    },
+    {
+      "id": "preset-and-controls",
+      "title": "The preset and the controls",
+      "body": "The preset starts from the site's slowed default: about 0.85× speed with a heavy reverb mix. From there the speed, the pitch, the reverb mix and the reverb decay stay adjustable — a song that already drags can take less reverb, a thin recording can take more. There is no hidden 'true daycore' setting to hunt for: the preset is the starting point, and your ear makes the call."
+    },
+    {
+      "id": "three-steps",
+      "title": "Three steps, in this order",
+      "body": "The whole job happens in the one panel at the top of this page.",
+      "items": [
+        {
+          "title": "1. Upload the song",
+          "body": "Pick the file from your phone or computer. It loads straight into the panel and the daycore preset is already applied."
+        },
+        {
+          "title": "2. Keep the preset, or move one control",
+          "body": "The preset is the slowed version. Change the speed, pitch or reverb only if this particular song asks for it — one control is usually enough."
+        },
+        {
+          "title": "3. Preview, then export the WAV",
+          "body": "Play the result in the panel. Preview and export use the same render path, so the WAV you download is the render you just heard, not an approximation of it."
+        }
+      ]
+    },
+    {
+      "id": "before-and-after",
+      "title": "Before and after, from the tool itself",
+      "body": "Both clips are the tool's own output on one source track — no stock audio and no borrowed demo. The examples are real items, and the site's sample audio is licensed for reuse.",
+      "items": [
+        {
+          "title": "Before: the track as it goes in",
+          "body": "The source clip untouched, at the tempo and pitch of the recording you uploaded."
+        },
+        {
+          "title": "After: the same clip through the preset",
+          "body": "Rendered here at the preset's slower speed and heavy reverb, with nothing layered on top of it."
+        }
+      ]
+    },
+    {
+      "id": "export-and-limits",
+      "title": "Export and limits",
+      "body": "The export costs nothing and writes the whole song as a WAV, processed on your device and never uploaded, with no clock counting down to a deleted file. Paid plans add batch four-version export, MP3 and higher bitrates, lossless once the encoder licence is cleared, and saved presets. The offer for those appears on a finished export, after the WAV is already yours, and the [pricing page](/pricing/) carries the amounts."
+    },
+    {
+      "id": "back-at-the-panel",
+      "title": "Back at the panel",
+      "body": "Everything described above happens in that one panel on this page, with your song in it and nothing handed off elsewhere. Load the track you want slowed and the daycore preset does the rest; the button here takes you straight back up to the upload box."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is daycore just slowed and reverb?",
+      "answer": "Slowing a track lowers tempo and pitch together; the reverb is the second half of the sound, not decoration. Take the reverb away and you are left with a plain slowdown — recognisable, but not the effect people mean by daycore."
+    },
+    {
+      "question": "What is the difference between daycore and nightcore?",
+      "answer": "Direction. Nightcore pushes tempo and pitch up, daycore pulls both down, and the reverb weight follows the slow version. Neither one adds a new vocal or a new arrangement to the recording."
+    },
+    {
+      "question": "Is the daycore maker free?",
+      "answer": "Yes. The tool and the export are free; the paid extras are additions on top, not an unlock of the thing you came for."
+    },
+    {
+      "question": "Does my song get uploaded?",
+      "answer": "No. The render happens inside the browser tab, so the file is never sent anywhere and no copy of it exists to be removed later."
+    },
+    {
+      "question": "Can I export a whole song on a phone?",
+      "answer": "Yes, in the phone's browser: pick the file from storage, preview in the panel and download the WAV the way you would save a photo. The panel shows progress while it renders, and a long track simply takes longer than a short one."
+    }
+  ]
+}

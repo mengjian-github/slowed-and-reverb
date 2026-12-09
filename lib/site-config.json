@@ -212,12 +212,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/daycore-maker/",
+      "contentKey": "daycore-maker",
+      "role": "tool_variant",
+      "title": "Daycore Maker — Slow Any Song With Reverb in Your Browser",
+      "description": "Make a daycore edit in your browser: slow the song, add reverb, hear the exact export, then download the full WAV free. No sign-up; audio stays on your device.",
+      "index": true,
+      "navLabel": "Daycore maker",
+      "lastModified": "2026-12-09",
+      "canonical": "/daycore-maker/"
     }
   ],
   "nav": [
     {
       "label": "Slowed and Reverb",
       "href": "/"
+    },
+    {
+      "label": "Daycore maker",
+      "href": "/daycore-maker/"
     },
     {
       "label": "Pricing",
@@ -1522,17 +1537,17 @@
     }
   ],
   "footerNote": "Your song is processed in this browser and never uploaded; today's exports are counted in this browser. There are no accounts yet — a refund or a cancellation is one message through the contact form. Independent of the artists and platforms whose music you bring: slowing a track does not license it.",
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in"
+    ]
+  },
   "analyticsTags": {
     "ga4": "G-R3NNXJN6KF",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "slowed-and-reverb.com"
     }
-  },
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
   }
 }
