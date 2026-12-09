@@ -281,6 +281,24 @@ async function findPrice(env, tierId, interval, amount) {
   return null;
 }
 
+// The products this site's checkout charges with, keyed by tier id, read from
+// the same catalog the checkout reads (Stripe products tagged with this site's
+// project id). Another site's catalog is never counted as ours.
+async function productsFor(env) {
+  const project = String(env.SHIPSITE_PROJECT_ID ?? "").trim();
+  if (!project || !stripeKey(env)) return {};
+  const listed = await stripeList(env, "products?active=true&limit=100");
+  const out = {};
+  for (const product of listed.data ?? []) {
+    const meta = product?.metadata ?? {};
+    if (String(meta.shipsite_project_id ?? "").trim() !== project) continue;
+    const tier = String(meta.shipsite_tier_id ?? "").trim();
+    if (!tier) continue;
+    out[tier] = product.id;
+  }
+  return out;
+}
+
 // A first-time-buyer intro price: $1 for the first month of Pro. Stripe's
 // promotion code carries the first_time_transaction restriction, so a buyer
 // who cancels does not get it again. Stored once per mode in D1.
@@ -443,7 +461,20 @@ async function handleApi(request, env, url) {
   }
 
   if (path === "/api/pay/status" && method === "GET") {
-    return json({ keysBound: Boolean(stripeKey(env)), mode: stripeMode(env), provider: "stripe" }, 200, cookie);
+    const project = String(env.SHIPSITE_PROJECT_ID ?? "").trim();
+    let products = {};
+    if (stripeKey(env) && project) {
+      try {
+        products = await productsFor(env);
+      } catch (error) {
+        console.warn(`pay-status-products: ${error?.message ?? error}`);
+      }
+    }
+    return json(
+      { keysBound: Boolean(stripeKey(env)), mode: stripeMode(env), provider: "stripe", project, products },
+      200,
+      cookie,
+    );
   }
 
   if (path === "/api/pay/checkout" && method === "GET") {
@@ -507,8 +538,10 @@ async function handleApi(request, env, url) {
   if (path === "/api/pay/webhook" && method === "POST") {
     const raw = await request.text();
     const secret = String(env.PAYMENT_WEBHOOK_SECRET ?? "").trim();
-    const signatureOk = secret ? await verifyStripeSignature(raw, request.headers.get("Stripe-Signature"), secret) : false;
-    if (secret && !signatureOk) return json({ error: "bad_signature" }, 400);
+    // No signing secret, no purchase: an unverified POST must never grant a plan.
+    if (!secret) return json({ error: "webhook_secret_missing" }, 503);
+    const signatureOk = await verifyStripeSignature(raw, request.headers.get("Stripe-Signature"), secret);
+    if (!signatureOk) return json({ error: "bad_signature" }, 400);
     let event = {};
     try {
       event = JSON.parse(raw);
