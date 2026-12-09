@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-6a57e3aa-574-slowed-and-reve.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_6a57e3aa-574"
 
 [env.preview]
 name = "shipsite-site-prj-6a57e3aa-574-slowed-and-reve-preview"
@@ -46,6 +47,7 @@ database_id = "10d0f2d1-0ab8-447f-9da5-b4eeac47ffe6"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-6a57e3aa-574-slowed-and-reve.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_6a57e3aa-574"
 
 [env.production]
 name = "shipsite-site-prj-6a57e3aa-574-slowed-and-reve"
@@ -69,5 +71,6 @@ database_name = "slowed-and-reverb-db-production"
 database_id = "4435e7ad-4d60-4a5f-83a0-e6c154881d20"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-6a57e3aa-574-slowed-and-reve.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://slowed-and-reverb.com"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_6a57e3aa-574"
