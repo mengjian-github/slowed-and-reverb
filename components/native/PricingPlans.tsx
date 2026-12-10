@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Rich } from "@/components/site/Rich";
 import type { UiStrings } from "@/lib/ui-strings";
 
@@ -19,50 +19,55 @@ export type PlanCard = {
   recommended?: boolean;
 };
 
-export function PricingPlans({
-  monthly,
-  annual,
+/** Messages for what the Worker sends back after a checkout or portal attempt. */
+function noticeFor(params: URLSearchParams): string | null {
+  const fromPortal = params.has("portal");
+  const status = params.get(fromPortal ? "portal" : "checkout");
+  if (!status) return null;
+  if (fromPortal) {
+    if (status === "unavailable") {
+      return "No paid plan is linked to this browser yet. The plan follows the browser that bought it: subscribe above, or sign in on the account page with the Google address you paid with.";
+    }
+    return "The billing portal did not open. Try again in a moment, or send us the email on your receipt through the contact form.";
+  }
+  switch (status) {
+    case "success":
+      return "Payment received — the plan is unlocked in this browser.";
+    case "cancelled":
+      return "Checkout was cancelled. Nothing was charged.";
+    case "invalid":
+      return "That link did not name a plan we sell. Pick a plan below.";
+    case "unavailable":
+      return "Checkout is not open for that plan right now. Pick another plan, or use the free plan below.";
+    default:
+      return "Checkout did not open. Try again in a moment, or use the contact form.";
+  }
+}
+
+function PlanGrid({
+  cards,
   strings,
+  label,
+  hidden,
 }: {
-  monthly: PlanCard[];
-  annual: PlanCard[];
+  cards: PlanCard[];
   strings: UiStrings;
+  label: string;
+  hidden: boolean;
 }) {
-  const [yearly, setYearly] = useState(false);
-  const cards = yearly ? annual : monthly;
-
   return (
-    <div className="plan-block">
-      <div className="plan-toggle" role="group" aria-label="Billing period">
-        <button
-          type="button"
-          className="plan-switch"
-          aria-pressed={!yearly}
-          data-active={!yearly}
-          onClick={() => setYearly(false)}
-        >
-          {strings.perMonth}
-        </button>
-        <button
-          type="button"
-          className="plan-switch"
-          aria-pressed={yearly}
-          data-active={yearly}
-          onClick={() => setYearly(true)}
-        >
-          {strings.perYear}
-        </button>
-      </div>
-
-      <div className="plans">
-        {cards.map((plan) => (
+    <div className="plans" role="list" aria-label={label} hidden={hidden}>
+      {cards.map((plan) => {
+        const paid = plan.checkout ?? plan.ctaHref.startsWith("/api/pay/checkout");
+        return (
           <article
             className="plan"
             key={plan.id}
+            role="listitem"
             data-recommended={plan.recommended ? "true" : undefined}
           >
             <header className="plan-head">
-              <h3>{plan.name}</h3>
+              <h3 className="plan-name">{plan.name}</h3>
               {plan.recommended ? <span className="plan-badge">Best value</span> : null}
             </header>
             <p className="plan-price">
@@ -81,13 +86,79 @@ export function PricingPlans({
             <a
               className={plan.recommended ? "btn btn-primary" : "btn btn-secondary"}
               href={plan.ctaHref}
-              data-shipsite-checkout={plan.ctaHref?.startsWith("/api/pay/checkout") ? "true" : undefined}
+              data-shipsite-checkout={paid ? "true" : undefined}
+              data-product={paid ? plan.id : undefined}
             >
               {plan.ctaLabel}
             </a>
           </article>
-        ))}
+        );
+      })}
+    </div>
+  );
+}
+
+export function PricingPlans({
+  monthly,
+  annual,
+  strings,
+}: {
+  monthly: PlanCard[];
+  annual: PlanCard[];
+  strings: UiStrings;
+}) {
+  const [yearly, setYearly] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    setNotice(noticeFor(new URLSearchParams(window.location.search)));
+  }, []);
+
+  return (
+    <div className="plan-block">
+      <div className="plan-toggle">
+        <div className="plan-period-switch" role="group" aria-label="Billing period">
+          <button
+            type="button"
+            className="plan-switch"
+            aria-pressed={!yearly}
+            data-active={!yearly}
+            onClick={() => setYearly(false)}
+          >
+            {strings.perMonth}
+          </button>
+          <button
+            type="button"
+            className="plan-switch"
+            aria-pressed={yearly}
+            data-active={yearly}
+            onClick={() => setYearly(true)}
+          >
+            {strings.perYear}
+          </button>
+        </div>
       </div>
+
+      {notice ? (
+        <p className="plan-notice" role="status">
+          {notice}
+        </p>
+      ) : null}
+
+      {/* Both billing periods stay in the HTML: the switch only picks which set
+          is shown, so every plan the site sells has its own checkout link. */}
+      <PlanGrid cards={monthly} strings={strings} label={strings.perMonth} hidden={yearly} />
+      <PlanGrid cards={annual} strings={strings} label={strings.perYear} hidden={!yearly} />
+
+      <p className="plan-manage">
+        Already on Pro or Studio?{" "}
+        <a className="plan-manage-link" href="/api/pay/portal" data-shipsite-billing-portal="true">
+          Manage or cancel your plan
+        </a>{" "}
+        in Stripe&rsquo;s billing portal, where you change the card, see the next charge or stop
+        the renewal. Nothing to install and no email needed while this browser still holds the
+        plan.
+      </p>
     </div>
   );
 }

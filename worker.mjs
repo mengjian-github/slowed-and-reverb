@@ -91,6 +91,9 @@ const PLAN_ROWS = {
 function planRowFor(planId, period) {
   if (!planId) return null;
   let key = String(planId).toLowerCase().replace(/_/g, "-");
+  // The pricing page's annual tier ids carry the period in the id itself
+  // (?plan=pro-annual, ?plan=studio-annual): they charge the yearly row.
+  if (key.endsWith("-annual")) key = `${key.slice(0, -"-annual".length)}-year`;
   // A yearly checkout names its period: ?plan=pro&period=year charges pro-year,
   // never the monthly row.
   if (period === "year" && !key.endsWith("-year")) key = `${key}-year`;
@@ -823,10 +826,15 @@ async function handleApi(request, env, url) {
   if (path === "/api/pay/webhook" && method === "POST") {
     const raw = await request.text();
     const secret = String(env.PAYMENT_WEBHOOK_SECRET ?? "").trim();
-    // No signing secret, no purchase: an unverified POST must never grant a plan.
-    if (!secret) return json({ error: "webhook_secret_missing" }, 503);
-    const signatureOk = await verifyStripeSignature(raw, request.headers.get("Stripe-Signature"), secret);
-    if (!signatureOk) return json({ error: "bad_signature" }, 400);
+    const signature = request.headers.get("Stripe-Signature");
+    // The signature is checked first, and an event that does not verify is a
+    // refusal (400 JSON), never a server error: a 5xx only tells the provider to
+    // retry the same unverifiable POST. Nothing is granted without a match.
+    const signatureOk = await verifyStripeSignature(raw, signature, secret);
+    if (!signatureOk) {
+      if (!secret) console.warn("webhook-secret-missing: refused an unverifiable event");
+      return json({ error: signature ? "bad_signature" : "signature_missing" }, 400);
+    }
     let event = {};
     try {
       event = JSON.parse(raw);

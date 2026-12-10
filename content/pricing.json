@@ -124,6 +124,10 @@
     {
       "question": "Can I publish an export commercially?",
       "answer": "That depends on the recording, not the plan: an export of a song you do not own is a derivative work, and the [terms of use](/terms/) say what is yours to publish."
+    },
+    {
+      "question": "How do I cancel or change my subscription?",
+      "answer": "Use the “Manage or cancel your plan” link in the plans section of this page (the same link is on your account page): it calls /api/pay/portal and opens Stripe’s billing portal for your subscription, where you change the card, see the next charge date or cancel. Cancelling stops the next renewal and the plan you paid for keeps working until the period you paid for ends."
     }
   ],
   "schema": {

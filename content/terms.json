@@ -18,7 +18,7 @@
     {
       "id": "plans-and-money",
       "title": "Plans and money",
-      "body": "Paid plans set out their exports, track length and presets on the [pricing page](/pricing/), and a plan is charged through Stripe at the moment of purchase. Refunds and cancellations follow the refund policy, which is part of these terms."
+      "body": "Paid plans set out their exports, track length and presets on the [pricing page](/pricing/), and a plan is charged through Stripe at the moment of purchase. You cancel or change a subscription at the “Manage or cancel your plan” link in the plans section of the pricing page (the same link is on your account page, and it calls /api/pay/portal to open Stripe’s billing portal: card, next charge date and cancellation all live there). Cancelling stops the next renewal. Refunds and cancellations follow the refund policy, which is part of these terms."
     },
     {
       "id": "what-the-site-owes-you",

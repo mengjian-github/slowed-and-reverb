@@ -61,7 +61,7 @@ const MONTHLY: PlanCard[] = [
 const ANNUAL: PlanCard[] = [
   MONTHLY[0],
   {
-    id: "pro-yearly",
+    id: "pro-annual",
     name: "Pro yearly",
     price: "$60",
     period: "a year",
@@ -74,11 +74,11 @@ const ANNUAL: PlanCard[] = [
       "24-bit WAV and saved presets",
     ],
     ctaLabel: "Get Pro yearly — $60",
-    ctaHref: "/api/pay/checkout?plan=pro&period=year",
+    ctaHref: "/api/pay/checkout?plan=pro-annual",
     recommended: true,
   },
   {
-    id: "studio-yearly",
+    id: "studio-annual",
     name: "Studio yearly",
     price: "$120",
     period: "a year",
@@ -91,7 +91,7 @@ const ANNUAL: PlanCard[] = [
       "24-bit WAV and saved presets",
     ],
     ctaLabel: "Get Studio yearly — $120",
-    ctaHref: "/api/pay/checkout?plan=studio&period=year",
+    ctaHref: "/api/pay/checkout?plan=studio-annual",
   },
 ];
 

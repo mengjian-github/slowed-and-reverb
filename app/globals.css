@@ -2910,3 +2910,25 @@ a {
 }
 
 .account-signin { margin-top: 1.2rem; }
+
+/* ---- plan period sets: both stay in the HTML, one is hidden at a time */
+.plans[hidden] {
+  display: none;
+}
+.plan-manage {
+  margin: 1.1rem 0 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+.plan-manage a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+}
+.plan-notice {
+  margin: 0.9rem 0 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  font-size: 0.92rem;
+}
