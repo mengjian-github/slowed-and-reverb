@@ -368,6 +368,9 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
       setResult({ buffer: reverbed, peaks, seconds });
       setPhase("result");
       trackEvent("task_complete", { tool: "slow-a-song", seconds, attempt_id: attemptIdForLoad() });
+      // The conversion funnel's first real step: the visitor used the tool and
+      // holds a result. Recorded once per finished run, beside task_complete.
+      trackEvent("tool_used", { tool: "slow-a-song", seconds, attempt_id: attemptIdForLoad() });
       setProgress(100);
       setStatus(strings.statusDone);
     } catch {

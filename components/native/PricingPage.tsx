@@ -38,7 +38,7 @@ const MONTHLY: PlanCard[] = [
       "A commercial licence for the file you post",
       "Presets that bring a whole look back in one click",
     ],
-    ctaLabel: "Get Pro — $1 first month",
+    ctaLabel: "Get Pro — $1 first month, then $6/month",
     ctaHref: "/api/pay/checkout?plan=pro",
     recommended: true,
   },
@@ -69,7 +69,7 @@ const ANNUAL: PlanCard[] = [
     note: "$5 a month, billed once — 17% below twelve monthly payments.",
     summary: "The Pro limits, paid once for the year.",
     points: MONTHLY[1].points,
-    ctaLabel: "Get Pro yearly — $60",
+    ctaLabel: "Get Pro yearly — $60 a year",
     ctaHref: "/api/pay/checkout?plan=pro-annual",
     recommended: true,
   },
@@ -81,7 +81,7 @@ const ANNUAL: PlanCard[] = [
     note: "$10 a month, billed once — $24 less than twelve monthly payments.",
     summary: "A year of long exports and full sets.",
     points: MONTHLY[2].points,
-    ctaLabel: "Get Studio yearly — $120",
+    ctaLabel: "Get Studio yearly — $120 a year",
     ctaHref: "/api/pay/checkout?plan=studio-annual",
   },
 ];
@@ -117,6 +117,14 @@ export function PricingPage({ content, config }: NativeRouteProps) {
             <h2>{plansSection.title}</h2>
             <p className="section-lede">
               <Rich text={plansSection.body} />
+            </p>
+            {/* The entry offer, the free limit and what each paid plan adds, in the
+                pricing contract's own numbers, before the cards ask for a card. */}
+            <p className="plan-entry-offer">
+              <strong>$1 for the first month, then $6 a month on Pro — new customers only.</strong>{" "}
+              Free gives 10 exports a day, 10-minute tracks, one version and a 16-bit WAV; Pro gives
+              200 exports a day, 30-minute tracks, four versions, a 24-bit WAV and 20 saved presets;
+              Studio, $12 a month, gives 600 exports a day, 60-minute tracks and 100 saved presets.
             </p>
             <PricingPlans monthly={MONTHLY} annual={ANNUAL} strings={strings} />
             {plansSection.items?.length ? (

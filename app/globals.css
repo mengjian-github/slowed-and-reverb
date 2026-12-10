@@ -1853,6 +1853,17 @@ a {
   display: grid;
   gap: 0.55rem;
 }
+/* The entry offer, the free limit and the paid gain, stated once above the cards. */
+.plan-entry-offer {
+  margin: 0 0 0.35rem;
+  max-width: 70ch;
+  font-size: 0.97rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.plan-entry-offer strong {
+  color: var(--ink);
+}
 .plan-head {
   display: flex;
   flex-wrap: wrap;
