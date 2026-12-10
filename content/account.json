@@ -1,0 +1,54 @@
+{
+  "h1": "Your account",
+  "heroText": "Sign in to see the plan you are on, stop the renewal, or ask for a refund. A plan bought without signing in stays with the browser that paid, so sign in on that browser to keep it.",
+  "sections": [
+    {
+      "id": "plan",
+      "title": "What this page shows you",
+      "body": "The plan you are on, what it allows, and the date it renews. Pro and Studio renew on their own until you stop them here; the Free plan has no card and never charges.",
+      "items": [
+        {
+          "title": "The plan you are on",
+          "body": "Pro or Studio, monthly or yearly, with the amount you paid and the date the next payment is due."
+        },
+        {
+          "title": "Cancelling",
+          "body": "Cancel stops the next payment. The plan keeps working until the end of the period you already paid for, then drops back to Free."
+        },
+        {
+          "title": "Buying without an account",
+          "body": "Checkout does not ask you to sign in. The browser that paid keeps the plan and the export allowances; sign in on that browser to keep them under your account."
+        }
+      ]
+    },
+    {
+      "id": "refunds",
+      "title": "Full refund within 7 days · Cancel anytime",
+      "body": "Ask for a refund from this page or from the [refunds page](/refunds/): one message with the email address on the receipt and what went wrong. Money goes back to the card that paid it. A refund also ends the subscription, so nothing renews afterwards.",
+      "items": [
+        {
+          "title": "Inside the window",
+          "body": "A request made within 7 days of a charge is refunded in full, first month and renewals alike."
+        },
+        {
+          "title": "After the window",
+          "body": "Cancel before the next renewal date and the plan stops at the end of the period you paid for. The refunds page explains the one exception: an export that never worked."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account to pay?",
+      "answer": "No. Checkout takes a card from a guest, and the browser that paid keeps the plan. Signing in with Google links the plan to your email so you can see and cancel it here."
+    },
+    {
+      "question": "What happens when I cancel?",
+      "answer": "Cancelling stops the next payment. Pro or Studio keeps working until the end of the period you already paid for, then the browser goes back to the Free plan: ten exports a day and tracks up to ten minutes."
+    },
+    {
+      "question": "Where is my receipt?",
+      "answer": "Stripe emails a receipt at purchase; it carries the plan, the amount and the next renewal date. If it has not arrived, check the spam folder for a message from Stripe."
+    }
+  ]
+}

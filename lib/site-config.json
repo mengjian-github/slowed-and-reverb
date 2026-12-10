@@ -74,6 +74,36 @@
       "lastModified": "2026-12-08"
     },
     {
+      "path": "/account/",
+      "contentKey": "account",
+      "title": "Your account — plan, cancellation and refunds",
+      "description": "Sign in to see the Slowed and Reverb plan you are on, stop the renewal, or ask for a refund inside the 7-day window.",
+      "index": false,
+      "canonical": "/account/",
+      "navLabel": "Account",
+      "role": "account",
+      "routeArchetype": "account",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/account/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready",
+        "signed_out",
+        "signed_in"
+      ],
+      "requiredActions": [
+        "sign_in",
+        "cancel_subscription",
+        "request_refund"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
       "path": "/contact/",
       "contentKey": "contact",
       "title": "Contact Slowed and Reverb — Help With an Export or a Plan",
@@ -189,7 +219,7 @@
       "path": "/cookies/",
       "contentKey": "cookies",
       "title": "Cookies — Slowed and Reverb",
-      "description": "Which cookies Slowed and Reverb sets: none for advertising or tracking, just one stored count of today's exports, and how to clear them. Paid plans are coming soon and are not on sale yet.",
+      "description": "Which cookies Slowed and Reverb sets: none for advertising or tracking, just one stored count of today's exports, and how to clear them. Paid plans are sold through Stripe and renew until you cancel them on your account page.",
       "index": false,
       "canonical": "/cookies/",
       "navLabel": "Cookies",
@@ -237,6 +267,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Account",
+      "href": "/account/"
     }
   ],
   "navGroups": [],
@@ -1291,9 +1325,9 @@
       "Slow or speed one uploaded song with chosen reverb and pitch, play the processed version back in the browser, and export the whole track as a WAV whose length equals the source length divided by the speed factor."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1536,15 +1570,9 @@
       ]
     }
   ],
-  "footerNote": "Your song is processed in this browser and never uploaded; today's exports are counted in this browser. There are no accounts yet — a refund or a cancellation is one message through the contact form. Independent of the artists and platforms whose music you bring: slowing a track does not license it.",
+  "footerNote": "Your song is processed in this browser and never uploaded; today's exports are counted in this browser. Accounts are optional: a guest can buy a plan and the purchase unlocks the tool in that browser.",
   "contactEmail": "hello@slowed-and-reverb.com",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-R3NNXJN6KF",
     "clarity": "zqejy4tpob",

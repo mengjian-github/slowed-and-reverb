@@ -36,8 +36,8 @@ const MONTHLY: PlanCard[] = [
       "Four versions per export",
       "24-bit WAV and saved presets",
     ],
-    ctaLabel: "Ask about Pro",
-    ctaHref: "/contact/",
+    ctaLabel: "Get Pro — $1 first month",
+    ctaHref: "/api/pay/checkout?plan=pro",
     recommended: true,
   },
   {
@@ -53,8 +53,8 @@ const MONTHLY: PlanCard[] = [
       "Four versions per export",
       "24-bit WAV and saved presets",
     ],
-    ctaLabel: "Ask about Studio",
-    ctaHref: "/contact/",
+    ctaLabel: "Get Studio — $12 a month",
+    ctaHref: "/api/pay/checkout?plan=studio",
   },
 ];
 
@@ -73,8 +73,8 @@ const ANNUAL: PlanCard[] = [
       "Four versions per export",
       "24-bit WAV and saved presets",
     ],
-    ctaLabel: "Ask about Pro yearly",
-    ctaHref: "/contact/",
+    ctaLabel: "Get Pro yearly — $60",
+    ctaHref: "/api/pay/checkout?plan=pro&period=year",
     recommended: true,
   },
   {
@@ -90,8 +90,8 @@ const ANNUAL: PlanCard[] = [
       "Four versions per export",
       "24-bit WAV and saved presets",
     ],
-    ctaLabel: "Ask about Studio yearly",
-    ctaHref: "/contact/",
+    ctaLabel: "Get Studio yearly — $120",
+    ctaHref: "/api/pay/checkout?plan=studio&period=year",
   },
 ];
 
@@ -128,7 +128,6 @@ export function PricingPage({ content, config }: NativeRouteProps) {
               <Rich text={plansSection.body} />
             </p>
             <PricingPlans monthly={MONTHLY} annual={ANNUAL} strings={strings} />
-            <p className="plan-soon">{strings.plansSoon}</p>
             {plansSection.items?.length ? (
               <ul className="item-list plan-notes">
                 {plansSection.items.map((item) => (

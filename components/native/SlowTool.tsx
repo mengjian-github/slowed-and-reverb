@@ -390,11 +390,38 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
 
   const exportWav = useCallback(async () => {
     if (!result) return;
-    const used = readExportCount();
-    if (used >= DAILY_EXPORTS) {
-      trackEvent("limit_reached", { tool: "slow-a-song", limit: "daily_export" });
-      setError(strings.limitReached);
-      return;
+    // The plan the visitor holds decides the daily export count. The Worker
+    // counts exports per visitor cookie, so a purchase made in this browser
+    // unlocks the tool without a sign-in. When the Worker cannot answer (a
+    // static copy of the site) the local counter keeps the free allowance.
+    let claimed = false;
+    try {
+      const response = await fetch("/api/export/claim", {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: "application/json" },
+        body: JSON.stringify({ seconds: result.seconds }),
+      });
+      if (response.ok) {
+        const payload = (await response.json()) as { allowed?: boolean; reason?: string };
+        if (payload.allowed === false) {
+          const reason = payload.reason ?? "daily_limit";
+          trackEvent("limit_reached", { tool: "slow-a-song", limit: reason });
+          setError(reason === "length_limit" ? strings.limitTooLong : strings.limitReached);
+          return;
+        }
+        claimed = payload.allowed === true;
+      }
+    } catch {
+      claimed = false;
+    }
+    let used = 0;
+    if (!claimed) {
+      used = readExportCount();
+      if (used >= DAILY_EXPORTS) {
+        trackEvent("limit_reached", { tool: "slow-a-song", limit: "daily_export" });
+        setError(strings.limitReached);
+        return;
+      }
     }
     setStatus(strings.statusExporting);
     await tick(30);
@@ -404,7 +431,7 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
       channels.push(buffer.getChannelData(channel));
     }
     const blob = encodeWav16(channels, buffer.sampleRate);
-    writeExportCount(used + 1);
+    if (!claimed) writeExportCount(used + 1);
     const base = (file?.name ?? "song").replace(/\.[^.]+$/, "").replace(/[^a-z0-9-_]+/gi, "-").slice(0, 60);
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");

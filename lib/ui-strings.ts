@@ -68,7 +68,9 @@ const en = {
   errorNoSong: "Pick a song first — the Slow it down button needs one.",
   errorRender: "The render stopped before the result. Try the song again, or a shorter file.",
   limitReached:
-    "You have used today's 10 free exports. The count resets tomorrow; your renders still play here.",
+    "You have used today's exports. The count resets tomorrow; your renders still play here. Pro raises the count to 200 a day.",
+  limitTooLong:
+    "That track is longer than your plan allows — the free plan stops at 10 minutes, Pro takes 30 and Studio 60.",
 
   contactEmailLabel: "Your email",
   contactEmailHint: "The reply comes here. No newsletter, no account.",

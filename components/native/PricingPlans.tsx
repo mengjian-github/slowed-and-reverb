@@ -14,6 +14,8 @@ export type PlanCard = {
   points: string[];
   ctaLabel: string;
   ctaHref: string;
+  /** True for a paid plan: its call to action starts the site's own Stripe checkout. */
+  checkout?: boolean;
   recommended?: boolean;
 };
 
@@ -79,6 +81,7 @@ export function PricingPlans({
             <a
               className={plan.recommended ? "btn btn-primary" : "btn btn-secondary"}
               href={plan.ctaHref}
+              data-shipsite-checkout={plan.ctaHref?.startsWith("/api/pay/checkout") ? "true" : undefined}
             >
               {plan.ctaLabel}
             </a>

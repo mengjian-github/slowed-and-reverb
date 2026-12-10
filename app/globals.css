@@ -2842,3 +2842,71 @@ a {
     margin-top: 0;
   }
 }
+
+/* ---- account (/account/) ---- */
+.account-card {
+  background: var(--surface);
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.1));
+  border-radius: var(--radius);
+  padding: clamp(1.2rem, 2vw, 1.9rem);
+  margin-top: 1.6rem;
+  max-width: 78ch;
+}
+
+.account-plan {
+  display: block;
+  margin: 0 0 0.4rem;
+  color: var(--accent, #f6b73c);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.account-plan-name {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  line-height: 1.2;
+}
+
+.account-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.account-value { font-variant-numeric: tabular-nums; }
+
+.account-label {
+  margin: 1.4rem 0 0.7rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted, rgba(255, 255, 255, 0.62));
+}
+
+.account-muted {
+  color: var(--muted, rgba(255, 255, 255, 0.72));
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.2rem;
+}
+
+.account-refund { margin-top: 1.8rem; }
+
+.account-form {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+  max-width: 46ch;
+}
+
+.account-signin { margin-top: 1.2rem; }

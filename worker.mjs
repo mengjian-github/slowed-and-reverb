@@ -303,11 +303,51 @@ async function planForAccount(env, ids) {
   return { plan: tier, subscription };
 }
 
+// The visitor row that carries the plan an account (or a guest browser) is on,
+// with what /account/ shows and what the cancel path needs.
+async function planDetailsFor(env, ids) {
+  const rank = { free: 0, pro: 1, studio: 2 };
+  let best = null;
+  for (const id of [...new Set((ids ?? []).filter(Boolean))]) {
+    const row = await env.DB.prepare(
+      "SELECT id, tier, status, plan_id, period, stripe_customer_id, stripe_subscription_id, current_period_end, cancel_at_period_end FROM visitors WHERE id = ?1",
+    )
+      .bind(id)
+      .first();
+    if (!row) continue;
+    const tier = TIERS[row.tier] ? row.tier : "free";
+    const better =
+      !best ||
+      rank[tier] > rank[best.tier] ||
+      (rank[tier] === rank[best.tier] && String(row.status ?? "") === "active" && String(best.status ?? "") !== "active");
+    if (better) best = { ...row, tier };
+  }
+  return best;
+}
+
+// The tier this request exports under: the browser's own visitor row plus, for
+// a signed-in visitor, the row the account is linked to (a plan bought on
+// another browser still unlocks here).
+async function tierForRequest(env, request, visitorId) {
+  const rank = { free: 0, pro: 1, studio: 2 };
+  const record = await ensureVisitor(env, visitorId);
+  const fromBrowser = TIERS[record.tier] ? record.tier : "free";
+  const session = await sessionFrom(request, env);
+  const plan = await planForAccount(env, [visitorId, session?.visitor_id]);
+  return rank[plan.plan] > rank[fromBrowser] ? plan.plan : fromBrowser;
+}
+
+function planAmount(tierId, period) {
+  const interval = period === "year" ? "year" : "month";
+  const row = PLAN_ROWS.find((item) => item.tierId === tierId && item.interval === interval);
+  return row ? row.amount / 100 : null;
+}
+
 // The tables this Worker reads, as the migration creates them: a database
 // that has not had migrations/ applied yet (a fresh preview, a local dev D1)
 // gets them on the first API call instead of answering 500.
 const SCHEMA = [
-  "CREATE TABLE IF NOT EXISTS visitors (id TEXT PRIMARY KEY, tier TEXT NOT NULL DEFAULT 'free', status TEXT NOT NULL DEFAULT 'free', plan_id TEXT, period TEXT, stripe_customer_id TEXT, stripe_subscription_id TEXT, current_period_end TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)",
+  "CREATE TABLE IF NOT EXISTS visitors (id TEXT PRIMARY KEY, tier TEXT NOT NULL DEFAULT 'free', status TEXT NOT NULL DEFAULT 'free', plan_id TEXT, period TEXT, stripe_customer_id TEXT, stripe_subscription_id TEXT, current_period_end TEXT, cancel_at_period_end INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)",
   "CREATE INDEX IF NOT EXISTS visitors_customer ON visitors (stripe_customer_id)",
   "CREATE TABLE IF NOT EXISTS export_usage (visitor_id TEXT NOT NULL, day TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (visitor_id, day))",
   "CREATE TABLE IF NOT EXISTS presets (id TEXT PRIMARY KEY, visitor_id TEXT NOT NULL, name TEXT NOT NULL, settings TEXT NOT NULL, created_at TEXT NOT NULL)",
@@ -331,6 +371,13 @@ async function ensureSchema(env) {
   if (schemaReady) return;
   try {
     for (const sql of SCHEMA) await env.DB.prepare(sql).run();
+    // A database migrated before the account page existed gets the column the
+    // cancel path writes; the ALTER does nothing once it is there.
+    try {
+      await env.DB.prepare("ALTER TABLE visitors ADD COLUMN cancel_at_period_end INTEGER NOT NULL DEFAULT 0").run();
+    } catch {
+      /* the column is already there */
+    }
     schemaReady = true;
   } catch (err) {
     console.error("ensureSchema failed", err);
@@ -499,8 +546,7 @@ async function handleApi(request, env, url) {
   if (path === "/api/export/claim" && method === "POST") {
     const body = await request.json().catch(() => ({}));
     const seconds = Number(body?.seconds ?? 0);
-    const record = await ensureVisitor(env, visitor.id);
-    const tierId = TIERS[record.tier] ? record.tier : "free";
+    const tierId = await tierForRequest(env, request, visitor.id);
     const limits = tierLimits(tierId);
     const used = await usageFor(env, visitor.id);
     const withinLength = !Number.isFinite(seconds) || seconds <= limits.longestMinutes * 60;
@@ -549,8 +595,7 @@ async function handleApi(request, env, url) {
   }
 
   if (path === "/api/export/usage" && method === "GET") {
-    const record = await ensureVisitor(env, visitor.id);
-    const tierId = TIERS[record.tier] ? record.tier : "free";
+    const tierId = await tierForRequest(env, request, visitor.id);
     const limits = tierLimits(tierId);
     const used = await usageFor(env, visitor.id);
     return json(
@@ -601,6 +646,99 @@ async function handleApi(request, env, url) {
     return json(plansPayload(env), 200, cookie);
   }
 
+  // What /account/ shows: the signed-in visitor (or the guest browser that paid)
+  // with the plan, when it renews, and what it allows.
+  if (path === "/api/pay/me" && method === "GET") {
+    const account = await sessionFrom(request, env);
+    const details = await planDetailsFor(env, [visitor.id, account?.visitor_id]);
+    const tierId = TIERS[details?.tier] ? details.tier : "free";
+    const status = String(details?.status ?? "free");
+    return json(
+      {
+        signedIn: Boolean(account),
+        signInReady: Boolean(googleClient(env)),
+        user: account ? { email: account.user_email ?? "", name: account.name ?? null } : null,
+        plan: tierId,
+        planName: { free: "Free", pro: "Pro", studio: "Studio" }[tierId] ?? "Free",
+        status,
+        period: details?.period ?? null,
+        priceUsd: tierId === "free" ? 0 : planAmount(tierId, details?.period),
+        subscription: tierId !== "free" && !["canceled", "expired", "refunded"].includes(status),
+        currentPeriodEnd: details?.current_period_end ?? null,
+        cancelAtPeriodEnd: Boolean(details?.cancel_at_period_end),
+        canCancel: Boolean(details?.stripe_subscription_id) && Boolean(stripeKey(env)),
+        limits: tierLimits(tierId),
+      },
+      200,
+      cookie,
+    );
+  }
+
+  // Cancelling stops the renewal at the end of the paid period (Stripe's own
+  // cancel_at_period_end); the plan stays usable until then.
+  if (path === "/api/pay/cancel" && method === "POST") {
+    const account = await sessionFrom(request, env);
+    const details = await planDetailsFor(env, [visitor.id, account?.visitor_id]);
+    if (!details?.stripe_subscription_id) return json({ error: "no_subscription" }, 404, cookie);
+    if (!stripeKey(env)) return json({ error: "payments_not_configured" }, 503, cookie);
+    try {
+      const subscription = await stripe(env, `subscriptions/${details.stripe_subscription_id}`, {
+        cancel_at_period_end: "true",
+      });
+      await env.DB.prepare("UPDATE visitors SET cancel_at_period_end = 1, updated_at = ?2 WHERE id = ?1")
+        .bind(details.id, nowIso())
+        .run();
+      await recordSiteEvent(env, "subscription_cancel", "/account/", { plan: details.tier });
+      return json(
+        {
+          ok: true,
+          cancelAtPeriodEnd: true,
+          currentPeriodEnd: subscription?.current_period_end
+            ? new Date(subscription.current_period_end * 1000).toISOString()
+            : details.current_period_end ?? null,
+        },
+        200,
+        cookie,
+      );
+    } catch (error) {
+      console.warn(`cancel-failed: ${error?.message ?? error}`);
+      return json({ error: "cancel_failed" }, 502, cookie);
+    }
+  }
+
+  // A refund request from /account/: stored where the contact form's messages
+  // are stored, so the owner answers it the same way. The 14-day window and the
+  // 7-day guarantee the refunds page prints are the site's rule, not the
+  // browser's.
+  if (path === "/api/pay/refund" && method === "POST") {
+    const body = await request.json().catch(() => ({}));
+    const email = String(body?.email ?? "").trim();
+    const message = String(body?.message ?? "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "email_invalid" }, 400, cookie);
+    const account = await sessionFrom(request, env);
+    const details = await planDetailsFor(env, [visitor.id, account?.visitor_id]);
+    const id = `rf_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?1, ?2, ?3, ?4)")
+      .bind(
+        id,
+        "/account/",
+        JSON.stringify({
+          topic: "refund",
+          email: email.slice(0, 200),
+          message: message.slice(0, 4000),
+          plan: details?.tier ?? "free",
+          plan_id: details?.plan_id ?? null,
+          subscription: details?.stripe_subscription_id ?? null,
+          account: account?.user_email ?? null,
+          visitor: visitor.id,
+        }),
+        nowIso(),
+      )
+      .run();
+    await recordSiteEvent(env, "refund_requested", "/account/", { plan: details?.tier ?? "free" });
+    return json({ ok: true, stored: true, id }, 201, cookie);
+  }
+
   if (path === "/api/pay/status" && method === "GET") {
     const project = String(env.SHIPSITE_PROJECT_ID ?? "").trim();
     let products = {};
@@ -636,9 +774,14 @@ async function handleApi(request, env, url) {
         "metadata[shipsite_tier_id]": row.tierId,
         "metadata[shipsite_period]": row.interval,
         "metadata[shipsite_project_id]": String(env.SHIPSITE_PROJECT_ID ?? ""),
+        "metadata[visitor_id]": visitor.id,
         client_reference_id: visitor.id,
         allow_promotion_codes: "true",
       };
+      // A signed-in buyer gets the receipt on the account's address; a guest
+      // still pays without an account (the browser keeps the plan).
+      const account = await sessionFrom(request, env);
+      if (account?.user_email) params.customer_email = account.user_email;
       if (row.key === "pro-month") {
         try {
           params["discounts[0][promotion_code]"] = await introPromo(env);
@@ -658,7 +801,7 @@ async function handleApi(request, env, url) {
 
   if (path === "/api/pay/return" && method === "GET") {
     const status = url.searchParams.get("status") === "success" ? "success" : "cancelled";
-    return redirect(`${siteOrigin(env, request)}/?checkout=${status}`, 303);
+    return redirect(`${siteOrigin(env, request)}/account/?checkout=${status}`, 303);
   }
 
   if (path === "/api/pay/portal" && method === "GET") {
@@ -708,13 +851,33 @@ async function handleApi(request, env, url) {
           .bind(id, tierId ?? "pro", tierId ?? "pro", period ?? "month", customer ?? null, object?.subscription ?? null, nowIso())
           .run();
       }
-    } else if (type === "customer.subscription.updated" || type === "customer.subscription.deleted") {
-      const active = type === "customer.subscription.updated" && ["active", "trialing"].includes(String(object.status));
+    } else if (
+      type === "customer.subscription.created" ||
+      type === "customer.subscription.updated" ||
+      type === "customer.subscription.deleted"
+    ) {
+      const active = type !== "customer.subscription.deleted" && ["active", "trialing"].includes(String(object.status));
       const tier = active ? tierId ?? "pro" : "free";
       await env.DB.prepare(
         "UPDATE visitors SET tier = ?2, status = ?3, current_period_end = ?4, updated_at = ?5 WHERE stripe_customer_id = ?1",
       ).bind(customer ?? "", tier, active ? "active" : "cancelled", object?.current_period_end ? new Date(object.current_period_end * 1000).toISOString() : null, nowIso()).run();
     } else if (type === "invoice.paid" || type === "charge.refunded") {
+      if (type === "invoice.paid" && customer) {
+        await env.DB.prepare(
+          "UPDATE visitors SET tier = COALESCE(?2, tier), status = 'active', current_period_end = COALESCE(?3, current_period_end), updated_at = ?4 WHERE stripe_customer_id = ?1",
+        )
+          .bind(
+            customer,
+            tierId,
+            object?.lines?.data?.[0]?.period?.end
+              ? new Date(object.lines.data[0].period.end * 1000).toISOString()
+              : object?.period_end
+                ? new Date(object.period_end * 1000).toISOString()
+                : null,
+            nowIso(),
+          )
+          .run();
+      }
       await env.DB.prepare("INSERT INTO events (id, visitor_id, name, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)")
         .bind(`e_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`, visitorRef, type, JSON.stringify({ amount_usd: amount, tier: tierId }), nowIso())
         .run();

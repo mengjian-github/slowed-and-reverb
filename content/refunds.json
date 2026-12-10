@@ -19,7 +19,7 @@
     {
       "id": "ask-for-a-refund",
       "title": "Asking for a refund",
-      "body": "A charge made in the last 14 days can be refunded: send one message with the email address on your receipt and what went wrong. The money goes back to the card that paid it.",
+      "body": "A charge made in the last 7 days can be refunded: send one message with the email address on your receipt and what went wrong. The money goes back to the card that paid it.",
       "items": [
         {
           "title": "A renewal you did not mean to keep",
@@ -53,7 +53,7 @@
     {
       "id": "where-your-plan-lives",
       "title": "Where your plan lives",
-      "body": "There are no accounts here yet, so the plan, the amount and the renewal date sit on the Stripe receipt emailed at purchase. A change of plan is a message through the contact form, the same as a refund.",
+      "body": "Your account page at /account/ shows the plan, the amount and the next renewal date, cancels the renewal in one click and takes a refund request. The Stripe receipt emailed at purchase carries the same details, and a message through the contact form does just as well.",
       "items": [
         {
           "title": "Keeping the receipt",
