@@ -2963,6 +2963,41 @@ a {
 
 .account-signin { margin-top: 1.2rem; }
 
+/* The facts on /account/ are checked at a glance, not read as cards. On a
+   desktop each one becomes a labelled row — the bold phrase in a left column,
+   its sentence on one 68ch measure to the right, a hairline between rows — so
+   three long items scan as a small table instead of a stack of blocks. */
+@media (min-width: 781px) {
+  .account-facts .item-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 1.3rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .account-facts .item-list li {
+    display: grid;
+    grid-template-columns: minmax(11rem, 16rem) minmax(0, 1fr);
+    column-gap: clamp(1.2rem, 3vw, 2.6rem);
+    align-items: baseline;
+    background: none;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    padding: 1rem 0;
+  }
+
+  .account-facts .item-list li strong {
+    margin: 0;
+    line-height: 1.35;
+  }
+
+  .account-facts .item-list li span {
+    display: block;
+    max-width: 68ch;
+    color: var(--ink-2);
+  }
+}
+
 /* ---- plan period sets: both stay in the HTML, one is hidden at a time */
 .plans[hidden] {
   display: none;

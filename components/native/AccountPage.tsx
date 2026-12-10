@@ -22,7 +22,7 @@ export function AccountPage({ content, config }: NativeRouteProps) {
         <AccountPanel />
 
         {content.sections.map((section) => (
-          <section className="section" id={section.id} key={section.id}>
+          <section className="section account-facts" id={section.id} key={section.id}>
             <h2>{section.title}</h2>
             <SectionBody section={section} />
           </section>
