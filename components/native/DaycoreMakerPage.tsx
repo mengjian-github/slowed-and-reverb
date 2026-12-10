@@ -21,16 +21,9 @@ const ART: Record<string, SectionArt> = {
   },
 };
 
-/** The hero's start: its first sentence above the tool, the rest under it, so the panel owns the first screen. */
-function splitHero(heroText: string): { lede: string; rest: string } {
-  const stop = heroText.search(/\.\s/);
-  if (stop < 0 || stop > 320) return { lede: heroText, rest: "" };
-  return { lede: heroText.slice(0, stop + 1), rest: heroText.slice(stop + 1).trim() };
-}
-
+/** The panel owns the first screen: the page's explanation follows the tool. */
 export function DaycoreMakerPage({ content, config }: NativeRouteProps) {
   const strings = uiStringsFor(config.language);
-  const hero = splitHero(content.heroText);
 
   return (
     <>
@@ -39,15 +32,10 @@ export function DaycoreMakerPage({ content, config }: NativeRouteProps) {
         <section className="hero">
           <div className="hero-inner">
             <h1>{content.h1}</h1>
-            <p className="hero-lede">
-              <Rich text={hero.lede} />
-            </p>
             <SlowTool strings={strings} />
-            {hero.rest ? (
-              <p className="hero-rest">
-                <Rich text={hero.rest} />
-              </p>
-            ) : null}
+            <p className="hero-lede hero-rest">
+              <Rich text={content.heroText} />
+            </p>
           </div>
         </section>
         <Sections sections={content.sections} art={ART} />
@@ -55,7 +43,7 @@ export function DaycoreMakerPage({ content, config }: NativeRouteProps) {
         <Closing
           title="Slow the next song"
           body="The panel on this page does the whole job: pick a file from your device and the slowed preset, with its reverb, is already on."
-          actionLabel="Back to the panel"
+          actionLabel={strings.startNotReady}
           actionHref="#tool"
         />
       </main>

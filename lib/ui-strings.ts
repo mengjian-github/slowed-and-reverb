@@ -18,7 +18,7 @@ const en = {
   toolTitle: "Song to slow",
   chooseFile: "Choose file",
   chooseAnother: "Choose another song",
-  fileHint: "MP3, WAV, M4A or OGG · up to 40 MB",
+  fileHint: "MP3, WAV, M4A or OGG · up to 40 MB · never uploaded",
   noFile: "No song picked yet.",
   dropHere: "Drop a song here",
   fileDuration: "length",
@@ -38,7 +38,7 @@ const en = {
   startWorking: "Slowing it down",
   startAgain: "Slow again",
 
-  statusArrive: "Pick a song from your device. It plays here and is never sent anywhere.",
+  statusArrive: "Pick a song from your device to begin.",
   statusLoaded: "Ready. Press Slow it down to render this song in this tab.",
   statusDecode: "Reading the song…",
   statusSpeed: "Changing the speed…",
@@ -76,7 +76,7 @@ const en = {
   contactEmailHint: "The reply comes here. No newsletter, no account.",
   contactMessageLabel: "What do you need help with?",
   contactMessageHint:
-    "For an export: the speed, reverb and pitch you set, and what you heard instead.",
+    "Write it in your own words; the list below says what to include for an export, a charge or a data request.",
   contactSubmit: "Send message",
   contactSending: "Sending…",
   contactSent: "Sent. Your message is stored and a reply comes to your address.",

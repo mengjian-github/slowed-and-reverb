@@ -29,15 +29,8 @@ const ART: Record<string, SectionArt> = {
   },
 };
 
-function lede(heroText: string): { first: string; rest: string } {
-  const cut = heroText.search(/\.\s/);
-  if (cut < 0 || cut > 320) return { first: heroText, rest: "" };
-  return { first: heroText.slice(0, cut + 1), rest: heroText.slice(cut + 1).trim() };
-}
-
 export function HomePage({ content, config }: NativeRouteProps) {
   const strings = uiStringsFor(config.language);
-  const hero = lede(content.heroText);
 
   return (
     <>
@@ -46,15 +39,13 @@ export function HomePage({ content, config }: NativeRouteProps) {
         <section className="hero">
           <div className="hero-inner">
             <h1>{content.h1}</h1>
-            <p className="hero-lede">
-              <Rich text={hero.first} />
-            </p>
+            {/* The explanation sits under the panel: the first screen belongs
+                to the tool, so nothing stands between the title and the file
+                picker (the page's whole explanation follows the tool). */}
             <SlowTool strings={strings} />
-            {hero.rest ? (
-              <p className="hero-rest">
-                <Rich text={hero.rest} />
-              </p>
-            ) : null}
+            <p className="hero-lede hero-rest">
+              <Rich text={content.heroText} />
+            </p>
           </div>
           <div className="hero-photo-wrap">
             {/* eslint-disable-next-line @next/next/no-img-element */}

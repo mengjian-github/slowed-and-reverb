@@ -543,7 +543,7 @@ return (
             <p className="hint">{strings.fileHint}</p>
           </div>
         )}
-        <p className="file-note">{strings.filePrivacy}</p>
+        
       </div>
 
       <details

@@ -8,6 +8,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import type { UiStrings } from "@/lib/ui-strings";
 import { EventBeacon } from "./EventBeacon";
+import { AccountArea } from "@/components/AccountArea";
 
 export type ChromeConfig = {
   brandLogo?: string | null;
@@ -84,6 +85,9 @@ export function SiteHeader({
           ))}
         </nav>
         <div className="header-end">
+          {/* The visitor's account entry: signing in with Google is the site's
+              own /api/auth route, and an account is what a plan is kept on. */}
+          <AccountArea />
           <button
             type="button"
             className="menu-toggle"

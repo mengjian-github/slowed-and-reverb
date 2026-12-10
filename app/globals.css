@@ -175,6 +175,23 @@ a {
   gap: 0.6rem;
 }
 
+/* The account entry sits beside the phone menu button, so the narrowest header
+   buys its room from the gaps and the button's padding, never from the tap
+   targets (both stay at 44px). */
+@media (max-width: 560px) {
+  .site-header-inner {
+    gap: 0.5rem;
+  }
+
+  .header-end {
+    gap: 0.4rem;
+  }
+
+  .menu-toggle {
+    padding: 0.35rem 0.6rem;
+  }
+}
+
 .menu-toggle {
   display: none;
   align-items: center;
