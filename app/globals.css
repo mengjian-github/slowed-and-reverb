@@ -1824,7 +1824,9 @@ a {
   max-width: 62ch;
   font-size: 1.05rem;
   color: var(--ink-soft);
-  text-wrap: pretty;
+  /* balance, not pretty: the lede is two or three lines, and an orphaned
+     half-word on the last line reads like a typo at this size. */
+  text-wrap: balance;
 }
 .hero-rest {
   max-width: 62ch;
@@ -1871,6 +1873,13 @@ a {
   font-size: 2.6rem;
   line-height: 1;
   font-variant-numeric: tabular-nums;
+}
+.plan-was {
+  margin: 0;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  text-decoration: line-through;
 }
 .plan-period {
   margin: 0;
@@ -2949,6 +2958,9 @@ a {
 }
 .plan-manage {
   margin: 1.1rem 0 0;
+  /* one measure, so the sentence under the cards does not run the full
+     1080px the grid spans (a 100+ character line is hard to return from) */
+  max-width: 70ch;
   font-size: 0.95rem;
   color: var(--ink-soft);
 }

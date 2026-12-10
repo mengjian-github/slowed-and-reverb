@@ -5,7 +5,10 @@ import type { NativeRouteProps } from "./registry";
 import { Closing, Faq, SectionBody } from "./Sections";
 import { PricingPlans, type PlanCard } from "./PricingPlans";
 
-// Prices, limits and formats are the pricing contract's own numbers.
+// Prices are the pricing contract's own numbers. Each card states the price
+// and what the plan changes for the visitor; the numeric limits (exports a
+// day, longest track, versions, presets, bit depth) are stated once, in the
+// comparison table below the cards, so no limit is claimed twice.
 const MONTHLY: PlanCard[] = [
   {
     id: "free",
@@ -15,10 +18,9 @@ const MONTHLY: PlanCard[] = [
     note: "No account and no card.",
     summary: "Slow a song and export it before you decide about paying.",
     points: [
-      "10 exports a day",
-      "Tracks up to 10 minutes",
-      "One version per export",
-      "16-bit WAV download",
+      "The whole song, never a preview clip",
+      "Slowed, sped up, nightcore and daycore from one panel",
+      "Three seconds before each export starts, then the whole file",
     ],
     ctaLabel: "Slow a song free",
     ctaHref: "/",
@@ -27,14 +29,14 @@ const MONTHLY: PlanCard[] = [
     id: "pro",
     name: "Pro",
     price: "$1",
+    wasPrice: "$6",
     period: "first month",
     note: "Then $6 a month. New customers only.",
     summary: "For finishing whole tracks, not a verse.",
     points: [
-      "200 exports a day",
-      "Tracks up to 30 minutes",
-      "Four versions per export",
-      "24-bit WAV and saved presets",
+      "One pass writes the version you post — no second export",
+      "A commercial licence for the file you post",
+      "Presets that bring a whole look back in one click",
     ],
     ctaLabel: "Get Pro — $1 first month",
     ctaHref: "/api/pay/checkout?plan=pro",
@@ -48,10 +50,9 @@ const MONTHLY: PlanCard[] = [
     note: "Cancel before the next renewal date.",
     summary: "For long mixes and full DJ sets.",
     points: [
-      "600 exports a day",
-      "Tracks up to 60 minutes",
-      "Four versions per export",
-      "100 saved presets",
+      "Several videos in one evening, without hitting a ceiling",
+      "Presets for every project, so a client's look comes back in one click",
+      "The commercial licence that covers a client upload",
     ],
     ctaLabel: "Get Studio — $12 a month",
     ctaHref: "/api/pay/checkout?plan=studio",
@@ -67,12 +68,7 @@ const ANNUAL: PlanCard[] = [
     period: "a year",
     note: "$5 a month, billed once — 17% below twelve monthly payments.",
     summary: "The Pro limits, paid once for the year.",
-    points: [
-      "200 exports a day",
-      "Tracks up to 30 minutes",
-      "Four versions per export",
-      "24-bit WAV and saved presets",
-    ],
+    points: MONTHLY[1].points,
     ctaLabel: "Get Pro yearly — $60",
     ctaHref: "/api/pay/checkout?plan=pro-annual",
     recommended: true,
@@ -84,12 +80,7 @@ const ANNUAL: PlanCard[] = [
     period: "a year",
     note: "$10 a month, billed once — $24 less than twelve monthly payments.",
     summary: "A year of long exports and full sets.",
-    points: [
-      "600 exports a day",
-      "Tracks up to 60 minutes",
-      "Four versions per export",
-      "100 saved presets",
-    ],
+    points: MONTHLY[2].points,
     ctaLabel: "Get Studio yearly — $120",
     ctaHref: "/api/pay/checkout?plan=studio-annual",
   },

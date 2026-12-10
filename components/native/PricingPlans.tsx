@@ -8,6 +8,8 @@ export type PlanCard = {
   id: string;
   name: string;
   price: string;
+  /** The regular price shown struck beside an intro price, so the discount reads as one. */
+  wasPrice?: string;
   period: string;
   note: string;
   summary: string;
@@ -71,6 +73,7 @@ function PlanGrid({
               {plan.recommended ? <span className="plan-badge">Best value</span> : null}
             </header>
             <p className="plan-price">
+              {plan.wasPrice ? <s className="plan-was">{plan.wasPrice}</s> : null}
               <span className="plan-amount">{plan.price}</span>
               <span className="plan-period">{plan.period}</span>
             </p>
