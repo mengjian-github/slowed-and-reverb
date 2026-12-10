@@ -139,7 +139,7 @@ export default function AccountPanel() {
     return (
       <section className="account-card" aria-live="polite">
         <p>
-          The account panel could not load. Your plan is untouched: the browser that paid keeps it. Reload the page, or write to us
+          The account panel could not load. Your plan is untouched: it is kept on the email on your receipt, so signing in with that address restores it. Reload the page, or write to us
           through the <Link href="/contact/">contact form</Link>.
         </p>
       </section>
@@ -230,7 +230,7 @@ export default function AccountPanel() {
             </div>
           ) : (
             <p className="account-muted">
-              Google sign-in is being connected. Nothing you paid for is lost meanwhile: the browser that paid keeps the plan and its
+              Google sign-in is being connected. Nothing you paid for is lost meanwhile: the plan is kept on the email on your receipt, so signing in with that address restores it, with its
               exports.
             </p>
           )}

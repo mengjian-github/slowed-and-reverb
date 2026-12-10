@@ -18,19 +18,19 @@
       "items": [
         {
           "title": "Tempo down, tail up",
-          "body": "Slowing stretches every beat apart; reverb decay decides whether the gaps ring hazy or stay open."
+          "body": "Slowing stretches every beat apart; the reverb decay decides whether the gaps ring hazy or stay open."
         },
         {
           "title": "Chopped and screwed",
-          "body": "Houston, 1990s: DJ Screw pulled records to 60–70 BPM and repeated phrases by hand, and slowed and reverb split off from that sound. [Wikipedia's entry](https://en.wikipedia.org/wiki/Chopped_and_screwed) records the range."
+          "body": "DJ Screw pulled Houston records to 60–70 BPM by hand, and slowed and reverb split off from that sound; [Wikipedia](https://en.wikipedia.org/wiki/Chopped_and_screwed) records the range."
         },
         {
           "title": "Where you hear it",
-          "body": "TikTok edits, YouTube uploads and Spotify playlists: the version most people mean by a slowed song."
+          "body": "TikTok edits, YouTube uploads and Spotify playlists: the version most people mean."
         },
         {
           "title": "Playback speed is the whole trick",
-          "body": "Half speed is not a filter — the audio itself is stretched, so the drums lose their snap and the bass sits heavier."
+          "body": "Half speed is not a filter: the audio is stretched, so drums lose their snap and the bass sits heavier."
         }
       ]
     },
@@ -41,11 +41,11 @@
       "steps": [
         {
           "title": "Choose the song",
-          "body": "Pick the track from your phone or computer. If you want to hear the tool first, the sample track loads without a file of your own."
+          "body": "Pick the track from your phone or computer; the sample track plays without a file of your own."
         },
         {
           "title": "Pick the direction",
-          "body": "Slowed and reverb is already chosen when the page opens, and you can change the direction before the first preview plays."
+          "body": "Slowed and reverb is already chosen when the page opens; change it before the first preview."
         },
         {
           "title": "Set how far it moves",
@@ -53,7 +53,7 @@
         },
         {
           "title": "Listen before you keep it",
-          "body": "The processed song plays in the tab, and you can change the speed or the reverb and play it again without starting over."
+          "body": "The processed song plays in the tab; change the speed or the reverb and play it again."
         },
         {
           "title": "Export the whole thing",
@@ -64,7 +64,7 @@
     {
       "id": "four-versions",
       "title": "Four versions from one song",
-      "body": "The same panel makes the four versions people post, so the sped-up or nightcore cut does not need a second tool.",
+      "body": "The same panel makes the four versions people post, so the sped-up or nightcore cut needs no second tool.",
       "items": [
         {
           "title": "Slowed and reverb",
@@ -72,22 +72,22 @@
         },
         {
           "title": "Sped up",
-          "body": "The same song above its original tempo, bright and quick, with the vocal left where it was. Raise the speed past 100% in the tool above."
+          "body": "The same song above its original tempo, bright and quick, vocal left where it was."
         },
         {
           "title": "Nightcore",
-          "body": "Faster again and pitched up, so the voice rides over the beat. Speed up and pitch up together in the tool above."
+          "body": "Faster again and pitched up, so the voice rides over the beat: speed and pitch up together."
         },
         {
           "title": "Daycore",
-          "body": "Nightcore flipped: slower than the original and pitched down, heavier than slowed and reverb alone. Set speed below 100% and pitch down in the tool above."
+          "body": "Nightcore flipped: slower and pitched down, heavier than slowed and reverb alone."
         }
       ]
     },
     {
       "id": "formats-and-limits",
       "title": "Formats and limits",
-      "body": "What comes back, and where the free tool stops.",
+      "body": "What comes back, and where the free tool stops. The [daycore maker guide](/daycore-maker/#export-and-limits) takes the export apart in more depth.",
       "items": [
         {
           "title": "WAV, the whole song",
@@ -96,14 +96,6 @@
         {
           "title": "The length changes exactly",
           "body": "A 3:00 song at 85% speed comes out at 3:32: source length divided by the speed you set."
-        },
-        {
-          "title": "Nothing to install",
-          "body": "Playing audio at another speed is a standard browser ability — [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/playbackRate) records it since July 2015 — so no app or plugin."
-        },
-        {
-          "title": "Keep the tab awake",
-          "body": "The work happens while the tab stays open; a phone that locks its screen mid-export starts again."
         }
       ]
     },
@@ -125,11 +117,6 @@
           "body": "600 exports a day and 60-minute tracks, for several videos in one evening."
         }
       ]
-    },
-    {
-      "id": "slow-a-song-now",
-      "title": "Slow a song now",
-      "body": "One track is all it takes: load it and press Slow it down."
     }
   ],
   "faq": [

@@ -159,6 +159,28 @@ export function PricingPlans({
         the renewal. Nothing to install and no email needed while this browser still holds the
         plan.
       </p>
+
+      {/* A guest purchase is kept on the email typed at checkout, so signing in
+          with that address brings the plan to the account on any device. For a
+          receipt address the buyer cannot sign in with, the contact form with
+          the receipt's order id is the way back. */}
+      <p className="plan-manage plan-restore">
+        Paid without signing in?{" "}
+        <a
+          className="plan-manage-link"
+          href="/api/auth/google/start?returnTo=%2Faccount%2F"
+          data-shipsite-restore-purchase="true"
+        >
+          Restore your purchase
+        </a>{" "}
+        by signing in with the email on your Stripe receipt: the plan moves to that account and
+        follows you to another device, where you can also cancel it. Paid with an address you cannot
+        sign in with? Send the receipt&rsquo;s order id through the{" "}
+        <a className="plan-manage-link" href="/contact/">
+          contact form
+        </a>{" "}
+        and it is moved by hand.
+      </p>
     </div>
   );
 }

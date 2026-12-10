@@ -804,8 +804,55 @@ async function handleApi(request, env, url) {
     }
   }
 
+  // Coming back from Stripe. The webhook is the usual way a payment becomes a
+  // plan, but the owner's Stripe account already holds its 16 live endpoints, so
+  // the return reads the session back from Stripe (never trusted from the URL)
+  // and grants it the same way: the plan lands on this browser's visitor row and
+  // on the receipt's email, so signing in with that email claims it anywhere.
   if (path === "/api/pay/return" && method === "GET") {
     const status = url.searchParams.get("status") === "success" ? "success" : "cancelled";
+    const sessionId = String(url.searchParams.get("session_id") ?? "").trim();
+    if (status === "success" && /^cs_[A-Za-z0-9_]{10,}$/.test(sessionId) && stripeKey(env)) {
+      try {
+        const session = await stripeList(env, `checkout/sessions/${sessionId}?expand[]=subscription`);
+        if (session?.status === "complete") {
+          const tierId = String(session?.metadata?.shipsite_tier_id ?? "pro");
+          const period = String(session?.metadata?.shipsite_period ?? "month");
+          const customer = typeof session.customer === "string" ? session.customer : session?.customer?.id ?? null;
+          const subscription =
+            typeof session.subscription === "string" ? session.subscription : session?.subscription ?? null;
+          const subscriptionId = typeof subscription === "string" ? subscription : subscription?.id ?? null;
+          const buyerId = String(session?.client_reference_id ?? session?.metadata?.visitor_id ?? visitor.id);
+          const buyerEmail = String(session?.customer_details?.email ?? session?.customer_email ?? "")
+            .trim()
+            .toLowerCase();
+          const periodEnd =
+            typeof subscription === "object" && subscription?.current_period_end
+              ? new Date(subscription.current_period_end * 1000).toISOString()
+              : null;
+          await ensureVisitor(env, buyerId);
+          await env.DB.prepare(
+            "UPDATE visitors SET tier = ?2, plan_id = ?2, period = ?3, status = 'active', stripe_customer_id = ?4, stripe_subscription_id = ?5, current_period_end = COALESCE(?6, current_period_end), updated_at = ?7 WHERE id = ?1",
+          )
+            .bind(buyerId, tierId, period, customer, subscriptionId, periodEnd, nowIso())
+            .run();
+          if (buyerEmail) {
+            await env.DB.prepare(
+              "INSERT INTO guest_purchases (email, tier, period, status, stripe_customer_id, stripe_subscription_id, current_period_end, created_at, updated_at) VALUES (?1, ?2, ?3, 'active', ?4, ?5, ?6, ?7, ?7) ON CONFLICT(email) DO UPDATE SET tier = ?2, period = COALESCE(?3, guest_purchases.period), status = 'active', stripe_customer_id = COALESCE(?4, guest_purchases.stripe_customer_id), stripe_subscription_id = COALESCE(?5, guest_purchases.stripe_subscription_id), current_period_end = COALESCE(?6, guest_purchases.current_period_end), updated_at = ?7",
+            )
+              .bind(buyerEmail, tierId, period, customer, subscriptionId, periodEnd, nowIso())
+              .run();
+          }
+          await recordSiteEvent(env, "purchase", "/api/pay/return", {
+            plan: tierId,
+            period,
+            amount_usd: Number(session?.amount_total ?? 0) / 100,
+          });
+        }
+      } catch (error) {
+        console.warn(`return-verify-failed: ${error?.message ?? error}`);
+      }
+    }
     return redirect(`${siteOrigin(env, request)}/account/?checkout=${status}`, 303);
   }
 
@@ -827,7 +874,7 @@ async function handleApi(request, env, url) {
 
   if (path === "/api/pay/webhook" && method === "POST") {
     const raw = await request.text();
-    const secret = String(env.PAYMENT_WEBHOOK_SECRET ?? "").trim();
+    const secret = String(env.STRIPE_WEBHOOK_SECRET ?? env.PAYMENT_WEBHOOK_SECRET ?? "").trim();
     const signature = request.headers.get("Stripe-Signature");
     // The signature is checked first, and an event that does not verify is a
     // refusal (400 JSON), never a server error: a 5xx only tells the provider to

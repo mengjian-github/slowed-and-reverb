@@ -1,6 +1,6 @@
 {
   "h1": "Your account",
-  "heroText": "Sign in to see the plan you are on, stop the renewal, or ask for a refund. A plan bought without signing in stays with the browser that paid, so sign in on that browser to keep it.",
+  "heroText": "Sign in to see the plan you are on, stop the renewal, or ask for a refund. If you paid as a guest, sign in with the email on your Stripe receipt and the plan moves to this account, on any device.",
   "sections": [
     {
       "id": "plan",
@@ -17,7 +17,7 @@
         },
         {
           "title": "Buying without an account",
-          "body": "Checkout does not ask you to sign in. The browser that paid keeps the plan and the export allowances; sign in on that browser to keep them under your account."
+          "body": "Checkout does not ask you to sign in. The plan is kept on the email you type there, so signing in with that same address — here or on another device — brings it into your account."
         }
       ]
     },
@@ -40,7 +40,7 @@
   "faq": [
     {
       "question": "Do I need an account to pay?",
-      "answer": "No. Checkout takes a card from a guest, and the browser that paid keeps the plan. Signing in with Google links the plan to your email so you can see and cancel it here."
+      "answer": "No. Checkout takes a card from a guest and the plan is kept on the email on the receipt. Signing in with Google on that address moves the plan into your account, where you can see and cancel it — on any device. Paid with an address you cannot sign in with? Send the receipt's order id through the [contact page](/contact/) and it is moved by hand."
     },
     {
       "question": "What happens when I cancel?",

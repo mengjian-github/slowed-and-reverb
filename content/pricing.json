@@ -2,7 +2,7 @@
   "title": "Slowed and Reverb Premium Pricing — Free, Pro and Studio",
   "description": "What Slowed and Reverb Premium costs: Free, Pro and Studio, monthly or yearly, exports a day, longest track, saved presets, billing, cancelling and refunds.",
   "h1": "Slowed and Reverb Premium: Free, Pro and Studio Plans",
-  "heroText": "Free gives ten exports a day, one version per export and tracks up to 10 minutes. Pro is $1 for your first month, then $6 a month for new customers, with four versions per export, 30-minute tracks and 24-bit WAV; Studio is $12 a month for 600 exports a day and 60-minute tracks; yearly plans are $60 and $120. Every plan runs the same tool in your browser.",
+  "heroText": "Every plan runs the same slowed and reverb tool in your browser, on your own device. What changes between them is how much you export and how long a single track can run, and the table below puts the three side by side. Start on the free plan: nothing here asks for an account or a card until you want more than it gives.",
   "ctas": [
     {
       "label": "Slow a song free",
@@ -24,34 +24,13 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every plan runs the same on-device tool in your browser, and the paid ones write four versions of each export. Pro and Studio differ in export volume and track length. The same free panel also runs the [daycore maker](/daycore-maker/), which slows a song right down and sets a reverb tail behind it. Bought as a guest? [Sign in](/account/) with the email you paid with, and the plan comes back on this device.",
-      "items": [
-        {
-          "title": "Free — start without paying",
-          "body": "$0, no account, no card: ten exports a day, one version each, tracks up to ten minutes."
-        },
-        {
-          "title": "Pro — for finishing whole tracks",
-          "body": "$1 for the first month, then $6: 30-minute tracks, four versions per export, 24-bit WAV, saved presets."
-        },
-        {
-          "title": "Pro yearly — the same plan, paid once",
-          "body": "$5 a month billed as $60 a year, 17% below twelve monthly payments; it renews the same day next year."
-        },
-        {
-          "title": "Studio — for long mixes and full sets",
-          "body": "$12 a month for 600 exports a day and 60-minute tracks, when one evening means several videos."
-        },
-        {
-          "title": "Studio yearly — a year of long exports",
-          "body": "$10 a month billed as $120 a year, $24 below twelve monthly payments, renewed once a year."
-        }
-      ]
+      "body": "Pick the limits you need below, and switch between monthly and yearly at the top of the cards. The same panel on the home page also runs the [daycore maker](/daycore-maker/), which slows a song right down and sets a reverb tail behind every hit.",
+      "items": []
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "The tool is the same on every plan; these are the limits that change.",
+      "body": "Only the limits below change from plan to plan.",
       "table": {
         "caption": "Exports, track length and presets by plan",
         "columns": [
