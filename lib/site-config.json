@@ -1549,6 +1549,7 @@
     "ga4": "G-R3NNXJN6KF",
     "clarity": "zqejy4tpob",
     "cloudflare": "a2837ee5971246e29d330417d53a6802",
+    "gtm": "GTM-T47LF3K5",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "slowed-and-reverb.com"
