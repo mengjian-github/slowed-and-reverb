@@ -1,3 +1,5 @@
+import { createRemoteJWKSet, jwtVerify } from "jose";
+
 // The site's Worker: the exported pages, the /api routes the site's tool,
 // contact form, presets and billing use, and the transport rules (https,
 // trailing slash, hashed-asset cache, preview noindex, security headers).
@@ -184,6 +186,123 @@ function visitorCookie(id) {
   return `sr_visitor=${id}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax; Secure`;
 }
 
+// ---- sign-in: the site's own Google client ---------------------------------
+// The visitor signs in with the owner's own Google client (GOOGLE_CLIENT_ID /
+// GOOGLE_CLIENT_SECRET on this Worker, its /api/auth/google/callback address
+// registered with Google). Nothing goes through a broker: the start route sends
+// the browser to accounts.google.com with this site's client id and this site's
+// callback, the callback swaps the code for tokens, checks the id_token
+// (signature, issuer, audience, nonce), and keeps the account and the session in
+// the site's own D1. The pages carry no sign-in control while the site launches
+// free first; these routes are what the switch turns on.
+//
+// This site never signed visitors in through Shipsite's sign-in broker (it had
+// no sign-in at all: "coming soon"), so there is no broker hop to keep beside
+// these routes. When GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET are not on the
+// Worker the fallback is the not-connected state: /api/auth/config answers
+// sign_in_ready:false and /api/auth/google/start sends the visitor back to the
+// page with ?sign_in=unavailable instead of a broken Google screen.
+
+const SESSION_COOKIE = "shipsite_session";
+const HINT_COOKIE = "shipsite_signed_in";
+const STATE_COOKIE = "shipsite_oauth_state";
+const SESSION_DAYS = 30;
+// Google's published signing keys (https://www.googleapis.com/oauth2/v3/certs):
+// fetched through jose, cached by the runtime, matched by the token's kid.
+const GOOGLE_KEYS = createRemoteJWKSet(new URL("https://www.googleapis.com/oauth2/v3/certs"));
+
+function googleClient(env) {
+  const id = String(env.GOOGLE_CLIENT_ID ?? "").trim();
+  const secret = String(env.GOOGLE_CLIENT_SECRET ?? "").trim();
+  if (!id || !secret) return null;
+  return { id, secret };
+}
+
+function secureFlag(request) {
+  return new URL(request.url).protocol === "https:" ? "; Secure" : "";
+}
+
+// Only a path on this site: an absolute URL or a protocol-relative one ("//x")
+// would turn the callback into an open redirect.
+function safeReturnTo(value) {
+  const raw = String(value ?? "").trim();
+  if (!raw.startsWith("/") || raw.startsWith("//") || raw.includes("\\")) return "/";
+  return raw.slice(0, 300);
+}
+
+function withParam(path, key, value) {
+  const [base, hash] = String(path).split("#");
+  const sep = base.includes("?") ? "&" : "?";
+  return `${base}${sep}${encodeURIComponent(key)}=${encodeURIComponent(value)}${hash ? `#${hash}` : ""}`;
+}
+
+function randomToken(bytes = 32) {
+  const buffer = new Uint8Array(bytes);
+  crypto.getRandomValues(buffer);
+  let binary = "";
+  for (const byte of buffer) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(value)));
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function verifyGoogleIdToken(idToken, clientId, nonce) {
+  const { payload } = await jwtVerify(idToken, GOOGLE_KEYS, {
+    issuer: ["https://accounts.google.com", "accounts.google.com"],
+    audience: clientId,
+  });
+  if (!nonce || payload.nonce !== nonce) throw new Error("nonce_mismatch");
+  if (payload.azp && payload.azp !== clientId) throw new Error("azp_mismatch");
+  return payload;
+}
+
+// The session the browser carries: a hash of the cookie's token, the Google
+// account it belongs to, and the visitor id the account was linked to.
+async function sessionFrom(request, env) {
+  const token = readCookie(request, SESSION_COOKIE);
+  if (!token) return null;
+  const row = await env.DB.prepare(
+    "SELECT s.id, s.user_sub, s.user_email, s.expires_at, u.name, u.picture, u.visitor_id FROM shipsite_sessions s LEFT JOIN shipsite_users u ON u.sub = s.user_sub WHERE s.token_hash = ?1",
+  )
+    .bind(await sha256Hex(token))
+    .first();
+  if (!row) return null;
+  if (String(row.expires_at ?? "") < nowIso()) {
+    await env.DB.prepare("DELETE FROM shipsite_sessions WHERE id = ?1").bind(row.id).run();
+    return null;
+  }
+  return {
+    id: row.id,
+    user_sub: row.user_sub,
+    user_email: row.user_email,
+    name: row.name ?? null,
+    picture: row.picture ?? null,
+    visitor_id: row.visitor_id ?? null,
+  };
+}
+
+// The plan of the visitor behind the account: the best of the visitors rows the
+// account is linked to (the one it signed in with and the one it signs in from).
+async function planForAccount(env, ids) {
+  const rank = { free: 0, pro: 1, studio: 2 };
+  let tier = "free";
+  let status = "free";
+  for (const id of [...new Set((ids ?? []).filter(Boolean))]) {
+    const row = await env.DB.prepare("SELECT tier, status FROM visitors WHERE id = ?1").bind(id).first();
+    if (!row) continue;
+    const found = TIERS[row.tier] ? row.tier : "free";
+    if (rank[found] > rank[tier]) {
+      tier = found;
+      status = String(row.status ?? "");
+    }
+  }
+  const subscription = tier !== "free" && !["canceled", "expired", "refunded"].includes(status);
+  return { plan: tier, subscription };
+}
+
 // The tables this Worker reads, as the migration creates them: a database
 // that has not had migrations/ applied yet (a fresh preview, a local dev D1)
 // gets them on the first API call instead of answering 500.
@@ -200,6 +319,11 @@ const SCHEMA = [
   "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL)",
   "CREATE INDEX IF NOT EXISTS shipsite_events_occurred_at ON shipsite_events (occurred_at)",
   "CREATE INDEX IF NOT EXISTS shipsite_events_name ON shipsite_events (name, occurred_at)",
+  "CREATE TABLE IF NOT EXISTS shipsite_users (sub TEXT PRIMARY KEY, email TEXT NOT NULL, name TEXT, picture TEXT, visitor_id TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)",
+  "CREATE TABLE IF NOT EXISTS shipsite_sessions (id TEXT PRIMARY KEY, token_hash TEXT NOT NULL UNIQUE, user_sub TEXT NOT NULL, user_email TEXT NOT NULL, created_at TEXT NOT NULL, expires_at TEXT NOT NULL)",
+  "CREATE INDEX IF NOT EXISTS shipsite_sessions_token ON shipsite_sessions (token_hash)",
+  "CREATE INDEX IF NOT EXISTS shipsite_sessions_user ON shipsite_sessions (user_sub, expires_at)",
+  "CREATE TABLE IF NOT EXISTS shipsite_oauth_states (state TEXT PRIMARY KEY, nonce TEXT NOT NULL, return_to TEXT NOT NULL, redirect_uri TEXT NOT NULL, created_at TEXT NOT NULL)",
 ];
 
 let schemaReady = false;
@@ -603,6 +727,152 @@ async function handleApi(request, env, url) {
       await recordSiteEvent(env, "refund", "/api/pay/webhook", { plan: tierId ?? "pro", amount_usd: amount });
     }
     return json({ received: true, type });
+  }
+
+  // ---- sign-in with the site's own Google client ---------------------------
+  // The site signs visitors in directly with GOOGLE_CLIENT_ID /
+  // GOOGLE_CLIENT_SECRET (no broker). While the site launches free first no
+  // page links here; the platform's switch turns the control on, and these
+  // routes are what it turns on.
+
+  if (path.startsWith("/api/auth/") && path !== "/api/auth/config") {
+    await ensureSchema(env);
+  }
+
+  if (path === "/api/auth/config" && method === "GET") {
+    return json({ sign_in_ready: Boolean(googleClient(env)), provider: "google" }, 200, cookie);
+  }
+
+  if (path === "/api/auth/google/start" && method === "GET") {
+    const origin = siteOrigin(env, request);
+    const returnTo = safeReturnTo(url.searchParams.get("returnTo"));
+    const client = googleClient(env);
+    if (!client) return redirect(`${origin}${withParam(returnTo, "sign_in", "unavailable")}`, 303);
+    const state = randomToken(24);
+    const nonce = randomToken(24);
+    const redirectUri = `${origin}/api/auth/google/callback`;
+    await env.DB.prepare(
+      "INSERT INTO shipsite_oauth_states (state, nonce, return_to, redirect_uri, created_at) VALUES (?1, ?2, ?3, ?4, ?5)",
+    )
+      .bind(state, nonce, returnTo, redirectUri, nowIso())
+      .run();
+    await env.DB.prepare("DELETE FROM shipsite_oauth_states WHERE created_at < ?1")
+      .bind(new Date(Date.now() - 86400000).toISOString())
+      .run();
+    const auth = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+    auth.searchParams.set("client_id", client.id);
+    auth.searchParams.set("redirect_uri", redirectUri);
+    auth.searchParams.set("response_type", "code");
+    auth.searchParams.set("scope", "openid email profile");
+    auth.searchParams.set("state", state);
+    auth.searchParams.set("nonce", nonce);
+    auth.searchParams.set("prompt", "select_account");
+    return redirect(auth.toString(), 302, {
+      "Set-Cookie": `${STATE_COOKIE}=${state}; Path=/; Max-Age=600; HttpOnly; SameSite=Lax${secureFlag(request)}`,
+    });
+  }
+
+  if (path === "/api/auth/google/callback" && method === "GET") {
+    const origin = siteOrigin(env, request);
+    const client = googleClient(env);
+    const clearState = `${STATE_COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax${secureFlag(request)}`;
+    const fail = (reason) =>
+      redirect(`${origin}${withParam("/", "sign_in", reason)}`, 303, { "Set-Cookie": clearState });
+    if (!client) return redirect(`${origin}${withParam("/", "sign_in", "unavailable")}`, 303);
+    const state = String(url.searchParams.get("state") ?? "");
+    const code = String(url.searchParams.get("code") ?? "");
+    // The state cookie proves the same browser that started the sign-in is the
+    // one Google came back to (login CSRF); the row proves the values are ours.
+    if (!state || !code || readCookie(request, STATE_COOKIE) !== state) return fail("failed");
+    const row = await env.DB.prepare(
+      "SELECT state, nonce, return_to, redirect_uri FROM shipsite_oauth_states WHERE state = ?1",
+    )
+      .bind(state)
+      .first();
+    if (!row) return fail("expired");
+    await env.DB.prepare("DELETE FROM shipsite_oauth_states WHERE state = ?1").bind(state).run();
+    let payload = null;
+    try {
+      const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded", accept: "application/json" },
+        body: new URLSearchParams({
+          code,
+          client_id: client.id,
+          client_secret: client.secret,
+          redirect_uri: row.redirect_uri,
+          grant_type: "authorization_code",
+        }),
+      });
+      const token = await tokenResponse.json().catch(() => ({}));
+      if (!tokenResponse.ok || !token?.id_token) throw new Error(token?.error ?? `google_token_${tokenResponse.status}`);
+      payload = await verifyGoogleIdToken(token.id_token, client.id, row.nonce);
+    } catch (error) {
+      console.warn(`google-callback-failed: ${error?.message ?? error}`);
+      return fail("failed");
+    }
+    const sub = String(payload?.sub ?? "").trim();
+    const email = String(payload?.email ?? "").trim();
+    if (!sub || !email || payload?.email_verified === false) return fail("failed");
+    const at = nowIso();
+    const visitor = visitorIdFrom(request);
+    await env.DB.prepare(
+      "INSERT INTO shipsite_users (sub, email, name, picture, visitor_id, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?6) ON CONFLICT(sub) DO UPDATE SET email = ?2, name = ?3, picture = ?4, updated_at = ?6",
+    )
+      .bind(sub, email, payload?.name ?? null, payload?.picture ?? null, visitor.id, at)
+      .run();
+    const token = randomToken(32);
+    const sessionId = `sess_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+    const maxAge = SESSION_DAYS * 86400;
+    await env.DB.prepare(
+      "INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, created_at, expires_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+    )
+      .bind(sessionId, await sha256Hex(token), sub, email, at, new Date(Date.now() + maxAge * 1000).toISOString())
+      .run();
+    const headers = new Headers({
+      Location: `${origin}${safeReturnTo(row.return_to)}`,
+      "Cache-Control": "no-store",
+    });
+    headers.append("Set-Cookie", clearState);
+    headers.append("Set-Cookie", `${SESSION_COOKIE}=${token}; Path=/; Max-Age=${maxAge}; HttpOnly; SameSite=Lax${secureFlag(request)}`);
+    headers.append("Set-Cookie", `${HINT_COOKIE}=1; Path=/; Max-Age=${maxAge}; SameSite=Lax${secureFlag(request)}`);
+    if (visitor.fresh) headers.append("Set-Cookie", visitorCookie(visitor.id));
+    await recordSiteEvent(env, "sign_in", "/api/auth/google/callback", { provider: "google" });
+    return new Response(null, { status: 303, headers });
+  }
+
+  if (path === "/api/auth/me" && method === "GET") {
+    const session = await sessionFrom(request, env);
+    if (!session) return json({ signedIn: false, error: "not_signed_in" }, 401, cookie);
+    const plan = await planForAccount(env, [session.visitor_id, visitor.id]);
+    return json(
+      {
+        signedIn: true,
+        user: { email: session.user_email ?? "", name: session.name ?? null, picture: session.picture ?? null },
+        plan: plan.plan,
+        subscription: plan.subscription,
+      },
+      200,
+      cookie,
+    );
+  }
+
+  if (path === "/api/auth/logout" && method === "POST") {
+    const token = readCookie(request, SESSION_COOKIE);
+    if (token) {
+      await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?1").bind(await sha256Hex(token)).run();
+    }
+    const headers = new Headers({ "Cache-Control": "no-store" });
+    headers.append("Set-Cookie", `${SESSION_COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax${secureFlag(request)}`);
+    headers.append("Set-Cookie", `${HINT_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax${secureFlag(request)}`);
+    // A browser navigation lands on the home page; a fetch keeps the JSON.
+    const wantsPage = !request.headers.get("x-requested-with") && (request.headers.get("accept") ?? "").includes("text/html");
+    if (wantsPage) {
+      headers.set("Location", `${siteOrigin(env, request)}/`);
+      return new Response(null, { status: 303, headers });
+    }
+    headers.set("Content-Type", "application/json; charset=utf-8");
+    return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
   }
 
   if ((path === "/api/contact" || path === "/api/_site/contact") && method === "POST") {
