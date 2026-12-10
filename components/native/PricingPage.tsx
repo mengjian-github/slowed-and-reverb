@@ -51,7 +51,7 @@ const MONTHLY: PlanCard[] = [
       "600 exports a day",
       "Tracks up to 60 minutes",
       "Four versions per export",
-      "24-bit WAV and saved presets",
+      "100 saved presets",
     ],
     ctaLabel: "Get Studio — $12 a month",
     ctaHref: "/api/pay/checkout?plan=studio",
@@ -88,7 +88,7 @@ const ANNUAL: PlanCard[] = [
       "600 exports a day",
       "Tracks up to 60 minutes",
       "Four versions per export",
-      "24-bit WAV and saved presets",
+      "100 saved presets",
     ],
     ctaLabel: "Get Studio yearly — $120",
     ctaHref: "/api/pay/checkout?plan=studio-annual",
@@ -172,14 +172,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
                 </tbody>
               </table>
             </div>
-            {comparison.table?.lastCheckedAt ? (
-              <p className="table-check">
-                Checked{" "}
-                <time dateTime={comparison.table.lastCheckedAt}>
-                  {comparison.table.lastCheckedAt}
-                </time>
-              </p>
-            ) : null}
+            
           </section>
         ) : null}
 

@@ -363,6 +363,8 @@ const SCHEMA = [
   "CREATE INDEX IF NOT EXISTS shipsite_events_occurred_at ON shipsite_events (occurred_at)",
   "CREATE INDEX IF NOT EXISTS shipsite_events_name ON shipsite_events (name, occurred_at)",
   "CREATE TABLE IF NOT EXISTS shipsite_users (sub TEXT PRIMARY KEY, email TEXT NOT NULL, name TEXT, picture TEXT, visitor_id TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)",
+  "CREATE TABLE IF NOT EXISTS guest_purchases (email TEXT PRIMARY KEY, tier TEXT NOT NULL, period TEXT, status TEXT NOT NULL DEFAULT 'active', stripe_customer_id TEXT, stripe_subscription_id TEXT, current_period_end TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)",
+  "CREATE INDEX IF NOT EXISTS guest_purchases_customer ON guest_purchases (stripe_customer_id)",
   "CREATE TABLE IF NOT EXISTS shipsite_sessions (id TEXT PRIMARY KEY, token_hash TEXT NOT NULL UNIQUE, user_sub TEXT NOT NULL, user_email TEXT NOT NULL, created_at TEXT NOT NULL, expires_at TEXT NOT NULL)",
   "CREATE INDEX IF NOT EXISTS shipsite_sessions_token ON shipsite_sessions (token_hash)",
   "CREATE INDEX IF NOT EXISTS shipsite_sessions_user ON shipsite_sessions (user_sub, expires_at)",
@@ -859,6 +861,19 @@ async function handleApi(request, env, url) {
           .bind(id, tierId ?? "pro", tierId ?? "pro", period ?? "month", customer ?? null, object?.subscription ?? null, nowIso())
           .run();
       }
+      const buyerEmail = String(
+        object?.customer_details?.email ?? object?.customer_email ?? object?.customer?.email ?? "",
+      )
+        .trim()
+        .toLowerCase();
+      const subscriptionId = typeof object?.subscription === "string" ? object.subscription : object?.subscription?.id ?? null;
+      if (buyerEmail) {
+        await env.DB.prepare(
+          "INSERT INTO guest_purchases (email, tier, period, status, stripe_customer_id, stripe_subscription_id, current_period_end, created_at, updated_at) VALUES (?1, ?2, ?3, 'active', ?4, ?5, ?6, ?7, ?7) ON CONFLICT(email) DO UPDATE SET tier = ?2, period = COALESCE(?3, guest_purchases.period), status = 'active', stripe_customer_id = COALESCE(?4, guest_purchases.stripe_customer_id), stripe_subscription_id = COALESCE(?5, guest_purchases.stripe_subscription_id), current_period_end = COALESCE(?6, guest_purchases.current_period_end), updated_at = ?7",
+        )
+          .bind(buyerEmail, tierId ?? "pro", period ?? "month", customer ?? null, subscriptionId, null, nowIso())
+          .run();
+      }
     } else if (
       type === "customer.subscription.created" ||
       type === "customer.subscription.updated" ||
@@ -868,6 +883,9 @@ async function handleApi(request, env, url) {
       const tier = active ? tierId ?? "pro" : "free";
       await env.DB.prepare(
         "UPDATE visitors SET tier = ?2, status = ?3, current_period_end = ?4, updated_at = ?5 WHERE stripe_customer_id = ?1",
+      ).bind(customer ?? "", tier, active ? "active" : "cancelled", object?.current_period_end ? new Date(object.current_period_end * 1000).toISOString() : null, nowIso()).run();
+      await env.DB.prepare(
+        "UPDATE guest_purchases SET tier = ?2, status = ?3, current_period_end = ?4, updated_at = ?5 WHERE stripe_customer_id = ?1",
       ).bind(customer ?? "", tier, active ? "active" : "cancelled", object?.current_period_end ? new Date(object.current_period_end * 1000).toISOString() : null, nowIso()).run();
     } else if (type === "invoice.paid" || type === "charge.refunded") {
       if (type === "invoice.paid" && customer) {
@@ -884,6 +902,13 @@ async function handleApi(request, env, url) {
                 : null,
             nowIso(),
           )
+          .run();
+      }
+      if (type === "invoice.paid" && customer) {
+        await env.DB.prepare(
+          "UPDATE guest_purchases SET status = 'active', updated_at = ?2 WHERE stripe_customer_id = ?1",
+        )
+          .bind(customer, nowIso())
           .run();
       }
       await env.DB.prepare("INSERT INTO events (id, visitor_id, name, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)")
@@ -992,6 +1017,35 @@ async function handleApi(request, env, url) {
     )
       .bind(sub, email, payload?.name ?? null, payload?.picture ?? null, visitor.id, at)
       .run();
+    // A plan bought without signing in is kept on the checkout's email: signing
+    // in with that email now moves it to the account, so the plan is found from
+    // another device and can be cancelled from /account/.
+    try {
+      const guest = await env.DB.prepare(
+        "SELECT tier, period, status, stripe_customer_id, stripe_subscription_id, current_period_end FROM guest_purchases WHERE email = ?1",
+      )
+        .bind(email.toLowerCase())
+        .first();
+      if (guest && TIERS[guest.tier] && guest.tier !== "free" && !["canceled", "expired", "refunded"].includes(String(guest.status))) {
+        await ensureVisitor(env, visitor.id);
+        await env.DB.prepare(
+          "UPDATE visitors SET tier = ?2, plan_id = ?2, period = COALESCE(?3, period), status = 'active', stripe_customer_id = COALESCE(?4, stripe_customer_id), stripe_subscription_id = COALESCE(?5, stripe_subscription_id), current_period_end = COALESCE(?6, current_period_end), updated_at = ?7 WHERE id = ?1",
+        )
+          .bind(
+            visitor.id,
+            guest.tier,
+            guest.period ?? "month",
+            guest.stripe_customer_id ?? null,
+            guest.stripe_subscription_id ?? null,
+            guest.current_period_end ?? null,
+            at,
+          )
+          .run();
+        await recordSiteEvent(env, "guest_plan_claimed", "/api/auth/google/callback", { plan: guest.tier });
+      }
+    } catch (error) {
+      console.warn(`guest-plan-claim-failed: ${error?.message ?? error}`);
+    }
     const token = randomToken(32);
     const sessionId = `sess_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
     const maxAge = SESSION_DAYS * 86400;

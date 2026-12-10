@@ -14,23 +14,23 @@
     {
       "id": "what-slowed-and-reverb-means",
       "title": "What slowed and reverb means",
-      "body": "Slowed and reverb is a remix style: the song plays under its original tempo, and a reverb tail spreads behind every hit.",
+      "body": "The name is the recipe: the tempo comes down, and a reverb tail sits behind every hit.",
       "items": [
         {
           "title": "Tempo down, tail up",
-          "body": "Slowing a track stretches every beat apart, and reverb decay — how long the tail rings after a hit — decides whether the gaps feel hazy or wide open."
+          "body": "Slowing stretches every beat apart; reverb decay decides whether the gaps ring hazy or stay open."
         },
         {
           "title": "Chopped and screwed",
-          "body": "In Houston in the 1990s, DJ Screw pulled records down to 60–70 beats per minute and repeated phrases by hand; slowed and reverb later split off as its own version of that sound. [Wikipedia's entry on chopped and screwed](https://en.wikipedia.org/wiki/Chopped_and_screwed) records both the tempo range and the offshoot."
+          "body": "Houston, 1990s: DJ Screw pulled records to 60–70 BPM and repeated phrases by hand, and slowed and reverb split off from that sound. [Wikipedia's entry](https://en.wikipedia.org/wiki/Chopped_and_screwed) records the range."
         },
         {
           "title": "Where you hear it",
-          "body": "The style runs through TikTok edits, YouTube uploads and Spotify playlists, and it is the version most people mean when they say a song sounds slowed."
+          "body": "TikTok edits, YouTube uploads and Spotify playlists: the version most people mean by a slowed song."
         },
         {
           "title": "Playback speed is the whole trick",
-          "body": "Playing a file at half speed is not a filter — the audio itself is stretched, which is why the drums lose their snap and the bass sits heavier."
+          "body": "Half speed is not a filter — the audio itself is stretched, so the drums lose their snap and the bass sits heavier."
         }
       ]
     },
@@ -91,19 +91,19 @@
       "items": [
         {
           "title": "WAV, the whole song",
-          "body": "The export is a WAV of the entire track, not a preview clip: about 10 MB for every minute, so a 3-minute song lands near 30 MB."
+          "body": "The export is the whole track, never a preview clip: about 10 MB a minute, so a 3-minute song lands near 30 MB."
         },
         {
           "title": "The length changes exactly",
-          "body": "A 3:00 song at 85% speed comes out at 3:32, because the file is the source length divided by the speed you set."
+          "body": "A 3:00 song at 85% speed comes out at 3:32: source length divided by the speed you set."
         },
         {
           "title": "Nothing to install",
-          "body": "Playing audio at another playback speed is a standard browser ability — [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/playbackRate) records it as available across current browsers since July 2015 — so there is no app or plugin."
+          "body": "Playing audio at another speed is a standard browser ability — [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/playbackRate) records it since July 2015 — so no app or plugin."
         },
         {
           "title": "Keep the tab awake",
-          "body": "The work happens while the tab stays open; a phone that locks its screen mid-export has to start again."
+          "body": "The work happens while the tab stays open; a phone that locks its screen mid-export starts again."
         }
       ]
     },
@@ -114,15 +114,15 @@
       "items": [
         {
           "title": "Free",
-          "body": "Ten exports a day, one version per export, tracks up to 10 minutes, 16-bit WAV, and a three-second pause before each export starts."
+          "body": "Ten exports a day, one version each, 10-minute tracks, 16-bit WAV, and a three-second pause before an export starts."
         },
         {
           "title": "Pro",
-          "body": "Four versions from one song in a single pass, tracks up to 30 minutes, 24-bit WAV, 20 saved presets, a commercial licence and 200 exports a day."
+          "body": "Four versions per export, 30-minute tracks, 24-bit WAV, 20 presets, a commercial licence, 200 exports a day."
         },
         {
           "title": "Studio",
-          "body": "600 exports a day and tracks up to 60 minutes, for someone finishing several videos in one evening."
+          "body": "600 exports a day and 60-minute tracks, for several videos in one evening."
         }
       ]
     },

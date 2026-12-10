@@ -1307,7 +1307,7 @@ a {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.1rem;
   margin-top: 1.2rem;
-  align-items: start;
+  align-items: stretch;
 }
 
 .plan {
@@ -2931,4 +2931,149 @@ a {
   border-radius: var(--radius);
   background: var(--surface-2);
   font-size: 0.92rem;
+}
+
+/* ---- one button system: three looks, the same on every page -----------
+   Primary is the solid amber action, secondary the solid slate one, quiet
+   the outlined one. Everything that reads as a button takes one of the
+   three, at the same radius, on every page. */
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-quiet,
+.console .settings-summary {
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-primary,
+.plan .btn-primary {
+  background: var(--amber);
+  background-image: none;
+  border: 1.5px solid var(--amber);
+  color: var(--on-amber);
+}
+.btn-primary:hover,
+.plan .btn-primary:hover {
+  background: var(--amber-hi);
+  background-image: none;
+  border-color: var(--amber-hi);
+  color: var(--on-amber);
+}
+.btn-primary:active,
+.plan .btn-primary:active {
+  background: var(--amber-deep);
+  border-color: var(--amber-deep);
+  color: var(--on-amber);
+}
+
+.btn-secondary,
+.plan .btn-secondary {
+  background: var(--surface-2);
+  background-image: none;
+  border: 1.5px solid var(--edge);
+  color: var(--ink);
+}
+.btn-secondary:hover,
+.plan .btn-secondary:hover {
+  background: var(--surface-3);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn-quiet {
+  background: transparent;
+  background-image: none;
+  border: 1.5px solid var(--edge);
+  color: var(--ink);
+}
+.btn-quiet:hover {
+  background: rgba(239, 246, 244, 0.08);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* The tool owns two button looks: the start (primary) and the settings
+   disclosure (secondary). Its transport play and export keep their own
+   result styling in the console block above. */
+.console .settings-summary {
+  background: var(--surface-2);
+  border: 1.5px solid var(--edge);
+  color: var(--ink);
+}
+.console .settings-summary:hover {
+  background: var(--surface-3);
+  border-color: var(--ink);
+}
+/* A start waiting for a song is still the solid primary: a disabled look
+   that loses the fill loses the contrast too (2.27:1 before). */
+.console .start[aria-disabled="true"],
+.console .start[aria-disabled="true"]:hover {
+  background: var(--amber);
+  border: 1.5px solid var(--amber);
+  color: var(--on-amber);
+  cursor: not-allowed;
+}
+
+/* ---- plan cards: one row, one height, the action on one line ---------- */
+.plans {
+  align-items: stretch;
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.plan .btn {
+  margin-top: auto;
+}
+
+/* ---- plan notes: a scannable two-column list, not a wall ------------- */
+.item-list.plan-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.4rem;
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.item-list.plan-notes > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.2rem 0.7rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.item-list.plan-notes > li::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: 0.5rem;
+  border-radius: 50%;
+  background: var(--amber);
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+.item-list.plan-notes > li strong {
+  grid-column: 2;
+  display: block;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.item-list.plan-notes > li span {
+  grid-column: 2;
+  display: block;
+  max-width: 48ch;
+  color: var(--ink-2);
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+@media (max-width: 780px) {
+  .item-list.plan-notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

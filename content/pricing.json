@@ -24,27 +24,27 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every plan runs the same on-device tool in your browser, and the paid ones write four versions of each export. Pro and Studio differ in export volume and track length. The same free panel also runs the [daycore maker](/daycore-maker/), which slows a song right down and sets a reverb tail behind it.",
+      "body": "Every plan runs the same on-device tool in your browser, and the paid ones write four versions of each export. Pro and Studio differ in export volume and track length. The same free panel also runs the [daycore maker](/daycore-maker/), which slows a song right down and sets a reverb tail behind it. Bought as a guest? [Sign in](/account/) with the email you paid with, and the plan comes back on this device.",
       "items": [
         {
           "title": "Free — start without paying",
-          "body": "$0 and no sign-up. Slow a song, set its reverb and pitch, and export a WAV before you decide about paying."
+          "body": "$0, no account, no card: ten exports a day, one version each, tracks up to ten minutes."
         },
         {
           "title": "Pro — for finishing whole tracks",
-          "body": "$1 for your first month, then $6 a month; new customers only. Whole-track WAV exports and saved presets for the speed, reverb mix and pitch you reuse."
+          "body": "$1 for the first month, then $6: 30-minute tracks, four versions per export, 24-bit WAV, saved presets."
         },
         {
           "title": "Pro yearly — the same plan, paid once",
-          "body": "$5 a month, billed $60 yearly: 17% below twelve monthly payments of Pro. It renews on the same date next year."
+          "body": "$5 a month billed as $60 a year, 17% below twelve monthly payments; it renews the same day next year."
         },
         {
           "title": "Studio — for long mixes and full sets",
-          "body": "$12 a month. For people who export all day and bring in full DJ sets and long mixes rather than single songs."
+          "body": "$12 a month for 600 exports a day and 60-minute tracks, when one evening means several videos."
         },
         {
-          "title": "Studio yearly — for a year of long exports",
-          "body": "$10 a month, billed $120 yearly, which is $24 less than twelve monthly payments. Renews once a year on the date you bought it."
+          "title": "Studio yearly — a year of long exports",
+          "body": "$10 a month billed as $120 a year, $24 below twelve monthly payments, renewed once a year."
         }
       ]
     },
@@ -80,8 +80,7 @@
             ],
             "status": "working"
           }
-        ],
-        "lastCheckedAt": "2026-12-07"
+        ]
       }
     },
     {
