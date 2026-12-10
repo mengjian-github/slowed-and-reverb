@@ -7,6 +7,7 @@
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import type { UiStrings } from "@/lib/ui-strings";
+import { AccountArea } from "@/components/AccountArea";
 import { EventBeacon } from "./EventBeacon";
 
 export type ChromeConfig = {
@@ -84,6 +85,10 @@ export function SiteHeader({
           ))}
         </nav>
         <div className="header-end">
+          {/* Sign in at the header's right end, before the phone menu's toggle:
+              /api/auth/config answers sign_in_ready, so the control is a real
+              Google sign-in link on every page. */}
+          <AccountArea />
           <button
             type="button"
             className="menu-toggle"
