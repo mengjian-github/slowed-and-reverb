@@ -58,6 +58,17 @@ export function DaycoreMakerPage({ content, config }: NativeRouteProps) {
           actionLabel="Back to the panel"
           actionHref="#tool"
         />
+        <section className="section" id="related">
+          <h2>Next on this site</h2>
+          <div className="body">
+            <p>
+              Follow the whole method step by step in the{" "}
+              <a href="/how-to-make-slowed-and-reverb/">how-to guide</a> — the
+              same panel, with copyable starting settings, from picking a song
+              to a finished WAV file.
+            </p>
+          </div>
+        </section>
       </main>
       <SiteFooter config={config} strings={strings} />
     </>

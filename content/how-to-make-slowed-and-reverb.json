@@ -1,0 +1,102 @@
+{
+  "title": "How to Make Slowed and Reverb Songs — Step-by-Step Guide",
+  "description": "Learn how to make slowed and reverb songs in your browser: copyable starting settings, sample preview, and a full-length WAV export with no app or account.",
+  "h1": "How to Make Slowed and Reverb Songs in Your Browser",
+  "heroText": "Make your own slowed and reverb in three steps: pick a song, set the speed and reverb, export the finished file. Everything happens in one browser session on your phone or computer — no app to install, no account to create. When you are ready, the [tool on the home page](/) is the same one every step below describes.",
+  "ctas": [
+    {
+      "label": "Open the tool",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Try a sample first",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-effect",
+      "title": "What the effect actually is",
+      "body": "Slowed and reverb does two things to a song at once. It plays back slower, which also drops the pitch, and it sits the vocal and instruments in a wetter reverb with a longer tail. The style traces back to the chopped and screwed mixes of DJ Screw in 1990s Houston, where whole tapes ran at a heavy lean; the modern edit keeps the lean and the tail and skips the chopping. Songs where the dropped pitch still reads clearly work best — vocals with space around them, steady tempos, and melodies that survive being pulled downward. Dense, fast material can turn to mud when both changes stack."
+    },
+    {
+      "id": "starting-values",
+      "title": "Copyable starting values",
+      "body": "These match the tool's own defaults, so you can start exactly here and adjust by ear from the preview:",
+      "items": [
+        {
+          "title": "Playback speed",
+          "body": "0.85× — the classic lean. Slower gets moodier; much past 0.7× the words start to smear."
+        },
+        {
+          "title": "Reverb mix",
+          "body": "50–60%, around half wet. High enough to hear the tail, low enough that the vocal stays in front."
+        },
+        {
+          "title": "Reverb decay",
+          "body": "To taste. Longer decay rings behind each hit; shorter keeps the mix tight."
+        }
+      ]
+    },
+    {
+      "id": "speed-versus-pitch",
+      "title": "Speed versus pitch",
+      "body": "Slowing a song's playback also drops its pitch — that combined drop is the signature of the style, so leave them tied for a true slowed and reverb. If you ever want slow without the drop, or a drop without slowing, the panel has a separate pitch control for exactly that. The same panel switches the song to nightcore, daycore or sped up in one step; for slow-and-low without the reverb emphasis, the dedicated [daycore maker](/daycore-maker/) page loads it pre-set."
+    },
+    {
+      "id": "step-1",
+      "title": "Step 1 — pick a song and upload it",
+      "body": "Open the [tool](/) and upload your song straight from a phone or computer — it sits on the first screen, no login in the way. Processing runs on your own device, so the audio never leaves the browser. Not ready to use your own file yet? The 'try a sample' action loads a track so you can hear the effect before committing anything of yours."
+    },
+    {
+      "id": "step-2",
+      "title": "Step 2 — set the values and preview",
+      "body": "Enter the starting values above on the panel — speed to 0.85×, the reverb mix to around half, decay to taste — and listen to the preview. Tune by ear: nudge the speed first since it changes the most, then the reverb. What you preview is what you get, because preview and export run the same render path. When it sounds right, move on; if a different direction sounds better, switch to nightcore, daycore or sped up on the same panel."
+    },
+    {
+      "id": "step-3",
+      "title": "Step 3 — export and post it",
+      "body": "Export a full-length WAV, rendered on your device — the same path you just previewed, so the file matches what you heard. The export screen is also where the [paid plans](/pricing/) appear, for batch exports, higher-quality formats and saved presets; the free export itself needs no account. Post the file to TikTok or Spotify as you would any edit. One honest note: the underlying song's rights and each platform's rules still apply — an edit of a song you do not own is a derivative work, and the platform you post to decides what is allowed."
+    },
+    {
+      "id": "alternatives",
+      "title": "Compared with apps and editing software",
+      "body": "Installing an app or opening editing software works too — those routes give you more controls if you want to go deeper. But they sit on the desktop, take a setup pass, and stretch one edit across an afternoon. This route goes from upload to exported file in a single phone session, which is usually the whole job when the clip is due today."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I make slowed songs?",
+      "answer": "Upload the song to the tool on the home page, set the playback speed below 1× — 0.85× is the default — add the reverb mix and decay, preview, and export the full-length WAV. All three steps happen in one browser session with no app and no account."
+    },
+    {
+      "question": "How do I make a song slowed without it sounding too slow?",
+      "answer": "Start at 0.85× and preview before changing anything. If the words smear, raise the speed a step at a time; slowing past about 0.7× is where vocals usually stop reading clearly."
+    },
+    {
+      "question": "Does slowing a song change its pitch?",
+      "answer": "Yes — slowing playback also drops the pitch, and that combined drop is what the style sounds like. If you want slow without the drop, the panel's separate pitch control lets you untie them."
+    },
+    {
+      "question": "What reverb settings should I use?",
+      "answer": "A mix of 50–60% is the working range: wet enough for the tail, dry enough that the vocal stays in front. Set the decay to taste — longer rings behind each hit, shorter keeps the mix tight."
+    },
+    {
+      "question": "Can I hear the effect before using my own song?",
+      "answer": "Yes. The 'try a sample' action on the tool loads a track so you can hear the effect first, without uploading anything of your own."
+    },
+    {
+      "question": "Does the preview sound the same as the exported file?",
+      "answer": "Yes. Preview and export run the same render path, so the WAV you download matches exactly what you heard."
+    },
+    {
+      "question": "What format is the export, and can I post it to TikTok or Spotify?",
+      "answer": "A full-length WAV, rendered on your own device. Post it wherever you post edits — just remember the underlying song's rights and each platform's rules still apply."
+    },
+    {
+      "question": "Can I make nightcore or daycore versions the same way?",
+      "answer": "Yes — the same panel switches between slowed, sped up, nightcore and daycore in one step, and the [daycore maker](/daycore-maker/) page opens it pre-set for the slow-and-low direction."
+    }
+  ]
+}
