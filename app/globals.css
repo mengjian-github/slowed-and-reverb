@@ -1026,6 +1026,22 @@ a {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+/* Inside a split or band copy column the two-column grid squeezes each item
+   to a ~20-character measure; keep those lists one column wide. */
+@media (min-width: 781px) {
+  .split-copy .item-list,
+  .band-copy .item-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.page-updated {
+  margin: 1.4rem auto 0;
+  max-width: calc(var(--content) - 2 * var(--gutter));
+  padding: 0 var(--gutter);
+  color: var(--ink-2);
+  font-size: 0.85rem;
+}
 
 .steps {
   list-style: none;

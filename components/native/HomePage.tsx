@@ -35,6 +35,14 @@ function lede(heroText: string): { first: string; rest: string } {
   return { first: heroText.slice(0, cut + 1), rest: heroText.slice(cut + 1).trim() };
 }
 
+function formatUpdated(iso: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());
+  if (!match) return iso;
+  const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const day = String(Number(match[3]));
+  return `${day} ${months[Number(match[2]) - 1]} ${match[1]}`;
+}
+
 export function HomePage({ content, config }: NativeRouteProps) {
   const strings = uiStringsFor(config.language);
   const hero = lede(content.heroText);
@@ -74,6 +82,9 @@ export function HomePage({ content, config }: NativeRouteProps) {
           actionLabel={strings.slowASong}
           actionHref="#tool"
         />
+        {content.updated ? (
+          <p className="page-updated">Last updated {formatUpdated(content.updated)}</p>
+        ) : null}
       </main>
       <SiteFooter config={config} strings={strings} />
     </>
