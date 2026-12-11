@@ -798,7 +798,11 @@ async function handleApi(request, env, url) {
         // can complete it, and the buyer opts into that at checkout
         // (consent_collection.promotions), so the recovery is consented once.
         expires_at: Math.floor(Date.now() / 1000) + 2 * 60 * 60,
-        "consent_collection[promotions]": "auto",
+        // `consent_collection[promotions]` needs Stripe's promotion-consent ToS
+        // accepted on this account; without it Stripe rejects the whole session
+        // ("please visit ... to agree to the Terms of Service"), so buyers never
+        // reached Stripe. `allow_promotion_codes` below already lets a buyer
+        // enter a code at checkout, so this consent is not needed.
         "after_expiration[recovery][enabled]": "true",
         success_url: `${siteOrigin(env, request)}/api/pay/return?status=success&session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${siteOrigin(env, request)}/api/pay/return?status=cancelled`,
