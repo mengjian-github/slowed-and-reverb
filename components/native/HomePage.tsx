@@ -4,6 +4,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import { Closing, Faq, Sections, type SectionArt } from "./Sections";
 import { SlowTool } from "./SlowTool";
+import { formatUpdated } from "@/lib/format-updated";
 
 // Each picture is tied to the section it is evidence for: the room the song is
 // played in, the cassette the sound is named after, the phone that filmed it,
@@ -33,14 +34,6 @@ function lede(heroText: string): { first: string; rest: string } {
   const cut = heroText.search(/\.\s/);
   if (cut < 0 || cut > 320) return { first: heroText, rest: "" };
   return { first: heroText.slice(0, cut + 1), rest: heroText.slice(cut + 1).trim() };
-}
-
-function formatUpdated(iso: string): string {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());
-  if (!match) return iso;
-  const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  const day = String(Number(match[3]));
-  return `${day} ${months[Number(match[2]) - 1]} ${match[1]}`;
 }
 
 export function HomePage({ content, config }: NativeRouteProps) {
