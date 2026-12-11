@@ -2917,10 +2917,17 @@ a {
   border: 1px solid var(--line, rgba(255, 255, 255, 0.1));
   border-radius: var(--radius);
   padding: clamp(1.2rem, 2vw, 1.9rem);
-  /* The card's border sits on the content edge; its padding indents the
-     text inside. */
   margin-top: 1.6rem;
   max-width: 78ch;
+}
+
+@media (min-width: 900px) {
+  .account-card {
+    /* The card's text sits on the content edge the page's other blocks share
+       (the h1, the lede, the facts sections); it keeps vertical air only. */
+    padding-block: clamp(1.2rem, 2vw, 1.9rem);
+    padding-inline: 0;
+  }
 }
 
 .account-plan {
