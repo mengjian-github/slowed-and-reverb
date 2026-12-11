@@ -6,20 +6,32 @@
       "id": "plan",
       "title": "What this page shows you",
       "body": "The plan you are on, what it allows, and the date it renews. Pro and Studio renew on their own until you stop them here; the Free plan has no card and never charges.",
-      "items": [
-        {
-          "title": "The plan you are on",
-          "body": "Pro or Studio, monthly or yearly, with the amount you paid and the date the next payment is due."
-        },
-        {
-          "title": "Cancelling",
-          "body": "Cancel stops the next payment. The plan keeps working until the end of the period you already paid for, then drops back to Free."
-        },
-        {
-          "title": "Buying without an account",
-          "body": "Checkout does not ask you to sign in. The plan is kept on the email you type there, so signing in with that same address — here or on another device — brings it into your account."
-        }
-      ]
+      "table": {
+        "columns": [
+          "What the page shows",
+          "The detail"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The plan you are on",
+              "Pro or Studio, monthly or yearly, with the amount you paid and the date the next payment is due."
+            ]
+          },
+          {
+            "cells": [
+              "Cancelling",
+              "Cancel stops the next payment. The plan keeps working until the end of the period you already paid for, then drops back to Free."
+            ]
+          },
+          {
+            "cells": [
+              "Buying without an account",
+              "Checkout does not ask you to sign in. The plan is kept on the email you type there, so signing in with that same address — here or on another device — brings it into your account."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "refunds",
