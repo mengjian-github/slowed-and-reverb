@@ -112,13 +112,69 @@ export function PricingPlans({
 }) {
   const [yearly, setYearly] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [results, setResults] = useState<number | null>(null);
+  const [abandoned, setAbandoned] = useState<{ plan: string; period: string | null } | null>(null);
+  const [recoverDismissed, setRecoverDismissed] = useState(false);
 
   useEffect(() => {
     setNotice(noticeFor(new URLSearchParams(window.location.search)));
   }, []);
 
+  // The trust line reads the real count of the tool's results in the last 7
+  // days (zero is shown as zero); the recovery line reads the plan this
+  // browser left open, once, and never again after "No thanks".
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/stats/results")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (alive && d && typeof d.results === "number") setResults(d.results);
+      })
+      .catch(() => {});
+    fetch("/api/pay/abandoned")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (alive && d?.plan) setAbandoned({ plan: d.plan, period: d.period });
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const recoveryCard = abandoned
+    ? [...monthly, ...annual].find(
+        (card) =>
+          card.id === abandoned.plan &&
+          (abandoned.period === "year" ? card.ctaHref.includes("period=year") : !card.ctaHref.includes("period=year")),
+      ) ??
+      [...monthly, ...annual].find((card) => card.id === abandoned.plan)
+    : null;
+
+  const dismissRecovery = () => {
+    setRecoverDismissed(true);
+    setAbandoned(null);
+    fetch("/api/pay/abandoned", { method: "POST" }).catch(() => {});
+  };
+
   return (
     <div className="plan-block">
+      {recoveryCard && !recoverDismissed ? (
+        <div className="plan-recovery" role="status">
+          <p>
+            You left the {recoveryCard.name} checkout open — {recoveryCard.price}
+            {recoveryCard.period ? ` ${recoveryCard.period}` : ""}. Pick up where you stopped:
+          </p>
+          <p className="plan-recovery-actions">
+            <a className="btn btn-primary" href={recoveryCard.ctaHref} data-shipsite-checkout="true">
+              Resume checkout
+            </a>
+            <button type="button" className="btn btn-quiet" onClick={dismissRecovery}>
+              No thanks
+            </button>
+          </p>
+        </div>
+      ) : null}
       <div className="plan-toggle">
         <div className="plan-period-switch" role="group" aria-label="Billing period">
           <button
@@ -152,6 +208,18 @@ export function PricingPlans({
           is shown, so every plan the site sells has its own checkout link. */}
       <PlanGrid cards={monthly} strings={strings} label={strings.perMonth} hidden={yearly} />
       <PlanGrid cards={annual} strings={strings} label={strings.perYear} hidden={!yearly} />
+
+      {/* Real proof and the terms of the offer, read from the site's own data:
+          the results count is the honest 7-day number (including zero). */}
+      <p className="plan-proof">
+        {results === null
+          ? "Songs slowed on this site, last 7 days: see the tool."
+          : `${results} ${results === 1 ? "song" : "songs"} slowed on this site in the last 7 days.`}
+      </p>
+      <p className="plan-terms">
+        Full refund within 7 days of any charge · Cancel anytime from your{" "}
+        <a href="/account/">account page</a> — <a href="/refunds/">refund policy</a>.
+      </p>
 
       <p className="plan-manage">
         Already on Pro or Studio?{" "}
