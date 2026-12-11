@@ -1279,7 +1279,8 @@ a {
   gap: 0.4rem;
 }
 
-.prose table {
+.prose table,
+.section table {
   width: 100%;
   border-collapse: collapse;
   margin: 0 0 1rem;
@@ -1287,7 +1288,9 @@ a {
 }
 
 .prose th,
-.prose td {
+.prose td,
+.section th,
+.section td {
   text-align: left;
   padding: 0.6rem 0.7rem;
   border-bottom: 1px solid #1b4652;
@@ -1295,7 +1298,8 @@ a {
   vertical-align: top;
 }
 
-.prose th {
+.prose th,
+.section th {
   color: #ffffff;
   font-weight: 700;
 }
