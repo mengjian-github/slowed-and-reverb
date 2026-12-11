@@ -365,6 +365,9 @@ const SCHEMA = [
   "CREATE TABLE IF NOT EXISTS shipsite_users (sub TEXT PRIMARY KEY, email TEXT NOT NULL, name TEXT, picture TEXT, visitor_id TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)",
   "CREATE TABLE IF NOT EXISTS guest_purchases (email TEXT PRIMARY KEY, tier TEXT NOT NULL, period TEXT, status TEXT NOT NULL DEFAULT 'active', stripe_customer_id TEXT, stripe_subscription_id TEXT, current_period_end TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)",
   "CREATE INDEX IF NOT EXISTS guest_purchases_customer ON guest_purchases (stripe_customer_id)",
+  // One open checkout per browser, kept so a returning visitor is offered the
+  // plan they left (step 8 recovery). Resolved on purchase or explicit "no".
+  "CREATE TABLE IF NOT EXISTS abandoned_checkouts (visitor_id TEXT PRIMARY KEY, plan TEXT NOT NULL, period TEXT, opened_at TEXT NOT NULL, resolved_at TEXT, outcome TEXT)",
   "CREATE TABLE IF NOT EXISTS shipsite_sessions (id TEXT PRIMARY KEY, token_hash TEXT NOT NULL UNIQUE, user_sub TEXT NOT NULL, user_email TEXT NOT NULL, created_at TEXT NOT NULL, expires_at TEXT NOT NULL)",
   "CREATE INDEX IF NOT EXISTS shipsite_sessions_token ON shipsite_sessions (token_hash)",
   "CREATE INDEX IF NOT EXISTS shipsite_sessions_user ON shipsite_sessions (user_sub, expires_at)",
@@ -763,13 +766,40 @@ async function handleApi(request, env, url) {
 
   if (path === "/api/pay/checkout" && method === "GET") {
     const row = planRowFor(url.searchParams.get("plan"), url.searchParams.get("period"));
-    if (!row) return redirect(`${siteOrigin(env, request)}/pricing/?checkout=invalid`);
-    if (!stripeKey(env)) return redirect(`${siteOrigin(env, request)}/pricing/?checkout=unavailable`);
+    if (!row) {
+      await recordSiteEvent(env, "checkout_error", "/api/pay/checkout", { reason: "invalid_plan" });
+      return redirect(`${siteOrigin(env, request)}/pricing/?checkout=invalid`);
+    }
+    // Every buy click is the open event, before anything can fail: recovery
+    // shows the plan this visitor asked for even when the session errors.
+    await recordSiteEvent(env, "checkout_opened", "/pricing/", { plan: row.tierId, period: row.interval });
+    try {
+      await env.DB.prepare(
+        "INSERT INTO abandoned_checkouts (visitor_id, plan, period, opened_at) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(visitor_id) DO UPDATE SET plan = ?2, period = ?3, opened_at = ?4, resolved_at = NULL, outcome = NULL",
+      )
+        .bind(visitor.id, row.tierId, row.interval, nowIso())
+        .run();
+    } catch (error) {
+      console.warn(`abandoned-open-failed: ${error?.message ?? error}`);
+    }
+    if (!stripeKey(env)) {
+      await recordSiteEvent(env, "checkout_error", "/api/pay/checkout", { reason: "keys_missing", plan: row.tierId });
+      return redirect(`${siteOrigin(env, request)}/pricing/?checkout=unavailable`);
+    }
     try {
       const found = await findPrice(env, row.tierId, row.interval, row.amount);
-      if (!found) return redirect(`${siteOrigin(env, request)}/pricing/?checkout=unavailable`);
+      if (!found) {
+        await recordSiteEvent(env, "checkout_error", "/api/pay/checkout", { reason: "price_missing", plan: row.tierId, period: row.interval });
+        return redirect(`${siteOrigin(env, request)}/pricing/?checkout=unavailable`);
+      }
       const params = {
         mode: "subscription",
+        // The session lives 2 hours; when it expires Stripe's own recovery link
+        // can complete it, and the buyer opts into that at checkout
+        // (consent_collection.promotions), so the recovery is consented once.
+        expires_at: Math.floor(Date.now() / 1000) + 2 * 60 * 60,
+        "consent_collection[promotions]": "auto",
+        "after_expiration[recovery][enabled]": "true",
         success_url: `${siteOrigin(env, request)}/api/pay/return?status=success&session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${siteOrigin(env, request)}/api/pay/return?status=cancelled`,
         "line_items[0][price]": found.priceId,
@@ -800,6 +830,11 @@ async function handleApi(request, env, url) {
       return redirect(session.url, 303, { "Set-Cookie": visitorCookie(visitor.id) });
     } catch (error) {
       console.warn(`checkout-failed: ${error?.message ?? error}`);
+      await recordSiteEvent(env, "checkout_error", "/api/pay/checkout", {
+        reason: `stripe:${String(error?.message ?? error).slice(0, 200)}`,
+        plan: row.tierId,
+        period: row.interval,
+      });
       return redirect(`${siteOrigin(env, request)}/pricing/?checkout=error`);
     }
   }
@@ -848,10 +883,22 @@ async function handleApi(request, env, url) {
             period,
             amount_usd: Number(session?.amount_total ?? 0) / 100,
           });
+          try {
+            await env.DB.prepare(
+              "UPDATE abandoned_checkouts SET resolved_at = ?2, outcome = 'purchased' WHERE visitor_id = ?1 AND resolved_at IS NULL",
+            )
+              .bind(buyerId, nowIso())
+              .run();
+          } catch (err) {
+            console.warn(`abandoned-resolve-failed: ${err?.message ?? err}`);
+          }
         }
       } catch (error) {
         console.warn(`return-verify-failed: ${error?.message ?? error}`);
       }
+    } else if (status === "cancelled") {
+      await recordSiteEvent(env, "checkout_cancelled", "/api/pay/return", {});
+      // The row stays open: this browser can still be shown the plan it left.
     }
     return redirect(`${siteOrigin(env, request)}/account/?checkout=${status}`, 303);
   }
@@ -869,6 +916,54 @@ async function handleApi(request, env, url) {
     } catch (error) {
       console.warn(`portal-failed: ${error?.message ?? error}`);
       return redirect(`${siteOrigin(env, request)}/pricing/?portal=error`);
+    }
+  }
+
+  // Recovery of an abandoned checkout, with consent. The pricing page asks once;
+  // a "No thanks" resolves the row here so it is never shown again.
+  if (path === "/api/pay/abandoned" && method === "GET") {
+    const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    try {
+      const row = await env.DB.prepare(
+        "SELECT plan, period, opened_at FROM abandoned_checkouts WHERE visitor_id = ?1 AND resolved_at IS NULL AND opened_at >= ?2",
+      )
+        .bind(visitor.id, cutoff)
+        .first();
+      return json({ plan: row?.plan ?? null, period: row?.period ?? null, openedAt: row?.opened_at ?? null }, 200, cookie);
+    } catch (err) {
+      console.warn(`abandoned-read-failed: ${err?.message ?? err}`);
+      return json({ plan: null, period: null, openedAt: null }, 200, cookie);
+    }
+  }
+
+  if (path === "/api/pay/abandoned" && method === "POST") {
+    try {
+      await env.DB.prepare(
+        "UPDATE abandoned_checkouts SET resolved_at = ?2, outcome = 'dismissed' WHERE visitor_id = ?1 AND resolved_at IS NULL",
+      )
+        .bind(visitor.id, nowIso())
+        .run();
+      await recordSiteEvent(env, "recovery_dismissed", "/pricing/", { plan: null });
+    } catch (err) {
+      console.warn(`abandoned-dismiss-failed: ${err?.message ?? err}`);
+    }
+    return json({ ok: true }, 200, cookie);
+  }
+
+  if (path === "/api/stats/results" && method === "GET") {
+    // The honest count of the tool's real results in the last 7 days — zero is a
+    // valid answer and is shown as one.
+    const cutoff = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+    try {
+      const row = await env.DB.prepare(
+        "SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND occurred_at >= ?1",
+      )
+        .bind(cutoff)
+        .first();
+      return json({ results: row?.n ?? 0, windowDays: 7 }, 200, cookie);
+    } catch (err) {
+      console.warn(`stats-results-failed: ${err?.message ?? err}`);
+      return json({ results: 0, windowDays: 7 }, 200, cookie);
     }
   }
 
@@ -898,7 +993,25 @@ async function handleApi(request, env, url) {
     const visitorRef = object?.client_reference_id ?? object?.metadata?.visitor_id ?? null;
     const amount = Number(object?.amount_total ?? object?.amount_paid ?? object?.amount ?? 0) / 100;
 
-    if (type === "checkout.session.completed" && (tierId || visitorRef)) {
+    if (type === "checkout.session.completed") {
+      if (visitorRef) {
+        try {
+          await env.DB.prepare(
+            "UPDATE abandoned_checkouts SET resolved_at = ?2, outcome = 'purchased' WHERE visitor_id = ?1 AND resolved_at IS NULL",
+          )
+            .bind(visitorRef, nowIso())
+            .run();
+        } catch (err) {
+          console.warn(`abandoned-webhook-resolve-failed: ${err?.message ?? err}`);
+        }
+      }
+    } else if (type === "checkout.session.expired") {
+      await recordSiteEvent(env, "checkout_expired", "/api/pay/webhook", {
+        plan: tierId ?? null,
+        visitor: visitorRef ?? null,
+      });
+      // The row stays open on purpose: recovery shows the plan this visitor left.
+    } else if (type === "checkout.session.completed" && (tierId || visitorRef)) {
       const id = visitorRef;
       if (id) {
         await ensureVisitor(env, id);
