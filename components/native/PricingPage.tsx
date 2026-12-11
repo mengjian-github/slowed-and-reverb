@@ -181,6 +181,41 @@ export function PricingPage({ content, config }: NativeRouteProps) {
           <section className="section" id={section.id} key={section.id}>
             <h2>{section.title}</h2>
             <SectionBody section={section} />
+            {/* How to manage, restore or reach us about a plan: the billing
+                section is where a visitor looks for it, not under the cards. */}
+            {section.id === "billing-and-cancellation" ? (
+              <>
+                <p className="plan-manage">
+                  Already on Pro or Studio?{" "}
+                  <a className="plan-manage-link" href="/api/pay/portal" data-shipsite-billing-portal="true">
+                    Manage or cancel your plan
+                  </a>{" "}
+                  in Stripe&rsquo;s billing portal, where you change the card, see the next charge or
+                  stop the renewal. Nothing to install and no email needed while this browser still
+                  holds the plan.
+                </p>
+                {/* A guest purchase is kept on the email typed at checkout, so
+                    signing in with that address brings the plan to the account
+                    on any device. */}
+                <p className="plan-manage plan-restore">
+                  Paid without signing in?{" "}
+                  <a
+                    className="plan-manage-link"
+                    href="/api/auth/google/start?returnTo=%2Faccount%2F"
+                    data-shipsite-restore-purchase="true"
+                  >
+                    Restore your purchase
+                  </a>{" "}
+                  by signing in with the email on your Stripe receipt: the plan moves to that account
+                  and follows you to another device, where you can also cancel it. Paid with an
+                  address you cannot sign in with? Send the receipt&rsquo;s order id through the{" "}
+                  <a className="plan-manage-link" href="/contact/">
+                    contact form
+                  </a>{" "}
+                  and it is moved by hand.
+                </p>
+              </>
+            ) : null}
           </section>
         ))}
 

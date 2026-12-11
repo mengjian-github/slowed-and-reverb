@@ -729,7 +729,12 @@ return (
             {exported ? ` · ${strings.statusExported}` : ""}
           </p>
         </section>
-      ) : null}
+      ) : (
+        <div className="result-empty" data-state="empty">
+          <p className="result-empty-line">Your slowed track plays here.</p>
+          <p className="result-empty-sub">Drop a song or choose a file to begin.</p>
+        </div>
+      )}
     </div>
   );
 }
