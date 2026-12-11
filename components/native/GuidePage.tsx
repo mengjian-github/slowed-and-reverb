@@ -1,6 +1,7 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Rich } from "@/components/site/Rich";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { formatUpdated } from "@/lib/format-updated";
 import type { NativeRouteProps } from "./registry";
 import { Closing, Faq, Sections } from "./Sections";
 
@@ -24,6 +25,11 @@ export function GuidePage({ content, config }: NativeRouteProps) {
             <p className="hero-lede">
               <Rich text={content.heroText} />
             </p>
+            {content.updated ? (
+              <p className="page-updated">
+                Last updated <time dateTime={content.updated}>{formatUpdated(content.updated)}</time>
+              </p>
+            ) : null}
           </div>
         </section>
         <Sections sections={content.sections} />

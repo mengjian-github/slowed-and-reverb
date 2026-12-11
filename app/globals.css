@@ -27,6 +27,7 @@
   --radius-xs: 6px;
 
   --content: 1160px;
+  --measure: 68ch;
   --gutter: clamp(1.15rem, 4vw, 2.5rem);
   --gap: clamp(2.75rem, 5.5vw, 4.75rem);
 
@@ -429,7 +430,7 @@ a {
 }
 
 .hero-lede {
-  max-width: 62ch;
+  max-width: var(--measure);
   font-size: 1.06rem;
   line-height: 1.55;
   color: #e6f1ef;
@@ -892,9 +893,12 @@ a {
   margin: 0 0 0.7rem;
 }
 
+.section h2,
+.band h2,
+.closing h2,
 .section > p,
 .section .body p {
-  max-width: 68ch;
+  max-width: var(--measure);
   color: var(--ink-2);
   margin: 0 0 0.95rem;
 }
@@ -946,7 +950,7 @@ a {
   margin-top: 0.55rem;
   color: var(--muted);
   font-size: var(--fs-small);
-  max-width: 60ch;
+  max-width: var(--measure);
 }
 
 .band {
@@ -980,7 +984,7 @@ a {
 
 .band p {
   color: var(--ink-2);
-  max-width: 60ch;
+  max-width: var(--measure);
   margin: 0 0 0.9rem;
 }
 
@@ -988,7 +992,11 @@ a {
   margin: 0;
 }
 
+/* Every item list opens each item with an amber counter before its bold
+   phrase, so a stack of items reads as numbered entries a visitor can scan
+   instead of one wall of text (post-launch finding, 2026-12-12). */
 .item-list {
+  counter-reset: item;
   list-style: none;
   margin: 1rem 0 0;
   padding: 0;
@@ -1006,15 +1014,32 @@ a {
   padding: 0.95rem 1.05rem;
 }
 
+.item-list li {
+  counter-increment: item;
+  line-height: 1.6;
+}
+
 .item-list li strong {
   display: block;
   color: #ffffff;
+  line-height: 1.6;
   margin-bottom: 0.15rem;
 }
 
+.item-list li strong::before {
+  content: counter(item, decimal-leading-zero);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--amber);
+  margin-right: 0.5rem;
+}
+
 .item-list li span {
+  display: block;
   color: var(--ink-2);
   font-size: 0.98rem;
+  line-height: 1.6;
 }
 
 @media (max-width: 780px) {
@@ -1074,7 +1099,7 @@ li[id] {
   position: relative;
   padding-left: 2.4rem;
   color: var(--ink-2);
-  max-width: 66ch;
+  max-width: var(--measure);
 }
 
 .steps li::before {
@@ -1116,7 +1141,7 @@ li[id] {
 .closing p {
   margin: 0;
   color: #e2efed;
-  max-width: 58ch;
+  max-width: var(--measure);
 }
 
 /* --------------------------------------------------------------------- faq */
@@ -1178,7 +1203,7 @@ li[id] {
 .faq details p {
   margin: 0 0 0.9rem;
   color: var(--ink-2);
-  max-width: 66ch;
+  max-width: var(--measure);
 }
 
 /* -------------------------------------------------------------------- docs */
@@ -1197,7 +1222,7 @@ li[id] {
 
 .doc-head p {
   margin: 0;
-  max-width: 66ch;
+  max-width: var(--measure);
   color: var(--ink-2);
 }
 
@@ -1258,9 +1283,21 @@ li[id] {
   min-width: 0;
 }
 
-.prose section {
+.prose section,
+.section[id],
+.band[id] {
   padding-bottom: clamp(1.4rem, 2.5vw, 2.2rem);
-  scroll-margin-top: 88px;
+  scroll-margin-top: 96px;
+}
+
+/* On phones the sticky header is taller than 96px, so an anchor jump landed
+   the section heading underneath it: land with headroom for the real height. */
+@media (max-width: 899px) {
+  .prose section,
+  .section[id],
+  .band[id] {
+    scroll-margin-top: 9.5rem;
+  }
 }
 
 .prose h2 {
@@ -1849,7 +1886,7 @@ li[id] {
 /* ---- section + page furniture */
 .section-lede,
 .doc-lede {
-  max-width: 62ch;
+  max-width: var(--measure);
   font-size: 1.05rem;
   color: var(--ink-soft);
   /* balance, not pretty: the lede is two or three lines, and an orphaned
@@ -1858,7 +1895,7 @@ li[id] {
 }
 .hero-rest {
   margin: clamp(1rem, 2vw, 1.4rem) 0 0;
-  max-width: 62ch;
+  max-width: var(--measure);
   color: var(--ink-soft);
   text-wrap: pretty;
 }
@@ -1867,7 +1904,7 @@ li[id] {
   display: grid;
   gap: 0.8rem;
   align-content: center;
-  max-width: 62ch;
+  max-width: var(--measure);
 }
 .price-head {
   display: flex;
@@ -1885,7 +1922,7 @@ li[id] {
 /* The entry offer, the free limit and the paid gain, stated once above the cards. */
 .plan-entry-offer {
   margin: 0 0 0.35rem;
-  max-width: 70ch;
+  max-width: var(--measure);
   font-size: 0.97rem;
   line-height: 1.6;
   color: var(--ink-soft);
@@ -3090,7 +3127,7 @@ li[id] {
   margin: 1.1rem 0 0;
   /* one measure, so the sentence under the cards does not run the full
      1080px the grid spans (a 100+ character line is hard to return from) */
-  max-width: 70ch;
+  max-width: var(--measure);
   font-size: 0.95rem;
   color: var(--ink-soft);
 }
@@ -3109,7 +3146,7 @@ li[id] {
 .plan-proof,
 .plan-terms {
   margin: 0.9rem 0 0;
-  max-width: 70ch;
+  max-width: var(--measure);
   font-size: 0.92rem;
   color: var(--ink-soft);
 }
@@ -3335,4 +3372,18 @@ html body header.site-header .site-header-inner {
 }
 @media (max-width: 899px) {
   .result-empty { display: none; }
+}
+
+/* --------------------------------------------------------- reading rhythm */
+/* Body copy keeps one generous line height across the whole site (post-launch
+   finding, 2026-12-12): set once here in the type system, not per page. */
+.section p,
+.band p,
+.closing p,
+.doc-head p,
+.faq details p,
+.body p,
+.steps li,
+.data-table td {
+  line-height: 1.62;
 }

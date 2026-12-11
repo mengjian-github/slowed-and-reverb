@@ -117,20 +117,33 @@
       "id": "free-and-paid",
       "title": "What is free and what the paid plans add",
       "body": "The free tool does the whole job on one song; the paid plans are for people posting every day. [Compare the plans](/pricing/) for prices and the yearly option. The [privacy policy](/privacy/) and the [terms of service](/terms/) cover the tool and its exports.",
-      "items": [
-        {
-          "title": "Free",
-          "body": "Ten exports a day, one version per export, tracks up to 10 minutes, 16-bit WAV, and a three-second pause before each export starts."
-        },
-        {
-          "title": "Pro",
-          "body": "Four versions from one song in a single pass, tracks up to 30 minutes, 24-bit WAV, 20 saved presets, a commercial licence and 200 exports a day."
-        },
-        {
-          "title": "Studio",
-          "body": "600 exports a day and tracks up to 60 minutes, for someone finishing several videos in one evening."
-        }
-      ]
+      "table": {
+        "caption": "What each plan includes",
+        "columns": [
+          "Plan",
+          "Included"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free",
+              "Ten exports a day, one version per export, tracks up to 10 minutes, 16-bit WAV, and a three-second pause before each export starts."
+            ]
+          },
+          {
+            "cells": [
+              "Pro",
+              "Four versions from one song in a single pass, tracks up to 30 minutes, 24-bit WAV, 20 saved presets, a commercial licence and 200 exports a day."
+            ]
+          },
+          {
+            "cells": [
+              "Studio",
+              "600 exports a day and tracks up to 60 minutes, for someone finishing several videos in one evening."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "slow-a-song-now",
