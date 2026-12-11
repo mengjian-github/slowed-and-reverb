@@ -1,5 +1,6 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Rich } from "@/components/site/Rich";
+import { formatUpdated } from "@/lib/format-updated";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import { SectionBody } from "./Sections";
@@ -29,6 +30,11 @@ export function DocPage({
           <p className="doc-lede">
             <Rich text={content.heroText} />
           </p>
+          {content.updated ? (
+            <p className="page-updated">
+              Last updated <time dateTime={content.updated}>{formatUpdated(content.updated)}</time>
+            </p>
+          ) : null}
         </div>
 
         <div className="doc-grid">
