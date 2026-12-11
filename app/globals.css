@@ -420,6 +420,14 @@ a {
   color: #ffffff;
 }
 
+/* Phones: keep the home H1 on one line at 390. */
+@media (max-width: 479px) {
+  .hero h1 {
+    font-size: 1.3rem;
+    max-width: none;
+  }
+}
+
 .hero-lede {
   max-width: 62ch;
   font-size: 1.06rem;
@@ -2909,10 +2917,8 @@ a {
   border: 1px solid var(--line, rgba(255, 255, 255, 0.1));
   border-radius: var(--radius);
   padding: clamp(1.2rem, 2vw, 1.9rem);
-  /* Pull the card out by its own inner padding so the text inside starts on
-     the same x=180 content edge as the page's other blocks, while the card's
-     border keeps its box in the shared column. */
-  margin-inline: calc(-1 * clamp(1.2rem, 2vw, 1.9rem));
+  /* The card's border sits on the content edge; its padding indents the
+     text inside. */
   margin-top: 1.6rem;
   max-width: 78ch;
 }
@@ -3280,7 +3286,6 @@ html body header.site-header .site-header-inner {
    from the shared ≥900px grid); no extra override here. */
 @media (max-width: 899px) {
   .account-card {
-    margin-inline: 0;
     max-width: none;
   }
 }
