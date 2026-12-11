@@ -1039,6 +1039,15 @@ a {
   font-size: 0.85rem;
 }
 
+/* Jump targets inside a section (extra TOC anchors, step ids): invisible,
+   lifted above the heading so the browser lands with headroom. */
+.anchor,
+li[id] {
+  display: block;
+  height: 0;
+  scroll-margin-top: 5rem;
+}
+
 .steps {
   list-style: none;
   counter-reset: step;

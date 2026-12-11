@@ -63,6 +63,10 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
+  // Extra jump targets rendered inside the section (a TOC may point at a
+  // sub-topic rather than the whole section) and on individual steps.
+  anchors?: string[];
+  stepIds?: string[];
 };
 
 export type PageContent = {

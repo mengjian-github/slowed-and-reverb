@@ -69,7 +69,7 @@ export function SectionBody({ section }: { section: Section }) {
       {steps.length ? (
         <ol className="steps">
           {steps.map((step, index) => (
-            <li key={index}>
+            <li key={index} id={((section.stepIds ?? []) as string[])[index]}>
               {typeof step === "string" ? (
                 step
               ) : (
@@ -102,10 +102,13 @@ export function Sections({
     <>
       {sections.map((section) => {
         const picture = art[section.id];
+        const anchors = (section.anchors ?? []).map((a) => (
+          <span key={a} id={a} className="anchor" aria-hidden="true" />
+        ));
         if (picture && picture.layout === "band") {
           return (
             <section className="band" id={section.id} key={section.id}>
-              <div className="band-inner">
+              <div className="band-inner">{anchors}
                 <div className="band-copy">
                   <h2>{section.title}</h2>
                   <SectionBody section={section} />
@@ -118,6 +121,7 @@ export function Sections({
         if (picture) {
           return (
             <section className="section split" id={section.id} key={section.id}>
+              {anchors}
               <div className="split-copy">
                 <h2>{section.title}</h2>
                 <SectionBody section={section} />
@@ -128,6 +132,7 @@ export function Sections({
         }
         return (
           <section className="section" id={section.id} key={section.id}>
+            {anchors}
             <h2>{section.title}</h2>
             <SectionBody section={section} />
           </section>

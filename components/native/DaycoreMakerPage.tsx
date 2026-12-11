@@ -1,5 +1,6 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Rich } from "@/components/site/Rich";
+import { formatUpdated } from "@/lib/format-updated";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import { Closing, Faq, Sections, type SectionArt } from "./Sections";
@@ -31,6 +32,11 @@ export function DaycoreMakerPage({ content, config }: NativeRouteProps) {
         <section className="hero">
           <div className="hero-inner">
             <h1>{content.h1}</h1>
+            {content.updated ? (
+              <p className="page-updated">
+                Last updated <time dateTime={content.updated}>{formatUpdated(content.updated)}</time>
+              </p>
+            ) : null}
             <SlowTool strings={strings} />
             {content.heroText ? (
               <p className="hero-rest">
