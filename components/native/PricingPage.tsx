@@ -4,6 +4,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import { Closing, Faq, SectionBody } from "./Sections";
 import { PlanEntryOffer, PricingPlans, type PlanCard } from "./PricingPlans";
+import { formatUpdated } from "@/lib/format-updated";
 
 // Prices are the pricing contract's own numbers. Each card states the price
 // and what the plan changes for the visitor; the numeric limits (exports a
@@ -111,6 +112,11 @@ export function PricingPage({ content, config }: NativeRouteProps) {
             <Rich text={content.heroText} />
           </p>
         </div>
+        {content.updated ? (
+          <p className="page-updated">
+            Last updated <time dateTime={content.updated}>{formatUpdated(content.updated)}</time>
+          </p>
+        ) : null}
 
         {plansSection ? (
           <section className="section" id="plans">

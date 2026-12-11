@@ -76,7 +76,7 @@
     },
     {
       "question": "Does slowing a song change its pitch?",
-      "answer": "Yes — slowing playback also drops the pitch, and that combined drop is what the style sounds like. If you want slow without the drop, the panel's separate pitch control lets you untie them."
+      "answer": "Yes — slowing playback drops the pitch with it, roughly a semitone for every 6% of slowdown, and that combined drop is what the style sounds like. If a vocal sinks too low to follow the words, raise the pitch a step at a time until it reads again."
     },
     {
       "question": "What reverb settings should I use?",
