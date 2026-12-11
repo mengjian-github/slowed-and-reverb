@@ -139,7 +139,7 @@
     {
       "id": "try-the-tool",
       "title": "Open the tool and try it once",
-      "body": "Everything above happens in this site's own [tool](/), running entirely in your browser: upload a song, adjust the speed and the reverb, hear the preview, and export the full-length WAV. It is free, needs no sign-in, and the audio never leaves your device. Not ready to use your own file yet? The 'try a sample' action loads a track so you can hear the effect first.",
+      "body": "Everything above happens in this site's own [tool](/), running entirely in your browser: upload a song, adjust the speed and the reverb, hear the preview, and export the full-length WAV. It is free, needs no sign-in, and the audio never leaves your device. Not ready to use your own file yet? The 'try a sample' action loads a track so you can hear the effect first. The same panel also runs as the [daycore maker](/daycore-maker/) on its slowest preset.",
       "steps": [
         {
           "title": "Upload the song",
@@ -152,6 +152,82 @@
         {
           "title": "Export the WAV",
           "body": "One export writes the finished track, full length, straight to your downloads."
+        }
+      ]
+    },
+    {
+      "id": "same-effect-two-names",
+      "title": "Same effect, two names",
+      "body": "\"Slow and reverb\" and \"slowed and reverb\" are the same effect — the same slowdown, the same reverb tail. People search for it as a slow and reverb generator, a slow and reverb maker or a slow and reverb converter, and every one of those names describes the job this page walks through: take a song, slow it down, put a reverb tail behind it. The steps and settings above cover all of them, and the [tool on the home page](/) is the same one. If you got here from a page about the [daycore maker](/daycore-maker/), that is the same panel opened on the slowest preset."
+    },
+    {
+      "id": "app-export-problems",
+      "title": "Three problems apps often have on export",
+      "body": "Mobile apps for this effect come with a set of complaints users report again and again:",
+      "items": [
+        {
+          "title": "The reverb is dropped or reduced on export",
+          "body": "A common report about mobile apps: the preview plays with a full reverb tail, but the saved file comes out dry or noticeably thinner, because the app renders the preview and the export through different paths."
+        },
+        {
+          "title": "Extra hiss and noise from re-encoding",
+          "body": "Another frequent complaint about phone apps: each export pass compresses the audio again, and the reverb tail is exactly where that added hiss shows up first."
+        },
+        {
+          "title": "Locked features on the full-length export",
+          "body": "Users also report that an app's free tier only exports a clip, or stamps a watermark over the full song, and the complete file sits behind a subscription."
+        }
+      ]
+    },
+    {
+      "id": "export-matches-preview",
+      "title": "Why the export here is what you hear",
+      "body": "This site's tool processes the audio entirely in the browser on your own device — no server round-trip, no re-encode pass — so the exported full-length WAV matches the preview, reverb included. Three steps with the home-page tool: upload the song, set 0.85× speed with reverb and preview, export the whole track as WAV. No login, and nothing stands between you and the full file."
+    },
+    {
+      "id": "what-songs-suit",
+      "title": "What songs suit slowing down",
+      "body": "In short: a song you already like hearing lean back. Ballads, R&B and anything with air around the vocal take the effect well; busy, fast tracks tend to turn to mud. Pick one song you know by heart and judge the result against your memory of it."
+    },
+    {
+      "id": "step-by-step-phone",
+      "title": "Step by step on your phone",
+      "body": "The whole job runs in your phone's browser with the home-page tool — nothing to install:",
+      "steps": [
+        {
+          "title": "Open the tool and add the song",
+          "body": "Open the home page in your phone's browser and pick the file from your phone's storage."
+        },
+        {
+          "title": "Set 0.85× and the reverb, then preview",
+          "body": "The defaults are already the classic setting; listen and nudge the mix by ear."
+        },
+        {
+          "title": "Export the WAV while the tab is open",
+          "body": "The render happens on the phone, so keep the tab in front of you until the file lands in your downloads."
+        }
+      ]
+    },
+    {
+      "id": "more-questions",
+      "title": "More questions answered",
+      "body": "The short answers people ask after the ones above:",
+      "items": [
+        {
+          "title": "Is slow and reverb the same as slowed and reverb?",
+          "body": "Yes — same slowdown, same reverb tail; the names are interchangeable."
+        },
+        {
+          "title": "Does slowing change the key?",
+          "body": "It drops the pitch along with the tempo, about a semitone for every 6% of slowdown; the separate pitch control can lift the voice back if the words stop reading."
+        },
+        {
+          "title": "Is the WAV export free?",
+          "body": "Yes — the full-length WAV export is free on this site, with no watermark and no sign-in."
+        },
+        {
+          "title": "Can I use it as a slow and reverb converter for a file already on my phone?",
+          "body": "Yes — load any MP3, M4A, WAV or FLAC from your device and the tool renders it to a slowed, reverberated WAV on the spot."
         }
       ]
     }
