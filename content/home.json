@@ -2,7 +2,8 @@
   "title": "Slowed and Reverb — Slow Any Song Free in Your Browser",
   "description": "Make a slowed and reverb version of a song in your browser: set the speed, pitch and reverb, hear it, then export the whole song as a WAV. Free, no sign-up.",
   "h1": "Slowed and Reverb: Slow Any Song Free",
-  "heroText": "Slowed and reverb is a song played below its original tempo with a reverb tail hanging behind every hit, and this page makes that version of any track you own: one file in, the finished song playing in the tab, the whole thing out as a WAV. The audio never leaves your device, and the free tool asks for no sign-in.",
+  "heroText": "Give this page one song and it hands back the slowed, reverberated version of the whole track — playing in the tab, then out as a WAV. Free, no sign-in, and the audio never leaves your device.",
+    "updated": "2026-12-10",
   "ctas": [
     {
       "label": "Slow it down",

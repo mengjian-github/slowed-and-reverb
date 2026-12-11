@@ -68,6 +68,7 @@ export type PageSection = {
 export type PageContent = {
   title?: string;
   description?: string;
+  updated?: string;
   eyebrow?: string;
   h1: string;
   heroText: string;
