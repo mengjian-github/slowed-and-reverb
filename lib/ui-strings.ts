@@ -38,7 +38,7 @@ const en = {
   startWorking: "Slowing it down",
   startAgain: "Slow again",
 
-  statusArrive: "Pick a song from your device. It plays here and is never sent anywhere.",
+  statusArrive: "Pick a song. It stays in this tab.",
   statusLoaded: "Ready. Press Slow it down to render this song in this tab.",
   statusDecode: "Reading the song…",
   statusSpeed: "Changing the speed…",

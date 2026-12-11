@@ -2,7 +2,7 @@
   "title": "Daycore Maker — Slow Any Song With Reverb in Your Browser",
   "description": "Make a daycore edit in your browser: slow the song, add reverb, hear the exact export, then download the full WAV free. No sign-up; audio stays on your device.",
   "h1": "Daycore Maker: Slow Down a Song and Add Reverb in Your Browser",
-  "heroText": "The panel below is the whole tool, and it is already set to daycore: choose the song you own and it loads into the panel slowed, with the reverb on, so the result plays inline before you decide anything. Nothing to install, no account.",
+  "heroText": "The panel below is the whole tool, already set to daycore. Choose the song you own and it loads in slowed, with the reverb on; nothing to install, no account.",
   "ctas": [],
   "sections": [
     {
@@ -22,15 +22,15 @@
       "items": [
         {
           "title": "1. Upload the song",
-          "body": "Pick the file from your phone or computer. It loads straight into the panel and the daycore preset is already applied."
+          "body": "Pick the file. The daycore preset is already on."
         },
         {
           "title": "2. Keep the preset, or move one control",
-          "body": "The preset is the slowed version. Change the speed, pitch or reverb only if this particular song asks for it — one control is usually enough."
+          "body": "Change the speed, pitch or reverb only if the song asks for it."
         },
         {
           "title": "3. Preview, then export the WAV",
-          "body": "Play the result in the panel. Preview and export use the same render path, so the WAV you download is the render you just heard, not an approximation of it."
+          "body": "Play the render in the panel, then download that same WAV."
         }
       ]
     },
