@@ -409,6 +409,7 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
         if (payload.allowed === false) {
           const reason = payload.reason ?? "daily_limit";
           track("limit_reached", { tool: "slow-a-song", limit: reason });
+          track("paywall_shown", { moment: "limit" });
           setError(reason === "length_limit" ? strings.limitTooLong : strings.limitReached);
           return;
         }
@@ -422,6 +423,7 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
       used = readExportCount();
       if (used >= DAILY_EXPORTS) {
         track("limit_reached", { tool: "slow-a-song", limit: "daily_export" });
+        track("paywall_shown", { moment: "limit" });
         setError(strings.limitReached);
         return;
       }
