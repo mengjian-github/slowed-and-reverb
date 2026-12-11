@@ -1001,7 +1001,10 @@ a {
   padding: 0;
   display: grid;
   gap: 0.9rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Two columns share the split's geometry, so a page's second column always
+     sits on the same vertical line (post-launch finding, 2026-12-10). */
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  column-gap: clamp(1.4rem, 3.5vw, 2.8rem);
 }
 
 .item-list li {
@@ -1037,7 +1040,7 @@ a {
 
 .page-updated {
   margin: 1.4rem auto 0;
-  max-width: calc(var(--content) - 2 * var(--gutter));
+  max-width: var(--content);
   padding: 0 var(--gutter);
   color: var(--ink-2);
   font-size: 0.85rem;

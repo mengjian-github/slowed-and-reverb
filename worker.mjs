@@ -53,6 +53,9 @@ const TIERS = {
     versionsPerExport: 1,
     bitDepth: 16,
     formats: ["wav"],
+    savedPresets: 0,
+    commercialLicence: false,
+    bothFormats: false,
   },
   pro: {
     id: "pro",
@@ -66,6 +69,9 @@ const TIERS = {
     versionsPerExport: 4,
     bitDepth: 24,
     formats: ["wav"],
+    savedPresets: 20,
+    commercialLicence: true,
+    bothFormats: false,
   },
   studio: {
     id: "studio",
@@ -78,6 +84,9 @@ const TIERS = {
     versionsPerExport: 4,
     bitDepth: 24,
     formats: ["wav"],
+    savedPresets: 100,
+    commercialLicence: true,
+    bothFormats: true,
   },
 };
 
@@ -112,6 +121,9 @@ function tierLimits(tierId) {
     versionsPerExport: plan.versionsPerExport,
     bitDepth: plan.bitDepth,
     formats: plan.formats,
+    savedPresets: plan.savedPresets,
+    commercial_licence: plan.commercialLicence === true,
+    both_formats_in_one_export: plan.bothFormats === true,
   };
 }
 
@@ -651,7 +663,13 @@ async function handleApi(request, env, url) {
   }
 
   if (path === "/api/pay/plan" && method === "GET") {
-    return json(plansPayload(env), 200, cookie);
+    // Every caller gets the limits of their own plan — the free one for a
+    // signed-out or non-paying visitor — from the same numbers the Worker
+    // enforces elsewhere.
+    const account = await sessionFrom(request, env);
+    const details = await planDetailsFor(env, [visitor.id, account?.visitor_id]);
+    const tierId = TIERS[details?.tier] ? details.tier : "free";
+    return json({ ...plansPayload(env), visitor: { plan: tierId, limits: tierLimits(tierId) } }, 200, cookie);
   }
 
   // What /account/ shows: the signed-in visitor (or the guest browser that paid)

@@ -344,7 +344,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
     title: pageTitle,
     h1: content.h1,
     url: canonical,
-    date: lastChecked,
+    date: lastChecked ?? content.updated ?? null,
     author: config.brandName || null,
     homeUrl,
     pageType: routePageType(route),
@@ -368,7 +368,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   const origin = new URL(canonical).origin;
   const ownSchema = completeJsonLd(rewritePlaceholderJsonLd(
     isRedundantWebPageSchema(synchronizedSchema.value) || !synchronizedSchema.value
-      ? { "@context": "https://schema.org", "@type": "WebPage", name: content.h1, url: canonical, ...(lastChecked ? { dateModified: lastChecked } : {}) }
+      ? { "@context": "https://schema.org", "@type": "WebPage", name: content.h1, url: canonical, ...(lastChecked ?? content.updated ? { dateModified: (lastChecked ?? content.updated) as string } : {}) }
       : synchronizedSchema.value,
     origin,
   ), jsonLdCtx);
