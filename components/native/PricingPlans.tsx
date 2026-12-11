@@ -61,6 +61,11 @@ function PlanGrid({
     <div className="plans" role="list" aria-label={label} hidden={hidden}>
       {cards.map((plan) => {
         const paid = plan.checkout ?? plan.ctaHref.startsWith("/api/pay/checkout");
+        // The selling funnel's page-moment mark: every buy press is counted,
+        // under the plan id the checkout charges (pro, studio, pro-annual, studio-annual).
+        const offerId = paid
+          ? (new URL(plan.ctaHref, "https://slowed-and-reverb.invalid").searchParams.get("plan") ?? plan.id)
+          : undefined;
         return (
           <article
             className="plan"
@@ -91,6 +96,9 @@ function PlanGrid({
               href={plan.ctaHref}
               data-shipsite-checkout={paid ? "true" : undefined}
               data-product={paid ? plan.id : undefined}
+              data-shipsite-cta={paid ? "" : undefined}
+              data-shipsite-moment={paid ? "page" : undefined}
+              data-shipsite-offer={offerId}
             >
               {plan.ctaLabel}
             </a>
@@ -210,7 +218,17 @@ export function PricingPlans({
             {recoveryCard.period ? ` ${recoveryCard.period}` : ""}. Pick up where you stopped:
           </p>
           <p className="plan-recovery-actions">
-            <a className="btn btn-primary" href={recoveryCard.ctaHref} data-shipsite-checkout="true">
+            <a
+              className="btn btn-primary"
+              href={recoveryCard.ctaHref}
+              data-shipsite-checkout="true"
+              data-shipsite-cta=""
+              data-shipsite-moment="page"
+              data-shipsite-offer={
+                new URL(recoveryCard.ctaHref, "https://slowed-and-reverb.invalid").searchParams.get("plan") ??
+                recoveryCard.id
+              }
+            >
               Resume checkout
             </a>
             <button type="button" className="btn btn-quiet" onClick={dismissRecovery}>
