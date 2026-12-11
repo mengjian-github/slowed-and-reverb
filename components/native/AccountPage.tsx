@@ -19,7 +19,9 @@ export function AccountPage({ content, config }: NativeRouteProps) {
           </p>
         </div>
 
-        <AccountPanel />
+        <div className="section account-wrap">
+          <AccountPanel />
+        </div>
 
         {content.sections.map((section) => (
           <section className="section account-facts" id={section.id} key={section.id}>
