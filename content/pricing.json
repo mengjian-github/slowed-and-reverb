@@ -67,24 +67,39 @@
       "id": "billing-and-cancellation",
       "title": "Billing and cancellation",
       "body": "Stripe takes the payment and emails a receipt at purchase; that receipt carries your plan, the amount and the next renewal date, and your [account page](/account/) shows the plan you are on, stops the renewal, and takes a refund request inside the 7-day window. The [privacy policy](/privacy/) and the [terms of service](/terms/) apply to every plan.",
-      "items": [
-        {
-          "title": "Changing plans",
-          "body": "Move between Pro and Studio, or from monthly to yearly. The change starts at your next renewal, so nothing is charged twice."
-        },
-        {
-          "title": "Paying",
-          "body": "Card payment on Stripe's secure checkout. Card details go to Stripe and never reach this site."
-        },
-        {
-          "title": "A declined renewal",
-          "body": "If a renewal fails, the plan stops at the end of the period you paid for; buy again with another card when you want the exports back."
-        },
-        {
-          "title": "Cancelling",
-          "body": "One message before the renewal date stops it. The period you paid for runs to its end, and exports already on your device stay there."
-        }
-      ]
+      "table": {
+        "caption": "Billing and cancellation at a glance",
+        "columns": [
+          "What you do",
+          "What happens"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Changing plans",
+              "Move between Pro and Studio, or from monthly to yearly. The change starts at your next renewal, so nothing is charged twice."
+            ]
+          },
+          {
+            "cells": [
+              "Paying",
+              "Card payment on Stripe's secure checkout. Card details go to Stripe and never reach this site."
+            ]
+          },
+          {
+            "cells": [
+              "A declined renewal",
+              "The plan stops at the end of the period you paid for; buy again with another card when you want the exports back."
+            ]
+          },
+          {
+            "cells": [
+              "Cancelling",
+              "One message before the renewal date stops it. The period you paid for runs to its end, and exports already on your device stay there."
+            ]
+          }
+        ]
+      }
     }
   ],
   "faq": [
