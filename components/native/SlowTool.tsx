@@ -452,9 +452,9 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
   }, [file, result, settings.speed, strings]);
 
   const ready = Boolean(file);
-  const settingsSummary = `${settings.speed.toFixed(2).replace(/0$/, "")}× · ${
-    settings.pitch > 0 ? "+" : ""
-  }${settings.pitch} st · ${settings.reverb}%`;
+  /** A semitone value with a real minus sign (U+2212) or a plus: an ASCII hyphen next to the "·" separator reads as a second dot at 13px. */
+  const signedSt = (v: number) => (v > 0 ? `+${v}` : v < 0 ? `−${Math.abs(v)}` : `${v}`);
+  const settingsSummary = `${settings.speed.toFixed(2).replace(/0$/, "")}× · ${signedSt(settings.pitch)} st · ${settings.reverb}%`;
   const activePreset = presets.find((preset) => preset.id === presetId);
   const wavBytes = result ? (44 + result.buffer.length * 2 * Math.min(2, result.buffer.numberOfChannels)) : 0;
   const playhead = result && result.seconds > 0 ? Math.min(100, (position / result.seconds) * 100) : 0;
@@ -573,8 +573,7 @@ return (
               >
                 <span className="chip-name">{preset.label}</span>
                 <span className="chip-value">
-                  {preset.settings.speed}× · {preset.settings.pitch > 0 ? "+" : ""}
-                  {preset.settings.pitch} st
+                  {preset.settings.speed}× · {signedSt(preset.settings.pitch)} st
                 </span>
               </button>
             ))}
@@ -602,8 +601,7 @@ return (
               <label htmlFor="pitch">
                 <span>{strings.pitchLabel}</span>
                 <output htmlFor="pitch" id="pitch-out">
-                  {settings.pitch > 0 ? "+" : ""}
-                  {settings.pitch} st
+                  {signedSt(settings.pitch)} st
                 </output>
               </label>
               <input
