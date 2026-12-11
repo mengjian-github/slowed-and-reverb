@@ -3,7 +3,7 @@
   "description": "Make a slowed and reverb version of a song in your browser: set the speed, pitch and reverb, hear it, then export the whole song as a WAV. Free, no sign-up.",
   "h1": "Slowed and Reverb: Slow Any Song Free",
   "heroText": "Give this page one song and it hands back the slowed, reverberated version of the whole track — playing in the tab, then out as a WAV. Free, no sign-in, and the audio never leaves your device.",
-    "updated": "2026-12-10",
+  "updated": "2026-12-10",
   "ctas": [
     {
       "label": "Slow it down",
@@ -21,24 +21,39 @@
       "id": "what-slowed-and-reverb-means",
       "title": "What slowed and reverb means",
       "body": "Slowed and reverb is a remix style: the song plays under its original tempo, and a reverb tail spreads behind every hit.",
-      "items": [
-        {
-          "title": "Tempo down, tail up",
-          "body": "Slowing a track stretches every beat apart, and reverb decay — how long the tail rings after a hit — decides whether the gaps feel hazy or wide open."
-        },
-        {
-          "title": "Chopped and screwed",
-          "body": "In Houston in the 1990s, DJ Screw pulled records down to 60–70 beats per minute and repeated phrases by hand; slowed and reverb later split off as its own version of that sound. [Wikipedia's entry on chopped and screwed](https://en.wikipedia.org/wiki/Chopped_and_screwed) records both the tempo range and the offshoot."
-        },
-        {
-          "title": "Where you hear it",
-          "body": "The style runs through TikTok edits, YouTube uploads and Spotify playlists, and it is the version most people mean when they say a song sounds slowed."
-        },
-        {
-          "title": "Playback speed is the whole trick",
-          "body": "Playing a file at half speed is not a filter — the audio itself is stretched, which is why the drums lose their snap and the bass sits heavier."
-        }
-      ]
+      "table": {
+        "caption": "The style in four facts",
+        "columns": [
+          "The idea",
+          "What it means"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Tempo down, tail up",
+              "Slowing a track stretches every beat apart, and reverb decay — how long the tail rings after a hit — decides whether the gaps feel hazy or wide open."
+            ]
+          },
+          {
+            "cells": [
+              "Chopped and screwed",
+              "In Houston in the 1990s, DJ Screw pulled records down to 60–70 beats per minute and repeated phrases by hand; slowed and reverb later split off as its own version of that sound. [Wikipedia's entry on chopped and screwed](https://en.wikipedia.org/wiki/Chopped_and_screwed) records both the tempo range and the offshoot."
+            ]
+          },
+          {
+            "cells": [
+              "Where you hear it",
+              "The style runs through TikTok edits, YouTube uploads and Spotify playlists, and it is the version most people mean when they say a song sounds slowed."
+            ]
+          },
+          {
+            "cells": [
+              "Playback speed is the whole trick",
+              "Playing a file at half speed is not a filter — the audio itself is stretched, which is why the drums lose their snap and the bass sits heavier."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "how-to-use-the-tool",
@@ -71,47 +86,77 @@
       "id": "four-versions",
       "title": "Four versions from one song",
       "body": "The same panel makes the four versions people post, so the sped-up or nightcore cut does not need a second tool.",
-      "items": [
-        {
-          "title": "Slowed and reverb",
-          "body": "Tempo below the original, long tail behind it; the version this page opens on."
-        },
-        {
-          "title": "Sped up",
-          "body": "The same song above its original tempo, bright and quick, with the vocal left where it was. The [sped-up song maker](#tool) starts there."
-        },
-        {
-          "title": "Nightcore",
-          "body": "Faster again and pitched up, so the voice rides over the beat. The [nightcore maker](#tool) opens on it."
-        },
-        {
-          "title": "Daycore",
-          "body": "Nightcore flipped: slower than the original and pitched down, heavier than slowed and reverb alone. The [daycore maker](/daycore-maker/) is set up for it."
-        }
-      ]
+      "table": {
+        "caption": "The four versions, from one panel",
+        "columns": [
+          "Version",
+          "How it sounds"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Slowed and reverb",
+              "Tempo below the original, long tail behind it; the version this page opens on."
+            ]
+          },
+          {
+            "cells": [
+              "Sped up",
+              "The same song above its original tempo, bright and quick, with the vocal left where it was. The [sped-up song maker](#tool) starts there."
+            ]
+          },
+          {
+            "cells": [
+              "Nightcore",
+              "Faster again and pitched up, so the voice rides over the beat. The [nightcore maker](#tool) opens on it."
+            ]
+          },
+          {
+            "cells": [
+              "Daycore",
+              "Nightcore flipped: slower than the original and pitched down, heavier than slowed and reverb alone. The [daycore maker](/daycore-maker/) is set up for it."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "formats-and-limits",
       "title": "Formats and limits",
       "body": "What comes back, and where the free tool stops.",
-      "items": [
-        {
-          "title": "WAV, the whole song",
-          "body": "The export is a WAV of the entire track, not a preview clip: about 10 MB for every minute, so a 3-minute song lands near 30 MB."
-        },
-        {
-          "title": "The length changes exactly",
-          "body": "A 3:00 song at 85% speed comes out at 3:32, because the file is the source length divided by the speed you set."
-        },
-        {
-          "title": "Nothing to install",
-          "body": "Playing audio at another playback speed is a standard browser ability — [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/playbackRate) records it as available across current browsers since July 2015 — so there is no app or plugin."
-        },
-        {
-          "title": "Keep the tab awake",
-          "body": "The work happens while the tab stays open; a phone that locks its screen mid-export has to start again."
-        }
-      ]
+      "table": {
+        "caption": "Formats and limits at a glance",
+        "columns": [
+          "What",
+          "The fact"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "WAV, the whole song",
+              "The export is a WAV of the entire track, not a preview clip: about 10 MB for every minute, so a 3-minute song lands near 30 MB."
+            ]
+          },
+          {
+            "cells": [
+              "The length changes exactly",
+              "A 3:00 song at 85% speed comes out at 3:32, because the file is the source length divided by the speed you set."
+            ]
+          },
+          {
+            "cells": [
+              "Nothing to install",
+              "Playing audio at another playback speed is a standard browser ability — [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/playbackRate) records it as available across current browsers since July 2015 — so there is no app or plugin."
+            ]
+          },
+          {
+            "cells": [
+              "Keep the tab awake",
+              "The work happens while the tab stays open; a phone that locks its screen mid-export has to start again."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "free-and-paid",

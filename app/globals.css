@@ -27,7 +27,7 @@
   --radius-xs: 6px;
 
   --content: 1160px;
-  --measure: 68ch;
+  --measure: 54ch;
   --gutter: clamp(1.15rem, 4vw, 2.5rem);
   --gap: clamp(2.75rem, 5.5vw, 4.75rem);
 
@@ -1002,10 +1002,12 @@ a {
   padding: 0;
   display: grid;
   gap: 0.9rem;
-  /* Two columns share the split's geometry, so a page's second column always
-     sits on the same vertical line (post-launch finding, 2026-12-10). */
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  /* One measured column: a list that runs at the page's reading measure never
+     narrows below ~45 characters a line, and its right edge lands on the same
+     edge as every paragraph above it (post-launch findings, 2026-12-12). */
+  grid-template-columns: minmax(0, 1fr);
   column-gap: clamp(1.4rem, 3.5vw, 2.8rem);
+  max-width: var(--measure);
 }
 
 .item-list li {
@@ -1309,7 +1311,7 @@ li[id] {
 
 .prose p,
 .prose li {
-  max-width: 68ch;
+  max-width: var(--measure);
   color: var(--ink-2);
 }
 
@@ -2940,7 +2942,7 @@ li[id] {
     font-size: clamp(2.6rem, 3.4vw, 3.3rem);
   }
   .hero-lede {
-    max-width: 72ch;
+    max-width: var(--measure);
   }
   .console {
     display: grid;
@@ -2968,7 +2970,7 @@ li[id] {
   border-radius: var(--radius);
   padding: clamp(1.2rem, 2vw, 1.9rem);
   margin-top: 1.6rem;
-  max-width: 78ch;
+  max-width: var(--measure);
 }
 
 @media (min-width: 900px) {
@@ -3386,4 +3388,17 @@ html body header.site-header .site-header-inner {
 .steps li,
 .data-table td {
   line-height: 1.62;
+}
+
+/* One measure for every reading paragraph, wherever it sits (post-launch
+   finding, 2026-12-12): the body copy of a section, band, closing block,
+   doc head or FAQ never runs wider than the page's reading measure. Table
+   cells are layout, not reading text, so they keep their natural width. */
+.section p,
+.band p,
+.closing p,
+.doc-head p,
+.faq details p,
+.steps li {
+  max-width: var(--measure);
 }
