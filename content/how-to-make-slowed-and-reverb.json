@@ -142,7 +142,7 @@
       "id": "try-the-tool",
       "stepIds": ["step-1", "step-2", "step-3"],
       "title": "Open the tool and try it once",
-      "body": "Everything above happens in this site's own [tool](/), running entirely in your browser: upload a song, adjust the speed and the reverb, hear the preview, and export the full-length WAV. It is free, needs no sign-in, and the audio never leaves your device. Not ready to use your own file yet? The 'try a sample' action loads a track so you can hear the effect first. The same panel also runs as the [daycore maker](/daycore-maker/) on its slowest preset.",
+      "body": "Everything above happens in this site's own [tool](/), running entirely in your browser: upload a song, adjust the speed and the reverb, hear the preview, and export the full-length WAV. It is free, needs no sign-in, and the audio never leaves your device.",
       "steps": [
         {
           "title": "Upload the song",
