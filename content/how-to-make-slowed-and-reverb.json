@@ -17,6 +17,7 @@
   "sections": [
     {
       "id": "picking-songs",
+      "anchors": ["the-effect"],
       "title": "Picking songs: what makes the best slowed and reverb",
       "body": "Slowed and reverb does two things to a song at once: it plays back slower, which also drops the pitch, and it sits the vocal and instruments in a wetter reverb with a longer tail. The style traces back to the chopped and screwed mixes of DJ Screw in 1990s Houston, where whole tapes ran at a heavy lean; the modern edit keeps the lean and the tail and skips the chopping.",
       "items": [
@@ -59,6 +60,7 @@
     },
     {
       "id": "settings-table",
+      "anchors": ["starting-values", "speed-versus-pitch"],
       "title": "Quick settings: speed, reverb mix, decay",
       "body": "These match the tool's own defaults, so you can start exactly here and adjust by ear from the preview:",
       "table": {
@@ -138,6 +140,7 @@
     },
     {
       "id": "try-the-tool",
+      "stepIds": ["step-1", "step-2", "step-3"],
       "title": "Open the tool and try it once",
       "body": "Everything above happens in this site's own [tool](/), running entirely in your browser: upload a song, adjust the speed and the reverb, hear the preview, and export the full-length WAV. It is free, needs no sign-in, and the audio never leaves your device. Not ready to use your own file yet? The 'try a sample' action loads a track so you can hear the effect first. The same panel also runs as the [daycore maker](/daycore-maker/) on its slowest preset.",
       "steps": [
@@ -162,6 +165,7 @@
     },
     {
       "id": "app-export-problems",
+      "anchors": ["alternatives"],
       "title": "Three problems apps often have on export",
       "body": "Mobile apps for this effect come with a set of complaints users report again and again:",
       "items": [
@@ -182,7 +186,7 @@
     {
       "id": "export-matches-preview",
       "title": "Why the export here is what you hear",
-      "body": "This site's tool processes the audio entirely in the browser on your own device — no server round-trip, no re-encode pass — so the exported full-length WAV matches the preview, reverb included. Three steps with the home-page tool: upload the song, set 0.85× speed with reverb and preview, export the whole track as WAV. No login, and nothing stands between you and the full file."
+      "body": "This site's tool processes the audio entirely in the browser on your own device — no server round-trip, no re-encode pass. Three steps with the home-page tool: upload the song, set 0.85× speed with reverb and preview, export the whole track as WAV. No login, and nothing stands between you and the full file."
     },
     {
       "id": "what-songs-suit",
@@ -252,14 +256,6 @@
     {
       "question": "Can I hear the effect before using my own song?",
       "answer": "Yes. The 'try a sample' action on the tool loads a track so you can hear the effect first, without uploading anything of your own."
-    },
-    {
-      "question": "Does the preview sound the same as the exported file?",
-      "answer": "Yes. Preview and export run the same render path, so the WAV you download matches exactly what you heard."
-    },
-    {
-      "question": "What format is the export, and can I post it to TikTok or Spotify?",
-      "answer": "A full-length WAV, rendered on your own device. Post it wherever you post edits — just remember the underlying song's rights and each platform's rules still apply."
     },
     {
       "question": "Can I make nightcore or daycore versions the same way?",
