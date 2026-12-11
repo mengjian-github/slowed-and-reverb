@@ -1,5 +1,6 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Rich } from "@/components/site/Rich";
+import { formatUpdated } from "@/lib/format-updated";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import { ContactForm } from "./ContactForm";
@@ -18,6 +19,10 @@ export function ContactPage({ content, config }: NativeRouteProps) {
             <Rich text={content.heroText} />
           </p>
         </div>
+
+        <p className="page-updated">
+          Last updated {content.updated ? <time dateTime={content.updated}>{formatUpdated(content.updated)}</time> : null}
+        </p>
 
         <div className="contact-grid">
           <div className="contact-form-col">
