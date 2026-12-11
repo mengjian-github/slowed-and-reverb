@@ -3,7 +3,7 @@ import { Rich } from "@/components/site/Rich";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import { Closing, Faq, SectionBody } from "./Sections";
-import { PricingPlans, type PlanCard } from "./PricingPlans";
+import { PlanEntryOffer, PricingPlans, type PlanCard } from "./PricingPlans";
 
 // Prices are the pricing contract's own numbers. Each card states the price
 // and what the plan changes for the visitor; the numeric limits (exports a
@@ -119,13 +119,9 @@ export function PricingPage({ content, config }: NativeRouteProps) {
               <Rich text={plansSection.body} />
             </p>
             {/* The entry offer, the free limit and what each paid plan adds, in the
-                pricing contract's own numbers, before the cards ask for a card. */}
-            <p className="plan-entry-offer">
-              <strong>$1 for the first month, then $6 a month on Pro — new customers only.</strong>{" "}
-              Free gives 10 exports a day, 10-minute tracks, one version and a 16-bit WAV; Pro gives
-              200 exports a day, 30-minute tracks, four versions, a 24-bit WAV and 20 saved presets;
-              Studio, $12 a month, gives 600 exports a day, 60-minute tracks and 100 saved presets.
-            </p>
+                pricing contract's own numbers, before the cards ask for a card.
+                The allowances render from GET /api/pay/plan, not this page's copy. */}
+            <PlanEntryOffer />
             <PricingPlans monthly={MONTHLY} annual={ANNUAL} strings={strings} />
             {plansSection.items?.length ? (
               <ul className="item-list plan-notes">

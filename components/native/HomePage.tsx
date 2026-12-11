@@ -83,7 +83,9 @@ export function HomePage({ content, config }: NativeRouteProps) {
           actionHref="#tool"
         />
         {content.updated ? (
-          <p className="page-updated">Last updated {formatUpdated(content.updated)}</p>
+          <p className="page-updated">
+            Last updated <time dateTime={content.updated}>{formatUpdated(content.updated)}</time>
+          </p>
         ) : null}
       </main>
       <SiteFooter config={config} strings={strings} />

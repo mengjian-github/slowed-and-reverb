@@ -101,6 +101,50 @@ function PlanGrid({
   );
 }
 
+export function PlanEntryOffer() {
+  // The allowances sentence comes from GET /api/pay/plan — the same numbers the
+  // Worker enforces — never from page copy; render nothing of it until the
+  // fetch answers. The owner's intro-offer line is copy and stays verbatim.
+  const [limits, setLimits] = useState<null | {
+    plans: { id: string; price: number; exportsPerDay: number; longestMinutes: number; versionsPerExport: number; bitDepth: number; savedPresets: number }[];
+    visitor: { plan: string };
+  }>(null);
+
+  useEffect(() => {
+    let live = true;
+    fetch("/api/pay/plan", { headers: { accept: "application/json" } })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (live && data?.plans?.length) setLimits(data);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  const byId = (id: string) => limits?.plans.find((plan) => plan.id === id);
+
+  return (
+    <p className="plan-entry-offer">
+      <strong>$1 for the first month, then $6 a month on Pro — new customers only.</strong>{" "}
+      {limits
+        ? [
+            byId("free") &&
+              `Free gives ${byId("free")!.exportsPerDay} exports a day, ${byId("free")!.longestMinutes}-minute tracks, ${byId("free")!.versionsPerExport} version and a ${byId("free")!.bitDepth}-bit WAV`,
+            byId("pro") &&
+              `Pro gives ${byId("pro")!.exportsPerDay} exports a day, ${byId("pro")!.longestMinutes}-minute tracks, ${byId("pro")!.versionsPerExport} versions, a ${byId("pro")!.bitDepth}-bit WAV and ${byId("pro")!.savedPresets} saved presets`,
+            byId("studio") &&
+              `Studio, $${byId("studio")!.price} a month, gives ${byId("studio")!.exportsPerDay} exports a day, ${byId("studio")!.longestMinutes}-minute tracks and ${byId("studio")!.savedPresets} saved presets`,
+          ]
+            .filter(Boolean)
+            .join("; ")
+            .concat(".")
+        : null}
+    </p>
+  );
+}
+
 export function PricingPlans({
   monthly,
   annual,
