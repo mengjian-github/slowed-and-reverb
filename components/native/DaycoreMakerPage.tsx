@@ -46,7 +46,6 @@ export function DaycoreMakerPage({ content, config }: NativeRouteProps) {
           </div>
         </section>
         <Sections sections={content.sections} art={ART} />
-        <Faq entries={content.faq} />
         <section className="section" id="related">
           <h2>Next on this site</h2>
           <div className="body">
@@ -58,10 +57,11 @@ export function DaycoreMakerPage({ content, config }: NativeRouteProps) {
             </p>
           </div>
         </section>
+        <Faq entries={content.faq} />
         <Closing
           title="Slow the next song"
           body="The panel on this page does the whole job: pick a file from your device and the slowed preset, with its reverb, is already on."
-          actionLabel="Back to the panel"
+          actionLabel={strings.slowASong}
           actionHref="#tool"
         />
       </main>
