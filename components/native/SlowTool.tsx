@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { trackEvent } from "@/components/site/EventBeacon";
+import { track } from "@/lib/shipsite-events";
 
 // The attempt is one page load's try at the core job: kept in memory, never in a
 // cookie or storage, so the site's event record groups a first start with its
@@ -175,7 +175,7 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
       playStartRef.current = context.currentTime;
       playWallRef.current = performance.now();
       setPlaying(true);
-      trackEvent("preview_play", { tool: "slow-a-song" });
+      track("preview_play", { tool: "slow-a-song" });
       setStatus(strings.statusPlaying);
       node.onended = () => {
         if (sourceRef.current === node) {
@@ -236,7 +236,7 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
           setProgress(18);
           return decoded;
         } catch {
-          trackEvent("task_error", { tool: "slow-a-song", reason: "unsupported_format", attempt_id: attemptIdForLoad() });
+          track("task_error", { tool: "slow-a-song", reason: "unsupported_format", attempt_id: attemptIdForLoad() });
           setError(strings.errorNotAudio);
           setStatus(strings.statusArrive);
           setProgress(0);
@@ -317,7 +317,7 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
     setPhase("working");
     const retry = attemptCount > 0;
     attemptCount += 1;
-    trackEvent("task_start", {
+    track("task_start", {
       tool: "slow-a-song",
       attempt_id: attemptIdForLoad(),
       file_type: file.type,
@@ -367,14 +367,14 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
       if (runTokenRef.current !== token) return;
       setResult({ buffer: reverbed, peaks, seconds });
       setPhase("result");
-      trackEvent("task_complete", { tool: "slow-a-song", seconds, attempt_id: attemptIdForLoad() });
+      track("task_complete", { tool: "slow-a-song", seconds, attempt_id: attemptIdForLoad() });
       // The conversion funnel's first real step: the visitor used the tool and
       // holds a result. Recorded once per finished run, beside task_complete.
-      trackEvent("tool_used", { tool: "slow-a-song", seconds, attempt_id: attemptIdForLoad() });
+      track("tool_used", { tool: "slow-a-song", seconds, attempt_id: attemptIdForLoad() });
       setProgress(100);
       setStatus(strings.statusDone);
     } catch {
-      trackEvent("task_error", { tool: "slow-a-song", reason: "render_failed", attempt_id: attemptIdForLoad() });
+      track("task_error", { tool: "slow-a-song", reason: "render_failed", attempt_id: attemptIdForLoad() });
       setError(strings.errorRender);
       setPhase(file ? "arrive" : "arrive");
       setProgress(0);
@@ -408,7 +408,7 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
         const payload = (await response.json()) as { allowed?: boolean; reason?: string };
         if (payload.allowed === false) {
           const reason = payload.reason ?? "daily_limit";
-          trackEvent("limit_reached", { tool: "slow-a-song", limit: reason });
+          track("limit_reached", { tool: "slow-a-song", limit: reason });
           setError(reason === "length_limit" ? strings.limitTooLong : strings.limitReached);
           return;
         }
@@ -421,7 +421,7 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
     if (!claimed) {
       used = readExportCount();
       if (used >= DAILY_EXPORTS) {
-        trackEvent("limit_reached", { tool: "slow-a-song", limit: "daily_export" });
+        track("limit_reached", { tool: "slow-a-song", limit: "daily_export" });
         setError(strings.limitReached);
         return;
       }
@@ -445,7 +445,7 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 20000);
     setExported(true);
-    trackEvent("export", { tool: "slow-a-song", format: "wav", seconds: result.seconds });
+    track("export", { tool: "slow-a-song", format: "wav", seconds: result.seconds });
     setStatus(strings.statusExported);
   }, [file, result, settings.speed, strings]);
 
