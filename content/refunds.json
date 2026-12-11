@@ -23,15 +23,15 @@
       "items": [
         {
           "title": "A renewal you did not mean to keep",
-          "body": "The same window runs from the renewal date, so a renewal you did not expect is still refundable after it was charged."
+          "body": "The 7-day window runs from the renewal date, so an unexpected renewal is still refundable."
         },
         {
           "title": "A charge you do not recognise",
-          "body": "Send the email address and the date on your statement; the charge is traced through Stripe and reversed if it came from here."
+          "body": "Send the email and date on your statement; the charge is traced through Stripe and reversed."
         },
         {
           "title": "An export that did not work",
-          "body": "Say what came out — a file shorter than the waveform you saw on screen, silence, or a pitch that sounded wrong. That is usually fixed, which is faster than a refund."
+          "body": "Say what came out — silence, a wrong pitch, a short file. A fix usually beats a refund."
         }
       ]
     },

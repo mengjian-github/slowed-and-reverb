@@ -76,7 +76,7 @@ const en = {
   contactEmailHint: "The reply comes here. No newsletter, no account.",
   contactMessageLabel: "What do you need help with?",
   contactMessageHint:
-    "For an export: the speed, reverb and pitch you set, and what you heard instead.",
+    "For an export: the speed, reverb and pitch you set, and what you heard instead.", // detail guide lives once, in the field hint; the "What to write about" section below adds the rest
   contactSubmit: "Send message",
   contactSending: "Sending…",
   contactSent: "Sent. Your message is stored and a reply comes to your address.",
