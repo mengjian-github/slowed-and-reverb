@@ -17,6 +17,7 @@
   --muted: #a8c4c2;
   --ink-soft: #bcd6d9;
   --amber: #f2b35c;
+  --accent: var(--amber);
   --amber-hi: #ffc978;
   --amber-deep: #d99a44;
   --on-amber: #12262c;
@@ -240,6 +241,10 @@ a {
   max-width: var(--content);
   margin: 0 auto;
   padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr);
+  gap: clamp(1.5rem, 3vw, 2.6rem);
+  align-items: start;
 }
 
 .footer-grid {
@@ -299,10 +304,10 @@ a {
 }
 
 .footer-base {
-  max-width: calc(var(--content) - 2 * var(--gutter));
+  max-width: var(--content);
   margin-inline: auto;
   margin-top: clamp(1.6rem, 3vw, 2.4rem);
-  padding-top: 1rem;
+  padding: 1rem var(--gutter) 0;
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 1.4rem;
@@ -312,12 +317,8 @@ a {
 }
 
 @media (max-width: 760px) {
-  .footer-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-
-  .footer-brand {
-    grid-column: 1 / -1;
+  .footer-inner {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -399,7 +400,7 @@ a {
 .hero {
   background: var(--field);
   position: relative;
-  padding: clamp(0.9rem, 2vw, 1.5rem) 0 0;
+  padding: clamp(0.9rem, 2vw, 1.5rem) 0 clamp(1.1rem, 2.2vw, 1.9rem);
   overflow: hidden;
 }
 
@@ -425,22 +426,6 @@ a {
   line-height: 1.55;
   color: #e6f1ef;
   margin: 0 0 clamp(1rem, 2vw, 1.5rem);
-}
-
-.hero-photo {
-  display: block;
-  width: 100%;
-  height: 58px;
-  object-fit: cover;
-  object-position: center 62%;
-  opacity: 0.9;
-}
-
-/* The strip closes the hero under the copy: it clears the paragraph above it
-   (it used to be pulled up over the last line of the hero text) and keeps the
-   hero's own rhythm. */
-.hero-photo-wrap {
-  margin-top: clamp(0.9rem, 2vw, 1.5rem);
 }
 
 /* ----------------------------------------------------------------- console */
@@ -892,7 +877,7 @@ a {
   padding: var(--gap) var(--gutter) 0;
 }
 
-.section > h2 {
+.section h2 {
   font-family: var(--font-display);
   font-size: var(--fs-h2);
   line-height: 1.14;
@@ -1851,6 +1836,7 @@ a {
   text-wrap: balance;
 }
 .hero-rest {
+  margin: clamp(1rem, 2vw, 1.4rem) 0 0;
   max-width: 62ch;
   color: var(--ink-soft);
   text-wrap: pretty;
@@ -3024,6 +3010,52 @@ a {
   }
 }
 
+/* ---- account: the card sits in the same content column as the doc head */
+.account-wrap {
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: var(--gap) var(--gutter) 0;
+}
+
+/* ---- plan period switch + manage/restore links */
+.plan-period-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  margin: 0 0 0.4rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: var(--console-2);
+  border: 1px solid var(--edge);
+}
+
+.plan-switch {
+  appearance: none;
+  min-height: 40px;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.plan-switch[data-active="true"] {
+  background: var(--amber);
+  color: var(--on-amber);
+}
+
+.plan-manage-link,
+.plan-restore {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---- plan period sets: both stay in the HTML, one is hidden at a time */
 .plans[hidden] {
   display: none;
@@ -3224,4 +3256,58 @@ a {
   .item-list.plan-notes {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* ============================================================
+   Layout clean-up (repair round): header container, tool frame.
+   ============================================================ */
+/* The injected recipe sheet makes .site-header a flex row, so the inner
+   container shrink-wraps and drifts off the page's one left edge (and
+   overflows on phones). Pin it to the shared content column. */
+html body header.site-header .site-header-inner {
+  width: 100%;
+  max-width: var(--content);
+  margin-inline: auto;
+}
+
+@media (max-width: 899px) {
+  html body header.site-header .site-header-inner {
+    gap: 0.55rem;
+  }
+}
+
+/* The tool spans the content width on desktop (controls left, result right,
+   from the shared ≥900px grid); no extra override here. */
+@media (max-width: 899px) {
+  .account-card {
+    margin-inline: 0;
+    max-width: none;
+  }
+}
+
+/* The empty tool shows where the result will land, so the frame never holds
+   a dead area before a file is dropped. */
+@media (min-width: 900px) {
+  .console > .result-empty {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+    border: 1px dashed rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius, 10px);
+    padding: clamp(1.4rem, 3vw, 2.4rem);
+    text-align: center;
+    color: var(--muted, rgba(255, 255, 255, 0.62));
+  }
+}
+.result-empty-line {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+.result-empty-sub {
+  margin: 0;
+  font-size: var(--fs-small, 0.9rem);
+}
+@media (max-width: 899px) {
+  .result-empty { display: none; }
 }

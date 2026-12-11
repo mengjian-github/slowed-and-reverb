@@ -268,10 +268,6 @@
   ],
   "nav": [
     {
-      "label": "Slowed and Reverb",
-      "href": "/"
-    },
-    {
       "label": "Daycore maker",
       "href": "/daycore-maker/"
     },
