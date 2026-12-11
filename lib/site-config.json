@@ -253,6 +253,17 @@
       "navLabel": "Daycore maker",
       "lastModified": "2026-12-09",
       "canonical": "/daycore-maker/"
+    },
+    {
+      "path": "/how-to-make-slowed-and-reverb/",
+      "contentKey": "how-to-make-slowed-and-reverb",
+      "role": "guide",
+      "title": "How to Make Slowed and Reverb Songs — Step-by-Step Guide",
+      "description": "Learn how to make slowed and reverb songs in your browser: copyable starting settings, sample preview, and a full-length WAV export with no app or account.",
+      "index": true,
+      "navLabel": "How-to guide",
+      "lastModified": "2026-12-11",
+      "canonical": "/how-to-make-slowed-and-reverb/"
     }
   ],
   "nav": [
@@ -263,6 +274,10 @@
     {
       "label": "Daycore maker",
       "href": "/daycore-maker/"
+    },
+    {
+      "label": "How-to guide",
+      "href": "/how-to-make-slowed-and-reverb/"
     },
     {
       "label": "Pricing",
