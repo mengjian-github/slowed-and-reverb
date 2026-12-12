@@ -3025,6 +3025,14 @@ li[id] {
   line-height: 1.6;
 }
 
+/* The one-line loading state is not a card: it starts on the page's own
+   content edge (x=180 at 1440), the same as the doc head and every section,
+   and keeps the card's top rhythm. */
+.account-loading {
+  margin: 1.6rem 0 0;
+  max-width: var(--measure);
+}
+
 .account-actions {
   display: flex;
   flex-wrap: wrap;

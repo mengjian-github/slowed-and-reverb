@@ -169,9 +169,9 @@ export default function AccountPanel() {
 
   if (!me) {
     return (
-      <section className="account-card" aria-live="polite">
-        <p className="account-muted">Checking this browser for a plan…</p>
-      </section>
+      <p className="account-muted account-loading" aria-live="polite">
+        Checking this browser for a plan…
+      </p>
     );
   }
 
