@@ -32,12 +32,12 @@ export function DaycoreMakerPage({ content, config }: NativeRouteProps) {
         <section className="hero">
           <div className="hero-inner">
             <h1>{content.h1}</h1>
+            <SlowTool strings={strings} />
             {content.updated ? (
-              <p className="page-updated">
+              <p className="page-updated hero-updated">
                 Last updated <time dateTime={content.updated}>{formatUpdated(content.updated)}</time>
               </p>
             ) : null}
-            <SlowTool strings={strings} />
             {content.heroText ? (
               <p className="hero-rest">
                 <Rich text={content.heroText} />
