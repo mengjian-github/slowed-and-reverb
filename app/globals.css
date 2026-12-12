@@ -3025,6 +3025,14 @@ li[id] {
   line-height: 1.6;
 }
 
+/* The one-line loading state is not a card: it starts on the page's own
+   content edge (x=180 at 1440), the same as the doc head and every section,
+   and keeps the card's top rhythm. */
+.account-loading {
+  margin: 1.6rem 0 0;
+  max-width: var(--measure);
+}
+
 .account-actions {
   display: flex;
   flex-wrap: wrap;
@@ -3391,8 +3399,7 @@ html body header.site-header .site-header-inner {
 }
 
 .data-table caption {
-  text-align: left;
-  color: var(--ink-2, rgba(255, 255, 255, 0.66));
+  text-align: left;  color: var(--ink-2, rgba(255, 255, 255, 0.66));
   font-size: 0.85rem;
   padding: 0 0 0.55rem;
 }
@@ -3403,6 +3410,14 @@ html body header.site-header .site-header-inner {
   padding: 0.6rem 0.9rem 0.6rem 0;
   border-bottom: 1px solid var(--line, rgba(255, 255, 255, 0.12));
   vertical-align: top;
+}
+
+/* Label columns keep room for their words: on a phone the comparison table
+   ("Chopped and screwed", "Slow and reverb") scrolls in .ss-scroll rather
+   than wrapping three words onto three lines in a 93px cell. */
+.data-table td:first-child,
+.data-table tbody th {
+  min-width: 10.5rem;
 }
 
 .data-table thead th {
