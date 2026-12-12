@@ -40,8 +40,17 @@ function money(value: number | null | undefined): string | null {
   return `$${value % 1 === 0 ? value.toFixed(0) : value.toFixed(2)}`;
 }
 
+type VisitorLimits = {
+  exportsPerDay: number;
+  longestMinutes: number;
+  versionsPerExport: number;
+  bitDepth: number;
+  savedPresets: number;
+};
+
 export default function AccountPanel() {
   const [me, setMe] = useState<Me | null>(null);
+  const [limits, setLimits] = useState<VisitorLimits | null>(null);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState<"cancel" | "refund" | "signout" | null>(null);
   const [notice, setNotice] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
@@ -64,6 +73,18 @@ export default function AccountPanel() {
 
   useEffect(() => {
     void load();
+    // The visitor's own plan limits come from GET /api/pay/plan — the same
+    // numbers the Worker enforces — never from page copy.
+    let live = true;
+    fetch("/api/pay/plan", { headers: { accept: "application/json" } })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (live && data?.visitor?.limits) setLimits(data.visitor.limits as VisitorLimits);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
   }, [load]);
 
   useEffect(() => {
@@ -182,7 +203,9 @@ export default function AccountPanel() {
             <p className="account-plan-name">{me.planName}</p>
             <p className="account-muted">
               {me.plan === "free"
-                ? "Free: ten exports a day, tracks up to ten minutes, one version per export and a 16-bit WAV download."
+                ? limits
+                  ? `Free: ${limits.exportsPerDay} exports a day, tracks up to ${limits.longestMinutes} minutes, ${limits.versionsPerExport} version per export and a ${limits.bitDepth}-bit WAV download.`
+                  : "Free: ten exports a day, tracks up to ten minutes, one version per export and a 16-bit WAV download."
                 : [price ? `${price}${me.period === "year" ? " a year" : " a month"}` : null, STATUS_TEXT[me.status] ?? me.status]
                     .filter(Boolean)
                     .join(" · ")}
@@ -238,6 +261,11 @@ export default function AccountPanel() {
             <p className="account-muted">
               This browser holds the {me.planName} plan{renewal ? `, renewing on ${renewal}` : ""}. Signing in on this browser keeps it
               under your account.
+            </p>
+          ) : limits ? (
+            <p className="account-muted">
+              This browser runs the Free plan: {limits.exportsPerDay} exports a day, tracks up to {limits.longestMinutes} minutes,{" "}
+              {limits.versionsPerExport} version per export and a {limits.bitDepth}-bit WAV download.
             </p>
           ) : null}
         </>
