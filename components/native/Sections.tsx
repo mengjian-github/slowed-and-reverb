@@ -30,27 +30,29 @@ export function SectionBody({ section }: { section: Section }) {
         </div>
       ) : null}
       {section.table ? (
-        <table className="data-table">
-          {section.table.caption ? <caption>{section.table.caption}</caption> : null}
-          <thead>
-            <tr>
-              {section.table.columns.map((column) => (
-                <th key={column} scope="col">{column}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {section.table.rows.map((row, index) => (
-              <tr key={index}>
-                {row.cells.map((cell, cellIndex) => (
-                  <td key={cellIndex}>
-                    <Rich text={cell} />
-                  </td>
+        <div className="ss-scroll">
+          <table className="data-table">
+            {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+            <thead>
+              <tr>
+                {section.table.columns.map((column) => (
+                  <th key={column} scope="col">{column}</th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {section.table.rows.map((row, index) => (
+                <tr key={index}>
+                  {row.cells.map((cell, cellIndex) => (
+                    <td key={cellIndex}>
+                      <Rich text={cell} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       ) : null}
       {items.length ? (
         <ul className="item-list">

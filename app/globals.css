@@ -1058,6 +1058,15 @@ a {
   }
 }
 
+/* The /daycore-maker/ variant sits inside .hero-inner (which already carries
+   the content width and gutter), so it drops its own centering and padding
+   and lines up on the page's left edge with the text around it. */
+.page-updated.hero-updated {
+  margin: 1.4rem 0 0;
+  max-width: var(--measure);
+  padding: 0;
+}
+
 .page-updated {
   margin: 1.4rem auto 0;
   max-width: var(--content);
@@ -2973,14 +2982,8 @@ li[id] {
   max-width: var(--measure);
 }
 
-@media (min-width: 900px) {
-  .account-card {
-    /* The card's text sits on the content edge the page's other blocks share
-       (the h1, the lede, the facts sections); it keeps vertical air only. */
-    padding-block: clamp(1.2rem, 2vw, 1.9rem);
-    padding-inline: 0;
-  }
-}
+/* Equal padding on all four sides at every width: the card is a bordered
+   surface, and its text never touches the border. */
 
 .account-plan {
   display: block;
@@ -3374,6 +3377,45 @@ html body header.site-header .site-header-inner {
 }
 @media (max-width: 899px) {
   .result-empty { display: none; }
+}
+
+/* ------------------------------------------------------------ data tables */
+/* Every section table reads as a table on the site's look: a header row,
+   aligned columns, row dividers, cell padding — and it scrolls in its own
+   box (.ss-scroll) on a phone instead of squeezing the page. */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 0;
+  font-size: 0.92rem;
+}
+
+.data-table caption {
+  text-align: left;
+  color: var(--ink-2, rgba(255, 255, 255, 0.66));
+  font-size: 0.85rem;
+  padding: 0 0 0.55rem;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 0.6rem 0.9rem 0.6rem 0;
+  border-bottom: 1px solid var(--line, rgba(255, 255, 255, 0.12));
+  vertical-align: top;
+}
+
+.data-table thead th {
+  color: #ffffff;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--accent, #f6b73c);
+}
+
+.data-table tbody tr:last-child th,
+.data-table tbody tr:last-child td {
+  border-bottom: 0;
 }
 
 /* --------------------------------------------------------- reading rhythm */
