@@ -3485,6 +3485,19 @@ html body header.site-header .site-header-inner {
 .closing p,
 .doc-head p,
 .faq details p,
+.body p,
 .steps li {
   max-width: var(--measure);
+}
+
+/* Headings share one measure with each other (post-launch finding, 2026-12-12):
+   a heading block and its paragraphs keep a common measure across a page. */
+.section h2,
+.band h2,
+.section h3,
+.band h3,
+.doc-head h1,
+.body h2,
+.body h3 {
+  max-width: var(--ss-measure);
 }

@@ -633,7 +633,6 @@ return (
                 step={SPEED.step}
                 value={settings.speed}
                 data-tool-input="speed"
-                disabled={spaceOnly}
                 onChange={(event) => changeSetting({ speed: Number(event.target.value) })}
               />
             </div>
@@ -652,7 +651,6 @@ return (
                 step={PITCH.step}
                 value={settings.pitch}
                 data-tool-input="pitch"
-                disabled={spaceOnly}
                 onChange={(event) => changeSetting({ pitch: Number(event.target.value) })}
               />
             </div>
