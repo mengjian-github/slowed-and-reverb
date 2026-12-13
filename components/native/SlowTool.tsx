@@ -17,6 +17,19 @@ function attemptIdForLoad(): string {
   return attemptId;
 }
 import type { UiStrings } from "@/lib/ui-strings";
+import { LimitCard, OfferCard, type PaywallOffer } from "../Paywall";
+
+// The in-tool entry offer: the pricing contract's intro price, straight to the
+// plan's checkout. The trust line is the exp_trust_refund_1212 variant, shipped
+// on every entry-offer button (here and on the pricing page's plan cards).
+const VARIANT = "exp_trust_refund_1212";
+const PRO_OFFER: PaywallOffer = {
+  id: "pro-intro",
+  tierId: "pro",
+  button: "Get Pro — $1 first month",
+  terms: "then $6/month · cancel anytime",
+  href: "/api/pay/checkout?plan=pro",
+};
 import {
   PITCH,
   REVERB,
@@ -42,6 +55,8 @@ type Preset = {
 
 const LIMIT_BYTES = 40 * 1024 * 1024;
 const DAILY_EXPORTS = 10;
+/** The free plan's longest track, in minutes — the number the Worker enforces (worker.mjs free plan). */
+const FREE_MINUTES = 10;
 const EXPORT_KEY = "slowed-and-reverb-exports";
 
 function today(): string {
@@ -91,6 +106,9 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
   const [dragOver, setDragOver] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [exported, setExported] = useState(false);
+  // Which free limit was just met ("daily_export" | "length_limit"): its LimitCard
+  // (the funnel's limit-moment paywall) renders under the error line.
+  const [limitHit, setLimitHit] = useState<"daily_export" | "length_limit" | null>(null);
 
   const contextRef = useRef<AudioContext | null>(null);
   const sourceRef = useRef<AudioBufferSourceNode | null>(null);
@@ -393,6 +411,7 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
 
   const exportWav = useCallback(async () => {
     if (!result) return;
+    setLimitHit(null);
     // The plan the visitor holds decides the daily export count. The Worker
     // counts exports per visitor cookie, so a purchase made in this browser
     // unlocks the tool without a sign-in. When the Worker cannot answer (a
@@ -407,9 +426,9 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
       if (response.ok) {
         const payload = (await response.json()) as { allowed?: boolean; reason?: string };
         if (payload.allowed === false) {
-          const reason = payload.reason ?? "daily_limit";
+          const reason = payload.reason === "length_limit" ? "length_limit" : "daily_export";
           track("limit_reached", { tool: "slow-a-song", limit: reason });
-          track("paywall_shown", { moment: "limit" });
+          setLimitHit(reason);
           setError(reason === "length_limit" ? strings.limitTooLong : strings.limitReached);
           return;
         }
@@ -423,7 +442,7 @@ export function SlowTool({ strings }: { strings: UiStrings }) {
       used = readExportCount();
       if (used >= DAILY_EXPORTS) {
         track("limit_reached", { tool: "slow-a-song", limit: "daily_export" });
-        track("paywall_shown", { moment: "limit" });
+        setLimitHit("daily_export");
         setError(strings.limitReached);
         return;
       }
@@ -669,6 +688,24 @@ return (
         </p>
       ) : null}
 
+      {limitHit ? (
+        <LimitCard
+          variant={VARIANT}
+          offer={PRO_OFFER}
+          title={limitHit === "length_limit" ? strings.limitTooLong : strings.limitReached}
+          limit={
+            limitHit === "length_limit"
+              ? { free: FREE_MINUTES, paid: 30, unit: "minute" }
+              : { free: DAILY_EXPORTS, paid: null, unit: "" }
+          }
+          freeLabel="Free"
+          paidLabel="Pro"
+          unlimitedLabel="Unlimited"
+          formatValue={(value) => (limitHit === "length_limit" ? `${value} min` : `${value}/day`)}
+          workaround={strings.limitReached}
+        />
+      ) : null}
+
       <p className="status" role="status" aria-live="polite">
         {status}
       </p>
@@ -733,6 +770,16 @@ return (
           <p className="result-empty-sub">Drop a song or choose a file to begin.</p>
         </div>
       )}
+
+      {exported && result ? (
+        <OfferCard
+          moment="export"
+          variant={VARIANT}
+          offer={PRO_OFFER}
+          title="Your WAV is saved. Pro gives you more of these."
+          bullets={["30 exports a day", "30-minute tracks", "More saved presets"]}
+        />
+      ) : null}
     </div>
   );
 }

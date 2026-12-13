@@ -102,6 +102,17 @@ function PlanGrid({
             >
               {plan.ctaLabel}
             </a>
+            {paid ? (
+              // The recorded experiment exp_trust_refund_1212: the trust line and the
+              // payment marks sit directly under every entry-offer button.
+              <p
+                className="plan-trust"
+                style={{ margin: "0.5rem 0 0", fontSize: "0.8125rem", textAlign: "center", color: "inherit", opacity: 0.85 }}
+              >
+                <span style={{ display: "block" }}>7-day money-back · cancel anytime</span>
+                <span>Card · Apple Pay · Google Pay · Link</span>
+              </p>
+            ) : null}
           </article>
         );
       })}
