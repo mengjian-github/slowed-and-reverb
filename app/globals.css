@@ -27,7 +27,7 @@
   --radius-xs: 6px;
 
   --content: 1160px;
-  --measure: 54ch;
+  --measure: 50ch;
   /* Keep prose lines at about 45-90 characters: the kit's 80ch fits ~92 average
      characters at this type scale, which QA measured as too long a run. */
   --ss-measure: 72ch;

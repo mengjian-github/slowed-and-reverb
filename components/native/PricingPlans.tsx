@@ -107,7 +107,7 @@ function PlanGrid({
               // payment marks sit directly under every entry-offer button.
               <p
                 className="plan-trust"
-                style={{ margin: "0.5rem 0 0", fontSize: "0.8125rem", textAlign: "center", color: "inherit", opacity: 0.85 }}
+                style={{ margin: "0.5rem 0 0", fontSize: "0.8125rem", color: "inherit", opacity: 0.85 }}
               >
                 {plan.recommended ? (
                   <>
