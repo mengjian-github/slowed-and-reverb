@@ -1,6 +1,6 @@
 {
   "title": "Daycore Maker — Slow Any Song With Reverb in Your Browser",
-  "updated": "2026-12-11",
+  "updated": "2026-12-13",
   "description": "Make a daycore edit in your browser: slow the song, add reverb, hear the exact export, then download the full WAV free. No sign-up; audio stays on your device.",
   "h1": "Daycore Maker: slow a song and add reverb",
   "heroText": "The panel below is the whole tool, and it is already set to daycore: choose the song you own and it loads into the panel slowed, with the reverb on, so the result plays inline before you decide anything. Nothing to install, no account.",
@@ -9,16 +9,121 @@
     {
       "id": "what-daycore-is",
       "title": "What daycore is",
-      "body": "Daycore is the slowed, reverb-heavy counterpart of nightcore: the tempo and the pitch go down instead of up, and a heavy reverb sits over the result. It is for the person who wants a calmer, heavier edit of a song they already own — something to cut a clip to, or to hear the same track at half its energy. Nightcore and sped up go the other way and have their own pages on this site."
+      "body": "Daycore is the slowed, reverb-heavy counterpart of nightcore: the tempo and the pitch go down instead of up, and a heavy reverb sits over the result. It is for the person who wants a calmer, heavier edit of a song they already own — something to cut a clip to, or to hear the same track at half its energy. The sound traces back to tape: a cassette deck running a little slow, with the machine's own tail behind every hit. This page covers that effect only — nightcore and the plain slowed-and-reverb versions of a song have their own pages on this site, and [how to make slowed and reverb](/how-to-make-slowed-and-reverb/) walks through the plain version step by step."
     },
     {
-      "id": "preset-and-controls",
-      "title": "The preset and the controls",
-      "body": "The preset starts from the site's slowed default: about 0.85× speed with a heavy reverb mix. From there the speed, the pitch, the reverb mix and the reverb decay stay adjustable — a song that already drags can take less reverb, a thin recording can take more. There is no hidden 'true daycore' setting to hunt for: the preset is the starting point, and your ear makes the call."
+      "id": "preset-numbers",
+      "title": "What the preset numbers mean",
+      "body": "The daycore preset on this page starts at 0.85× speed, −2 semitones and a 35% reverb mix. Each number is one control in the panel, so you can read the sound before you hear it:",
+      "table": {
+        "caption": "The daycore preset, one number at a time",
+        "columns": [
+          "Value",
+          "Control",
+          "What it does to the song"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "0.85×",
+              "Speed",
+              "The track plays at 85% of its original tempo — a three-minute song runs about half a minute longer."
+            ]
+          },
+          {
+            "cells": [
+              "−2 st",
+              "Pitch",
+              "Every note sits two semitones lower, about a whole tone down: the key changes with it, which is most audible on the vocal."
+            ]
+          },
+          {
+            "cells": [
+              "35%",
+              "Reverb mix",
+              "A bit over a third of what you hear is the reverb tail — heavy enough to feel like a room, not so much that words smear."
+            ]
+          },
+          {
+            "cells": [
+              "2.2 s",
+              "Reverb decay",
+              "How long the tail rings out after each hit; the preset keeps it long enough to bridge the gaps a slower tempo opens."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "daycore-vs",
+      "title": "Daycore next to nightcore and chopped and screwed",
+      "body": "The three names get mixed up because they all change tempo, but they are three different edits. The one-line version: daycore and nightcore run the same speed change in opposite directions, and chopped and screwed cuts the track into repeated, stuttering segments at a slow speed instead of slowing it evenly.",
+      "table": {
+        "caption": "One track, three edits",
+        "columns": [
+          "",
+          "Daycore",
+          "Nightcore",
+          "Chopped and screwed"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Tempo",
+              "Slower, evenly (0.85× here)",
+              "Faster, evenly (about 1.25×)",
+              "Slower, but reset segment by segment"
+            ]
+          },
+          {
+            "cells": [
+              "Pitch",
+              "Down (−2 st here)",
+              "Up",
+              "Stays put; the cut, not the pitch, carries the style"
+            ]
+          },
+          {
+            "cells": [
+              "Reverb",
+              "Heavy (35% mix here)",
+              "Usually light or none",
+              "Usually none"
+            ]
+          },
+          {
+            "cells": [
+              "What it asks of the song",
+              "Room for the vocal to sit back in the mix",
+              "Tolerates brightness — thin on dull recordings",
+              "Built for breakbeats and spoken hooks"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "same-track",
+      "title": "Hear the difference on one track",
+      "body": "You do not have to take the table's word for it: the panel makes every version from the same upload, so the comparison runs on your own song, not on a demo clip.",
+      "items": [
+        {
+          "title": "Daycore first",
+          "body": "Load the song with this page's preset already on and listen to how the verse vocal sits in the verse — lower, slower, with a tail behind it."
+        },
+        {
+          "title": "Switch the sliders",
+          "body": "Move speed above 1× and the mix to a small reverb value and the same file plays as a nightcore-style cut, straight from the same panel."
+        },
+        {
+          "title": "What to listen for",
+          "body": "On a vocal-led song, daycore usually flatters the voice and nightcore makes it brighter and thinner; on dense productions the heavy mix is the part that tells the two apart."
+        }
+      ]
     },
     {
       "id": "three-steps",
-      "title": "Three steps, in this order",
+      "title": "Upload, preview, export",
       "body": "The whole job happens in the one panel at the top of this page.",
       "items": [
         {
@@ -27,7 +132,7 @@
         },
         {
           "title": "2. Keep the preset, or move one control",
-          "body": "The preset is the slowed version. Change the speed, pitch or reverb only if this particular song asks for it — one control is usually enough."
+          "body": "The preset is the daycore version. Change the speed, pitch or reverb only if this particular song asks for it — one control is usually enough."
         },
         {
           "title": "3. Preview, then export the WAV",
@@ -36,43 +141,31 @@
       ]
     },
     {
-      "id": "before-and-after",
-      "title": "Before and after, from the tool itself",
-      "body": "Both clips are the tool's own output on one source track — no stock audio and no borrowed demo. The examples are real items, and the site's sample audio is licensed for reuse.",
-      "items": [
-        {
-          "title": "Before: the track as it goes in",
-          "body": "The source clip untouched, at the tempo and pitch of the recording you uploaded."
-        },
-        {
-          "title": "After: the same clip through the preset",
-          "body": "Rendered here at the preset's slower speed and heavy reverb, with nothing layered on top of it."
-        }
-      ]
-    },
-    {
       "id": "export-and-limits",
       "title": "Export and limits",
-      "body": "The export costs nothing and writes the whole song as a WAV, processed on your device and never uploaded, with no clock counting down to a deleted file. Paid plans add batch four-version export, MP3 and higher bitrates, lossless once the encoder licence is cleared, and saved presets. The offer for those appears on a finished export, after the WAV is already yours, and the [pricing page](/pricing/) carries the amounts. The [privacy policy](/privacy/) and the [terms of service](/terms/) cover the tool and its exports."
-    },
-    {
-      "id": "back-at-the-panel",
-      "title": "Back at the panel",
-      "body": "Everything described above happens in that one panel on this page, with your song in it and nothing handed off elsewhere. Load the track you want slowed and the daycore preset does the rest; the button here takes you straight back up to the upload box. If you would rather follow the whole method read out step by step, the [how to make slowed and reverb](/how-to-make-slowed-and-reverb/) guide walks this same panel from picking a song to a finished WAV file."
+      "body": "The export costs nothing and writes the whole song as a WAV, processed on your device and never uploaded, with no clock counting down to a deleted file — and no sign-in anywhere in the path from upload to download. Paid plans add batch four-version export, MP3 and higher bitrates, lossless once the encoder licence is cleared, and saved presets. The offer for those appears on a finished export, after the WAV is already yours, and the [pricing page](/pricing/) carries the amounts. The [privacy policy](/privacy/) and the [terms of service](/terms/) cover the tool and its exports."
     }
   ],
   "faq": [
     {
       "question": "Is daycore just slowed and reverb?",
-      "answer": "Slowing a track lowers tempo and pitch together; the reverb is the second half of the sound, not decoration. Take the reverb away and you are left with a plain slowdown — recognisable, but not the effect people mean by daycore."
+      "answer": "It is slowed and reverb at daycore values: slowing a track lowers tempo and pitch together, and the heavy reverb is the other half of the sound. Take the reverb away and you are left with a plain slowdown — recognisable, but not the effect people mean by daycore."
     },
     {
       "question": "What is the difference between daycore and nightcore?",
       "answer": "Direction. Nightcore pushes tempo and pitch up, daycore pulls both down, and the reverb weight follows the slow version. Neither one adds a new vocal or a new arrangement to the recording."
     },
     {
+      "question": "Is daycore the same as chopped and screwed?",
+      "answer": "No. Both are slower than the original, but chopped and screwed repeats and stutters short segments of the track and leaves the pitch alone; daycore slows the whole track evenly and drops the pitch with it."
+    },
+    {
+      "question": "Does the daycore export change the key of my song?",
+      "answer": "Yes — at the preset's −2 semitones the song plays about a whole tone lower, in the nearest lower key. Lowering the pitch slider towards 0 st brings the key back while keeping most of the slow feel."
+    },
+    {
       "question": "Is the daycore maker free?",
-      "answer": "Yes. The tool and the export are free; the paid extras are additions on top, not an unlock of the thing you came for."
+      "answer": "Yes. The tool and the export are free, with no account in between; the paid extras are additions on top, not an unlock of the thing you came for."
     },
     {
       "question": "Does my song get uploaded?",

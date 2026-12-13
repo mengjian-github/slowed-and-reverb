@@ -50,10 +50,11 @@ export function DaycoreMakerPage({ content, config }: NativeRouteProps) {
           <h2>Next on this site</h2>
           <div className="body">
             <p>
-              Daycore is the heavier sibling of nightcore: the same speed
-              change run in the other direction, with a wider reverb mix
-              behind it. Load the same file twice — once on each preset — to
-              hear which one suits the song's vocal.
+              The plain slowdown has its own page and guide: the{" "}
+              <a href="/">slowed-and-reverb maker</a> on the homepage, and{" "}
+              <a href="/how-to-make-slowed-and-reverb/">how to make slowed
+              and reverb</a> for the walkthrough. They run in the same panel
+              this one uses.
             </p>
           </div>
         </section>
