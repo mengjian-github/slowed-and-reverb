@@ -3135,8 +3135,9 @@ li[id] {
 .plan-manage {
   margin: 1.1rem 0 0;
   /* one measure, so the sentence under the cards does not run the full
-     1080px the grid spans (a 100+ character line is hard to return from) */
-  max-width: var(--measure);
+     1080px the grid spans (a 100+ character line is hard to return from);
+     60ch: at 0.95rem this face's ch is wide, and 72ch still ran ~95 a line */
+  max-width: 60ch;
   font-size: 0.95rem;
   color: var(--ink-soft);
 }
@@ -3482,7 +3483,8 @@ html body header.site-header .site-header-inner {
 .doc-head p,
 .faq details p,
 .body p,
-.steps li {
+.steps li,
+.prose p {
   max-width: var(--measure);
 }
 
