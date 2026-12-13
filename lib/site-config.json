@@ -275,6 +275,17 @@
       "navLabel": "Nightcore maker",
       "lastModified": "2026-12-13",
       "canonical": "/nightcore-maker/"
+    },
+    {
+      "path": "/reverb-adder/",
+      "contentKey": "reverb-adder",
+      "role": "tool_variant",
+      "title": "Reverb Adder — Add Reverb to Any Song, Speed Unchanged",
+      "description": "Add reverb to a song or a recorded vocal without changing the speed. Preview the full track in your browser, then export a WAV — free, no sign-up.",
+      "index": true,
+      "navLabel": "Reverb adder",
+      "lastModified": "2026-12-13",
+      "canonical": "/reverb-adder/"
     }
   ],
   "nav": [
@@ -285,6 +296,10 @@
     {
       "label": "Daycore maker",
       "href": "/daycore-maker/"
+    },
+    {
+      "label": "Reverb adder",
+      "href": "/reverb-adder/"
     },
     {
       "label": "How-to guide",
@@ -1563,6 +1578,10 @@
         {
           "label": "Slow a song",
           "href": "/"
+        },
+        {
+          "label": "Reverb adder",
+          "href": "/reverb-adder/"
         },
         {
           "label": "Pricing",

@@ -95,18 +95,25 @@ export function SlowTool({
   strings,
   // The preset the panel opens on: the homepage and the guide open on the
   // site's slowed start; a variant page (daycore, nightcore) opens on its own.
+  // "space" is the reverb-adder variant: speed pinned at 1× and pitch at 0,
+  // so only the reverb moves — the job that page exists for.
   initialPreset = "slowed",
 }: {
   strings: UiStrings;
-  initialPreset?: "slowed" | "nightcore";
+  initialPreset?: "slowed" | "nightcore" | "space";
 }) {
   const openedOnNightcore = initialPreset === "nightcore";
+  const spaceOnly = initialPreset === "space";
   const [file, setFile] = useState<File | null>(null);
   const [phase, setPhase] = useState<Phase>("arrive");
   const [settings, setSettings] = useState<SlowSettings>(
-    openedOnNightcore ? { speed: 1, pitch: 5, reverb: 15 } : { speed: 0.85, pitch: -2, reverb: 35 },
+    spaceOnly
+      ? { speed: 1, pitch: 0, reverb: 30 }
+      : openedOnNightcore
+        ? { speed: 1, pitch: 5, reverb: 15 }
+        : { speed: 0.85, pitch: -2, reverb: 35 },
   );
-  const [presetId, setPresetId] = useState(openedOnNightcore ? "nightcore" : "slowed");
+  const [presetId, setPresetId] = useState(openedOnNightcore ? "nightcore" : spaceOnly ? "space" : "slowed");
   const [status, setStatus] = useState<string>(strings.statusArrive);
   const [error, setError] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
@@ -588,6 +595,7 @@ return (
           <span className="settings-value">{settingsSummary}</span>
         </summary>
         <div className="settings-body">
+          {!spaceOnly && (
           <div className="presets" role="radiogroup" aria-label={strings.presets}>
             {presets.map((preset) => (
               <button
@@ -608,6 +616,7 @@ return (
               </button>
             ))}
           </div>
+          )}
           <div className="sliders">
             <div className="slider">
               <label htmlFor="speed">

@@ -12,6 +12,7 @@ import { DaycoreMakerPage } from "./DaycoreMakerPage";
 import { GuidePage } from "./GuidePage";
 import { NightcoreMakerPage } from "./NightcoreMakerPage";
 import { PricingPage } from "./PricingPage";
+import { ReverbAdderPage } from "./ReverbAdderPage";
 import { PrivacyPage } from "./PrivacyPage";
 import { RefundsPage } from "./RefundsPage";
 import { TermsPage } from "./TermsPage";
@@ -35,6 +36,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/nightcore-maker/": NightcoreMakerPage,
   "/account/": AccountPage,
   "/pricing/": PricingPage,
+  "/reverb-adder/": ReverbAdderPage,
   "/privacy/": PrivacyPage,
   "/refunds/": RefundsPage,
   "/terms/": TermsPage,

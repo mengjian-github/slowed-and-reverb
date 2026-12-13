@@ -57,7 +57,7 @@
     {
       "id": "nightcore-vs",
       "title": "Nightcore vs sped up vs daycore",
-      "body": "The three names travel together, but they are three different edits of the same song.",
+      "body": "The three names travel together, but they are three different edits of the same song. Keep the speed pinned at 1× and want only the space behind the song? The [reverb adder](/reverb-adder/) does exactly that, in the same panel.",
       "items": [
         {
           "title": "Nightcore",

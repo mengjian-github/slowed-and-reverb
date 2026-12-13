@@ -193,7 +193,34 @@
     {
       "id": "slow-a-song-now",
       "title": "Slow a song now",
-      "body": "One track is all it takes: load it and press Slow it down."
+      "body": "One track is all it takes: load it and press Slow it down. The three sliders do the whole job — start here and walk each one while you listen:",
+      "table": {
+        "caption": "Where to start on each control",
+        "columns": [
+          "Control",
+          "Where to start"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Speed",
+              "Just below 1×, then walk it down while you listen — the versions people recognise sit a little under the original tempo; go further and the drums smear into the reverb."
+            ]
+          },
+          {
+            "cells": [
+              "Pitch",
+              "It drops with the speed on its own; lift it back up if the vocal lands flatter than you want."
+            ]
+          },
+          {
+            "cells": [
+              "Reverb",
+              "Add until the tail fills the space between hits; take it to nothing to hear the tempo change alone on a busy mix."
+            ]
+          }
+        ]
+      }
     }
   ],
   "faq": [
