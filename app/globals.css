@@ -28,6 +28,9 @@
 
   --content: 1160px;
   --measure: 54ch;
+  /* Keep prose lines at about 45-90 characters: the kit's 80ch fits ~92 average
+     characters at this type scale, which QA measured as too long a run. */
+  --ss-measure: 72ch;
   --gutter: clamp(1.15rem, 4vw, 2.5rem);
   --gap: clamp(2.75rem, 5.5vw, 4.75rem);
 
