@@ -170,6 +170,7 @@ const look = {
   list: { margin: 0, paddingInlineStart: "1.25em", listStylePosition: "outside", textAlign: "start", display: "grid", gap: "4px" },
   button: { boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", width: "100%", minHeight: "52px", padding: "14px 20px", border: "none", borderRadius: "var(--radius-control, 10px)", background: "var(--accent, CanvasText)", color: "var(--on-accent, Canvas)", fontSize: "1.125rem", fontWeight: 700, lineHeight: 1.3, textAlign: "center", textDecoration: "none", whiteSpace: "normal", overflowWrap: "anywhere", cursor: "pointer" },
   terms: { margin: 0, fontSize: "0.875rem", color: "var(--text-muted, inherit)", textAlign: "center" },
+  trust: { margin: 0, display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "4px 12px", fontSize: "0.875rem", color: "var(--text-muted, inherit)", textAlign: "center" },
   aside: { margin: 0, fontSize: "0.875rem", color: "var(--text-muted, inherit)" },
   facts: { margin: 0, display: "grid", gap: "8px" },
   fact: { display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", alignItems: "center", columnGap: "12px", rowGap: "4px" },
@@ -201,10 +202,16 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 }
 
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
+  // The click on the offer button is cta_click, reported once by the funnel kit
+  // (lib/shipsite-funnel.js) from data-shipsite-cta; the button adds no event.
   return (
     <>
-      <a href={offer.href} {...ctaMarks(moment, offer, marks)} onClick={() => trackEvent("cta_click", { moment, offer_id: offer.id, variant: marks.variant })} style={look.button}>{offer.button}</a>
+      <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
+      <p style={look.trust}>
+        <span>7-day money-back · cancel anytime</span>
+        <span>Card · Apple Pay · Google Pay · Link</span>
+      </p>
     </>
   );
 }
@@ -227,13 +234,9 @@ export type OfferCardProps = Marks & {
 export function OfferCard({ moment = "result", offer, title, bullets, workaround, headingLevel = 3, ...marks }: OfferCardProps) {
   const mine = useMomentSlot(moment, marks.experiment);
   const titleId = useTitleId();
-  // The card becoming visible is the paywall moment: report it once per mount, on the beacon's own path.
-  const reported = useRef(false);
-  useEffect(() => {
-    if (reported.current || !mine || !offerIsShowable(offer) || !title.trim()) return;
-    reported.current = true;
-    trackEvent("paywall_shown", { moment, offer_id: offer.id, variant: marks.variant });
-  }, [moment, offer, marks.variant, mine, title]);
+  // The card becoming visible is the paywall moment, reported once per element
+  // by the funnel kit (lib/shipsite-funnel.js) from data-shipsite-paywall; the
+  // card adds no event of its own, so a render never reports twice.
   if (!mine || !offerIsShowable(offer) || !title.trim()) return null;
   const shown = bullets.map((line) => line.trim()).filter(Boolean).slice(0, 3);
   return (
@@ -365,14 +368,8 @@ export type LimitCardProps = Marks & {
 export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimitedLabel, workaround, lang, formatValue, id, ...marks }: LimitCardProps) {
   const mine = useMomentSlot("limit", marks.experiment);
   const titleId = useTitleId();
-  // The limit card becoming visible is its paywall moment: report it once per mount, on the beacon's own path.
-  const reported = useRef(false);
-  useEffect(() => {
-    if (reported.current || !mine || !offerIsShowable(offer) || !title.trim() || !allowanceIsComparable(limit)) return;
-    if (limit.paid === null && !unlimitedLabel?.trim()) return;
-    reported.current = true;
-    trackEvent("paywall_shown", { moment: "limit", offer_id: offer.id, variant: marks.variant });
-  }, [offer, marks.variant, mine, title, limit, unlimitedLabel]);
+  // The limit card becoming visible is its paywall moment, reported once per
+  // element by the funnel kit from data-shipsite-paywall; no event of its own.
   if (!mine || !offerIsShowable(offer) || !title.trim() || !allowanceIsComparable(limit)) return null;
   if (limit.paid === null && !unlimitedLabel?.trim()) return null;
   const say = formatValue ?? ((value: number) => formatAllowance(value, limit.unit, lang));
