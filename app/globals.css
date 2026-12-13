@@ -3436,6 +3436,32 @@ html body header.site-header .site-header-inner {
   border-bottom: 0;
 }
 
+/* On a phone the table fits the screen instead of scrolling past it
+   (post-launch finding, 2026-12-13): the label column loses its desktop
+   min-width, cells wrap and the header row wraps its words instead of
+   squeezing them onto one tight line. */
+@media (max-width: 640px) {
+  .data-table {
+    font-size: 0.85rem;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 0.5rem 0.75rem 0.5rem 0;
+    overflow-wrap: anywhere;
+  }
+
+  .data-table td:first-child,
+  .data-table tbody th {
+    min-width: 0;
+  }
+
+  .data-table thead th {
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+  }
+}
+
 /* --------------------------------------------------------- reading rhythm */
 /* Body copy keeps one generous line height across the whole site (post-launch
    finding, 2026-12-12): set once here in the type system, not per page. */
