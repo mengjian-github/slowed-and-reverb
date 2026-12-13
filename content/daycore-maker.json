@@ -13,7 +13,9 @@
     },
     {
       "id": "preset-numbers",
-      "anchors": ["preset-and-controls"],
+      "anchors": [
+        "preset-and-controls"
+      ],
       "title": "What the preset numbers mean",
       "body": "The daycore preset on this page starts at 0.85× speed, −2 semitones and a 35% reverb mix. Each number is one control in the panel, so you can read the sound before you hear it:",
       "table": {
@@ -57,9 +59,11 @@
     },
     {
       "id": "daycore-vs",
-      "anchors": ["before-and-after"],
+      "anchors": [
+        "before-and-after"
+      ],
       "title": "Daycore next to nightcore and chopped and screwed",
-      "body": "The three names get mixed up because they all change tempo, but they are three different edits. The one-line version: daycore and nightcore run the same speed change in opposite directions, and chopped and screwed cuts the track into repeated, stuttering segments at a slow speed instead of slowing it evenly.",
+      "body": "The three names get mixed up because they all change tempo, but they are three different edits. The one-line version: daycore and nightcore run the same speed change in opposite directions, and chopped and screwed cuts the track into repeated, stuttering segments at a slow speed instead of slowing it evenly. Keep the tempo exactly where it is and only add the room behind it? The [reverb adder](/reverb-adder/) does just that, in the same panel.",
       "table": {
         "caption": "One track, three edits",
         "columns": [
@@ -125,7 +129,9 @@
     },
     {
       "id": "three-steps",
-      "anchors": ["back-at-the-panel"],
+      "anchors": [
+        "back-at-the-panel"
+      ],
       "title": "Upload, preview, export",
       "body": "The whole job happens in the one panel at the top of this page.",
       "items": [

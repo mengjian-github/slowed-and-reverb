@@ -1,0 +1,126 @@
+{
+  "title": "Reverb Adder — Add Reverb to Any Song, Speed Unchanged",
+  "description": "Add reverb to a song or a recorded vocal without changing the speed. Preview the full track in your browser, then export a WAV — free, no sign-up.",
+  "h1": "Reverb Adder — Add Space to Any Song or Vocal, Speed Unchanged",
+  "heroText": "The panel below is the site's tool, preset for this page's one job: speed at 1× and pitch at 0, so only the reverb moves. Pick a song or a recorded vocal, hear the space appear as you slide, and export the full track as a WAV — nothing to install, no account.",
+  "ctas": [
+    {
+      "label": "Add reverb to your track",
+      "href": "/reverb-adder/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-does",
+      "title": "Space only — the speed never moves",
+      "body": "This is an audio reverb adder, not a speed editor. The two speed-side controls are pinned where the job asks for them: playback speed stays at 1× and pitch shift at 0. That means the tempo you recorded at is the tempo you get back, and the key is untouched — a vocal stays in tune with the backing track, and a song keeps its original length. Everything the panel changes is space and depth: how much of the room you hear behind the sound, and how long that room rings out."
+    },
+    {
+      "id": "three-steps",
+      "title": "Add reverb in three steps",
+      "body": "The whole job happens in the one panel on this page, already set to speed 1× and pitch 0.",
+      "items": [
+        {
+          "title": "1. Choose your audio",
+          "body": "Pick a song from your phone or computer, or a vocal you recorded at home. It loads into the panel and plays at its original tempo from the first second."
+        },
+        {
+          "title": "2. Adjust while listening",
+          "body": "Move reverb mix and reverb decay with the track playing, so you judge the space on the real thing, not on a guess. Preview covers the whole track, not a snippet."
+        },
+        {
+          "title": "3. Export the WAV",
+          "body": "The export button opens this page's panel, which is already preset to speed 1× and pitch 0, and writes the full track as a WAV. There is no paywall on the page — the export is free."
+        }
+      ]
+    },
+    {
+      "id": "before-and-after",
+      "title": "Hear the before and after on one file",
+      "body": "The panel plays the dry version and the reverbed version of the same upload side by side, so before you export you know exactly what your two numbers bought you:",
+      "items": [
+        {
+          "title": "Dry — the file as you loaded it",
+          "body": "The vocal or song at 1× speed, pitch untouched, no reverb. Everything sits flat against the front of the speakers."
+        },
+        {
+          "title": "With reverb — the same file, space added",
+          "body": "Same tempo, same key, but the sound now has a room behind it. Listen for where the words end: with reverb, each one leaves a tail that the dry version doesn't have."
+        }
+      ]
+    },
+    {
+      "id": "recorded-vocal",
+      "title": "Reverb on a home-recorded vocal",
+      "body": "The same panel works as a voice recorder reverb adder. Record or load your take, then set the two numbers while the vocal loops:",
+      "items": [
+        {
+          "title": "A starting point for reverb mix",
+          "body": "Around 20% is a safe first setting for a lead vocal: the voice stays in front and the room sits behind it. Push it toward 40% and the take starts to sound like it was sung in a hall — atmospheric, but the words lose their edge."
+        },
+        {
+          "title": "A starting point for reverb decay",
+          "body": "Around 1.5 seconds keeps the tail short enough that one line doesn't bleed into the next. Stretch it past 3 seconds and the vocal turns distant and dreamy — a deliberate choice that suits a hook more than a verse."
+        }
+      ]
+    },
+    {
+      "id": "reading-the-numbers",
+      "title": "What the two numbers actually control",
+      "body": "Reverb mix and reverb decay answer two different questions, and hearing each one clearly helps you set both:",
+      "items": [
+        {
+          "title": "Reverb mix — how much room",
+          "body": "The balance between the dry sound and the reverberated sound. Raise it and the room comes toward you; the source steps back and the track gains wash. Lower it and the source returns to the front with only a hint of space."
+        },
+        {
+          "title": "Reverb decay — how long the room lasts",
+          "body": "How long the tail rings after each note or word stops. Raise it and everything smears together into one sustained atmosphere; lower it and each hit stays crisp, with the room closing quickly behind it."
+        }
+      ]
+    },
+    {
+      "id": "export-and-privacy",
+      "title": "Export, stated as facts",
+      "body": "The export writes a WAV of the full track, and the preview before download plays the whole song, start to finish. Processing happens on your device: the file never uploads, and the download asks for no email and no sign-up.",
+      "items": [
+        {
+          "title": "WAV output",
+          "body": "The full processed track downloads as a WAV file, ready to drop into your editor."
+        },
+        {
+          "title": "Full-track preview",
+          "body": "You hear the entire song with your settings before you export — the export is the render you previewed."
+        },
+        {
+          "title": "On-device processing",
+          "body": "Everything runs inside the browser tab. Your audio is never uploaded, and no account stands between you and the download."
+        }
+      ]
+    },
+    {
+      "id": "back-to-the-tool",
+      "title": "Set it now",
+      "body": "You have the two numbers and what they do — the rest is listening. Scroll back to the panel at the top of this page, load your song or vocal, and add the reverb: adjust the mix and decay while it plays, then export the WAV at 1× speed, pitch untouched."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I add reverb without changing the speed of the song?",
+      "answer": "Yes — that is exactly what this page's preset does. Speed sits at 1× and pitch at 0, so only the reverb controls move the sound. If you do want a speed-changed version, the [nightcore maker](/nightcore-maker/) handles the sped-up direction and the [daycore maker](/daycore-maker/) the slowed one, each with reverb built in."
+    },
+    {
+      "question": "Will the reverb change the key of my vocal?",
+      "answer": "No. Pitch shift is fixed at 0 on this page, so the key you recorded in is the key that exports. Reverb adds a tail and a room, but every note stays where you sang it."
+    },
+    {
+      "question": "Does the export match what I previewed?",
+      "answer": "Yes. Preview and export take the same render path, so the WAV you download is the full track exactly as you heard it in the panel."
+    },
+    {
+      "question": "Can I use this on a voice memo?",
+      "answer": "Yes. Any audio file your browser can play loads into the panel — a voice memo, a home-recorded vocal or a full song. The recorded-vocal section above gives starting numbers for mix and decay."
+    }
+  ]
+}
