@@ -1025,10 +1025,8 @@ a {
 }
 
 .item-list li strong {
-  display: block;
   color: #ffffff;
   line-height: 1.6;
-  margin-bottom: 0.15rem;
 }
 
 .item-list li strong::before {
@@ -1041,7 +1039,6 @@ a {
 }
 
 .item-list li span {
-  display: block;
   color: var(--ink-2);
   font-size: 0.98rem;
   line-height: 1.6;
@@ -3077,10 +3074,6 @@ li[id] {
     padding: 1rem 0;
   }
 
-  .account-facts .item-list li strong {
-    margin: 0;
-    line-height: 1.35;
-  }
 
   .account-facts .item-list li span {
     display: block;
@@ -3451,9 +3444,12 @@ html body header.site-header .site-header-inner {
     overflow-wrap: anywhere;
   }
 
-  .data-table td:first-child,
-  .data-table tbody th {
-    min-width: 0;
+/* Even the narrowest cell keeps room for its word (post-launch finding,
+   2026-12-13): a cell measured 32px wide beside 92px of height, its text
+   squeezed into a sliver. The table scrolls in .ss-scroll instead. */
+  .data-table th,
+  .data-table td {
+    min-width: 5.5rem;
   }
 
   .data-table thead th {

@@ -294,13 +294,13 @@ export function PricingPlans({
           the results count is the honest 7-day number (including zero). */}
       <p className="plan-proof">
         {results === null
-          ? "Songs slowed on this site, last 7 days: see the tool."
+          ? "Songs slowed on this site this week: see the tool."
           : results === 0
             ? null
-            : `${results} ${results === 1 ? "song" : "songs"} slowed on this site in the last 7 days.`}
+            : `${results} ${results === 1 ? "song" : "songs"} slowed on this site this week.`}
       </p>
       <p className="plan-terms">
-        Full refund within 7 days of any charge · Cancel anytime from your{" "}
+        Full refund inside the money-back window · Cancel anytime from your{" "}
         <a href="/account/">account page</a> — <a href="/refunds/">refund policy</a>.
       </p>
     </div>

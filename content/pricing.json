@@ -66,7 +66,7 @@
     {
       "id": "billing-and-cancellation",
       "title": "Billing and cancellation",
-      "body": "Stripe takes the payment and emails a receipt at purchase; that receipt carries your plan, the amount and the next renewal date, and your [account page](/account/) shows the plan you are on, stops the renewal, and takes a refund request inside the 7-day window. The [privacy policy](/privacy/) and the [terms of service](/terms/) apply to every plan.",
+      "body": "Stripe takes the payment and emails a receipt at purchase; that receipt carries your plan, the amount and the next renewal date, and your [account page](/account/) shows the plan you are on, stops the renewal, and takes a refund request inside the money-back window. The [privacy policy](/privacy/) and the [terms of service](/terms/) apply to every plan.",
       "table": {
         "caption": "Billing and cancellation at a glance",
         "columns": [
@@ -113,7 +113,7 @@
     },
     {
       "question": "Can I get a refund?",
-      "answer": "Yes, within 7 days of a charge: one message through the [contact form](/contact/) with the email on your receipt, and the money goes back to the card that paid. The [refunds and cancellation page](/refunds/) has the detail."
+      "answer": "Yes, inside the money-back window: one message through the [contact form](/contact/) with the email on your receipt, and the money goes back to the card that paid. The [refunds and cancellation page](/refunds/) has the detail."
     },
     {
       "question": "Can I publish an export commercially?",
@@ -196,7 +196,7 @@
             "name": "Can I get a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, within 7 days of a charge: one message through the contact form with the email on your receipt, and the money goes back to the card that paid. The refunds and cancellation page has the detail."
+              "text": "Yes, inside the money-back window: one message through the contact form with the email on your receipt, and the money goes back to the card that paid. The refunds and cancellation page has the detail."
             }
           },
           {

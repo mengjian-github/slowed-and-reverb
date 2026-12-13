@@ -2,6 +2,7 @@
   "title": "Reverb Adder — Add Reverb to Any Song, Speed Unchanged",
   "description": "Add reverb to a song or a recorded vocal without changing the speed. Preview the full track in your browser, then export a WAV — free, no sign-up.",
   "h1": "Reverb Adder — Add Space to Any Song or Vocal, Speed Unchanged",
+  "updated": "2026-12-13",
   "heroText": "The panel below is the site's tool, preset for this page's one job: speed at 1× and pitch at 0, so only the reverb moves. Pick a song or a recorded vocal, hear the space appear as you slide, and export the full track as a WAV — nothing to install, no account.",
   "ctas": [
     {
