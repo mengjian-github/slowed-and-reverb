@@ -264,9 +264,24 @@
       "navLabel": "How-to guide",
       "lastModified": "2026-12-11",
       "canonical": "/how-to-make-slowed-and-reverb/"
+    },
+    {
+      "path": "/nightcore-maker/",
+      "contentKey": "nightcore-maker",
+      "role": "tool_variant",
+      "title": "Nightcore Maker — Speed Up and Pitch Up Any Song",
+      "description": "Turn any song into nightcore with the +5 semitones preset. Preview the full track, then export WAV right in your browser — no upload, no sign-up.",
+      "index": true,
+      "navLabel": "Nightcore maker",
+      "lastModified": "2026-12-13",
+      "canonical": "/nightcore-maker/"
     }
   ],
   "nav": [
+    {
+      "label": "Nightcore maker",
+      "href": "/nightcore-maker/"
+    },
     {
       "label": "Daycore maker",
       "href": "/daycore-maker/"
