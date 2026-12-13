@@ -1,0 +1,101 @@
+{
+  "title": "Nightcore Maker — Speed Up and Pitch Up Any Song",
+  "description": "Turn any song into nightcore with the +5 semitones preset. Preview the full track, then export WAV right in your browser — no upload, no sign-up.",
+  "h1": "Nightcore Maker: speed up and pitch up your song",
+  "heroText": "The panel below is the whole tool, already set to nightcore: pick a song you own and it loads with the pitch raised to the bright nightcore sound, playing inline before you commit to anything. Nothing to install, no account.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-nightcore-preset-is",
+      "title": "What the nightcore preset is",
+      "body": "The nightcore preset on this page holds playback speed at 1× and raises the pitch by +5 semitones. The pitch lift is the whole sound — that bright, forward, slightly higher-keyed version of a song you hear behind fast edits — while the 1× speed keeps the original tempo and the original length intact. Every number is one control in the panel, so you can dial it back if a particular song turns shrill: drop the pitch towards 0 st and the brightness comes down with it."
+    },
+    {
+      "id": "why-this-page",
+      "title": "Why make it here",
+      "body": "The preset is already sitting in the panel — you do not configure it, you just load a song. The full track plays back before you commit, so you hear the exact result over the whole song, not a short demo clip. And the export happens on your device: no extension to install, no email gate in front of the download, no sign-up. The audio never leaves your browser tab."
+    },
+    {
+      "id": "three-steps",
+      "title": "Three steps to a nightcore version",
+      "body": "The whole job happens in the one panel at the top of this page, and the flow is the same in a phone browser — no app.",
+      "items": [
+        {
+          "title": "1. Load a song",
+          "body": "Pick the file from your phone or computer. It loads straight into the panel with the nightcore preset already applied."
+        },
+        {
+          "title": "2. Pick the preset — or move one control",
+          "body": "The nightcore preset is the default. Nudge the pitch only if this particular song asks for it — one control is usually enough."
+        },
+        {
+          "title": "3. Listen to the whole track, then export",
+          "body": "Play the full result in the panel. Preview and export use the same render path, so the WAV you download is the render you just heard."
+        }
+      ]
+    },
+    {
+      "id": "before-and-after",
+      "title": "Hear the before and after on the same song",
+      "body": "The panel makes both versions from the same upload, so the comparison runs on your own song, not a demo.",
+      "items": [
+        {
+          "title": "The original first",
+          "body": "Play the loaded track with the pitch at 0 st — that is your before, the mix as it was."
+        },
+        {
+          "title": "Flip to the nightcore preset",
+          "body": "Switch the pitch to +5 st and the same file plays as the after: same tempo, same length, five semitones brighter."
+        },
+        {
+          "title": "What to listen for",
+          "body": "The vocal is where the difference lives — it sits noticeably higher and sharper. On thin or already-bright recordings, pull the pitch back a semitone or two rather than abandoning the edit."
+        }
+      ]
+    },
+    {
+      "id": "nightcore-vs",
+      "title": "Nightcore vs sped up vs daycore",
+      "body": "The three names travel together, but they are three different edits of the same song.",
+      "items": [
+        {
+          "title": "Nightcore",
+          "body": "Raises speed and pitch together, or pitch alone as on this page's 1× preset. It fits songs that tolerate brightness — thin on dull, dark recordings."
+        },
+        {
+          "title": "Sped up",
+          "body": "Changes playback speed only, pitch riding up with it as it would on a fast-turning record. It fits when you want a shorter, more energetic cut, not a new key."
+        },
+        {
+          "title": "Daycore",
+          "body": "The slowed counterpart: tempo and pitch go down and a heavy reverb sits on top. It fits when you want the same song calmer and heavier — the [daycore maker](/daycore-maker/) is its own page with its own preset."
+        }
+      ]
+    },
+    {
+      "id": "export-and-limits",
+      "title": "Export and limits",
+      "body": "The export is a whole-track WAV, processed on your device and never uploaded — no clock counting down to a deleted file, and no sign-in anywhere in the path from load to download. Duration follows the preset: at this page's 1× nightcore preset the export is the same length as the original; raise the speed and the export comes out shorter, exactly as fast as the track plays. The [how to make slowed and reverb](/how-to-make-slowed-and-reverb/) guide covers the plain slowed version, and the panel below does the rest.",
+      "items": [
+        {
+          "title": "Make your nightcore now",
+          "body": "Load your song into the panel above, keep the +5 st preset and export the WAV — the whole thing happens on this page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why do vocals sound sharper at +5 semitones?",
+      "answer": "Raising the pitch lifts every frequency in the recording, including the voice's resonances, so the vocal sits higher in the key and brighter in the tone. Nothing is added to the mix — it is the same recording shifted up five semitones."
+    },
+    {
+      "question": "How do drums hold up under the nightcore preset?",
+      "answer": "Well at this preset: with speed held at 1×, the drum pattern keeps its original timing and groove, and only the pitch of the hits rises. Percussion usually tolerates the shift better than vocals; at higher speeds the timing itself would tighten, which is a different edit."
+    },
+    {
+      "question": "Can I publish a nightcore edit commercially?",
+      "answer": "A nightcore edit is still the original recording, so the song's rights travel with it. Whether a platform allows your published edit, and on what terms, is governed by that platform's rules — check them for the specific song before you publish, and don't treat any export from this tool as a clearance."
+    }
+  ]
+}

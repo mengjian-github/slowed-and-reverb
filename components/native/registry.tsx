@@ -10,6 +10,7 @@ import { ContactPage } from "./ContactPage";
 import { CookiesPage } from "./CookiesPage";
 import { DaycoreMakerPage } from "./DaycoreMakerPage";
 import { GuidePage } from "./GuidePage";
+import { NightcoreMakerPage } from "./NightcoreMakerPage";
 import { PricingPage } from "./PricingPage";
 import { PrivacyPage } from "./PrivacyPage";
 import { RefundsPage } from "./RefundsPage";
@@ -31,6 +32,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cookies/": CookiesPage,
   "/daycore-maker/": DaycoreMakerPage,
   "/how-to-make-slowed-and-reverb/": GuidePage,
+  "/nightcore-maker/": NightcoreMakerPage,
   "/account/": AccountPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,

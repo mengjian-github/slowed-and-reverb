@@ -91,11 +91,22 @@ function isAudioName(name: string): boolean {
   return /\.(mp3|wav|wave|m4a|aac|ogg|oga|opus|flac|webm)$/i.test(name);
 }
 
-export function SlowTool({ strings }: { strings: UiStrings }) {
+export function SlowTool({
+  strings,
+  // The preset the panel opens on: the homepage and the guide open on the
+  // site's slowed start; a variant page (daycore, nightcore) opens on its own.
+  initialPreset = "slowed",
+}: {
+  strings: UiStrings;
+  initialPreset?: "slowed" | "nightcore";
+}) {
+  const openedOnNightcore = initialPreset === "nightcore";
   const [file, setFile] = useState<File | null>(null);
   const [phase, setPhase] = useState<Phase>("arrive");
-  const [settings, setSettings] = useState<SlowSettings>({ speed: 0.85, pitch: -2, reverb: 35 });
-  const [presetId, setPresetId] = useState("slowed");
+  const [settings, setSettings] = useState<SlowSettings>(
+    openedOnNightcore ? { speed: 1, pitch: 5, reverb: 15 } : { speed: 0.85, pitch: -2, reverb: 35 },
+  );
+  const [presetId, setPresetId] = useState(openedOnNightcore ? "nightcore" : "slowed");
   const [status, setStatus] = useState<string>(strings.statusArrive);
   const [error, setError] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
