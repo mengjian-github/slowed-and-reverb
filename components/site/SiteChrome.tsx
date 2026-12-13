@@ -9,6 +9,7 @@ import { usePathname } from "next/navigation";
 import type { UiStrings } from "@/lib/ui-strings";
 import { AccountArea } from "@/components/AccountArea";
 import { EventBeacon } from "./EventBeacon";
+import { SiteEvents } from "../SiteEvents";
 
 export type ChromeConfig = {
   brandLogo?: string | null;
@@ -67,6 +68,7 @@ export function SiteHeader({
         {strings.skipToContent}
       </a>
       <EventBeacon />
+      <SiteEvents />
       <div className="site-header-inner" data-node="nav">
         <a className="brand" href="/" aria-label={strings.navHome}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -109,8 +109,16 @@ function PlanGrid({
                 className="plan-trust"
                 style={{ margin: "0.5rem 0 0", fontSize: "0.8125rem", textAlign: "center", color: "inherit", opacity: 0.85 }}
               >
-                <span style={{ display: "block" }}>7-day money-back · cancel anytime</span>
-                <span>Card · Apple Pay · Google Pay · Link</span>
+                {plan.recommended ? (
+                  <>
+                    <span style={{ display: "block" }}>7-day money-back · cancel anytime</span>
+                    <span>Card · Apple Pay · Google Pay · Link</span>
+                  </>
+                ) : (
+                  // Say each fact once, where the visitor decides with it: the
+                  // other cards carry information the page does not give yet.
+                  <span>Paying works without an account — the plan is kept against the email you pay with.</span>
+                )}
               </p>
             ) : null}
           </article>
