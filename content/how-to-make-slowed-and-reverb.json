@@ -18,7 +18,9 @@
   "sections": [
     {
       "id": "picking-songs",
-      "anchors": ["the-effect"],
+      "anchors": [
+        "the-effect"
+      ],
       "title": "Picking songs: what makes the best slowed and reverb",
       "body": "Slowed and reverb does two things to a song at once: it plays back slower, which also drops the pitch, and it sits the vocal and instruments in a wetter reverb with a longer tail. The style traces back to the chopped and screwed mixes of DJ Screw in 1990s Houston, where whole tapes ran at a heavy lean; the modern edit keeps the lean and the tail and skips the chopping.",
       "items": [
@@ -61,23 +63,46 @@
     },
     {
       "id": "settings-table",
-      "anchors": ["starting-values", "speed-versus-pitch"],
+      "anchors": [
+        "starting-values",
+        "speed-versus-pitch"
+      ],
       "title": "Quick settings: speed, reverb mix, decay",
       "body": "These match the tool's own defaults, so you can start exactly here and adjust by ear from the preview:",
       "table": {
-        "columns": ["Setting", "Where to start", "Adjust by ear"],
+        "columns": [
+          "Setting",
+          "Where to start",
+          "Adjust by ear"
+        ],
         "rows": [
           {
-            "cells": ["Playback speed", "0.85× — the classic lean", "Slower gets moodier; much past 0.7× the words start to smear."]
+            "cells": [
+              "Playback speed",
+              "0.85× — the classic lean",
+              "Slower gets moodier; much past 0.7× the words start to smear."
+            ]
           },
           {
-            "cells": ["Reverb mix", "50–60%, around half wet", "High enough to hear the tail, low enough that the vocal stays in front."]
+            "cells": [
+              "Reverb mix",
+              "50–60%, around half wet",
+              "High enough to hear the tail, low enough that the vocal stays in front."
+            ]
           },
           {
-            "cells": ["Reverb decay", "To taste", "Longer decay rings behind each hit; shorter keeps the mix tight."]
+            "cells": [
+              "Reverb decay",
+              "To taste",
+              "Longer decay rings behind each hit; shorter keeps the mix tight."
+            ]
           },
           {
-            "cells": ["Pitch", "Tied to the speed", "The combined drop is the signature of the style; the panel has a separate pitch control if you want slow without the drop."]
+            "cells": [
+              "Pitch",
+              "Tied to the speed",
+              "The combined drop is the signature of the style; the panel has a separate pitch control if you want slow without the drop."
+            ]
           }
         ]
       }
@@ -141,9 +166,13 @@
     },
     {
       "id": "try-the-tool",
-      "stepIds": ["step-1", "step-2", "step-3"],
+      "stepIds": [
+        "step-1",
+        "step-2",
+        "step-3"
+      ],
       "title": "Open the tool and try it once",
-      "body": "Everything above happens in this site's own [tool](/), running entirely in your browser: upload a song, adjust the speed and the reverb, hear the preview, and export the full-length WAV. It is free, needs no sign-in, and the audio never leaves your device.",
+      "body": "Everything above happens in this site's own [tool](/), running entirely in your browser: upload a song, adjust the speed and the reverb, hear the preview, and export the full-length WAV. It is free, needs no sign-in, and the audio never leaves your device. Once the preset gets you close, the [slowed and reverb studio](/slowed-and-reverb-studio/) opens the same panel with speed, pitch, reverb and decay each on their own slider for fine tuning.",
       "steps": [
         {
           "title": "Upload the song",
@@ -166,7 +195,9 @@
     },
     {
       "id": "app-export-problems",
-      "anchors": ["alternatives"],
+      "anchors": [
+        "alternatives"
+      ],
       "title": "Three problems apps often have on export",
       "body": "Mobile apps for this effect come with a set of complaints users report again and again:",
       "items": [

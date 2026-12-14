@@ -286,6 +286,17 @@
       "navLabel": "Reverb adder",
       "lastModified": "2026-12-13",
       "canonical": "/reverb-adder/"
+    },
+    {
+      "path": "/slowed-and-reverb-studio/",
+      "contentKey": "slowed-and-reverb-studio",
+      "role": "landing_variant",
+      "title": "Slowed and Reverb Studio — Fine-Tune, Preview, Export WAV",
+      "description": "A slowed and reverb studio in your browser: tune speed, pitch, reverb mix and decay by hand, hear the whole track, and export a WAV — no email, no sign-up.",
+      "index": true,
+      "navLabel": "Studio",
+      "lastModified": "2026-12-14",
+      "canonical": "/slowed-and-reverb-studio/"
     }
   ],
   "nav": [
@@ -300,6 +311,10 @@
     {
       "label": "Reverb adder",
       "href": "/reverb-adder/"
+    },
+    {
+      "label": "Studio",
+      "href": "/slowed-and-reverb-studio/"
     },
     {
       "label": "How-to guide",

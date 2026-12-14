@@ -18,11 +18,33 @@
       "body": "The fastest way to understand what this audio reverb adder does is to hear one take at three settings. Load the same vocal and move only the reverb mix, leaving decay where it starts, and you cross three distinct spaces:",
       "table": {
         "caption": "One vocal take, three reverb settings",
-        "columns": ["Setting", "What you hear on the same take", "Suits"],
+        "columns": [
+          "Setting",
+          "What you hear on the same take",
+          "Suits"
+        ],
         "rows": [
-          { "cells": ["Dry (reverb mix near 0)", "The voice sits flat against the front of the speakers; every breath and lip sound is exposed.", "Podcast speech, voice notes, anything that must sound close and direct."] },
-          { "cells": ["Room (around 20%)", "A small space appears behind the voice — it stays in front, but the words stop sounding recorded in a closet.", "Lead vocals, narration, most voice-overs."] },
-          { "cells": ["Hall (40% and up)", "The take sounds like it was performed in a large room; the voice steps back and an atmosphere takes over.", "Ambient hooks, dreamy pop, spoken-word poetry."] }
+          {
+            "cells": [
+              "Dry (reverb mix near 0)",
+              "The voice sits flat against the front of the speakers; every breath and lip sound is exposed.",
+              "Podcast speech, voice notes, anything that must sound close and direct."
+            ]
+          },
+          {
+            "cells": [
+              "Room (around 20%)",
+              "A small space appears behind the voice — it stays in front, but the words stop sounding recorded in a closet.",
+              "Lead vocals, narration, most voice-overs."
+            ]
+          },
+          {
+            "cells": [
+              "Hall (40% and up)",
+              "The take sounds like it was performed in a large room; the voice steps back and an atmosphere takes over.",
+              "Ambient hooks, dreamy pop, spoken-word poetry."
+            ]
+          }
         ]
       }
     },
@@ -58,7 +80,7 @@
     {
       "id": "export-check",
       "title": "Check the export: the reverbed file matches the original's length, tail uncut",
-      "body": "Two things to verify after you add reverb to a recording and export, and both hold by design here. First, length: with speed pinned at 1×, the exported WAV lasts as long as the file you loaded — the original's length plus only the ring-out of the final tail, so a 3-minute memo comes back at 3 minutes and a couple of seconds, not stretched. Second, the tail: the export renders past the last word until the reverb has faded to silence, so nothing chops off mid-ring. Play the end of your export once before you publish it — that last fade is the part listeners notice if it is wrong."
+      "body": "Two things to verify after you add reverb to a recording and export, and both hold by design here. First, length: with speed pinned at 1×, the exported WAV lasts as long as the file you loaded — the original's length plus only the ring-out of the final tail, so a 3-minute memo comes back at 3 minutes and a couple of seconds, not stretched. Second, the tail: the export renders past the last word until the reverb has faded to silence, so nothing chops off mid-ring. Play the end of your export once before you publish it — that last fade is the part listeners notice if it is wrong. To set the reverb amount, decay, speed and pitch each on their own slider, the [slowed and reverb studio](/slowed-and-reverb-studio/) is the same panel with all four axes open."
     },
     {
       "id": "faq-numbers",

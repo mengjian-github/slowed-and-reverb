@@ -40,6 +40,16 @@ export function GuidePage({ content, config }: NativeRouteProps) {
           actionLabel={primaryCta?.label ?? "Open the tool"}
           actionHref={primaryCta?.href ?? "/"}
         />
+        <section className="section" id="related">
+          <div className="body">
+            <p>
+              When a fixed preset is not enough, the{" "}
+              <a href="/slowed-and-reverb-studio/">slowed and reverb studio</a>{" "}
+              opens the same panel with the speed, pitch, reverb and width
+              axes all left open for fine tuning.
+            </p>
+          </div>
+        </section>
       </main>
       <SiteFooter config={config} strings={strings} />
     </>
