@@ -3627,13 +3627,21 @@ html body header.site-header .site-header-inner {
 #tool.console .drop {
   position: relative;
   align-content: center;
+  /* Quieten the dropzone (finding 2): its large fill outweighed the primary
+     button, so the drop keeps only its dashed outline on the console ground. */
+  background: transparent;
   min-block-size: clamp(16rem, 33vh, 22rem);
   gap: 0.875rem;
   padding: 1.5rem 1rem;
 }
+#tool.console .drop[data-drag="true"] { background: transparent; }
 #tool.console .drop-title {
   font-size: clamp(1.25rem, 1.6vw, 1.5rem);
   line-height: 1.3;
+  /* Above the label's full-drop hit area (::after, inset:0) so "Drop a song here"
+     hit-tests as itself and is never covered. */
+  position: relative;
+  z-index: 1;
 }
 #tool.console .drop .hint,
 #tool.console .settings-value,
@@ -3666,9 +3674,10 @@ html body header.site-header .site-header-inner {
 }
 #tool.console details[open] .settings-summary::after { transform: rotate(225deg); margin-block: 0.25rem 0; }
 #tool.console .start[aria-disabled="true"] {
-  background: var(--surface);
-  border-color: var(--line);
-  color: var(--ink-soft);
+  /* The waiting start stays the solid accent primary (finding: at 390px its
+     dark fill read 1:1 against the console ground and hid the one action). */
+  background: var(--amber);
+  color: var(--on-amber);
 }
 #tool.console > .status.result-empty { text-align: center; padding: 0; }
 #tool.console:not(:has(> .result)) > * { order: 0; }
