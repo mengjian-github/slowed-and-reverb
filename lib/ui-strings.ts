@@ -33,7 +33,7 @@ const en = {
   pitchLabel: "Pitch",
   reverbLabel: "Reverb",
   settings: "Settings",
-  startNotReady: "Add a song to begin",
+  startNotReady: "Slow it down",
   startReady: "Slow it down",
   startWorking: "Slowing it down",
   startAgain: "Slow again",
