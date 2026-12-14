@@ -1387,8 +1387,57 @@ export function slashRedirectFor(pathname, search, method) {
   return `${pathname}/${search}`;
 }
 
+// Production only: a static public page asked on the canonical host's alias
+// (www. or the bare domain) answers with a permanent move to the canonical
+// host. Never API, payment, auth or preview: production only, GET/HEAD only,
+// plain page paths only, and never a URL that carries a session, payment or
+// OAuth parameter. Anything uncertain (no configured origin, an odd host,
+// a workers.dev/pages.dev/localhost canonical) is skipped.
+export function publicHostRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
+  const url = new URL(request.url);
+  let site;
+  try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
+  if (site.protocol !== "https:" || site.port || site.pathname !== "/" || url.port || url.protocol !== "https:" ||
+      !site.hostname.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  const twin = site.hostname.startsWith("www.") ? site.hostname.slice(4) : "www." + site.hostname;
+  if (url.hostname !== twin || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
+      /\/(?:api|auth|oauth|callback|login|logout|sign-?in|sign-?up|account|billing|checkout|pay|payment|webhook|admin)(?:\/|$)/i.test(url.pathname) ||
+      /(?:^|[?&])(?:code|token|state|session_id)=/i.test(url.search)) return null;
+  url.hostname = site.hostname;
+  return url.href;
+}
+
+// Production only: serve the exact cached public hashed CSS again when the
+// deployed asset set no longer holds it (a 404 on a hashed stylesheet), and
+// keep freshly served hashed CSS in the edge cache for that case. Cache work
+// never blocks or changes a delivery; the caller applies the security headers
+// to whatever response comes back.
+async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) {
@@ -1433,6 +1482,18 @@ export default {
       return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
     }
 
+    // A static public page asked for on the canonical host's other spelling
+    // (www. or bare) answers a permanent move to the canonical host. Runs in
+    // production only, after the /api/ routes: API, auth, checkout and preview
+    // hosts never redirect this way.
+    const aliasRedirect = publicHostRedirect(request, env);
+    if (aliasRedirect) {
+      return new Response(null, {
+        status: 301,
+        headers: noindex(new Headers({ Location: aliasRedirect, "Cache-Control": "public, max-age=3600" })),
+      });
+    }
+
     const slash = slashRedirectFor(url.pathname, url.search, request.method);
     if (slash) {
       return new Response(null, {
@@ -1441,7 +1502,10 @@ export default {
       });
     }
 
-    const response = await env.ASSETS.fetch(request);
+    // Only restore the exact cached public hashed CSS on a production 404,
+    // and keep the security headers below on every response it returns.
+    let response = await env.ASSETS.fetch(request);
+    response = await retainedStyle(request, response, env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(url.pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
