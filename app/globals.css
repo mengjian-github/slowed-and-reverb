@@ -2307,8 +2307,8 @@ li[id] {
 .console .drop {
   display: grid;
   justify-items: center;
-  gap: 0.55rem;
-  padding: 1.15rem 1rem;
+  gap: 0.65rem;
+  padding: 2rem 1.2rem;
   border: 2px dashed var(--edge);
   border-radius: var(--radius-sm);
   background: var(--console-2);
@@ -2321,8 +2321,8 @@ li[id] {
 }
 
 .console .drop-icon {
-  width: 26px;
-  height: 26px;
+  width: 34px;
+  height: 34px;
   color: var(--amber);
 }
 
@@ -2430,6 +2430,15 @@ li[id] {
   color: var(--muted);
 }
 
+.console .tool-flow {
+  margin: 0;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: var(--ink-2);
+}
+
 /* ---- settings ------------------------------------------------------- */
 .console .settings {
   margin: 0;
@@ -2495,11 +2504,12 @@ li[id] {
   align-items: flex-start;
   gap: 0.05rem;
   min-height: 44px;
-  padding: 0.35rem 0.7rem;
-  border: 1px solid var(--line);
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--edge);
   border-radius: var(--radius-xs);
   background: var(--console-2);
   color: var(--ink-2);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -2523,6 +2533,7 @@ li[id] {
   border-color: var(--amber);
   background: var(--surface-2);
   color: var(--ink);
+  transform: translateY(-1px);
 }
 
 .console .chip[aria-checked="true"] {
@@ -2836,13 +2847,15 @@ li[id] {
 }
 
 .console .export {
-  min-height: 44px;
-  padding: 0 1.15rem;
+  min-height: 48px;
+  flex: 1 1 auto;
+  padding: 0 1.3rem;
   border: 0;
   border-radius: var(--radius-sm);
   background: var(--amber);
   color: var(--on-amber);
   font: inherit;
+  font-size: 0.98rem;
   font-weight: 700;
   cursor: pointer;
   transition: background 120ms ease, transform 120ms ease;
