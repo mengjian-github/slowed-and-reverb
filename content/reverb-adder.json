@@ -1,6 +1,6 @@
 {
   "title": "Reverb Adder — Add Reverb to Any Song, Speed Unchanged",
-  "description": "Add reverb to a song or a recorded vocal without changing the speed. Preview the full track in your browser, then export a WAV — free, no sign-up.",
+  "description": "A free audio reverb adder for songs and recordings: add reverb to a recording without changing its speed or key, preview the full track in your browser, then export the WAV. No sign-up.",
   "h1": "Reverb Adder — Add Space to Any Song or Vocal, Speed Unchanged",
   "updated": "2026-12-13",
   "heroText": "The panel below is the site's tool, preset for this page's one job: speed at 1× and pitch at 0, so only the reverb moves. Pick a song or a recorded vocal, hear the space appear as you slide, and export the full track as a WAV — nothing to install, no account.",
@@ -13,97 +13,66 @@
   ],
   "sections": [
     {
-      "id": "what-it-does",
-      "title": "Space only — the speed never moves",
-      "body": "This is an audio reverb adder, not a speed editor. The two speed-side controls are pinned where the job asks for them: playback speed stays at 1× and pitch shift at 0. That means the tempo you recorded at is the tempo you get back, and the key is untouched — a vocal stays in tune with the backing track, and a song keeps its original length. Everything the panel changes is space and depth: how much of the room you hear behind the sound, and how long that room rings out."
+      "id": "three-levels",
+      "title": "Three reverb levels — dry, room and hall — on the same vocal",
+      "body": "The fastest way to understand what this audio reverb adder does is to hear one take at three settings. Load the same vocal and move only the reverb mix, leaving decay where it starts, and you cross three distinct spaces:",
+      "table": {
+        "caption": "One vocal take, three reverb settings",
+        "columns": ["Setting", "What you hear on the same take", "Suits"],
+        "rows": [
+          { "cells": ["Dry (reverb mix near 0)", "The voice sits flat against the front of the speakers; every breath and lip sound is exposed.", "Podcast speech, voice notes, anything that must sound close and direct."] },
+          { "cells": ["Room (around 20%)", "A small space appears behind the voice — it stays in front, but the words stop sounding recorded in a closet.", "Lead vocals, narration, most voice-overs."] },
+          { "cells": ["Hall (40% and up)", "The take sounds like it was performed in a large room; the voice steps back and an atmosphere takes over.", "Ambient hooks, dreamy pop, spoken-word poetry."] }
+        ]
+      }
     },
     {
-      "id": "three-steps",
-      "title": "Add reverb in three steps",
-      "body": "The whole job happens in the one panel on this page, already set to speed 1× and pitch 0.",
+      "id": "speed-and-pitch-unchanged",
+      "title": "Speed 1×, pitch 0: why neither moves when you only add reverb",
+      "body": "This reverb adder pins the two speed-side controls to the values the job asks for: playback speed stays at 1× and pitch shift stays at 0. A reverb is added on top of the recording — it smears what is already there into the room behind it, so it has no reason to touch timing or tuning. The tempo you recorded at is the tempo that exports, the length of the file does not grow beyond the natural tail, and a vocal stays in tune with any backing track it has to sit on. If you want the slowed-and-reverb treatment instead, the panel above does that too: turn speed down and pitch follows."
+    },
+    {
+      "id": "phone-recording",
+      "title": "Record on your phone first, then come back here to add the reverb",
+      "body": "The usual flow for this voice recorder and reverb adder is two apps, not one. Record the take in your phone's voice recorder or voice memo app — hold the phone roughly a hand's width away, keep the room quiet behind you, and record the whole take in one pass rather than stitching clips. Then open this page, load that memo from your files, and add reverb to the recording while it plays: start the mix around 20%, set the decay so one line's tail fades before the next line starts, and export the WAV. Processing happens in the browser, so the memo never leaves your device."
+    },
+    {
+      "id": "vocals-narration-podcasts",
+      "title": "Vocals, narration and podcasts: choosing the reverb amount",
+      "body": "The right amount of space depends on whether the listener is meant to lean in or drift:",
       "items": [
         {
-          "title": "1. Choose your audio",
-          "body": "Pick a song from your phone or computer, or a vocal you recorded at home. It loads into the panel and plays at its original tempo from the first second."
+          "title": "Sung lead vocal",
+          "body": "Around 20% mix with a decay near 1.5 seconds. The voice keeps its edge and the words stay intelligible; push the decay past 3 seconds only when the hook is meant to sound distant and dreamy."
         },
         {
-          "title": "2. Adjust while listening",
-          "body": "Move reverb mix and reverb decay with the track playing, so you judge the space on the real thing, not on a guess. Preview covers the whole track, not a snippet."
+          "title": "Narration and voice-over",
+          "body": "Lower still — 10–15% mix with a short decay. The listener should hear a room, not notice one: any tail that outlasts a sentence reads as an echo, not space."
         },
         {
-          "title": "3. Export the WAV",
-          "body": "The export button opens this page's panel, which is already preset to speed 1× and pitch 0, and writes the full track as a WAV. There is no paywall on the page — the export is free."
+          "title": "Podcast speech",
+          "body": "The driest of the three. Most published podcasts use almost no reverb on speech; if the recording sounds dead, a small room setting under 10% adds warmth without muddying the words, and music beds carry whatever atmosphere the episode needs."
         }
       ]
     },
     {
-      "id": "before-and-after",
-      "title": "Hear the before and after on one file",
-      "body": "The panel plays the dry version and the reverbed version of the same upload side by side, so before you export you know exactly what your two numbers bought you:",
-      "items": [
-        {
-          "title": "Dry — the file as you loaded it",
-          "body": "The vocal or song at 1× speed, pitch untouched, no reverb. Everything sits flat against the front of the speakers."
-        },
-        {
-          "title": "With reverb — the same file, space added",
-          "body": "Same tempo, same key, but the sound now has a room behind it. Listen for where the words end: with reverb, each one leaves a tail that the dry version doesn't have."
-        }
-      ]
+      "id": "export-check",
+      "title": "Check the export: the reverbed file matches the original's length, tail uncut",
+      "body": "Two things to verify after you add reverb to a recording and export, and both hold by design here. First, length: with speed pinned at 1×, the exported WAV lasts as long as the file you loaded — the original's length plus only the ring-out of the final tail, so a 3-minute memo comes back at 3 minutes and a couple of seconds, not stretched. Second, the tail: the export renders past the last word until the reverb has faded to silence, so nothing chops off mid-ring. Play the end of your export once before you publish it — that last fade is the part listeners notice if it is wrong."
     },
     {
-      "id": "recorded-vocal",
-      "title": "Reverb on a home-recorded vocal",
-      "body": "The same panel works as a voice recorder reverb adder. Record or load your take, then set the two numbers while the vocal loops:",
+      "id": "faq-numbers",
+      "title": "Common questions: formats, limits and processing one section",
       "items": [
         {
-          "title": "A starting point for reverb mix",
-          "body": "Around 20% is a safe first setting for a lead vocal: the voice stays in front and the room sits behind it. Push it toward 40% and the take starts to sound like it was sung in a hall — atmospheric, but the words lose their edge."
+          "title": "Which formats can I load?",
+          "body": "Anything your browser can play: MP3, WAV, M4A, OGG and FLAC all load into the panel, and the export always comes back as a WAV."
         },
         {
-          "title": "A starting point for reverb decay",
-          "body": "Around 1.5 seconds keeps the tail short enough that one line doesn't bleed into the next. Stretch it past 3 seconds and the vocal turns distant and dreamy — a deliberate choice that suits a hook more than a verse."
+          "title": "How big a file, and how much per day?",
+          "body": "A loaded file can be up to 40 MB, which comfortably covers a long voice memo or a full song, and the free plan handles tracks up to 10 minutes with 10 exports a day. A single section of a longer recording is fine too — trim the clip first, or use the paid plan's 30-minute tracks."
         }
       ]
-    },
-    {
-      "id": "reading-the-numbers",
-      "title": "What the two numbers actually control",
-      "body": "Reverb mix and reverb decay answer two different questions, and hearing each one clearly helps you set both:",
-      "items": [
-        {
-          "title": "Reverb mix — how much room",
-          "body": "The balance between the dry sound and the reverberated sound. Raise it and the room comes toward you; the source steps back and the track gains wash. Lower it and the source returns to the front with only a hint of space."
-        },
-        {
-          "title": "Reverb decay — how long the room lasts",
-          "body": "How long the tail rings after each note or word stops. Raise it and everything smears together into one sustained atmosphere; lower it and each hit stays crisp, with the room closing quickly behind it."
-        }
-      ]
-    },
-    {
-      "id": "export-and-privacy",
-      "title": "Export, stated as facts",
-      "body": "The export writes a WAV of the full track, and the preview before download plays the whole song, start to finish. Processing happens on your device: the file never uploads, and the download asks for no email and no sign-up.",
-      "items": [
-        {
-          "title": "WAV output",
-          "body": "The full processed track downloads as a WAV file, ready to drop into your editor."
-        },
-        {
-          "title": "Full-track preview",
-          "body": "You hear the entire song with your settings before you export — the export is the render you previewed."
-        },
-        {
-          "title": "On-device processing",
-          "body": "Everything runs inside the browser tab. Your audio is never uploaded, and no account stands between you and the download."
-        }
-      ]
-    },
-    {
-      "id": "back-to-the-tool",
-      "title": "Set it now",
-      "body": "You have the two numbers and what they do — the rest is listening. Scroll back to the panel at the top of this page, load your song or vocal, and add the reverb: adjust the mix and decay while it plays, then export the WAV at 1× speed, pitch untouched."
     }
   ],
   "faq": [
@@ -117,11 +86,11 @@
     },
     {
       "question": "Does the export match what I previewed?",
-      "answer": "Yes. Preview and export take the same render path, so the WAV you download is the full track exactly as you heard it in the panel."
+      "answer": "Yes. Preview and export take the same render path, so the WAV you download is the full track exactly as you heard it in the panel — same length as the original, with the final tail left to fade."
     },
     {
       "question": "Can I use this on a voice memo?",
-      "answer": "Yes. Any audio file your browser can play loads into the panel — a voice memo, a home-recorded vocal or a full song. The recorded-vocal section above gives starting numbers for mix and decay."
+      "answer": "Yes. Any audio file your browser can play loads into the panel — a voice memo, a home-recorded vocal or a full song. The recorded-vocal guidance above gives starting numbers for mix and decay."
     }
   ]
 }
