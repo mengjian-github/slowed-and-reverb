@@ -168,14 +168,17 @@ export function Closing({
   body,
   actionLabel,
   actionHref,
+  id,
 }: {
   title: string;
   body?: string;
   actionLabel: string;
   actionHref: string;
+  /** Optional jump target so a TOC can point at the closing call to action. */
+  id?: string;
 }) {
   return (
-    <section className="closing">
+    <section className="closing" id={id}>
       <h2>{title}</h2>
       {body ? <p>{body}</p> : null}
       <a className="btn btn-primary" href={actionHref}>

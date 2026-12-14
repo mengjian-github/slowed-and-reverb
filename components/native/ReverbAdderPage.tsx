@@ -56,6 +56,7 @@ export function ReverbAdderPage({ content, config }: NativeRouteProps) {
         </section>
         <Faq entries={content.faq} />
         <Closing
+          id="back-to-the-tool"
           title="Add the space now"
           body="The panel on this page does the whole job: pick a file from your device and it loads already set to speed 1× and pitch 0, so only the reverb moves."
           actionLabel={strings.slowASong}
