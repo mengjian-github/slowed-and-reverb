@@ -214,6 +214,21 @@ a {
     display: none;
   }
 
+  /* The brand row and the account/menu group cannot share one line on a
+     phone: let each flex item wrap and shrink instead of pushing the page
+     wider than the viewport. */
+  .site-header-inner {
+    flex-wrap: wrap;
+  }
+
+  .header-end {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+
   .site-nav[data-open="true"] {
     display: flex;
     flex-direction: column;
@@ -2321,6 +2336,16 @@ li[id] {
   background: #0d3340;
 }
 
+/* Desktop keeps the control region compact and ordered (owner request):
+   the dropzone is one tight block, presets and sliders follow it, so the
+   whole input column stays within the first screen. */
+@media (min-width: 900px) {
+  .console .drop {
+    padding: 1.25rem 1.2rem;
+    gap: 0.5rem;
+  }
+}
+
 .console .drop-icon {
   width: 34px;
   height: 34px;
@@ -3370,31 +3395,37 @@ html body header.site-header .site-header-inner {
   }
 }
 
-/* The empty tool shows where the result will land, so the frame never holds
-   a dead area before a file is dropped. */
-@media (min-width: 900px) {
-  .console > .result-empty {
-    grid-column: 2;
-    grid-row: 1 / -1;
-    align-self: center;
-    border: 1px dashed rgba(255, 255, 255, 0.18);
-    border-radius: var(--radius, 10px);
-    padding: clamp(1.4rem, 3vw, 2.4rem);
-    text-align: center;
-    color: var(--muted, rgba(255, 255, 255, 0.62));
-  }
+/* The empty tool shows a compact hint directly under the controls — no
+   reserved player frame, no dashed placeholder box — until a real result
+   exists (owner request: empty and file-selected states collapse to a hint;
+   only the result state gets the player + download layout). */
+.result-empty {
+  border: 0;
+  padding: 0.25rem 0 0;
+  text-align: left;
+  color: var(--muted, rgba(255, 255, 255, 0.62));
 }
 .result-empty-line {
-  margin: 0 0 0.4rem;
-  font-size: 1.05rem;
-  color: rgba(255, 255, 255, 0.85);
+  margin: 0 0 0.15rem;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.8);
 }
 .result-empty-sub {
   margin: 0;
   font-size: var(--fs-small, 0.9rem);
 }
-@media (max-width: 899px) {
-  .result-empty { display: none; }
+/* Cancel the upload frame's reserved height while the tool holds no result
+   (frame.css reserves 42rem whenever it sees a dropzone). */
+.ss-hero-tool .ss-tool:has(> .ss-tool-body > .ss-tool-part > .ss-drop):not(:has([data-state="result"])),
+.ss-hero-tool .ss-tool:not(:has([data-state="result"])) {
+  min-block-size: 0;
+}
+@media (min-width: 900px) {
+  .console > .result-empty {
+    grid-column: 1;
+    grid-row: auto;
+    align-self: start;
+  }
 }
 
 /* ------------------------------------------------------------ data tables */
@@ -3470,6 +3501,28 @@ html body header.site-header .site-header-inner {
     letter-spacing: 0.05em;
     line-height: 1.4;
   }
+}
+
+/* A table scrolls inside .ss-scroll, never past the screen: every grid or
+   flex child that wraps one is allowed to shrink (min width 0), so the page
+   never grows past the viewport at 320 or 390. */
+.split > *,
+.band-inner > *,
+.console > *,
+.ss-scroll {
+  min-inline-size: 0;
+  min-width: 0;
+}
+
+/* The scroll box actually scrolls: the table keeps its natural width and the
+   box never grows past the viewport (unlayered so it beats the kit layer). */
+.ss-scroll {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.ss-scroll > table {
+  min-inline-size: max-content;
 }
 
 /* --------------------------------------------------------- reading rhythm */
