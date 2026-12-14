@@ -155,12 +155,6 @@ export function SlowTool({
   );
 
   useEffect(() => {
-    if (typeof window !== "undefined" && window.matchMedia("(min-width: 900px)").matches) {
-      setSettingsOpen(true);
-    }
-  }, []);
-
-  useEffect(() => {
     return () => {
       if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
       sourceRef.current?.stop();
@@ -528,6 +522,7 @@ return (
           type="file"
           accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac"
           aria-label={strings.chooseFile}
+          aria-describedby={file ? undefined : "song-formats"}
           data-tool-input="song"
           onChange={(event) => void chooseFile(event.target.files?.[0])}
         />
@@ -584,11 +579,10 @@ return (
             <label className="file-pick" htmlFor="song-file">
               {strings.chooseFile}
             </label>
-            <p className="hint">{strings.fileHint}</p>
+            <p id="song-formats" className="hint">{strings.fileHint}</p>
           </div>
         )}
-        <p className="tool-flow">Drop a song → press Slow it down → export WAV</p>
-        <p className="file-note">{strings.filePrivacy}</p>
+        {file && <p className="file-note">{strings.filePrivacy}</p>}
       </div>
 
       <details
@@ -601,6 +595,7 @@ return (
           <span className="settings-value">{settingsSummary}</span>
         </summary>
         <div className="settings-body">
+          <p className="tool-flow">Drop a song → press Slow it down → export WAV</p>
           {!spaceOnly && (
           <div className="presets" role="radiogroup" aria-label={strings.presets}>
             {presets.map((preset) => (
@@ -732,7 +727,12 @@ return (
         />
       ) : null}
 
-      <p className="status" role="status" aria-live="polite">
+      <p
+        className={result ? "status" : "status result-empty"}
+        data-state={result ? undefined : "empty"}
+        role="status"
+        aria-live="polite"
+      >
         {status}
       </p>
 
@@ -796,12 +796,7 @@ return (
             {exported ? ` · ${strings.statusExported}` : ""}
           </p>
         </section>
-      ) : (
-        <div className="result-empty" data-state="empty">
-          <p className="result-empty-line">Your slowed track plays here.</p>
-          <p className="result-empty-sub">Drop a song or choose a file to begin.</p>
-        </div>
-      )}
+      ) : null}
 
       {exported && result ? (
         <OfferCard

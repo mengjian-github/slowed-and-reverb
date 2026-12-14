@@ -25,7 +25,9 @@ export function SectionBody({ section }: { section: Section }) {
       {section.body ? (
         <div className="body">
           <p>
-            <Rich text={section.body} />
+            {section.body.split(/\*\*([^*\r\n]+)\*\*/g).map((part, index) =>
+              index % 2 ? <strong key={index}><Rich text={part} /></strong> : <Rich key={index} text={part} />
+            )}
           </p>
         </div>
       ) : null}
