@@ -100,9 +100,10 @@ export function SlowTool({
   initialPreset = "slowed",
 }: {
   strings: UiStrings;
-  initialPreset?: "slowed" | "nightcore" | "space";
+  initialPreset?: "slowed" | "daycore" | "nightcore" | "space";
 }) {
   const openedOnNightcore = initialPreset === "nightcore";
+  const openedOnDaycore = initialPreset === "daycore";
   const spaceOnly = initialPreset === "space";
   const [file, setFile] = useState<File | null>(null);
   const [phase, setPhase] = useState<Phase>("arrive");
@@ -111,9 +112,13 @@ export function SlowTool({
       ? { speed: 1, pitch: 0, reverb: 30 }
       : openedOnNightcore
         ? { speed: 1, pitch: 5, reverb: 15 }
-        : { speed: 0.85, pitch: -2, reverb: 35 },
+        : openedOnDaycore
+          ? { speed: 0.7, pitch: -3, reverb: 35 }
+          : { speed: 0.85, pitch: -2, reverb: 35 },
   );
-  const [presetId, setPresetId] = useState(openedOnNightcore ? "nightcore" : spaceOnly ? "space" : "slowed");
+  const [presetId, setPresetId] = useState(
+    openedOnNightcore ? "nightcore" : openedOnDaycore ? "daycore" : spaceOnly ? "space" : "slowed",
+  );
   const [status, setStatus] = useState<string>(strings.statusArrive);
   const [error, setError] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
@@ -141,7 +146,7 @@ export function SlowTool({
   const presets = useMemo<Preset[]>(
     () => [
       { id: "slowed", label: strings.presetSlowed, settings: { speed: 0.85, pitch: -2, reverb: 35 } },
-      { id: "daycore", label: strings.presetDaycore, settings: { speed: 0.7, pitch: -3, reverb: 55 } },
+      { id: "daycore", label: strings.presetDaycore, settings: { speed: 0.7, pitch: -3, reverb: 35 } },
       { id: "chopped", label: strings.presetChopped, settings: { speed: 0.75, pitch: -4, reverb: 45 } },
       { id: "nightcore", label: strings.presetNightcore, settings: { speed: 1, pitch: 5, reverb: 15 } },
       { id: "deep", label: strings.presetDeep, settings: { speed: 0.6, pitch: -1, reverb: 80 } },

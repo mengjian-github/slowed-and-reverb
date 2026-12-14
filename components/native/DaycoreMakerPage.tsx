@@ -9,8 +9,8 @@ import { SlowTool } from "./SlowTool";
 /**
  * The daycore variant of the site's one tool: the same panel, the same sections
  * and the same chrome as the rest of the site, with the words the copy in
- * content/daycore-maker.json carries. The panel opens on the tool's own slowed
- * preset, which is the 0.85x, heavy-reverb start that copy describes.
+ * content/daycore-maker.json carries. The panel opens on the tool's own daycore
+ * preset — 0.7x, −3 semitones, 35% reverb — which is the start copy describes.
  */
 const ART: Record<string, SectionArt> = {
   "what-daycore-is": {
@@ -32,7 +32,7 @@ export function DaycoreMakerPage({ content, config }: NativeRouteProps) {
         <section className="hero">
           <div className="hero-inner">
             <h1>{content.h1}</h1>
-            <SlowTool strings={strings} />
+            <SlowTool strings={strings} initialPreset="daycore" />
             {content.updated ? (
               <p className="page-updated hero-updated">
                 Last updated <time dateTime={content.updated}>{formatUpdated(content.updated)}</time>
@@ -61,7 +61,7 @@ export function DaycoreMakerPage({ content, config }: NativeRouteProps) {
         <Faq entries={content.faq} />
         <Closing
           title="Slow the next song"
-          body="The panel on this page does the whole job: pick a file from your device and the slowed preset, with its reverb, is already on."
+          body="The panel on this page does the whole job: pick a file from your device and the daycore preset, with its reverb, is already on."
           actionLabel={strings.slowASong}
           actionHref="#tool"
         />
