@@ -2991,22 +2991,41 @@ li[id] {
   .hero-lede {
     max-width: var(--measure);
   }
-  .console {
+  /* Two columns only when a real result player exists (:has(> .result)).
+     Empty, file-selected and working states keep the console's natural
+     column, so the right half is never reserved as blank space; the grid's
+     explicit placement dies with the grid (owner request, this round). */
+  .console:has(> .result) {
     display: grid;
     grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
     grid-template-rows: auto auto auto auto 1fr;
     column-gap: clamp(1rem, 2vw, 1.75rem);
     align-items: start;
   }
-  .console > * {
+  .console:has(> .result) > * {
     grid-column: 1;
     min-width: 0;
   }
-  .console > .result {
+  .console:has(> .result) > .result {
     grid-column: 2;
     grid-row: 1 / -1;
-    display: grid;
     margin-top: 0;
+  }
+  /* No-result states: one compact, useful operation group — upload, settings
+     and start side by side in reading order, the hint right after the input,
+     and the sliders at a comfortable width instead of stretched across the
+     whole content column. */
+  .console:not(:has(> .result)) .console-top,
+  .console:not(:has(> .result)) details.settings,
+  .console:not(:has(> .result)) .go {
+    width: 100%;
+    max-width: 46rem;
+  }
+  .console:not(:has(> .result)) .filerow {
+    max-width: 46rem;
+  }
+  .console:not(:has(> .result)) .filerow .file-pick {
+    margin-left: 0;
   }
 }
 
@@ -3419,13 +3438,6 @@ html body header.site-header .site-header-inner {
 .ss-hero-tool .ss-tool:has(> .ss-tool-body > .ss-tool-part > .ss-drop):not(:has([data-state="result"])),
 .ss-hero-tool .ss-tool:not(:has([data-state="result"])) {
   min-block-size: 0;
-}
-@media (min-width: 900px) {
-  .console > .result-empty {
-    grid-column: 1;
-    grid-row: auto;
-    align-self: start;
-  }
 }
 
 /* ------------------------------------------------------------ data tables */
