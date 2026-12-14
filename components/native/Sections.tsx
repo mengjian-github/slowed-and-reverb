@@ -58,7 +58,7 @@ export function SectionBody({ section }: { section: Section }) {
         <ul className="item-list">
           {items.map((item, index) => (
             <li key={index}>
-              {item.title ? <strong>{item.title}</strong>{" "} : null}
+              {item.title ? (<><strong>{item.title}</strong>{" "}</>) : null}
               {item.body ? (
                 <span>
                   <Rich text={item.body} />
