@@ -48,7 +48,9 @@ export function ReverbAdderPage({ content, config }: NativeRouteProps) {
               each in the same panel this one uses — while{" "}
               <a href="/how-to-make-slowed-and-reverb/">how to make slowed
               and reverb</a> walks through the classic slowed combination step
-              by step.
+              by step, and the{" "}
+              <a href="/slowed-and-reverb-studio/">slowed and reverb studio</a>{" "}
+              gives that same panel every axis at once for fine tuning.
             </p>
           </div>
         </section>
