@@ -587,7 +587,7 @@ return (
             <p className="hint">{strings.fileHint}</p>
           </div>
         )}
-        <p className="tool-flow">Drop a song → press Convert → export WAV</p>
+        <p className="tool-flow">Drop a song → press Slow it down → export WAV</p>
         <p className="file-note">{strings.filePrivacy}</p>
       </div>
 
