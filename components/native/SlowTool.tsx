@@ -587,6 +587,7 @@ return (
             <p className="hint">{strings.fileHint}</p>
           </div>
         )}
+        <p className="tool-flow">Drop a song → press Convert → export WAV</p>
         <p className="file-note">{strings.filePrivacy}</p>
       </div>
 
@@ -780,7 +781,13 @@ return (
             <span className="clock" aria-hidden={dragging ? "true" : undefined}>
               {formatClock(position)}
             </span>
-            <button type="button" className="export" onClick={() => void exportWav()}>
+            <button
+              type="button"
+              className="export"
+              onClick={() => void exportWav()}
+              aria-label={`${strings.exportWav} — save this slowed track as a WAV file`}
+              data-tool-export=""
+            >
               {strings.exportWav}
             </button>
           </div>
