@@ -45,7 +45,7 @@ export function DaycoreMakerPage({ content, config }: NativeRouteProps) {
             ) : null}
           </div>
         </section>
-        <Sections sections={content.sections} art={ART} />
+        <Sections sections={content.sections.filter((s) => s.id !== "faq-numbers")} art={ART} />
         <section className="section" id="related">
           <h2>Next on this site</h2>
           <div className="body">
@@ -60,6 +60,7 @@ export function DaycoreMakerPage({ content, config }: NativeRouteProps) {
             </p>
           </div>
         </section>
+        <Sections sections={content.sections.filter((s) => s.id === "faq-numbers")} art={ART} />
         <Faq entries={content.faq} />
         <Closing
           title="Slow the next song"

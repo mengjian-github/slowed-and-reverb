@@ -43,10 +43,8 @@ export function GuidePage({ content, config }: NativeRouteProps) {
         <section className="section" id="related">
           <div className="body">
             <p>
-              When a fixed preset is not enough, the{" "}
-              <a href="/slowed-and-reverb-studio/">slowed and reverb studio</a>{" "}
-              opens the same panel with the speed, pitch, reverb and width
-              axes all left open for fine tuning.
+              Related page: the{" "}
+              <a href="/slowed-and-reverb-studio/">slowed and reverb studio</a>.
             </p>
           </div>
         </section>

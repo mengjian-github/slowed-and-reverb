@@ -171,7 +171,7 @@
         },
         {
           "title": "How large a file can the panel take?",
-          "body": "Up to a 40 MB audio file and a track of up to 10 minutes on the free plan, in any format your browser plays: MP3, WAV, M4A, OGG or FLAC. Longer tracks are one of the things the paid plan adds."
+          "body": "Up to a 40 MB audio file and a track of up to 10 minutes on the free plan; the formats the panel reads are listed right beside the upload. Longer tracks are one of the things the paid plan adds."
         }
       ]
     }
