@@ -2,7 +2,7 @@
   "title": "Nightcore Maker — Speed Up and Pitch Up Any Song",
   "description": "Turn any song into nightcore with the +5 semitones preset. Preview the full track, then export WAV right in your browser — no upload, no sign-up.",
   "h1": "Nightcore Maker: speed up and pitch up your song",
-  "updated": "2026-12-13",
+  "updated": "2026-12-15",
   "heroText": "The panel below is the whole tool, already set to nightcore: pick a song you own and it loads with the pitch raised to the bright nightcore sound, playing inline before you commit to anything. Nothing to install, no account.",
   "ctas": [],
   "sections": [
@@ -83,6 +83,45 @@
           "body": "Load your song into the panel above, keep the +5 st preset and export the WAV — the whole thing happens on this page."
         }
       ]
+    },
+    {
+      "id": "speed-up-vs-nightcore",
+      "title": "A generic speed-up or nightcore: which to choose",
+      "body": "Both come from the same sped up songs maker panel, but they are different edits. A generic speed-up raises only the playback speed, so the pitch rides up with it as it would on a fast-turning record: the song gets shorter and more energetic in the same key relationships. Nightcore holds the length and raises the key instead. Choose the speed-up when you want a shorter, punchier cut; choose nightcore when you want the same song brighter, not shorter. As an audio speed changer this panel does both — one slider each for speed and pitch, set independently."
+    },
+    {
+      "id": "starting-preset-115",
+      "title": "The starting preset: 1.15× with the pitch unchanged",
+      "body": "If you came here to make a sped-up version and nothing else, start at 1.15× with the pitch at 0 st. That is the standard sped-up edit you hear on short-form video: about 15% shorter than the original, vocals and instruments still in their original key, and no brightness added. At 1.15× a 3:00 song exports as roughly 2:37. Keep the pitch slider at 0 until the edit asks for it — you can always add the nightcore lift on top."
+    },
+    {
+      "id": "when-plus-five",
+      "title": "When to switch to +5 semitones",
+      "body": "Move the pitch to +5 st when you want the nightcore sound itself: the bright, forward, higher-keyed version that runs behind fast edits. It suits songs that tolerate brightness — dull, dark or thin recordings gain the most — and you can keep it with any speed, including 1× (this page's default) or the 1.15× starting preset. Switch back toward 0 st when a vocal turns shrill: on already-bright recordings, pulling the pitch down a semitone or two fixes it without abandoning the edit."
+    },
+    {
+      "id": "checkable-example",
+      "title": "A speed-up example you can check",
+      "body": "One song, checked end to end, so you can verify your own result against it:",
+      "items": [
+        {
+          "title": "Load the original",
+          "body": "A 3:00 track at 1× is your reference: 180 seconds, original pitch, original key."
+        },
+        {
+          "title": "Set 1.15×, pitch 0 st",
+          "body": "180 ÷ 1.15 ≈ 157 seconds, so the export should read about 2:37 — a checkable number that proves the speed applied and nothing else changed."
+        },
+        {
+          "title": "Add +5 st and compare",
+          "body": "Same 2:37 length, but five semitones brighter. Play the pitch-0 version back to back with it; the difference lives in the vocal, which sits noticeably higher and sharper."
+        }
+      ]
+    },
+    {
+      "id": "pre-export-checks",
+      "title": "Check vocals and the ending before you export",
+      "body": "Before the WAV leaves the panel, two checks take a minute and catch nearly every bad export. First the vocals: play the opening verse at your final settings and confirm the words still read — this is where too much speed or pitch shows first, and it is one slider away from fixed. Then the ending: a sped-up file finishes earlier than the original, so scrub to the last chorus and confirm the fade lands where you want it instead of stopping abruptly. Preview and export run the same render path, so what you check is exactly what the WAV contains."
     }
   ],
   "faq": [

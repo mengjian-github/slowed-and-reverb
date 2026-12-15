@@ -58,7 +58,7 @@
     {
       "id": "how-to-use-the-tool",
       "title": "How to use the tool",
-      "body": "Four steps take a song from your phone to a slowed version you can post. For the full method, song choices, settings and fixes, read [how to make slowed and reverb](/how-to-make-slowed-and-reverb/).",
+      "body": "Four steps take a song from your phone to a slowed version you can post. For the full method, song choices, settings and fixes, read [how to make slowed and reverb](/how-to-make-slowed-and-reverb/). When you want every control in your own hands instead of a preset, the [slowed and reverb studio](/slowed-and-reverb-studio/) is the same panel with speed, pitch, reverb and decay each on their own slider.",
       "steps": [
         {
           "title": "Choose the song",
@@ -225,7 +225,7 @@
     {
       "id": "definition-you-can-quote",
       "title": "What does slowed and reverb mean: a definition you can quote",
-      "body": "If you are answering \u201cwhat does slowed and reverb mean\u201d in one line, the slowed and reverb meaning is this: **slowed and reverb is a version of a song played back slower than its original tempo, with a reverb tail added behind each hit, so the track drags gently and the notes ring into each other.** Quote that sentence directly, or say \u201cslow and reverb\u201d, the shorthand many playlists use for the same thing.",
+      "body": "If you are answering “what does slowed and reverb mean” in one line, the slowed and reverb meaning is this: **slowed and reverb is a version of a song played back slower than its original tempo, with a reverb tail added behind each hit, so the track drags gently and the notes ring into each other.** Quote that sentence directly, or say “slow and reverb”, the shorthand many playlists use for the same thing.",
       "table": {
         "caption": "The definition, part by part",
         "columns": [
@@ -250,7 +250,7 @@
     },
     {
       "id": "real-example-085-07",
-      "title": "One real example: the same song at 0.85\u00d7 and 0.7\u00d7",
+      "title": "One real example: the same song at 0.85× and 0.7×",
       "body": "Length and feel move together, because the new duration is simply the original length divided by the speed. Take a 3:00 song:",
       "table": {
         "caption": "A 3:00 song slowed to each preset speed",
@@ -262,16 +262,16 @@
         "rows": [
           {
             "cells": [
-              "0.85\u00d7",
-              "3:32 (3 min 00 s \u00f7 0.85)",
-              "The groove relaxes and the vocal sits a little lower, but the drums still land where you expect them \u2014 the version most listeners recognise first."
+              "0.85×",
+              "3:32 (3 min 00 s ÷ 0.85)",
+              "The groove relaxes and the vocal sits a little lower, but the drums still land where you expect them — the version most listeners recognise first."
             ]
           },
           {
             "cells": [
-              "0.7\u00d7",
-              "4:17 (3 min 00 s \u00f7 0.7)",
-              "Clearly dragged: beats stretch apart, the pitch drops a third further and the reverb tail fills what used to be gaps \u2014 hazy, late-night, close to DJ Screw's range."
+              "0.7×",
+              "4:17 (3 min 00 s ÷ 0.7)",
+              "Clearly dragged: beats stretch apart, the pitch drops a third further and the reverb tail fills what used to be gaps — hazy, late-night, close to DJ Screw's range."
             ]
           }
         ]
@@ -280,7 +280,7 @@
     {
       "id": "why-timbre-changes",
       "title": "Why slowing changes the sound: stretching, not a filter",
-      "body": "Slowing a file does not turn down any frequency band \u2014 it stretches the audio itself. When the playback rate drops, every waveform is read out slower: each cycle of the sound takes longer, so pitches fall, transients smear and the drums lose their snap. That is why a slowed track sounds darker and heavier without anything being EQ'd, and why adding reverb on top fills the newly widened gaps between hits. It is playback-speed resampling, not an equaliser or a low-pass filter.",
+      "body": "Slowing a file does not turn down any frequency band — it stretches the audio itself. When the playback rate drops, every waveform is read out slower: each cycle of the sound takes longer, so pitches fall, transients smear and the drums lose their snap. That is why a slowed track sounds darker and heavier without anything being EQ'd, and why adding reverb on top fills the newly widened gaps between hits. It is playback-speed resampling, not an equaliser or a low-pass filter.",
       "table": {
         "caption": "Slowing versus filtering",
         "columns": [
@@ -297,7 +297,7 @@
           {
             "cells": [
               "A filter",
-              "Turns frequency bands down but leaves the tempo and the pitch exactly where they were \u2014 the song stays at 1\u00d7 speed."
+              "Turns frequency bands down but leaves the tempo and the pitch exactly where they were — the song stays at 1× speed."
             ]
           }
         ]
@@ -306,7 +306,7 @@
     {
       "id": "daycore-chopped-difference",
       "title": "How it differs from daycore and chopped and screwed",
-      "body": "In one sentence: slowed and reverb only drags the tempo down and adds a tail, daycore also pitches the vocal deliberately further down for a heavier, dreamier voice, and chopped and screwed repeats and scratches phrases by hand in DJ Screw's Houston style \u2014 slowed and reverb keeps the song's arrangement intact.",
+      "body": "In one sentence: slowed and reverb only drags the tempo down and adds a tail, daycore also pitches the vocal deliberately further down for a heavier, dreamier voice, and chopped and screwed repeats and scratches phrases by hand in DJ Screw's Houston style — slowed and reverb keeps the song's arrangement intact.",
       "table": {
         "caption": "One line each",
         "columns": [
@@ -329,7 +329,7 @@
           {
             "cells": [
               "Chopped and screwed",
-              "Phrases are repeated, stopped and scratched by hand at 60\u201370 BPM, not just played slower."
+              "Phrases are repeated, stopped and scratched by hand at 60–70 BPM, not just played slower."
             ]
           }
         ]
@@ -338,7 +338,7 @@
     {
       "id": "slow-and-reverb-spelling",
       "title": "The same effect, written another way: slow and reverb",
-      "body": "\u201cSlow and reverb\u201d and \u201cslowed and reverb\u201d are two spellings of one effect: the same slow-down, the same reverb tail, the same result. Playlists, YouTube titles and TikTok captions mix the two freely, and search engines treat them as the same thing \u2014 so whichever phrase you type, the panel on this page makes the version you mean.",
+      "body": "“Slow and reverb” and “slowed and reverb” are two spellings of one effect: the same slow-down, the same reverb tail, the same result. Playlists, YouTube titles and TikTok captions mix the two freely, and search engines treat them as the same thing — so whichever phrase you type, the panel on this page makes the version you mean.",
       "table": {
         "caption": "One effect, both names",
         "columns": [
@@ -372,15 +372,15 @@
         },
         {
           "title": "2. Tap a speed preset",
-          "body": "0.85\u00d7 is the recognisable slowed and reverb setting; 0.7\u00d7 and 0.6\u00d7 drag further for a hazier cut. Each preset shows its semitone shift beside the speed."
+          "body": "0.85× is the recognisable slowed and reverb setting; 0.7× and 0.6× drag further for a hazier cut. Each preset shows its semitone shift beside the speed."
         },
         {
           "title": "3. Set the reverb percentage",
-          "body": "The reverb slider runs 0\u2013100%; around a third keeps the vocal clear while the tail fills the gaps between hits."
+          "body": "The reverb slider runs 0–100%; around a third keeps the vocal clear while the tail fills the gaps between hits."
         },
         {
           "title": "4. Press play, then export",
-          "body": "Listen to the result in the tab, then export the whole song \u2014 full length, one file, straight to your downloads as a WAV."
+          "body": "Listen to the result in the tab, then export the whole song — full length, one file, straight to your downloads as a WAV."
         }
       ]
     }
