@@ -798,6 +798,18 @@ return (
         </section>
       ) : null}
 
+      {/* The result moment: the visitor has just heard the value, so this is where the
+          entry offer lands — one strong card, the intro price only (owner, orq_r8m9495425). */}
+      {result ? (
+        <OfferCard
+          moment="result"
+          variant={VARIANT}
+          offer={PRO_OFFER}
+          title="Your slowed track is ready. Pro gives you more of these, every day."
+          bullets={["30 exports a day", "30-minute tracks", "More saved presets"]}
+        />
+      ) : null}
+
       {exported && result ? (
         <OfferCard
           moment="export"
