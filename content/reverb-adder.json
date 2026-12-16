@@ -134,7 +134,7 @@
     {
       "id": "browser-export",
       "title": "Why a browser export keeps the reverb exactly as you set it",
-      "body": "Some online tools render the preview in the browser and then rebuild the file on a server, and that is where a setting quietly changes between what you heard and what lands in your downloads. Here both happen in the same place: the panel and the export run one render path in your browser, using the same audio engine with the same mix and decay values you dialled in. The audio is decoded locally, the reverb is applied offline to the whole track at full quality, and the WAV is written from that same render — so the space you previewed is the space you export, with no upload, no second pass and no setting that can drift."
+      "body": "Some online tools render the preview and the export through different render paths, and that is where a setting quietly changes between what you heard and what lands in your downloads. Here both happen in the same place, and nothing is uploaded: the panel and the export run one render path in your browser, using the same audio engine with the same mix and decay values you dialled in. The audio is decoded locally, the reverb is applied offline to the whole track at full quality, and the WAV is written from that same render — so the space you previewed is the space you export, with no upload, no second pass and no setting that can drift."
     },
     {
       "id": "export-check",

@@ -92,6 +92,11 @@
       "anchors": [
         "alternatives"
       ],
+      "stepIds": [
+        "step-1",
+        "step-2",
+        "step-3"
+      ],
       "title": "A complete example: from original song to export",
       "body": "Here is the whole job on one song, start to finish, using the [tool on the home page](/):",
       "steps": [
