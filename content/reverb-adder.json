@@ -50,6 +50,53 @@
       }
     },
     {
+      "id": "what-a-reverb-adder-does",
+      "anchors": ["what-a-reverb-adder-does"],
+      "title": "What a reverb adder does to a recording",
+      "body": "A reverb adder puts a recorded sound into a simulated space. Every note your file plays is fed through a model of a room — early reflections arrive first as the sound bounces off nearby walls, then a tail of ever-denser echoes fades out behind the performance. Mixed against the dry original, that tail is what turns a close, dead recording into a vocal with air around it or a song that sounds played in a hall. Nothing about the performance changes: the notes, the tempo and the tuning are untouched, and only the sense of space is added. That is why a reverb adder is its own tool rather than a speed changer with one slider — the whole job is the space, and the mix and decay sliders are the two decisions that shape it. The mix sets how loud the room is against the voice; the decay sets how long its echo takes to die away."
+    },
+    {
+      "id": "reverb-types",
+      "anchors": ["room-hall-plate"],
+      "title": "Room, hall and plate: which reverb to pick, and the decay to start from",
+      "body": "The panel's decay slider covers the three spaces producers reach for most, and each has a range that works. Start inside the range, then judge with your ears — the numbers below are starting points, not rules:",
+      "table": {
+        "caption": "Reverb types and suggested decay values",
+        "columns": [
+          "Type",
+          "What it imitates",
+          "Suggested decay",
+          "Works on"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Room",
+              "A small, live-sounding space — a bedroom with hard walls, a vocal booth with the door open.",
+              "0.6–1.2 s",
+              "Speech, narration, vocals that must stay close and clear."
+            ]
+          },
+          {
+            "cells": [
+              "Hall",
+              "A large concert space — long early reflections and a tail that takes its time.",
+              "1.8–2.5 s",
+              "Whole songs, ambient hooks, anything meant to sound big."
+            ]
+          },
+          {
+            "cells": [
+              "Plate",
+              "A vintage studio plate: bright, dense and smooth, with none of a room's boxy colour.",
+              "1.5–2 s",
+              "Sung vocals that need to sit behind a band without losing sparkle."
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "speed-and-pitch-unchanged",
       "title": "Speed 1×, pitch 0: why neither moves when you only add reverb",
       "body": "This reverb adder pins the two speed-side controls to the values the job asks for: playback speed stays at 1× and pitch shift stays at 0. A reverb is added on top of the recording — it smears what is already there into the room behind it, so it has no reason to touch timing or tuning. The tempo you recorded at is the tempo that exports, the length of the file does not grow beyond the natural tail, and a vocal stays in tune with any backing track it has to sit on. If you want the slowed-and-reverb treatment instead, the panel above does that too: turn speed down and pitch follows."
@@ -63,7 +110,7 @@
     {
       "id": "vocals-narration-podcasts",
       "anchors": ["recorded-vocal"],
-      "title": "Vocals, narration and podcasts: choosing the reverb amount",
+      "title": "Vocals, podcasts and ambient: choosing the reverb amount",
       "body": "The right amount of space depends on whether the listener is meant to lean in or drift:",
       "items": [
         {
@@ -77,8 +124,17 @@
         {
           "title": "Podcast speech",
           "body": "The driest of the three. Most published podcasts use almost no reverb on speech; if the recording sounds dead, a small room setting under 10% adds warmth without muddying the words, and music beds carry whatever atmosphere the episode needs."
+        },
+        {
+          "title": "Ambient pads and loops",
+          "body": "The opposite extreme: long decays of 3–5 seconds with a generous mix, so each chord melts into the next before the tail has finished. A single sustained note becomes a shifting bed — let the decay overlap the loop point and the seam disappears."
         }
       ]
+    },
+    {
+      "id": "browser-export",
+      "title": "Why a browser export keeps the reverb exactly as you set it",
+      "body": "Some online tools render the preview in the browser and then rebuild the file on a server, and that is where a setting quietly changes between what you heard and what lands in your downloads. Here both happen in the same place: the panel and the export run one render path in your browser, using the same audio engine with the same mix and decay values you dialled in. The audio is decoded locally, the reverb is applied offline to the whole track at full quality, and the WAV is written from that same render — so the space you previewed is the space you export, with no upload, no second pass and no setting that can drift."
     },
     {
       "id": "export-check",
@@ -117,6 +173,14 @@
     {
       "question": "Can I use this on a voice memo?",
       "answer": "Yes. Any audio file your browser can play loads into the panel — a voice memo, a home-recorded vocal or a full song. The recorded-vocal guidance above gives starting numbers for mix and decay."
+    },
+    {
+      "question": "Why does the exported WAV keep the reverb?",
+      "answer": "Because preview and export share one in-browser render path: the reverb is applied offline to the whole track during export, using the same mix and decay values you heard in the panel. Nothing is re-encoded on a server afterwards, so the tail cannot be dropped or altered between preview and download."
+    },
+    {
+      "question": "Which reverb type should I pick — room, hall or plate?",
+      "answer": "Room for speech, narration and any vocal that should stay close and clear, starting around 0.6–1.2 s of decay. Hall for whole songs, ambient hooks and anything meant to sound big, starting around 1.8–2.5 s. Plate for a smooth, dense tail on vocals and drums, usually 1.5–2 s. Use the table above as a starting range and adjust by ear."
     }
   ]
 }

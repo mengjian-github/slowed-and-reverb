@@ -85,7 +85,7 @@
     {
       "id": "four-versions",
       "title": "Four versions from one song",
-      "body": "The same panel makes the four versions people post, so the sped-up or nightcore cut does not need a second tool — the [nightcore maker](/nightcore-maker/) opens it pre-set for the bright sped-up direction.",
+      "body": "The same panel makes the four versions people post, so the sped-up or nightcore cut does not need a second tool — the [nightcore maker](/nightcore-maker/) opens it pre-set for the bright sped-up direction. When the job is space only — a vocal, a podcast or an ambient bed that must keep its original tempo — the [reverb adder](/reverb-adder/) opens the same panel pinned to that one job: speed locked at 1×, pitch at 0, and nothing moving but the reverb.",
       "table": {
         "caption": "The four versions, from one panel",
         "columns": [
@@ -360,6 +360,37 @@
           }
         ]
       }
+    },
+    {
+      "id": "names-one-tool",
+      "title": "Generator, maker, converter, online: the names, one tool",
+      "body": "Search results split this one job across four phrases, and they all point at the same work: a slowed and reverb generator suggests the machine picks the numbers for you, a slowed and reverb maker suggests you dial them, a slowed and reverb converter suggests a finished file comes back out, and \u201cslowed and reverb online\u201d just means it runs in the browser rather than in an app you install. In practice every one of them is upload, set, preview, export — and the differences are only in how much is decided for you. This page's panel sits between the extremes: it loads with the classic preset ready, so the generator reading is true the moment a file lands, and every slider stays live, so the maker reading is true the second you want your own numbers. The converter half is the export itself, a full-length WAV written on your own device. There is nothing a fourth name adds: whichever phrase brought you here, the same panel serves it, and the table below shows which starting point matches the mood you are after."
+    },
+    {
+      "id": "settings-two-speeds",
+      "title": "Two settings to copy: 0.85\u00d7 and 0.7\u00d7",
+      "body": "Almost every slowed and reverb edit you hear sits at one of two speeds, and each has a full set of numbers you can copy straight into the panel. The first is the classic lean — recognisable song, wet tail, the setting the panel loads with. The second is the deep lean, where the song drifts past the point of casual listening and becomes atmosphere. Copy a row, preview, and move one slider at a time from there:",
+      "table": {
+        "caption": "Two starting points, all four controls",
+        "columns": [
+          "Control",
+          "Classic lean",
+          "Deep lean",
+          "Why this value"
+        ],
+        "rows": [
+          { "cells": ["Playback speed", "0.85\u00d7", "0.7\u00d7", "0.85\u00d7 keeps words readable; 0.7\u00d7 is where vocals start to smear on purpose."] },
+          { "cells": ["Pitch", "\u22122 st", "\u22123 st", "Roughly a semitone drops for every 6% of slowdown; these lift the voice back just enough."] },
+          { "cells": ["Reverb mix", "35%", "40%", "The slower the track, the more empty space the tail has to fill."] },
+          { "cells": ["Reverb decay", "about 2 s", "about 3.5 s", "A long ring turns the deep lean from a song into a room."] },
+          { "cells": ["Feels like", "the song, calmer", "the song, underwater", "Preview both on the same track before you commit."] }
+        ]
+      }
+    },
+    {
+      "id": "free-to-use",
+      "title": "Using it free, and what happens to your file",
+      "body": "Everything on this page runs without a payment, an install or an account in the way. You drop a file in, the browser decodes it locally, and the render happens on your own device — the audio is never uploaded anywhere, which is why a whole song costs you nothing but the render time. The free use covers the whole panel: both speeds above, the sample track if you want to hear the effect before using your own song, and the full-length export of the whole song — 16-bit WAV or 192 kbps MP3 — with no watermark and no trial cut. The paid plans exist for volume work — more exports in a day, longer tracks, saved presets — not for features this page holds back; the [pricing page](/pricing/) lays out exactly where that line sits if you ever reach it."
     },
     {
       "id": "first-version-in-30-seconds",
