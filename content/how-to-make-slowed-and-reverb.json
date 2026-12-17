@@ -176,6 +176,78 @@
       ]
     },
     {
+      "id": "duration-math",
+      "title": "How long a 2:30 song runs at each speed (and how to recalculate)",
+      "body": "A slowed edit's length is the original length divided by the playback speed, so the slower the setting, the longer the export. Here is how to make slowed and reverb edits whose length you can plan before you export — the same math works whenever you make song slowed reverb at any of the settings:",
+      "table": {
+        "caption": "A 2:30 song at each speed",
+        "columns": [
+          "Preset",
+          "Speed",
+          "New length"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Gentle",
+              "0.9×",
+              "2:47"
+            ]
+          },
+          {
+            "cells": [
+              "Classic",
+              "0.85×",
+              "2:56"
+            ]
+          },
+          {
+            "cells": [
+              "Chopped",
+              "0.75×",
+              "3:20"
+            ]
+          },
+          {
+            "cells": [
+              "Daycore",
+              "0.7×",
+              "3:34"
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "The formula",
+          "body": "Divide the original duration in seconds by the speed: 150 s ÷ 0.85 = 176 s ≈ 2:56. Pitch and reverb do not change the length — only the speed does."
+        },
+        {
+          "title": "Recalculate for any track",
+          "body": "Take minutes × 60 + seconds, divide by 0.85, and round the answer: a track runs roughly 18% longer at the classic 0.85× setting. That is useful when a slowed and reverb version must fit a video or an upload limit, and it helps when you plan how to make slowed songs of any length."
+        }
+      ]
+    },
+    {
+      "id": "export-self-check",
+      "title": "Before you post: check the exported WAV",
+      "body": "A 10-second listen and three quick checks catch almost every bad export, whatever slowed reverb converter you used:",
+      "items": [
+        {
+          "title": "Length matches the table",
+          "body": "Compare the exported duration against original ÷ speed; if it is shorter, the browser may have interrupted the render — keep the tab open and export again."
+        },
+        {
+          "title": "No clipping or dropouts",
+          "body": "If the loudest hits crackle, pull the reverb mix back a step; if there is a gap or stutter, re-export from the same tab without switching apps."
+        },
+        {
+          "title": "Name and credit",
+          "body": "Save as \"Song name (slowed + reverb)\" and credit the original artist."
+        }
+      ]
+    },
+    {
       "id": "back-to-the-tool",
       "stepIds": [
         "step-1",
