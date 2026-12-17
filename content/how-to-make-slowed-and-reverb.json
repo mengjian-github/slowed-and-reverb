@@ -106,7 +106,7 @@
         },
         {
           "title": "Load it and start at classic",
-          "body": "The Slowed preset (0.85× · −2 st · 35%) is already set when the file lands. Rights matter here too: use audio you own or a platform library licenses, and credit the original artist when you post — an edit is a derivative work the hosting platform rules on."
+          "body": "The Slowed preset is already set when the file lands. Rights matter here too: use audio you own or a platform library licenses, and credit the original artist when you post — an edit is a derivative work the hosting platform rules on."
         },
         {
           "title": "Preview, then export the WAV",
@@ -144,7 +144,7 @@
         },
         {
           "title": "Set the values and preview",
-          "body": "Classic (0.85× · −2 st · 35%) is already set; listen and nudge one slider at a time."
+          "body": "Classic is already set; listen and nudge one slider at a time."
         },
         {
           "title": "Export before you lock the screen",
@@ -255,7 +255,21 @@
         "step-3"
       ],
       "title": "Back to the tool to make your version",
-      "body": "Use this site's in-browser tool: upload your song, adjust the speed, the pitch and the reverb, hear the preview, and export the WAV — everything happens on your device, free, with no sign-in. Once the preset gets you close, the [slowed and reverb studio](/slowed-and-reverb-studio/) opens the same panel with each slider free for fine tuning, the [daycore maker](/daycore-maker/) is it pre-set for the slow-and-low direction, and the [nightcore maker](/nightcore-maker/) for the bright sped-up one. When the job is reverb only — a vocal, a podcast or an ambient bed that must keep its tempo — the [reverb adder](/reverb-adder/) opens the same panel locked at 1× speed and 0 pitch."
+      "body": "Use this site's in-browser tool: upload your song, adjust the speed, the pitch and the reverb, hear the preview, and export the WAV — everything happens on your device, free, with no sign-in.",
+      "items": [
+        {
+          "title": "Slowed and reverb studio",
+          "body": "Once the preset gets you close, the [slowed and reverb studio](/slowed-and-reverb-studio/) opens the same panel with each slider free for fine tuning."
+        },
+        {
+          "title": "Daycore and nightcore makers",
+          "body": "The [daycore maker](/daycore-maker/) is pre-set for the slow-and-low direction, and the [nightcore maker](/nightcore-maker/) for the bright sped-up one."
+        },
+        {
+          "title": "Reverb adder",
+          "body": "When the job is reverb only — a vocal, a podcast or an ambient bed that must keep its tempo — the [reverb adder](/reverb-adder/) opens the same panel locked at 1× speed and 0 pitch."
+        }
+      ]
     }
   ],
   "faq": [
