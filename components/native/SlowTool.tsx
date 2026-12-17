@@ -122,7 +122,7 @@ export function SlowTool({
   const [status, setStatus] = useState<string>(strings.statusArrive);
   const [error, setError] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
-  const [result, setResult] = useState<{ buffer: AudioBuffer; peaks: number[]; seconds: number } | null>(null);
+  const [result, setResult] = useState<{ buffer: AudioBuffer; peaks: number[]; seconds: number; settings: SlowSettings } | null>(null);
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
   const [dragging, setDragging] = useState(false);
@@ -400,7 +400,7 @@ export function SlowTool({
       const seconds = Math.round((finalChannels[0].length / reverbed.sampleRate) * 100) / 100;
       const peaks = waveformPeaks(finalChannels, 96);
       if (runTokenRef.current !== token) return;
-      setResult({ buffer: reverbed, peaks, seconds });
+      setResult({ buffer: reverbed, peaks, seconds, settings: { ...settings } });
       setPhase("result");
       track("task_complete", { tool: "slow-a-song", seconds, attempt_id: attemptIdForLoad() });
       // The conversion funnel's first real step: the visitor used the tool and
@@ -477,7 +477,7 @@ export function SlowTool({
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `${base || "song"}-slowed-${Math.round(settings.speed * 100)}pct.wav`;
+    link.download = `${base || "song"}-slowed-${Math.round(result.settings.speed * 100)}pct.wav`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -485,12 +485,13 @@ export function SlowTool({
     setExported(true);
     track("export", { tool: "slow-a-song", format: "wav", seconds: result.seconds });
     setStatus(strings.statusExported);
-  }, [file, result, settings.speed, strings]);
+  }, [file, result, strings]);
 
   const ready = Boolean(file);
   /** A semitone value with a real minus sign (U+2212) or a plus: an ASCII hyphen next to the "·" separator reads as a second dot at 13px. */
   const signedSt = (v: number) => (v > 0 ? `+${v}` : v < 0 ? `−${Math.abs(v)}` : `${v}`);
-  const settingsSummary = `${settings.speed.toFixed(2).replace(/0$/, "")}× · ${signedSt(settings.pitch)} st · ${settings.reverb}%`;
+  const describeSettings = (settings: SlowSettings) => `${settings.speed.toFixed(2).replace(/0$/, "")}× · ${signedSt(settings.pitch)} st · ${settings.reverb}%`;
+  const settingsSummary = describeSettings(settings);
   const activePreset = presets.find((preset) => preset.id === presetId);
   const wavBytes = result ? (44 + result.buffer.length * 2 * Math.min(2, result.buffer.numberOfChannels)) : 0;
   const playhead = result && result.seconds > 0 ? Math.min(100, (position / result.seconds) * 100) : 0;
@@ -745,7 +746,7 @@ return (
             </div>
             <div className="result-figure">
               <p className="label">{strings.resultSettingsLabel}</p>
-              <p className="used">{settingsSummary}</p>
+              <p className="used">{describeSettings(result.settings)}</p>
             </div>
           </div>
           <div className="wave" role="img" aria-label={strings.waveformLabel}>
@@ -787,10 +788,14 @@ return (
               onClick={() => void exportWav()}
               aria-label={`${strings.exportWav} — save this slowed track as a WAV file`}
               data-tool-export=""
+              aria-describedby="export-duration-note"
             >
               {strings.exportWav}
             </button>
           </div>
+          <p id="export-duration-note" className="file-meta result-file">
+            Export limits apply to the finished track. Free allows up to {FREE_MINUTES} minutes, Pro 30 minutes and Studio 60 minutes.
+          </p>
           <p className="file-meta result-file">
             {strings.resultFile} · {formatBytes(wavBytes)} · {formatClock(result.seconds)}
             {exported ? ` · ${strings.statusExported}` : ""}

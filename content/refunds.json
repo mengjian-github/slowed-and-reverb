@@ -1,9 +1,9 @@
 {
   "title": "Refunds and Cancellation — Slowed and Reverb",
-  "description": "How refunds and cancellations work at Slowed and Reverb: the refund window, stopping a renewal, and why one contact-form message does both.",
+  "description": "How refunds and cancellations work at Slowed and Reverb: the 7-day refund window, stopping a renewal in one click on your account page, and where each one is handled.",
   "h1": "Refunds and Cancellation",
   "updated": "2026-12-11",
-  "heroText": "Refunds and cancellations at Slowed and Reverb are handled by a person rather than a dashboard: one message through the [contact form](/contact/) starts either one. The rules for each case are on this page.",
+  "heroText": "Refunds and cancellations at Slowed and Reverb are handled in two ways: a refund is a request from your [account page](/account/) or one message through the [contact form](/contact/), and cancelling a renewal is one click on your account page (or the Stripe billing portal it links to). The rules for each case are on this page.",
   "ctas": [
     {
       "label": "Ask for a refund",
@@ -20,7 +20,7 @@
     {
       "id": "ask-for-a-refund",
       "title": "Asking for a refund",
-      "body": "A charge made in the last 7 days can be refunded: send one message with the email address on your receipt and what went wrong. The money goes back to the card that paid it.",
+      "body": "A charge made in the last 7 days can be refunded: sign in on your [account page](/account/) and press Ask for a refund, or send one message with the email address on your receipt and what went wrong. The money goes back to the card that paid it.",
       "items": [
         {
           "title": "A renewal you did not mean to keep",
@@ -39,7 +39,7 @@
     {
       "id": "cancelling",
       "title": "Cancelling",
-      "body": "Cancelling stops the next renewal and nothing else: the month or year you paid for runs to its end. One message before the renewal date is enough.",
+      "body": "Cancelling stops the next renewal and nothing else: the month or year you paid for runs to its end. Sign in on your [account page](/account/) and press Cancel subscription, or open the Stripe billing portal it links to; one message through the contact form does just as well.",
       "items": [
         {
           "title": "Monthly and yearly",
@@ -54,7 +54,7 @@
     {
       "id": "where-your-plan-lives",
       "title": "Where your plan lives",
-      "body": "Your account page at /account/ shows the plan, the amount and the next renewal date, cancels the renewal in one click and takes a refund request. The Stripe receipt emailed at purchase carries the same details, and a message through the contact form does just as well.",
+      "body": "Your [account page](/account/) shows the plan, the amount and the next renewal date, cancels the renewal in one click and takes a refund request. The Stripe receipt emailed at purchase carries the same details, and a message through the [contact form](/contact/) does just as well.",
       "items": [
         {
           "title": "Keeping the receipt",

@@ -1093,7 +1093,7 @@ a {
 /* Jump targets inside a section (extra TOC anchors, step ids): invisible,
    lifted above the heading so the browser lands with headroom. */
 .anchor,
-li[id] {
+.steps > li[id] {
   display: block;
   height: 0;
   scroll-margin-top: 5rem;
@@ -3772,7 +3772,7 @@ header.site-header .site-menu { display: none; }
   header.site-header .site-nav a { font-size: clamp(.8125rem, 1.4vw, .9375rem); line-height: 1.25; text-align: center; }
 }
 @media (max-width: 379px) {
-  html body:is(:has(#tool.console),:has(main)) header.site-header .site-header-inner:has([data-shipsite-google-login]:disabled) { flex-wrap: wrap; }
+  html body:is(:has(#tool.console),:has(main)) header.site-header .site-header-inner:has([data-shipsite-google-login]:disabled) { flex-wrap: nowrap; }
 }
 /* Let text wrap within the table. The default scroll wrapper forced max-content. */
 main.site-main .ss-scroll > table.data-table {
@@ -3836,4 +3836,50 @@ main.site-main .band-inner .figure img[src$="/phone-filming-at-night.png"] {
 #tool.console .drop-title {
   position: relative;
   z-index: 1;
+}
+
+/* Keep the original header controls usable at narrow widths. */
+header.site-header .site-header-inner .menu-toggle {min-width:44px;min-height:44px;flex-shrink:0;justify-content:center}
+header.site-header .site-header-inner > .brand {min-height:44px;line-height:1.2}
+header.site-header .site-header-inner [data-shipsite-account] {--account-hit:44px;--account-width:176px;--account-menu-min:0px}
+header.site-header .site-header-inner [data-shipsite-account][data-shipsite-account="signed-in"] > div[id] {width:min(260px,calc(100vw - 104px));box-sizing:border-box}
+header.site-header .site-header-inner [data-shipsite-account][data-shipsite-account="signed-in"] > div[id] > * {min-width:0;overflow-wrap:anywhere}
+@media (max-width:640px) {
+ header.site-header .site-header-inner > .brand > span {white-space:normal;overflow-wrap:normal;line-height:1.16;text-wrap:balance}
+ header.site-header .site-header-inner > .brand {gap:5px;min-width:0}
+ header.site-header .site-header-inner [data-shipsite-account="signed-out"] > :is(a,button) {--login-pad:5px 10px;--login-line-height:1.2;--login-size:15px;justify-content:center}
+ header.site-header .site-header-inner [data-shipsite-account] {--account-width:132px}
+}
+@media (max-width:520px) {
+ header.site-header .site-header-inner [data-shipsite-account] > button[aria-expanded] {width:44px;justify-content:center;--account-gap:0px;--account-pad:4px}
+ header.site-header .site-header-inner [data-shipsite-account] > button[aria-expanded] > span:last-child {max-width:0}
+ header.site-header .site-header-inner [data-shipsite-account="signed-out"] > button:is(:disabled,[aria-disabled="true"]) {
+  width:94px;text-align:center;text-wrap:balance;word-break:keep-all;overflow-wrap:normal;
+  --login-pad:4px;--login-size:13px;--login-weight:500;--login-line-height:1.2;
+  --login-ink:currentColor;--login-fill:transparent;--login-edge:transparent;--login-opacity:.88
+ }
+}
+@media (max-width:360px) {
+ header.site-header .site-header-inner > .brand > span {font-size:14px}
+}
+
+@media (max-width:640px) {
+ header.site-header .site-header-inner {flex-wrap:nowrap;padding-inline:8px;gap:4px}
+ header.site-header .site-header-inner .header-end {flex:0 0 auto;gap:4px}
+ header.site-header .site-header-inner .menu-toggle {width:58px;font-size:14px;padding-inline:4px}
+}
+@media (min-width:861px) {
+ header.site-header .site-header-inner {max-width:1260px;gap:clamp(10px,1.3vw,20px);padding-inline:clamp(12px,1.75vw,24px)}
+ header.site-header .site-header-inner > .brand {gap:6px;white-space:nowrap;flex-shrink:0}
+ header.site-header .site-header-inner .site-nav {gap:clamp(8px,1.15vw,17px)}
+ header.site-header .site-header-inner .site-nav > a {font-size:clamp(13px,1.3vw,15px);white-space:nowrap;line-height:1.3}
+ header.site-header .site-header-inner [data-shipsite-account="signed-out"] > :is(a,button) {--login-size:15px;--login-pad:8px 12px}
+}
+@media (min-width:861px) and (max-width:1040px) {
+ header.site-header .site-header-inner > .brand {font-size:14px;gap:4px}
+ header.site-header .site-header-inner > .brand img {width:22px;height:22px}
+ header.site-header .site-header-inner .site-nav {gap:8px}
+ header.site-header .site-header-inner .site-nav > a {padding-inline:0}
+ header.site-header .site-header-inner [data-shipsite-account] {--account-width:100px}
+ header.site-header .site-header-inner [data-shipsite-account="signed-out"] > button:is(:disabled,[aria-disabled="true"]) {width:102px;--login-size:14px;--login-pad:4px;text-align:center;text-wrap:balance}
 }

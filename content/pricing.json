@@ -121,7 +121,7 @@
     },
     {
       "question": "How do I cancel or change my subscription?",
-      "answer": "Use the “Manage or cancel your plan” link in the plans section of this page (the same link is on your account page): it calls /api/pay/portal and opens Stripe’s billing portal for your subscription, where you change the card, see the next charge date or cancel. Cancelling stops the next renewal and the plan you paid for keeps working until the period you paid for ends."
+      "answer": "Use the “Manage or cancel your plan” link in the plans section of this page (the same link is on your account page): it opens Stripe’s billing portal for your subscription, where you change the card, see the next charge date or cancel. On your account page you can also press Cancel subscription to stop the renewal in one step. Cancelling stops the next renewal and the plan you paid for keeps working until the period you paid for ends."
     }
   ],
   "schema": {
