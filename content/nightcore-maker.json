@@ -114,7 +114,7 @@
         },
         {
           "title": "Add +5 st and compare",
-          "body": "Same 2:37 length, but five semitones brighter. Play the pitch-0 version back to back with it; the difference lives in the vocal, which sits noticeably higher and sharper."
+          "body": "Same 2:37 length, with only the pitch setting changed. Export both versions: the filenames include their pitch values, so you can switch between them in a music player without losing track of which setting you are hearing."
         }
       ]
     },

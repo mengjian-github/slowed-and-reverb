@@ -129,7 +129,7 @@
         },
         {
           "title": "The export sounds different from the preview",
-          "body": "It should not — preview and export run the same render path, so the WAV matches exactly what you heard. If something genuinely sounds wrong, send the file details through the [contact form](/contact/) and we will reproduce it."
+          "body": "Compare the same source file at the same settings before changing anything else. If the exported file is silent or will not open, keep the tab open until the download finishes and try another browser; you can also send the file details through the [contact form](/contact/) so we can reproduce it."
         }
       ]
     },

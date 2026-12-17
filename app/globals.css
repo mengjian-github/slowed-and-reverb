@@ -1093,7 +1093,7 @@ a {
 /* Jump targets inside a section (extra TOC anchors, step ids): invisible,
    lifted above the heading so the browser lands with headroom. */
 .anchor,
-li[id] {
+.steps > li[id] {
   display: block;
   height: 0;
   scroll-margin-top: 5rem;
