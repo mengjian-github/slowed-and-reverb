@@ -2,7 +2,7 @@
   "title": "How to Make Slowed and Reverb Songs — Step-by-Step Guide",
   "description": "Learn how to make slowed and reverb songs in your browser: copyable starting settings, sample preview, and a full-length WAV export with no app or account.",
   "h1": "How to Make Slowed and Reverb Songs in Your Browser",
-  "updated": "2026-12-15",
+  "updated": "2026-12-17",
   "heroText": "Make your own slowed and reverb in three steps: pick a song, set the speed and reverb, export the finished file. Everything happens in one browser session on your phone or computer — no app to install, no account to create. When you are ready, the [tool on the home page](/) is the same one every step below describes.",
   "ctas": [
     {
@@ -246,6 +246,26 @@
           "body": "Save as \"Song name (slowed + reverb)\" and credit the original artist."
         }
       ]
+    },
+    {
+      "id": "slow-and-reverb-variant",
+      "title": "Slow and reverb vs slowed and reverb: same method, same three numbers",
+      "body": "Search \"slow and reverb\" or \"slowed and reverb\" and you have found the same thing — the two phrases name one sound, and the method behind it never changes. Both start from the same three numbers: 0.85× speed, −2 st pitch and 35% reverb mix. Whether you call the tool a generator, a slow and reverb maker or a slow and reverb converter, the steps are identical: load the track, set those three numbers, listen to the preview, then export the WAV. So whichever phrase you searched, follow every step below exactly as written."
+    },
+    {
+      "id": "export-format-mp3",
+      "title": "What you export: a full-length 16-bit WAV, and how to turn it into an MP3 before uploading",
+      "body": "The tool writes a full-length 16-bit WAV, processed entirely on your device — nothing is uploaded, and no watermark is added. Many social platforms accept WAV directly but prefer a smaller MP3, so after the download finishes you can convert the WAV to MP3 with any free audio converter or with Audacity, at 192–320 kbps, and keep the original WAV as your master copy. Converting does not change the slowed sound in any way; it only reduces the file size, and an MP3 at 192 kbps comes out about a tenth the size of the WAV."
+    },
+    {
+      "id": "platform-length-volume",
+      "title": "Length and volume tips before uploading to each platform (recalculable by speed)",
+      "body": "The new length is the original duration divided by the speed, so a 3:00 song runs about 3:32 at 0.85× and 4:17 at 0.7×. If a platform caps clips — many short-form platforms limit clips to 60 s or a few minutes — either pick a shorter source, use a higher speed, or trim a section before slowing, because slowing stretches every second of the track. For loudness, remember that the export adds no loudness boost: platforms lower hot tracks to their own loudness target anyway, so if the loudest hits clip, pull the reverb mix back a step instead of raising the volume. Those two checks keep every platform upload predictable, and they are the same recipe for how to make songs slowed and reverb at any length."
+    },
+    {
+      "id": "home-tool-preset",
+      "title": "Back to the home-page tool: make your own version with the same preset",
+      "body": "Ready to make your own? Open the [in-browser tool on the home page](/): it is the same panel described above, already set to 0.85× speed, −2 st pitch and 35% reverb mix, with a free full-length WAV export and no sign-in. Load a song, press play to hear the preview, and export when it sounds right."
     },
     {
       "id": "back-to-the-tool",
