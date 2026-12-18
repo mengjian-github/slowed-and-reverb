@@ -492,7 +492,7 @@ export function SlowTool({
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `${base || "song"}-slowed-${Math.round(result.settings.speed * 100)}pct.wav`;
+    link.download = `${base || "song"}-${result.settings.speed > 1 ? "sped-up" : result.settings.speed === 1 ? "effects" : "slowed"}-${Math.round(result.settings.speed * 100)}pct.wav`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -507,6 +507,10 @@ export function SlowTool({
   const signedSt = (v: number) => (v > 0 ? `+${v}` : v < 0 ? `−${Math.abs(v)}` : `${v}`);
   const describeSettings = (settings: SlowSettings) => `${settings.speed.toFixed(2).replace(/0$/, "")}× · ${signedSt(settings.pitch)} st · ${settings.reverb}%`;
   const settingsSummary = describeSettings(settings);
+  const actionLabel = settings.speed > 1 ? "Speed it up" : settings.speed === 1 ? "Apply effects" : strings.startReady;
+  const workingLabel = settings.speed > 1 ? "Speeding it up" : settings.speed === 1 ? "Applying effects" : strings.startWorking;
+  const againLabel = settings.speed > 1 ? "Speed up again" : settings.speed === 1 ? "Apply again" : strings.startAgain;
+  const prompt = result ? againLabel : actionLabel;
   const activePreset = presets.find((preset) => preset.id === presetId);
   const wavBytes = result ? (44 + result.buffer.length * 2 * Math.min(2, result.buffer.numberOfChannels)) : 0;
   const playhead = result && result.seconds > 0 ? Math.min(100, (position / result.seconds) * 100) : 0;
@@ -611,7 +615,7 @@ return (
           <span className="settings-value">{settingsSummary}</span>
         </summary>
         <div className="settings-body">
-          <p className="tool-flow">Drop a song → press Slow it down → export WAV</p>
+          <p className="tool-flow">Drop a song → press {prompt} → export WAV</p>
           {!spaceOnly && (
           <div className="presets" role="radiogroup" aria-label={strings.presets}>
             {presets.map((preset) => (
@@ -703,7 +707,7 @@ return (
           data-tool-primary=""
           data-jtbd-action=""
         >
-          {phase === "working" ? strings.startWorking : result ? strings.startAgain : ready ? strings.startReady : strings.startNotReady}
+          {phase === "working" ? workingLabel : prompt}
         </button>
         {phase === "working" ? (
           <div
@@ -721,7 +725,7 @@ return (
 
       {error ? (
         <p className="tool-error" role="alert">
-          {error}
+          {error === strings.errorNoSong ? "Pick a song first." : error}
         </p>
       ) : null}
 
@@ -749,7 +753,11 @@ return (
         role="status"
         aria-live="polite"
       >
-        {status}
+        {status === strings.statusLoaded
+          ? `Ready. Press ${prompt} to render this song in this tab.`
+          : status === strings.statusAgain
+            ? `Settings changed. Press ${prompt} to render the new version.`
+            : status}
       </p>
 
       {result ? (
@@ -801,7 +809,7 @@ return (
               type="button"
               className="export"
               onClick={() => void exportWav()}
-              aria-label={`${strings.exportWav} — save this slowed track as a WAV file`}
+              aria-label={`${strings.exportWav} — save this track as a WAV file`}
               data-tool-export=""
               aria-describedby="export-duration-note"
             >
@@ -825,7 +833,7 @@ return (
           moment="result"
           variant={VARIANT}
           offer={PRO_OFFER}
-          title="Your slowed track is ready. Pro gives you more of these, every day."
+          title="Your track is ready. Pro gives you more of these, every day."
           bullets={["30 exports a day", "30-minute tracks", "More saved presets"]}
         />
       ) : null}
