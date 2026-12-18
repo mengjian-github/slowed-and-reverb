@@ -364,7 +364,29 @@
     {
       "id": "names-one-tool",
       "title": "Generator, maker, converter, online: the names, one tool",
-      "body": "Search results split this one job across four phrases, and they all point at the same work: a slowed and reverb generator suggests the machine picks the numbers for you, a slowed and reverb maker suggests you dial them, a slowed and reverb converter suggests a finished file comes back out, and \u201cslowed and reverb online\u201d just means it runs in the browser rather than in an app you install. In practice every one of them is upload, set, preview, export — and the differences are only in how much is decided for you. This page's panel sits between the extremes: it loads with the classic preset ready, so the generator reading is true the moment a file lands, and every slider stays live, so the maker reading is true the second you want your own numbers. The converter half is the export itself, a full-length WAV written on your own device. There is nothing a fourth name adds: whichever phrase brought you here, the same panel serves it, and the table below shows which starting point matches the mood you are after."
+      "body": "Search results split this one job across four phrases, and they all point at the same work: in practice every one of them is upload, set, preview, export — and the differences are only in how much is decided for you. This page's panel sits between the extremes:",
+      "items": [
+        {
+          "title": "Generator",
+          "body": "A slowed and reverb generator suggests the machine picks the numbers for you. This page's panel loads with the classic preset ready, so the generator reading is true the moment a file lands."
+        },
+        {
+          "title": "Maker",
+          "body": "A slowed and reverb maker suggests you dial them. Every slider stays live, so the maker reading is true the second you want your own numbers."
+        },
+        {
+          "title": "Converter",
+          "body": "A slowed and reverb converter suggests a finished file comes back out. The converter half is the export itself, a full-length WAV written on your own device."
+        },
+        {
+          "title": "Online",
+          "body": "“Slowed and reverb online” just means it runs in the browser rather than in an app you install."
+        },
+        {
+          "title": "Nothing a fourth name adds",
+          "body": "Whichever phrase brought you here, the same panel serves it, and the table below shows which starting point matches the mood you are after."
+        }
+      ]
     },
     {
       "id": "settings-two-speeds",
