@@ -1,0 +1,79 @@
+{
+  "title": "Sped Up Song Maker — Speed Up Songs, Pitch Unchanged",
+  "description": "Make a sped up song at 1.15× with pitch unchanged. Upload your track, preview the whole song, check its new duration, and export WAV in your browser.",
+  "h1": "Sped Up Song Maker",
+  "heroText": "The tool below is set to 1.15× speed and 0 st pitch. Upload one song to hear its own full-length sped-up sample, then export the WAV in your browser.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "sped-up-vs-nightcore",
+      "title": "Ordinary sped up versus nightcore",
+      "body": "A sped-up edit is a faster version of the same song: the performance, arrangement and lyric order stay intact, but the recording reaches its end sooner. This sped up songs maker keeps pitch unchanged by default, so its preset increases the tempo without an intentional key change. Nightcore is different because it combines speed-up with pitch-up, giving the voice and melody a higher character as well as a shorter runtime. Use the panel as an audio speed changer when tempo is the effect you want; a faster edit does not have to raise the singer’s pitch."
+    },
+    {
+      "id": "three-steps",
+      "title": "Make the sped-up version in three steps",
+      "body": "Work in the panel above from upload through download. Your own processed track is the sample result for this variant, so there is no generic before-and-after recording to interpret.",
+      "items": [
+        {
+          "title": "1. Upload a song",
+          "body": "Choose a track you have the right to edit from your device. It loads with this page’s sped-up settings already applied, so you do not need to construct the effect from separate controls."
+        },
+        {
+          "title": "2. Confirm 1.15× and 0 st",
+          "body": "Check that Speed reads 1.15× and Pitch reads 0 st. Leave them there for the neutral-pitch result. If you experiment, return to those values before comparing or exporting so every listen uses the same settings."
+        },
+        {
+          "title": "3. Hear the whole song, then export",
+          "body": "Play the processed track from its beginning through its final seconds. When the full result sounds right, export the WAV and open the downloaded file to confirm that it contains the complete song, not only the passage you auditioned most closely."
+        }
+      ]
+    },
+    {
+      "id": "same-song-check",
+      "title": "Check the result against your own source",
+      "body": "Use one upload for the entire check. Write its source duration as D; at this preset, the expected result duration is D ÷ 1.15. Compare that calculation with the full preview and then with the exported WAV’s duration. The source and result should still share the same beginning, ending and musical sequence, while the processed version finishes sooner. Measure those timings on the live tool with your track rather than relying on an example from a different recording. If the difference is substantial, confirm that playback reached the actual end and that no control changed between preview and export."
+    },
+    {
+      "id": "speed-pitch-duration",
+      "title": "What speed, pitch and duration each tell you",
+      "body": "At 1.15×, the whole song plays faster and is therefore shorter; the setting does not accelerate only a chorus or selected passage. At 0 st, the tool applies no intentional pitch shift. These are separate settings: changing speed does not force the semitone control upward, and duration is the timing consequence of speed rather than a measure of pitch. If you deliberately raise Pitch, that is an additional creative choice, not something speeding up requires. This separation lets you make a quick, familiar-sounding edit without automatically giving the vocal a brighter, higher treatment."
+    },
+    {
+      "id": "preview-export-limits",
+      "title": "Preview checks, WAV export and live limits",
+      "body": "Use full-length playback to inspect quiet openings, dense transitions, vocal passages and the ending. Confirm both the neutral pitch and the new duration before downloading. After export, compare the WAV with the preview at unchanged settings, including its final seconds; preview and export use the same render path. The live tool accepts a file up to 40 MB and a track up to 10 minutes, and writes a 16-bit WAV. Processing happens on your device rather than uploading your audio. During rendering, follow the displayed progress and time estimate; no fixed completion-time promise is made. If an export stalls, fails or produces a file you cannot open, send the details through the [contact page](/contact/) so the problem can be investigated."
+    },
+    {
+      "id": "next-steps",
+      "title": "Choose the related version you need",
+      "body": "Start with the [nightcore maker](/nightcore-maker/) for a version that is pitched up as well as faster, or return to [Slowed and Reverb](/) for the site’s original slowed-and-reverb treatment. The [daycore maker](/daycore-maker/) is the choice for slow with reverb, while [how to make slowed and reverb](/how-to-make-slowed-and-reverb/) explains that slower method in detail. If the faster, neutral-pitch result is the one you came for, [speed up your song](#tool)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I adjust the preset after hearing my upload?",
+      "answer": "Yes. Treat the preset as a starting point, move Speed or Pitch only as needed, and listen again. For a meaningful before-and-after comparison, note which setting you changed and keep it fixed between the final preview and export."
+    },
+    {
+      "question": "Does 0 st correct a vocal that was already out of tune?",
+      "answer": "No. Neutral pitch means the tool is not intentionally transposing the recording; it is not a tuning-correction control. Existing tuning, key and vocal character remain part of the source performance."
+    },
+    {
+      "question": "Why might a player not show the exact fraction from the duration calculation?",
+      "answer": "Players and file panels can round their displayed times differently. Use the calculation as the expected duration, then verify complete playback and the exported file rather than expecting every interface to display identical fractions of a second."
+    },
+    {
+      "question": "Can I turn this edit toward nightcore without starting over?",
+      "answer": "Raise Pitch above neutral and preview the faster track again. Adding that higher pitch moves the result toward nightcore; leaving Pitch neutral preserves the ordinary sped-up approach used by this page."
+    },
+    {
+      "question": "Why should I listen to the ending before exporting?",
+      "answer": "A strong opening does not prove that the entire render played correctly. The ending confirms that the full song is present and gives you a final place to check duration, playback continuity and any late clipping or artifacts."
+    },
+    {
+      "question": "What should I include in an export-help request?",
+      "answer": "Include your device and browser, the source file’s size and duration, the stage where export stopped, and any message shown. Also say whether the full preview played successfully; that helps distinguish a playback problem from a download problem."
+    }
+  ]
+}

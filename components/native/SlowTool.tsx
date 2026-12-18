@@ -96,14 +96,16 @@ export function SlowTool({
   // The preset the panel opens on: the homepage and the guide open on the
   // site's slowed start; a variant page (daycore, nightcore) opens on its own.
   // "space" is the reverb-adder variant: speed pinned at 1× and pitch at 0,
-  // so only the reverb moves — the job that page exists for.
+  // so only the reverb moves — the job that page exists for. "sped" opens on
+  // the sped-up page's 1.15× preset with the pitch control left at 0 st.
   initialPreset = "slowed",
 }: {
   strings: UiStrings;
-  initialPreset?: "slowed" | "daycore" | "nightcore" | "space";
+  initialPreset?: "slowed" | "daycore" | "nightcore" | "space" | "sped";
 }) {
   const openedOnNightcore = initialPreset === "nightcore";
   const openedOnDaycore = initialPreset === "daycore";
+  const openedOnSped = initialPreset === "sped";
   const spaceOnly = initialPreset === "space";
   const [file, setFile] = useState<File | null>(null);
   const [phase, setPhase] = useState<Phase>("arrive");
@@ -114,10 +116,20 @@ export function SlowTool({
         ? { speed: 1, pitch: 5, reverb: 15 }
         : openedOnDaycore
           ? { speed: 0.7, pitch: -3, reverb: 35 }
-          : { speed: 0.85, pitch: -2, reverb: 35 },
+          : openedOnSped
+            ? { speed: 1.15, pitch: 0, reverb: 15 }
+            : { speed: 0.85, pitch: -2, reverb: 35 },
   );
   const [presetId, setPresetId] = useState(
-    openedOnNightcore ? "nightcore" : openedOnDaycore ? "daycore" : spaceOnly ? "space" : "slowed",
+    openedOnNightcore
+      ? "nightcore"
+      : openedOnDaycore
+        ? "daycore"
+        : openedOnSped
+          ? "sped"
+          : spaceOnly
+            ? "space"
+            : "slowed",
   );
   const [status, setStatus] = useState<string>(strings.statusArrive);
   const [error, setError] = useState<string | null>(null);
@@ -145,13 +157,16 @@ export function SlowTool({
 
   const presets = useMemo<Preset[]>(
     () => [
+      ...(openedOnSped
+        ? [{ id: "sped", label: "Sped up", settings: { speed: 1.15, pitch: 0, reverb: 15 } }]
+        : []),
       { id: "slowed", label: strings.presetSlowed, settings: { speed: 0.85, pitch: -2, reverb: 35 } },
       { id: "daycore", label: strings.presetDaycore, settings: { speed: 0.7, pitch: -3, reverb: 35 } },
       { id: "chopped", label: strings.presetChopped, settings: { speed: 0.75, pitch: -4, reverb: 45 } },
       { id: "nightcore", label: strings.presetNightcore, settings: { speed: 1, pitch: 5, reverb: 15 } },
       { id: "deep", label: strings.presetDeep, settings: { speed: 0.6, pitch: -1, reverb: 80 } },
     ],
-    [strings],
+    [openedOnSped, strings],
   );
 
   useEffect(() => {

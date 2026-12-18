@@ -297,12 +297,27 @@
       "navLabel": "Studio",
       "lastModified": "2026-12-14",
       "canonical": "/slowed-and-reverb-studio/"
+    },
+    {
+      "path": "/sped-up-song-maker/",
+      "contentKey": "sped-up-song-maker",
+      "role": "tool_variant",
+      "title": "Sped Up Song Maker — Speed Up Songs, Pitch Unchanged",
+      "description": "Make a sped up song at 1.15× with pitch unchanged. Upload your track, preview the whole song, check its new duration, and export WAV in your browser.",
+      "index": true,
+      "navLabel": "Sped Up Song Maker",
+      "lastModified": "2026-12-18",
+      "canonical": "/sped-up-song-maker/"
     }
   ],
   "nav": [
     {
       "label": "Nightcore maker",
       "href": "/nightcore-maker/"
+    },
+    {
+      "label": "Sped Up Song Maker",
+      "href": "/sped-up-song-maker/"
     },
     {
       "label": "Daycore maker",
