@@ -2,6 +2,7 @@
   "title": "Sped Up Song Maker — Speed Up Songs, Pitch Unchanged",
   "description": "Make a sped up song at 1.15× with pitch unchanged. Upload your track, preview the whole song, check its new duration, and export WAV in your browser.",
   "h1": "Sped Up Song Maker",
+  "updated": "2026-12-18",
   "heroText": "The tool below is set to 1.15× speed and 0 st pitch. Upload one song to hear its own full-length sped-up sample, then export the WAV in your browser.",
   "ctas": [],
   "sections": [
