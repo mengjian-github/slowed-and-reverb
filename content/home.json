@@ -368,15 +368,15 @@
       "items": [
         {
           "title": "Generator",
-          "body": "A slowed and reverb generator suggests the machine picks the numbers for you. This page's panel loads with the classic preset ready, so the generator reading is true the moment a file lands."
+          "body": "The machine picks the numbers — true here the moment a file lands, since the classic preset loads with it."
         },
         {
           "title": "Maker",
-          "body": "A slowed and reverb maker suggests you dial them. Every slider stays live, so the maker reading is true the second you want your own numbers."
+          "body": "You dial the numbers — true the second you want your own, because every slider stays live."
         },
         {
           "title": "Converter",
-          "body": "A slowed and reverb converter suggests a finished file comes back out. The converter half is the export itself, a full-length WAV written on your own device."
+          "body": "A finished file comes back out — that is the export, a full-length WAV written on your own device."
         },
         {
           "title": "Online",
@@ -384,7 +384,7 @@
         },
         {
           "title": "Nothing a fourth name adds",
-          "body": "Whichever phrase brought you here, the same panel serves it, and the table below shows which starting point matches the mood you are after."
+          "body": "Whichever phrase brought you here, the same panel serves it."
         }
       ]
     },
@@ -421,19 +421,19 @@
       "steps": [
         {
           "title": "1. Drop your song",
-          "body": "Drag any MP3 or WAV onto the panel, or press Try a sample to hear it work first."
+          "body": "Drag any MP3 or WAV onto the panel — or press Try a sample first."
         },
         {
           "title": "2. Tap a speed preset",
-          "body": "0.85× is the recognisable slowed and reverb setting; 0.7× and 0.6× drag further for a hazier cut. Each preset shows its semitone shift beside the speed."
+          "body": "0.85× for the recognisable cut; 0.7× and 0.6× go hazier. Each chip shows its semitone shift."
         },
         {
           "title": "3. Set the reverb percentage",
-          "body": "The reverb slider runs 0–100%; around a third keeps the vocal clear while the tail fills the gaps between hits."
+          "body": "0–100% on the slider; around a third keeps the vocal clear."
         },
         {
           "title": "4. Press play, then export",
-          "body": "Listen to the result in the tab, then export the whole song — full length, one file, straight to your downloads as a WAV."
+          "body": "Hear it in the tab, then export the full song as one WAV, straight to your downloads."
         }
       ]
     }

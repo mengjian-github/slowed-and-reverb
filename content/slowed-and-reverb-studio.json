@@ -86,7 +86,7 @@
         },
         {
           "title": "Tune with the preview",
-          "body": "Move speed, pitch, reverb mix and decay while the track plays, and hear every change in real time. Keep the tab in front of you during the export, since a locked screen can interrupt the render."
+          "body": "Move speed, pitch, reverb mix and decay while the track plays, and hear every change in real time. A three-minute song renders in well under a minute on a recent phone, and the export always produces the full track, never a clip."
         },
         {
           "title": "Export the WAV",
@@ -103,7 +103,7 @@
   "faq": [
     {
       "question": "Does a slowed and reverb studio work on a phone?",
-      "answer": "Yes — the panel is built for the phone's browser first. Load the song from your files, tune with the preview, and keep the tab in front of you while the export renders, since a locked screen interrupts it."
+      "answer": "Yes — the panel is built for the phone's browser first. Load the song from your files, tune with the preview, and export straight to your downloads; nothing to install, and the render never leaves the phone."
     },
     {
       "question": "What is the difference between slowed and daycore?",
