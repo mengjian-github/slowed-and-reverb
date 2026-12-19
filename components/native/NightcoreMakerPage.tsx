@@ -47,7 +47,7 @@ export function NightcoreMakerPage({ content, config }: NativeRouteProps) {
               <a href="/how-to-make-slowed-and-reverb/">how to make slowed
               and reverb</a> walks through the plain slowdown step by step.
               All three run in the same panel this one uses, which the{" "}
-              <a href="/slowed-and-reverb-studio/">slowed and reverb studio</a>{" "}
+              <a href="/slowed-and-reverb-studio/">slow and reverb studio</a>{" "}
               opens without any preset decided for you.
             </p>
           </div>

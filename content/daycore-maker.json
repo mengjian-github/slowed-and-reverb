@@ -140,7 +140,7 @@
     {
       "id": "too-far",
       "title": "Three signs to read before you go slower",
-      "body": "Below about 0.7× the effect stops gaining atmosphere and starts losing the song. Read these three signals before you drag the speed down further: And when you want to move speed, pitch, reverb and decay separately instead of on one preset, the [slowed and reverb studio](/slowed-and-reverb-studio/) opens the same panel with all four axes left open.",
+      "body": "Below about 0.7× the effect stops gaining atmosphere and starts losing the song. Read these three signals before you drag the speed down further: And when you want to move speed, pitch, reverb and decay separately instead of on one preset, the [slow and reverb studio](/slowed-and-reverb-studio/) opens the same panel with all four axes left open.",
       "items": [
         {
           "title": "Words stop resolving",
@@ -159,7 +159,7 @@
     {
       "id": "export-and-limits",
       "title": "Export and limits",
-      "body": "The export is a whole-track WAV, processed on your device and never uploaded — no clock counting down to a deleted file, and no sign-in anywhere in the path from load to download. Duration follows the preset: at this page's daycore preset the export runs longer than the original, exactly as long as the track plays — a 3:00 song comes back near 4:17. The WAV the free plan writes is 16-bit and the paid plan raises it to 24-bit; the free plan takes a file up to 40 MB and a track up to 10 minutes, and the paid plans stretch that to 30 and then 60 minutes. Because the pitch travels down with the speed, a song pushed much below the preset can push the low end past full scale, and the export warns you before clipping creeps in — shorten the decay or raise the pitch toward 0 st before you re-export. The [how to make slowed and reverb](/how-to-make-slowed-and-reverb/) guide covers the plain slowed version, and the panel above does the rest. For fine tuning, the [slowed and reverb studio](/slowed-and-reverb-studio/) leaves speed, pitch, reverb and decay open."
+      "body": "The export is a whole-track WAV, processed on your device and never uploaded — no clock counting down to a deleted file, and no sign-in anywhere in the path from load to download. Duration follows the preset: at this page's daycore preset the export runs longer than the original, exactly as long as the track plays — a 3:00 song comes back near 4:17. The WAV the free plan writes is 16-bit and the paid plan raises it to 24-bit; the free plan takes a file up to 40 MB and a track up to 10 minutes, and the paid plans stretch that to 30 and then 60 minutes. Because the pitch travels down with the speed, a song pushed much below the preset can push the low end past full scale, and the export warns you before clipping creeps in — shorten the decay or raise the pitch toward 0 st before you re-export. The [how to make slowed and reverb](/how-to-make-slowed-and-reverb/) guide covers the plain slowed version, and the panel above does the rest. For fine tuning, the [slow and reverb studio](/slowed-and-reverb-studio/) leaves speed, pitch, reverb and decay open."
     },
     {
       "id": "faq-numbers",

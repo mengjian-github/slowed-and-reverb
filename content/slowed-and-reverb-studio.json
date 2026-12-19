@@ -1,9 +1,9 @@
 {
   "title": "Slowed and Reverb Studio — Fine-Tune, Preview, Export WAV",
-  "description": "A slowed and reverb studio in your browser: tune speed, pitch, reverb mix and decay by hand, hear the whole track, and export a WAV — no email, no sign-up.",
+  "description": "A slowed and reverb studio in your browser — the slow and reverb studio where you tune speed, pitch, reverb mix and decay by hand in real time, hear the whole track, and export a WAV. All processing stays on your device.",
   "h1": "Slowed and Reverb Studio",
   "updated": "2026-12-14",
-  "heroText": "The studio is right here on this page. Drop a song into the panel, the slowed preset is already on, and you hear sound within seconds — nothing to install, no account to make, and the audio never leaves your device. Tune it by hand until it matches the edit in your head, then export the whole track as a WAV.",
+  "heroText": "This page is a real working studio: upload a song, tune speed, pitch, reverb mix and decay in real time while it plays, and export a WAV — the whole job processed locally on your own device. Drop a song into the panel, the slowed preset is already on, and you hear sound within seconds — nothing to install, no account to make, and the audio never leaves your device. Tune it by hand until it matches the edit in your head, then export the whole track as a WAV. Drop a song into the panel, the slowed preset is already on, and you hear sound within seconds — nothing to install, no account to make, and the audio never leaves your device. Tune it by hand until it matches the edit in your head, then export the whole track as a WAV.",
   "ctas": [],
   "sections": [
     {
@@ -64,6 +64,35 @@
       "id": "one-panel-four-directions",
       "title": "One panel, other directions too",
       "body": "Because the same axes do double duty, this studio is also where a nightcore or daycore edit gets made — the presets just move the sliders to a different corner of the same controls. If you know the single direction you want and nothing else, the focused tools do that one job with fewer decisions: the [nightcore maker](/nightcore-maker/) for the sped-up bright end, the [daycore maker](/daycore-maker/) for the slow dreamy end, and the [reverb adder](/reverb-adder/) when the tempo is right and only the space is missing. This page is the one to use when you want a hand on all four axes at once."
+    },
+    {
+      "id": "another-name",
+      "title": "Slow and reverb studio: another name for this same panel",
+      "body": "Searchers arrive here under both names — some type \"slow and reverb studio\", others \"slowed and reverb studio\" — and they are asking for the same thing: a page where you load a song, shape it and keep the result. Both phrases point at this panel. It is one real studio, not a demo: upload a song, adjust speed, pitch, reverb mix and decay in real time while you listen, and export the finished track as a WAV, with every step of the processing done locally on your own device."
+    },
+    {
+      "id": "duration-math",
+      "title": "A checkable example: a 3:30 song at 0.85× runs about 4:07",
+      "body": "Slowing a track stretches it, and the stretch is simple arithmetic you can check against your own export. A 3:30 song is 210 seconds. At 0.85× speed it plays for 210 ÷ 0.85 ≈ 247 seconds — about 4:07. The same rule runs in any direction: divide the original length by the speed and you have the new one, so a 0.85× export of a 3:30 song should land a few seconds either side of 4:07 depending on the reverb tail. If the file you download is near that length, the slowdown did exactly what the slider promised."
+    },
+    {
+      "id": "phone-three-steps",
+      "title": "Using the studio on a phone: three steps to your WAV",
+      "body": "The panel works in the phone's browser with nothing to install, and the whole job is three steps.",
+      "items": [
+        {
+          "title": "Load the song",
+          "body": "Tap the upload area and pick the track from your phone's files. It stays on the device — the tuning and the render both happen locally."
+        },
+        {
+          "title": "Tune with the preview",
+          "body": "Move speed, pitch, reverb mix and decay while the track plays, and hear every change in real time. Keep the tab in front of you during the export, since a locked screen can interrupt the render."
+        },
+        {
+          "title": "Export the WAV",
+          "body": "Press export and the finished WAV lands in your downloads, full length, ready to post."
+        }
+      ]
     },
     {
       "id": "start-now",

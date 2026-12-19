@@ -76,7 +76,7 @@
     {
       "id": "export-and-limits",
       "title": "Export and limits",
-      "body": "The export is a whole-track WAV, processed on your device and never uploaded — no clock counting down to a deleted file, and no sign-in anywhere in the path from load to download. Duration follows the preset: at this page's 1× nightcore preset the export is the same length as the original; raise the speed and the export comes out shorter, exactly as fast as the track plays. The [how to make slowed and reverb](/how-to-make-slowed-and-reverb/) guide covers the plain slowed version, and the panel below does the rest. For the slow side of the same panel, the [slowed and reverb studio](/slowed-and-reverb-studio/) leaves speed, pitch, reverb and decay open for fine tuning.",
+      "body": "The export is a whole-track WAV, processed on your device and never uploaded — no clock counting down to a deleted file, and no sign-in anywhere in the path from load to download. Duration follows the preset: at this page's 1× nightcore preset the export is the same length as the original; raise the speed and the export comes out shorter, exactly as fast as the track plays. The [how to make slowed and reverb](/how-to-make-slowed-and-reverb/) guide covers the plain slowed version, and the panel below does the rest. For the slow side of the same panel, the [slow and reverb studio](/slowed-and-reverb-studio/) leaves speed, pitch, reverb and decay open for fine tuning.",
       "items": [
         {
           "title": "Make your nightcore now",
