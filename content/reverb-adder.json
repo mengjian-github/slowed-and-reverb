@@ -13,41 +13,39 @@
   ],
   "sections": [
     {
-      "id": "three-levels",
-      "anchors": ["what-it-does", "before-and-after"],
-      "title": "Three reverb levels — dry, room and hall — on the same vocal",
-      "body": "The fastest way to understand what this audio reverb adder does is to hear one take at three settings. Load the same vocal and move only the reverb mix, leaving decay where it starts, and you cross three distinct spaces:",
-      "table": {
-        "caption": "One vocal take, three reverb settings",
-        "columns": [
-          "Setting",
-          "What you hear on the same take",
-          "Suits"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Dry (reverb mix near 0)",
-              "The voice sits flat against the front of the speakers; every breath and lip sound is exposed.",
-              "Podcast speech, voice notes, anything that must sound close and direct."
-            ]
-          },
-          {
-            "cells": [
-              "Room (around 20%)",
-              "A small space appears behind the voice — it stays in front, but the words stop sounding recorded in a closet.",
-              "Lead vocals, narration, most voice-overs."
-            ]
-          },
-          {
-            "cells": [
-              "Hall (40% and up)",
-              "The take sounds like it was performed in a large room; the voice steps back and an atmosphere takes over.",
-              "Ambient hooks, dreamy pop, spoken-word poetry."
-            ]
-          }
-        ]
-      }
+      "id": "phone-recording",
+      "anchors": ["three-steps"],
+      "title": "在手机上录干声：iPhone 语音备忘录 / Android 录音机",
+      "body": "The flow for this voice recorder and reverb adder is two apps, not one, and the first is the phone's own recorder — on an iPhone that is the Voice Memos app (语音备忘录), on Android the Recorder or 录音机 app. The recording you make here is a voice memo; the reverb is added next, in the browser, so record it dry rather than expecting a room in it:",
+      "steps": [
+        {
+          "title": "Record the dry take on your phone",
+          "body": "Hold the phone roughly a hand's width away, keep the room quiet behind you, and record the whole take in one pass rather than stitching clips. Nothing is added at this stage: what comes out is a dry recording, and the room you want comes next, in the browser."
+        },
+        {
+          "title": "Bring the memo back to this page",
+          "body": "Save the memo to Files or Photos, then open this page on the same device — the panel below accepts the file straight from your phone's picker as well as from a computer."
+        }
+      ]
+    },
+    {
+      "id": "import",
+      "title": "把录音导入浏览器：拖入或选文件（m4a/wav/mp3）",
+      "body": "Open this page and drop the memo into the panel above, or press the picker and choose it from your files. The file loads in your browser, so the recording never leaves your device.",
+      "items": [
+        {
+          "title": "Drag in or pick the file",
+          "body": "Drop the recording onto the panel's dropzone, or press it to open the file picker — either way it loads from your own files, with no upload."
+        },
+        {
+          "title": "Formats .m4a, .wav and .mp3",
+          "body": "The extensions the job needs are accepted: .m4a from a phone memo, .wav and .mp3 from anywhere else. OGG and FLAC load too, and the panel's note under the dropzone lists them with the limit."
+        },
+        {
+          "title": "Up to 40 MB, nothing uploaded",
+          "body": "A loaded file can be up to 40 MB, which comfortably covers a long voice memo or a full song, and the decode happens locally, so the file never leaves your device."
+        }
+      ]
     },
     {
       "id": "what-a-reverb-adder-does",
@@ -98,14 +96,44 @@
     },
     {
       "id": "speed-and-pitch-unchanged",
-      "title": "Speed 1×, pitch 0: why neither moves when you only add reverb",
-      "body": "This reverb adder pins the two speed-side controls to the values the job asks for: playback speed stays at 1× and pitch shift stays at 0. A reverb is added on top of the recording — it smears what is already there into the room behind it, so it has no reason to touch timing or tuning. The tempo you recorded at is the tempo that exports, the length of the file does not grow beyond the natural tail, and a vocal stays in tune with any backing track it has to sit on. If you want the slowed-and-reverb treatment instead, the panel above does that too: turn speed down and pitch follows."
+      "title": "速度 1×、音高 0，只动混响滑杆",
+      "body": "This reverb adder pins the two speed-side controls to the values the job asks for: playback speed stays at 1× and pitch shift stays at 0. A reverb is added on top of the recording — it smears what is already there into the room behind it, so it has no reason to touch timing or tuning. The tempo you recorded at is the tempo that exports, the length of the file does not grow beyond the natural tail, and a vocal stays in tune with any backing track it has to sit on. Leave both controls where they start and move only the reverb mix slider: that is the whole job on this page. If you want the slowed-and-reverb treatment instead, the panel above does that too: turn speed down and pitch follows."
     },
     {
-      "id": "phone-recording",
-      "anchors": ["three-steps"],
-      "title": "Record on your phone first, then come back here to add the reverb",
-      "body": "The usual flow for this voice recorder and reverb adder is two apps, not one. Record the take in your phone's voice recorder or voice memo app — hold the phone roughly a hand's width away, keep the room quiet behind you, and record the whole take in one pass rather than stitching clips. Then open this page, load that memo from your files, and add reverb to the recording while it plays: start the mix around 20%, set the decay so one line's tail fades before the next line starts, and export the WAV. Processing happens in the browser, so the memo never leaves your device."
+      "id": "listen-three-levels",
+      "title": "试听三档：干声、房间、大厅，选一个量",
+      "body": "The fastest way to understand what this audio reverb adder does is to hear one take at three settings. Load the same vocal and move only the reverb mix, leaving decay where it starts, and you cross three distinct spaces — compare them, then pick the one the take needs:",
+      "table": {
+        "caption": "One vocal take, three reverb settings",
+        "columns": [
+          "Setting",
+          "What you hear on the same take",
+          "Suits"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Dry (reverb mix near 0)",
+              "The voice sits flat against the front of the speakers; every breath and lip sound is exposed.",
+              "Podcast speech, voice notes, anything that must sound close and direct."
+            ]
+          },
+          {
+            "cells": [
+              "Room (around 20%)",
+              "A small space appears behind the voice — it stays in front, but the words stop sounding recorded in a closet.",
+              "Lead vocals, narration, most voice-overs."
+            ]
+          },
+          {
+            "cells": [
+              "Hall (40% and up)",
+              "The take sounds like it was performed in a large room; the voice steps back and an atmosphere takes over.",
+              "Ambient hooks, dreamy pop, spoken-word poetry."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "vocals-narration-podcasts",
@@ -139,12 +167,12 @@
     {
       "id": "export-check",
       "anchors": ["reading-the-numbers", "export-and-privacy"],
-      "title": "Check the export: the reverbed file matches the original's length, tail uncut",
-      "body": "Two things to verify after you add reverb to a recording and export, and both hold by design here. First, length: with speed pinned at 1×, the exported WAV lasts as long as the file you loaded — the original's length plus only the ring-out of the final tail, so a 3-minute memo comes back at 3 minutes and a couple of seconds, not stretched. Second, the tail: the export renders past the last word until the reverb has faded to silence, so nothing chops off mid-ring. Play the end of your export once before you publish it — that last fade is the part listeners notice if it is wrong. To set the reverb amount, decay, speed and pitch each on their own slider, the [slowed and reverb studio](/slowed-and-reverb-studio/) is the same panel with all four axes open."
+      "title": "导出 WAV，检查长度与尾音未被切掉",
+      "body": "Press the single amber Export button in the panel and the file arrives as a WAV, built from the same render path you heard in the preview. Two things to verify after you add reverb to a recording and export, and both hold by design here. First, length: with speed pinned at 1×, the exported WAV lasts as long as the file you loaded — the original's length plus only the ring-out of the final tail, so a 3-minute memo comes back at 3 minutes and a couple of seconds, not stretched. Second, the tail: the export renders past the last word until the reverb has faded to silence, so nothing chops off mid-ring. Play the end of your export once before you publish it — that last fade is the part listeners notice if it is wrong. To set the reverb amount, decay, speed and pitch each on their own slider, the [slowed and reverb studio](/slowed-and-reverb-studio/) is the same panel with all four axes open."
     },
     {
       "id": "faq-numbers",
-      "title": "Common questions: formats, limits and processing one section",
+      "title": "常见问题：录音格式、时长上限、只处理一段的方法",
       "items": [
         {
           "title": "Which formats can I load?",
