@@ -416,12 +416,26 @@ async function ensureSchema(env) {
 
 /** One row in the site's event record, written by the Worker itself ("evs_"): a
  *  purchase or refund the browser could only claim, a checkout the Worker started. */
+const EVENT_VERSION_RE = /^ver_[a-zA-Z0-9_.-]{1,124}$/;
+
+/** The version marker a server-written event carries: only the deploy's own
+ *  env value, validated, never a browser claim. Absent env: no marker at all. */
+function serverEventVersion(env) {
+  const value = env?.SHIPSITE_EVENT_VERSION;
+  return typeof value === "string" && EVENT_VERSION_RE.test(value) ? value : undefined;
+}
+
 async function recordSiteEvent(env, name, pathname, props) {
   try {
+    // Ignore any version the caller took from a browser claim; the deploy env decides.
+    const stored = { ...(props ?? {}) };
+    delete stored.site_version_id;
+    const version = serverEventVersion(env);
+    if (version) stored.site_version_id = version;
     await env.DB.prepare(
       "INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?1, ?2, ?3, ?4, ?5)",
     )
-      .bind(`evs_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`, name, pathname ?? null, JSON.stringify(props ?? {}).slice(0, 4000), nowIso())
+      .bind(`evs_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`, name, pathname ?? null, JSON.stringify(stored).slice(0, 4000), nowIso())
       .run();
   } catch (err) {
     console.error("recordSiteEvent failed", err);
@@ -1525,8 +1539,20 @@ async function handleApi(request, env, url) {
     // payment the page reported is no payment (owner-accounts.md, "Events").
     const RESERVED = ["purchase", "refund", "checkout_started", "checkout_completed"];
     if (RESERVED.includes(name)) return json({ error: "reserved_event" }, 400, cookie);
-    const props = body?.props && typeof body.props === "object" ? body.props : {};
-    const pathname = String(body?.path ?? props?.path ?? url.pathname ?? "/").slice(0, 300);
+    const raw = body?.props && typeof body.props === "object" ? body.props : {};
+    // First-party props only. The kit's entrance flag and probe marker are kept;
+    // a version claim is kept only when it is a well-formed version id, so a
+    // browser can never forge one (server writers take theirs from the env).
+    const props = {};
+    for (const [key, value] of Object.entries(raw)) {
+      if (value === undefined || value === null) continue;
+      if (typeof value === "object") continue;
+      props[key] = value;
+    }
+    if (typeof props.site_version_id !== "string" || !EVENT_VERSION_RE.test(props.site_version_id)) {
+      delete props.site_version_id;
+    }
+    const pathname = String(body?.path ?? raw?.path ?? url.pathname ?? "/").slice(0, 300);
     const id = `evt_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
     const occurredAt = nowIso();
     await ensureSchema(env);

@@ -8,7 +8,6 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import type { UiStrings } from "@/lib/ui-strings";
 import { AccountArea } from "@/components/AccountArea";
-import { EventBeacon } from "./EventBeacon";
 import { SiteEvents } from "../SiteEvents";
 
 export type ChromeConfig = {
@@ -67,7 +66,6 @@ export function SiteHeader({
       <a className="skip-link" href="#main">
         {strings.skipToContent}
       </a>
-      <EventBeacon />
       <SiteEvents />
       <div className="site-header-inner" data-node="nav">
         <a className="brand" href="/" aria-label={strings.navHome}>
