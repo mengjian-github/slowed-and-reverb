@@ -28,6 +28,12 @@
 
   --content: 1160px;
   --measure: 50ch;
+  /* The native recipe styles (components/native/recipe-styles.ts) inject their
+     own :root { --measure: 72ch } after this sheet, which re-widened the reading
+     measure to ~93 characters a line (post-launch finding, 2026-12-12). The
+     doubled :root wins the tie regardless of sheet order and keeps the site's
+     own ~45-90 character measure. */
+  &:root:root { --measure: 50ch; }
   /* Keep prose lines at about 45-90 characters: the kit's 80ch fits ~92 average
      characters at this type scale, which QA measured as too long a run. */
   --ss-measure: 72ch;
