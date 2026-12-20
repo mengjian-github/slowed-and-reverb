@@ -15,8 +15,8 @@
     {
       "id": "phone-recording",
       "anchors": ["three-steps"],
-      "title": "在手机上录干声：iPhone 语音备忘录 / Android 录音机",
-      "body": "The flow for this voice recorder and reverb adder is two apps, not one, and the first is the phone's own recorder — on an iPhone that is the Voice Memos app (语音备忘录), on Android the Recorder or 录音机 app. The recording you make here is a voice memo; the reverb is added next, in the browser, so record it dry rather than expecting a room in it:",
+      "title": "Record a dry take on your phone: Voice Memos on iPhone, Recorder on Android",
+      "body": "The flow for this voice recorder and reverb adder is two apps, not one, and the first is the phone's own recorder — on an iPhone that is the Voice Memos app, on Android the Recorder app. The recording you make here is a voice memo; the reverb is added next, in the browser, so record it dry rather than expecting a room in it:",
       "steps": [
         {
           "title": "Record the dry take on your phone",
@@ -30,7 +30,7 @@
     },
     {
       "id": "import",
-      "title": "把录音导入浏览器：拖入或选文件（m4a/wav/mp3）",
+      "title": "Bring the recording into the browser: drag in or pick the file (.m4a, .wav, .mp3)",
       "body": "Open this page and drop the memo into the panel above, or press the picker and choose it from your files. The file loads in your browser, so the recording never leaves your device.",
       "items": [
         {
@@ -96,12 +96,12 @@
     },
     {
       "id": "speed-and-pitch-unchanged",
-      "title": "速度 1×、音高 0，只动混响滑杆",
+      "title": "Speed stays at 1×, pitch at 0: move only the reverb sliders",
       "body": "This reverb adder pins the two speed-side controls to the values the job asks for: playback speed stays at 1× and pitch shift stays at 0. A reverb is added on top of the recording — it smears what is already there into the room behind it, so it has no reason to touch timing or tuning. The tempo you recorded at is the tempo that exports, the length of the file does not grow beyond the natural tail, and a vocal stays in tune with any backing track it has to sit on. Leave both controls where they start and move only the reverb mix slider: that is the whole job on this page. If you want the slowed-and-reverb treatment instead, the panel above does that too: turn speed down and pitch follows."
     },
     {
       "id": "listen-three-levels",
-      "title": "试听三档：干声、房间、大厅，选一个量",
+      "title": "Hear it at three settings: dry, room, hall — then pick an amount",
       "body": "The fastest way to understand what this audio reverb adder does is to hear one take at three settings. Load the same vocal and move only the reverb mix, leaving decay where it starts, and you cross three distinct spaces — compare them, then pick the one the take needs:",
       "table": {
         "caption": "One vocal take, three reverb settings",
@@ -167,12 +167,12 @@
     {
       "id": "export-check",
       "anchors": ["reading-the-numbers", "export-and-privacy"],
-      "title": "导出 WAV，检查长度与尾音未被切掉",
+      "title": "Export the WAV, then check the length and that the tail is not cut off",
       "body": "Press the single amber Export button in the panel and the file arrives as a WAV, built from the same render path you heard in the preview. Two things to verify after you add reverb to a recording and export, and both hold by design here. First, length: with speed pinned at 1×, the exported WAV lasts as long as the file you loaded — the original's length plus only the ring-out of the final tail, so a 3-minute memo comes back at 3 minutes and a couple of seconds, not stretched. Second, the tail: the export renders past the last word until the reverb has faded to silence, so nothing chops off mid-ring. Play the end of your export once before you publish it — that last fade is the part listeners notice if it is wrong. To set the reverb amount, decay, speed and pitch each on their own slider, the [slowed and reverb studio](/slowed-and-reverb-studio/) is the same panel with all four axes open."
     },
     {
       "id": "faq-numbers",
-      "title": "常见问题：录音格式、时长上限、只处理一段的方法",
+      "title": "Common questions: recording format, length limit, processing one section only",
       "items": [
         {
           "title": "Which formats can I load?",
