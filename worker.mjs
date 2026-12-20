@@ -879,12 +879,15 @@ async function handleApi(request, env, url) {
   }
 
   if (path === "/api/pay/plan" && method === "GET") {
-    // Every caller gets the limits of their own plan — the free one for a
-    // signed-out or non-paying visitor — from the same numbers the Worker
-    // enforces elsewhere.
+    // Public plan data for everyone; the caller's own plan only behind a
+    // verified session. A cookie-free visitor sees the free plan and its
+    // public limits — never a resolved buyer or private grant.
     const account = await sessionFrom(request, env);
-    const details = await planDetailsFor(env, [visitor.id, account?.visitor_id]);
-    const tierId = TIERS[details?.tier] ? details.tier : "free";
+    let tierId = "free";
+    if (account) {
+      const details = await planDetailsFor(env, [visitor.id, account.visitor_id]);
+      if (TIERS[details?.tier]) tierId = details.tier;
+    }
     return json({ ...plansPayload(env), visitor: { plan: tierId, limits: tierLimits(tierId) } }, 200, cookie);
   }
 
