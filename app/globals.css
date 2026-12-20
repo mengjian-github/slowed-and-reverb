@@ -1010,6 +1010,16 @@ a {
   margin: 0;
 }
 
+/* The band's artwork holds its own column beside the copy (post-launch
+   finding, 2026-12-12): the picture fills the grid cell instead of being
+   shrunk to the paragraph measure, so no empty column sits beside it. The
+   caption alone keeps the reading measure. */
+.band .band-inner > .figure,
+.band .figure img {
+  width: 100%;
+  max-width: none;
+}
+
 /* Every item list opens each item with an amber counter before its bold
    phrase, so a stack of items reads as numbered entries a visitor can scan
    instead of one wall of text (post-launch finding, 2026-12-12). */
@@ -3562,7 +3572,8 @@ html body header.site-header .site-header-inner {
 .faq details p,
 .body p,
 .steps li,
-.prose p {
+.prose p,
+.item-list li {
   max-width: var(--measure);
 }
 
