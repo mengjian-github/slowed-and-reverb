@@ -85,7 +85,21 @@
     {
       "id": "four-versions",
       "title": "Four versions from one song",
-      "body": "The same panel makes the four versions people post, so the sped-up or nightcore cut does not need a second tool — the [nightcore maker](/nightcore-maker/) opens it pre-set for the bright sped-up direction, and the [sped up song maker](/sped-up-song-maker/) for the plain speed-up at the original pitch. When the job is space only — a vocal, a podcast or an ambient bed that must keep its original tempo — the [reverb adder](/reverb-adder/) opens the same panel pinned to that one job: speed locked at 1×, pitch at 0, and nothing moving but the reverb.",
+      "body": "The same panel makes the four versions people post, so the sped-up or nightcore cut does not need a second tool.",
+      "items": [
+        {
+          "title": "Nightcore",
+          "body": "The [nightcore maker](/nightcore-maker/) opens the panel pre-set for the bright sped-up direction."
+        },
+        {
+          "title": "Sped up",
+          "body": "The [sped up song maker](/sped-up-song-maker/) opens it for the plain speed-up at the original pitch."
+        },
+        {
+          "title": "Space only",
+          "body": "When the job is a vocal, a podcast or an ambient bed that must keep its original tempo, the [reverb adder](/reverb-adder/) opens the same panel pinned to that one job: speed locked at 1×, pitch at 0, and nothing moving but the reverb."
+        }
+      ],
       "table": {
         "caption": "The four versions, from one panel",
         "columns": [
