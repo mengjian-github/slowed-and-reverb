@@ -28,7 +28,7 @@
     {
       "id": "on-your-phone-ios-android",
       "title": "Making it on a phone: iOS and Android steps and limits",
-      "body": "The same three steps run in the phone browser, with the same panel, the same Slowed preset and the same export. On iOS, Safari picks the file from the Files app; on Android, Chrome picks it from Files the same way. Nothing to install, no account to create, and the audio never leaves the device — it is decoded and rendered on the phone itself. Two limits are real and worth knowing before you start: a file up to 40 MB, and a track up to 10 minutes. And keep the tab in front of you until the WAV lands — a phone that locks mid-export starts again."
+      "body": "The same three steps run in the phone browser, with the same panel, the same Slowed preset and the same export. On iOS, Safari picks the file from the Files app; on Android, Chrome picks it from Files the same way. Nothing to install, no account to create, and the audio never leaves the device — it is decoded and rendered on the phone itself. Two limits are real and worth knowing before you start: a file up to 40 MB, and a track up to 10 minutes."
     },
     {
       "id": "choosing-the-song",
@@ -112,7 +112,7 @@
       "steps": [
         {
           "title": "Pick the right file",
-          "body": "Use the highest-quality copy you have — the original download or rip, not a re-encoded video copy. MP3, M4A, WAV and FLAC all load the same way, decoded in your browser. Ballads, R&B and anything with air around the vocal take the effect best; packed, fast arrangements turn to mud."
+          "body": "MP3, M4A, WAV and FLAC all load the same way, decoded in your browser."
         },
         {
           "title": "Load it and start at classic",

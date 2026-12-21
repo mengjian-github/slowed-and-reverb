@@ -1108,10 +1108,16 @@ a {
 
 /* Jump targets inside a section (extra TOC anchors, step ids): invisible,
    lifted above the heading so the browser lands with headroom. */
-.anchor,
-.steps > li[id] {
+.anchor {
   display: block;
   height: 0;
+  scroll-margin-top: 5rem;
+}
+
+/* A numbered step that is itself a jump target only takes the headroom: it
+   keeps its own height, because a zero-height list item let its text spill
+   over the steps below it and the next section's heading. */
+.steps > li[id] {
   scroll-margin-top: 5rem;
 }
 
