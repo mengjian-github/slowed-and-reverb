@@ -26,6 +26,16 @@
       "body": "To make song slowed reverb in one pass: upload the track, set the playback speed to 0.85×, the pitch to −2 st and the reverb mix to 35%, listen to the preview, then export the WAV. Those three numbers are the tool's own Slowed preset — the classic lean this page walks through — so you can start exactly there and adjust by ear. Slowing plays the song back slower, which drops the pitch with it, and the reverb sits the vocal in a wetter tail; the style traces back to DJ Screw's chopped and screwed tapes in 1990s Houston, minus the chopping. If you want a different starting point, any slowed and reverb generator search leads to the same three numbers; this slowed and reverb maker sets them for you."
     },
     {
+      "id": "on-your-phone-ios-android",
+      "title": "Making it on a phone: iOS and Android steps and limits",
+      "body": "The same three steps run in the phone browser, with the same panel, the same Slowed preset and the same export. On iOS, Safari picks the file from the Files app; on Android, Chrome picks it from Files the same way. Nothing to install, no account to create, and the audio never leaves the device — it is decoded and rendered on the phone itself. Two limits are real and worth knowing before you start: a file up to 40 MB, and a track up to 10 minutes. And keep the tab in front of you until the WAV lands — a phone that locks mid-export starts again."
+    },
+    {
+      "id": "choosing-the-song",
+      "title": "Choosing the song and hearing it first: what suits the effect",
+      "body": "Ballads, R&B and anything with air around the vocal take the effect best — the slowed tempo and the reverb tail have room to breathe between the notes. Packed, fast arrangements turn to mud at 0.85×, because the tail lands on top of every hit. Start from the highest-quality copy you have the right to edit: the original download or rip, not a re-encoded video copy, so the highs the reverb depends on are still there. And before you commit your own file, press the tool's \"try a sample\" action to hear the effect first — it loads a track so you can hear the slowed and reverb sound before uploading anything of your own."
+    },
+    {
       "id": "presets-compared",
       "anchors": [
         "speed-versus-pitch",
