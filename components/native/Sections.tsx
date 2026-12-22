@@ -24,11 +24,15 @@ export function SectionBody({ section }: { section: Section }) {
     <>
       {section.body ? (
         <div className="body">
-          <p>
-            {section.body.split(/\*\*([^*\r\n]+)\*\*/g).map((part, index) =>
-              index % 2 ? <strong key={index}><Rich text={part} /></strong> : <Rich key={index} text={part} />
-            )}
-          </p>
+          {/* Blank lines in body split it into paragraphs: a 200-word block
+              stays one unbroken <p>, which reads as a wall (post-launch). */}
+          {section.body.split(/\n{2,}/).map((paragraph, paragraphIndex) => (
+            <p key={paragraphIndex}>
+              {paragraph.split(/\*\*([^*\r\n]+)\*\*/g).map((part, index) =>
+                index % 2 ? <strong key={index}><Rich text={part} /></strong> : <Rich key={index} text={part} />
+              )}
+            </p>
+          ))}
         </div>
       ) : null}
       {section.table ? (
