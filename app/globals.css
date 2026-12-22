@@ -1956,7 +1956,10 @@ li {
 /* ---- section + page furniture */
 .section-lede,
 .doc-lede {
-  max-width: var(--measure);
+  /* The lead's own measure (post-launch finding 1, 2026-12-18): at the page's
+     50ch column the closing lead wrapped to a 105px stub under its 476px line;
+     ~880px fits the words in even lines. */
+  max-width: min(880px, 100%);
   font-size: 1.05rem;
   color: var(--ink-soft);
   /* balance, not pretty: the lede is two or three lines, and an orphaned
@@ -3598,7 +3601,8 @@ html body header.site-header .site-header-inner {
 .plan-proof,
 .steps li,
 .item-list li,
-.data-table td {
+.data-table td,
+li {
   line-height: inherit;
 }
 
@@ -3624,7 +3628,7 @@ html body header.site-header .site-header-inner {
 }
 
 .closing p {
-  max-width: var(--ss-lead);
+  max-width: min(880px, 100%);
 }
 
 /* Headings share one measure with each other (post-launch finding, 2026-12-12):
