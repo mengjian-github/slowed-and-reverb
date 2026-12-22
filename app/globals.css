@@ -454,11 +454,33 @@ a {
 }
 
 .hero-lede {
-  max-width: var(--measure);
+  max-width: var(--ss-lead);
   font-size: 1.06rem;
   line-height: 1.55;
   color: #e6f1ef;
   margin: 0 0 clamp(1rem, 2vw, 1.5rem);
+}
+
+/* Reading rhythm, stated once for the whole site: headings and subtitles
+   break between phrases (no short last line), paragraphs and list items avoid
+   an orphaned tail, and the lead gets the measure that fits its words. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+/* The home lead is two long sentences in the narrow column, so it ends on a
+   stub line however it breaks: the two leads share one balance so each breaks
+   between phrases instead of stranding a word on the last line. */
+.hero-lede,
+.closing p {
+  text-wrap: balance;
 }
 
 /* ----------------------------------------------------------------- console */
@@ -3561,32 +3583,48 @@ html body header.site-header .site-header-inner {
 
 /* --------------------------------------------------------- reading rhythm */
 /* Body copy keeps one generous line height across the whole site (post-launch
-   finding, 2026-12-12): set once here in the type system, not per page. */
+   finding, 2026-12-12): set once here in the type system, not per page. The
+   reading-rhythm finding of this pass (2026-12-18) is answered by the same
+   rule — body has line-height 1.62, so every reading paragraph, list item and
+   table cell inherits one normal rhythm with no per-block loosening; nothing
+   in the sheet raises a line's height past the body's. */
 .section p,
 .band p,
 .closing p,
 .doc-head p,
 .faq details p,
 .body p,
+.plan-terms,
+.plan-proof,
 .steps li,
+.item-list li,
 .data-table td {
-  line-height: 1.62;
+  line-height: inherit;
 }
 
 /* One measure for every reading paragraph, wherever it sits (post-launch
    finding, 2026-12-12): the body copy of a section, band, closing block,
    doc head or FAQ never runs wider than the page's reading measure. Table
-   cells are layout, not reading text, so they keep their natural width. */
+   cells are layout, not reading text, so they keep their natural width. The
+   closing lead takes the kit's lead measure instead (2026-12-18): a lead that
+   sits in the measure's narrow column ends on a stub line, so it is allowed
+   the width that fits the words. */
 .section p,
 .band p,
 .closing p,
 .doc-head p,
 .faq details p,
 .body p,
+.plan-terms,
+.plan-proof,
 .steps li,
 .prose p,
 .item-list li {
   max-width: var(--measure);
+}
+
+.closing p {
+  max-width: var(--ss-lead);
 }
 
 /* Headings share one measure with each other (post-launch finding, 2026-12-12):
