@@ -89,15 +89,15 @@
       "items": [
         {
           "title": "Nightcore",
-          "body": "The [nightcore maker](/nightcore-maker/) opens the panel pre-set for the bright sped-up direction."
+          "body": "Opens the [nightcore maker](/nightcore-maker/) pre-set for the bright sped-up direction."
         },
         {
           "title": "Sped up",
-          "body": "The [sped up song maker](/sped-up-song-maker/) opens it for the plain speed-up at the original pitch."
+          "body": "Opens the [sped up song maker](/sped-up-song-maker/) for the plain speed-up at the original pitch."
         },
         {
           "title": "Space only",
-          "body": "When the job is a vocal, a podcast or an ambient bed that must keep its original tempo, the [reverb adder](/reverb-adder/) opens the same panel pinned to that one job: speed locked at 1×, pitch at 0, and nothing moving but the reverb."
+          "body": "For a vocal, a podcast or an ambient bed that must keep its original tempo, the [reverb adder](/reverb-adder/) pins the same panel to that one job: speed locked at 1×, pitch at 0, and nothing moving but the reverb."
         }
       ],
       "table": {
@@ -352,7 +352,7 @@
     {
       "id": "slow-and-reverb-spelling",
       "title": "The same effect, written another way: slow and reverb",
-      "body": "People write this effect three ways: “slow and reverb”, “slowed and reverb” and “slow reverb”. Playlists, YouTube titles and TikTok captions mix them freely, and search engines treat them as the same thing — so whichever phrase you type, the [slow and reverb generator](/) on this page is the panel itself.\n\nOne tool with three presets already loaded, from the classic preset that starts with a file to the ambient one with a long tail, plus the custom sliders underneath for speed, pitch, reverb mix and decay whenever you want to dial it in yourself. A slow and reverb maker needs nothing beyond that panel; you set it, preview and export.\n\nThe two speeds to copy straight into it — 0.85× and 0.7× — are in the [two-settings section](#settings-two-speeds) below, complete with the table. A “slow and reverb online” search brings up the same panel in a browser, and generator, maker and converter are three names for this one tool, as the [names-one-tool section](#names-one-tool) sets out.\n\nFrom here, the next step is either to follow [how to make slowed and reverb](/how-to-make-slowed-and-reverb/) page by page, or to open the [slowed and reverb studio](/slowed-and-reverb-studio/) for the same panel with all four axes open.",
+      "body": "People write this effect three ways: “slow and reverb”, “slowed and reverb” and “slow reverb”. Playlists, YouTube titles and TikTok captions mix them freely, and search engines treat them as the same thing — so whichever phrase you type, the [slow and reverb generator](/) on this page is the panel itself.\n\nOne tool with three presets already loaded, from the classic preset that starts with a file to the ambient one with a long tail, plus the custom sliders underneath for speed, pitch, reverb mix and decay whenever you want to dial it in yourself.\n\nA slow and reverb maker needs nothing beyond that panel; you set it, preview and export.\n\nThe two speeds to copy straight into it — 0.85× and 0.7× — are in the [two-settings section](#settings-two-speeds) below, complete with the table. A “slow and reverb online” search brings up the same panel in a browser, and generator, maker and converter are three names for this one tool, as the [names-one-tool section](#names-one-tool) sets out.\n\nFrom here, the next step is either to follow [how to make slowed and reverb](/how-to-make-slowed-and-reverb/) page by page, or to open the [slowed and reverb studio](/slowed-and-reverb-studio/) for the same panel with all four axes open.",
       "table": {
         "caption": "One effect, three names",
         "columns": [
