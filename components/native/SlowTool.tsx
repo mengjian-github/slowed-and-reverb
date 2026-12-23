@@ -98,13 +98,16 @@ export function SlowTool({
   // "space" is the reverb-adder variant: speed pinned at 1× and pitch at 0,
   // so only the reverb moves — the job that page exists for. "sped" opens on
   // the sped-up page's 1.15× preset with the pitch control left at 0 st.
+  // "chopped" opens the panel on the chopped-and-screwed preset's own
+  // 0.75× / −4 st / 45% settings, for that preset's page.
   initialPreset = "slowed",
 }: {
   strings: UiStrings;
-  initialPreset?: "slowed" | "daycore" | "nightcore" | "space" | "sped";
+  initialPreset?: "slowed" | "daycore" | "nightcore" | "space" | "sped" | "chopped";
 }) {
   const openedOnNightcore = initialPreset === "nightcore";
   const openedOnDaycore = initialPreset === "daycore";
+  const openedOnChopped = initialPreset === "chopped";
   const openedOnSped = initialPreset === "sped";
   const spaceOnly = initialPreset === "space";
   const [file, setFile] = useState<File | null>(null);
@@ -116,20 +119,24 @@ export function SlowTool({
         ? { speed: 1, pitch: 5, reverb: 15 }
         : openedOnDaycore
           ? { speed: 0.7, pitch: -3, reverb: 35 }
-          : openedOnSped
-            ? { speed: 1.15, pitch: 0, reverb: 15 }
-            : { speed: 0.85, pitch: -2, reverb: 35 },
+          : openedOnChopped
+            ? { speed: 0.75, pitch: -4, reverb: 45 }
+            : openedOnSped
+              ? { speed: 1.15, pitch: 0, reverb: 15 }
+              : { speed: 0.85, pitch: -2, reverb: 35 },
   );
   const [presetId, setPresetId] = useState(
     openedOnNightcore
       ? "nightcore"
       : openedOnDaycore
         ? "daycore"
-        : openedOnSped
-          ? "sped"
-          : spaceOnly
-            ? "space"
-            : "slowed",
+        : openedOnChopped
+          ? "chopped"
+          : openedOnSped
+            ? "sped"
+            : spaceOnly
+              ? "space"
+              : "slowed",
   );
   const [status, setStatus] = useState<string>(strings.statusArrive);
   const [error, setError] = useState<string | null>(null);

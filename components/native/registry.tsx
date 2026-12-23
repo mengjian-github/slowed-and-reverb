@@ -13,6 +13,7 @@ import { GuidePage } from "./GuidePage";
 import { NightcoreMakerPage } from "./NightcoreMakerPage";
 import { PricingPage } from "./PricingPage";
 import { ReverbAdderPage } from "./ReverbAdderPage";
+import { ChoppedAndScrewedPresetPage } from "./ChoppedAndScrewedPresetPage";
 import { SpedUpSongMakerPage } from "./SpedUpSongMakerPage";
 import { StudioPage } from "./StudioPage";
 import { PrivacyPage } from "./PrivacyPage";
@@ -39,6 +40,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/account/": AccountPage,
   "/pricing/": PricingPage,
   "/reverb-adder/": ReverbAdderPage,
+  "/chopped-and-screwed-preset/": ChoppedAndScrewedPresetPage,
   "/sped-up-song-maker/": SpedUpSongMakerPage,
   "/slowed-and-reverb-studio/": StudioPage,
   "/privacy/": PrivacyPage,

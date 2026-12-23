@@ -260,7 +260,7 @@
     {
       "id": "slow-and-reverb-variant",
       "title": "Slow and reverb vs slowed and reverb: same method, same three numbers",
-      "body": "Search \"slow and reverb\" or \"slowed and reverb\" and you have found the same thing — the two phrases name one sound, and the method behind it never changes. Both start from the same three numbers: 0.85× speed, −2 st pitch and 35% reverb mix. Whether you call the tool a generator, a slow and reverb maker or a slow and reverb converter, the steps are identical: load the track, set those three numbers, listen to the preview, then export the WAV. So whichever phrase you searched, follow every step below exactly as written."
+      "body": "Search \"slow and reverb\" or \"slowed and reverb\" and you have found the same thing — the two phrases name one sound, and the method behind it never changes. Both start from the same three numbers: 0.85× speed, −2 st pitch and 35% reverb mix. Whether you call the tool a generator, a slow and reverb maker or a slow and reverb converter, the steps are identical: load the track, set those three numbers, listen to the preview, then export the WAV. So whichever phrase you searched, follow every step below exactly as written. Want a deeper direction of the same method — 0.75× speed, −4 st pitch, 45% reverb — the [chopped and screwed preset](/chopped-and-screwed-preset/) opens the same panel already set to it."
     },
     {
       "id": "export-format-mp3",

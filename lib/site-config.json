@@ -308,6 +308,17 @@
       "navLabel": "Sped Up Song Maker",
       "lastModified": "2026-12-18",
       "canonical": "/sped-up-song-maker/"
+    },
+    {
+      "path": "/chopped-and-screwed-preset/",
+      "contentKey": "chopped-and-screwed-preset",
+      "role": "tool_variant",
+      "title": "Chopped and Screwed Slowed and Reverb Preset",
+      "description": "Make a chopped-and-screwed-style edit with the 0.75× speed, −4 semitone pitch shift and reverb preset. Preview it in your browser and export the track as WAV.",
+      "index": true,
+      "navLabel": "Chopped and Screwed",
+      "lastModified": "2026-12-23",
+      "canonical": "/chopped-and-screwed-preset/"
     }
   ],
   "nav": [
@@ -326,6 +337,10 @@
     {
       "label": "Reverb adder",
       "href": "/reverb-adder/"
+    },
+    {
+      "label": "Chopped and Screwed",
+      "href": "/chopped-and-screwed-preset/"
     },
     {
       "label": "Studio",
@@ -1612,6 +1627,10 @@
         {
           "label": "Reverb adder",
           "href": "/reverb-adder/"
+        },
+        {
+          "label": "Chopped and Screwed preset",
+          "href": "/chopped-and-screwed-preset/"
         },
         {
           "label": "Pricing",
