@@ -214,6 +214,35 @@ export function PricingPage({ content, config }: NativeRouteProps) {
                   </a>{" "}
                   and it is moved by hand.
                 </p>
+                <div className="ss-scroll">
+                  <table className="data-table">
+                    <caption>Where each plan action happens</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">What you need</th>
+                        <th scope="col">Where</th>
+                        <th scope="col">What it does</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Change card, see next charge, stop the renewal</td>
+                        <td><a className="plan-manage-link" href="/api/pay/portal" data-shipsite-billing-portal="true">Stripe billing portal</a></td>
+                        <td>Opens straight from this browser while it still holds the plan</td>
+                      </tr>
+                      <tr>
+                        <td>Move a guest purchase onto an account</td>
+                        <td><a className="plan-manage-link" href="/api/auth/google/start?returnTo=%2Faccount%2F" data-shipsite-restore-purchase="true">Sign in with the receipt email</a></td>
+                        <td>The plan follows the email on your Stripe receipt</td>
+                      </tr>
+                      <tr>
+                        <td>A receipt email you cannot sign in with</td>
+                        <td><a className="plan-manage-link" href="/contact/">Contact form</a></td>
+                        <td>Send the receipt&rsquo;s order id and it is moved by hand</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </>
             ) : null}
           </section>
