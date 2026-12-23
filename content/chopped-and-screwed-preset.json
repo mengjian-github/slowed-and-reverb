@@ -1,0 +1,90 @@
+{
+  "title": "Chopped and Screwed Slowed and Reverb Preset",
+  "description": "Make a chopped-and-screwed-style edit with the 0.75× speed, −4 semitone pitch shift and reverb preset. Preview it in your browser and export the track as WAV.",
+  "h1": "Chopped and Screwed Slowed and Reverb Preset",
+  "heroText": "The tool on this page is already set to a slow, deep preset — 0.75× speed, −4 semitones and reverb — and it processes your song entirely in the browser. One honest note up front: it slows and deepens the track; it does not chop or rearrange it. Choose the song below and hear the result.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "chopped-vs-slowed",
+      "title": "What makes it chopped and screwed, and what this preset does",
+      "body": "The terms get blurred everywhere, so here they are kept apart. Chopped and screwed is the style associated with DJ Screw, in which hand chopping — cutting the track into short segments, repeating and stuttering them — is a distinct move from simply slowing it down. Ordinary slowed and reverb is the simpler recipe: the whole track plays slower with reverb on top, phrases intact. This preset gives you the slowed-and-deepened half of the chopped and screwed sound — the 0.75× speed, the −4 st pitch drop and the reverb — in one load. The chopping itself is an arrangement edit, and this tool leaves the song's structure exactly as it is. The [plain slowed-and-reverb](/) tool is the same panel at its gentler default."
+    },
+    {
+      "id": "dj-screw-reference",
+      "title": "The DJ Screw connection and the 60–70 BPM reference",
+      "body": "DJ Screw developed the style in Houston in the early 1990s, playing records at reduced speed on his mixtapes — the style is named for him and the \"screwed\" half of its name comes straight from his nickname (see the [Wikipedia overview of chopped and screwed](https://en.wikipedia.org/wiki/Chopped_and_screwed) and the [Wikipedia biography of DJ Screw](https://en.wikipedia.org/wiki/DJ_Screw)). The style's slow end is usually described as landing around 60–70 BPM. Treat that as the page's style reference, not a promised output: your exported BPM depends on the song you load, and the way to steer toward that slow zone is to pick an original that sits closer to it and adjust the speed slider — the deeper the slowdown, the further the tempo falls. The reverb mix and decay then shape how the room wraps around it."
+    },
+    {
+      "id": "how-to-edit",
+      "title": "Make the edit with the panel's own controls",
+      "body": "Everything happens in the panel at the top of this page, and the preset is applied before you touch anything. Five moves cover the whole job:",
+      "items": [
+        {
+          "title": "1. Choose the song",
+          "body": "Load a file you own from your device. It loads with the page preset — 0.75×, −4 st, reverb on — already applied, and the real waveform shows in the panel."
+        },
+        {
+          "title": "2. Pick the direction",
+          "body": "Slower is the direction here; the panel's speed control takes it further down or back up toward the original tempo."
+        },
+        {
+          "title": "3. Set how far it moves",
+          "body": "The preset's 0.75× and −4 st are a starting point. A sparse mix can take more slowdown; a dense one may want the pitch raised back a semitone or two so the vocal still sounds like the singer."
+        },
+        {
+          "title": "4. Listen before you keep it",
+          "body": "Play the processed track in the panel and adjust the reverb mix and decay until the tail sits where you want it. Preview and export use the same render path, so what you hear is what you get."
+        },
+        {
+          "title": "5. Export the whole thing",
+          "body": "Export writes the full-length WAV to your device. The audio never leaves your browser — there is no upload and no server in the path."
+        }
+      ]
+    },
+    {
+      "id": "same-song-comparison",
+      "title": "Hear the preset: the same song at 0.85× and at 0.75×, −4 st",
+      "body": "Both renders below start from the identical sample track so the only difference is the settings. Listening guidance: the 0.85× version keeps the original's pace recognisably intact — a gentle drag with the room behind it. The 0.75×, −4 st version is the chopped-and-screwed flavour: the tempo falls further, every note sits lower, and the preset reverb fills the gaps the slowdown opens. If the deeper version feels like too much for your song, that is exactly what the comparison is for.",
+      "items": [
+        {
+          "title": "Version A — 0.85×, −2 st, 35% reverb",
+          "body": "The panel's ordinary slowed preset. Speed 0.85×, pitch −2 semitones, reverb mix 35%."
+        },
+        {
+          "title": "Version B — 0.75×, −4 st, 45% reverb",
+          "body": "This page's preset. Speed 0.75×, pitch −4 semitones, reverb mix 45% with the preset decay."
+        }
+      ]
+    },
+    {
+      "id": "back-to-the-tool",
+      "title": "Now make yours",
+      "body": "You have heard the preset on the sample track — the next move is yours. Scroll back to the panel at the top of this page, choose the song and export the whole thing as WAV."
+    },
+    {
+      "id": "faq",
+      "title": "Questions about the tool",
+      "body": "",
+      "items": [
+        {
+          "title": "Does it work on a phone?",
+          "body": "Yes. The panel runs in the mobile browser — load the song, preview and export without installing anything. Processing happens on the device, so the phone's own speed sets the render time."
+        },
+        {
+          "title": "Do I need to register?",
+          "body": "No. There is no account anywhere in the path from loading a song to downloading the WAV, and nothing is uploaded to a server — the processing is local to your browser."
+        },
+        {
+          "title": "How do I export the WAV?",
+          "body": "Load your song, listen to the preview, then use the export control in the panel. It writes the full-length track as a WAV file to your device's downloads."
+        }
+      ]
+    },
+    {
+      "id": "where-next",
+      "title": "Other versions of the same panel",
+      "body": "For the simpler slowed-plus-reverb recipe without the deep pitch drop, the [slowed and reverb homepage](/) is the same tool at its default. For finer control — speed, pitch, reverb mix and decay each left open — open the [slowed and reverb studio](/slowed-and-reverb-studio/). If you want to understand the whole process step by step, the [how to make slowed and reverb](/how-to-make-slowed-and-reverb/) guide walks it, and the [daycore maker](/daycore-maker/) covers the neighbouring slow style at 0.7×."
+    }
+  ]
+}
