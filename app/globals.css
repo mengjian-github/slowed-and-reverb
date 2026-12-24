@@ -1000,7 +1000,9 @@ li {
 }
 
 .band {
-  margin-top: var(--gap);
+  /* margin + interior top padding together give the same var(--gap) room above
+     the content as .section, so every section opens on one vertical rhythm */
+  margin-top: calc(var(--gap) - clamp(2rem, 4vw, 3.2rem));
   background: #051a20;
   padding: clamp(2rem, 4vw, 3.2rem) 0;
 }
@@ -1191,7 +1193,7 @@ li {
 
 .closing {
   max-width: calc(var(--content) - 2 * var(--gutter));
-  margin: var(--gap) auto 0;
+  margin: calc(var(--gap) - clamp(1.8rem, 3.5vw, 2.6rem)) auto 0;
   padding: clamp(1.8rem, 3.5vw, 2.6rem) var(--gutter);
   background: var(--field-deep);
   border-radius: var(--radius);
