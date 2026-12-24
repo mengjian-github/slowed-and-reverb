@@ -8,16 +8,19 @@
   "sections": [
     {
       "id": "one-line-answer",
+      "anchors": ["what-nightcore-preset-is"],
       "title": "One-line answer: speed 1.0×, pitch +5 semitones",
       "body": "Nightcore is one setting pair: playback speed 1.0× and the pitch raised 5 semitones. Speed 1.0× keeps the song's tempo and length exactly as they were, and the +5 st lift is the whole nightcore sound — the bright, forward, higher-keyed version you hear behind fast edits. Both numbers are one control each in the [panel](#tool) below, already set to this pair, so the answer is a setting you can see and change, not a rule to memorise."
     },
     {
       "id": "why-this-setting",
+      "anchors": ["why-this-page"],
       "title": "Why this setting",
       "body": "Speed and pitch are separate controls, and nightcore asks for only one of them to move. Holding speed at 1.0× means the groove, the bar lines and the total length stay untouched: the song does not run short, the drums do not tighten, and the ending lands where it always did. Lifting the pitch by five semitones does all the work instead — every frequency in the recording moves up together, so the vocal sits higher and brighter and the whole track gains the lifted, urgent feel, while nothing is added to or removed from the mix. It suits songs that tolerate brightness: dull or dark recordings gain the most, and on an already-bright one you can pull the pitch back a semitone or two rather than abandoning the edit."
     },
     {
       "id": "make-it-in-the-panel",
+      "anchors": ["three-steps"],
       "title": "Make it in the panel above — the preset is already chosen",
       "body": "The whole job happens in the [panel](#tool) at the top of this page, and the nightcore preset is selected for you: speed 1.0×, pitch +5 st, a touch of reverb. You do not configure anything — you load a song and listen.",
       "items": [
@@ -37,6 +40,7 @@
     },
     {
       "id": "checked-example",
+      "anchors": ["before-and-after"],
       "title": "A checked example: the same song before and after",
       "body": "One song, checked end to end, so you can verify your own result against it. The panel makes both versions from the same upload, so the comparison runs on your own song, not a demo.",
       "items": [
@@ -56,11 +60,13 @@
     },
     {
       "id": "length-and-quality",
+      "anchors": ["nightcore-vs"],
       "title": "How length and quality change",
       "body": "Length follows the speed, not the pitch. At this page's 1.0× nightcore preset the export is the same length as the original — a 3:00 song stays 3:00 — because the pitch lift shifts frequencies, not time. Raise the speed and the track shortens exactly in proportion: at 1.15× that same 3:00 song exports as about 2:37, and at 1.25× as 2:24. Quality: the pitch shift is done in the browser on your own device, and preview and export share one render path, so what you hear is what the WAV contains. Two checks take a minute and catch nearly every bad export. First the vocals: play the opening verse at your final settings and confirm the words still read — this is where too much pitch shows first, and it is one slider away from fixed. Then the ending: a sped-up file finishes earlier than the original, so scrub to the last chorus and confirm the fade lands where you want it instead of stopping abruptly."
     },
     {
       "id": "export-and-formats",
+      "anchors": ["export-and-limits"],
       "title": "Export the whole track and formats",
       "body": "The export is a whole-track WAV, processed on your device and never uploaded — no clock counting down to a deleted file, and no sign-in anywhere in the path from load to download. At the 1.0× preset the WAV is the original length; the download name carries the settings you used, so a file you come back to days later still tells you what it is. The [how to make slowed and reverb](/how-to-make-slowed-and-reverb/) guide covers the plain slowed version, and for the slow side of the same panel the [slow and reverb studio](/slowed-and-reverb-studio/) leaves speed, pitch, reverb and decay open for fine tuning. The [reverb adder](/reverb-adder/) does the space-only version in the same panel."
     },
