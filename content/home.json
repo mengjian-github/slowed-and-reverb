@@ -294,7 +294,7 @@
     {
       "id": "why-timbre-changes",
       "title": "Why slowing changes the sound: stretching, not a filter",
-      "body": "Slowing a file does not turn down any frequency band — it stretches the audio itself. When the playback rate drops, every waveform is read out slower: each cycle of the sound takes longer, so pitches fall, transients smear and the drums lose their snap. That is why a slowed track sounds darker and heavier without anything being EQ'd, and why adding reverb on top fills the newly widened gaps between hits. It is playback-speed resampling, not an equaliser or a low-pass filter.",
+      "body": "Slowing a file does not turn down any frequency band — it stretches the audio itself. When the playback rate drops, every waveform is read out slower: each cycle of the sound takes longer, so pitches fall, transients smear and the drums lose their snap.\n\nThat is why a slowed track sounds darker and heavier without anything being EQ'd, and why adding reverb on top fills the newly widened gaps between hits.\n\nIt is playback-speed resampling, not an equaliser or a low-pass filter.",
       "table": {
         "caption": "Slowing versus filtering",
         "columns": [
