@@ -4,6 +4,7 @@
   "h1": "Chopped and Screwed Slowed and Reverb Preset",
   "heroText": "The tool on this page is already set to a slow, deep preset — 0.75× speed, −4 semitones and reverb — and it processes your song entirely in the browser. One honest note up front: it slows and deepens the track; it does not chop or rearrange it. Choose the song below and hear the result.",
   "ctas": [],
+  "updated": "2026-12-14",
   "sections": [
     {
       "id": "chopped-vs-slowed",
