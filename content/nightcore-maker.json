@@ -7,121 +7,67 @@
   "ctas": [],
   "sections": [
     {
-      "id": "what-nightcore-preset-is",
-      "title": "What the nightcore preset is",
-      "body": "The nightcore preset on this page holds playback speed at 1× and raises the pitch by +5 semitones. The pitch lift is the whole sound — that bright, forward, slightly higher-keyed version of a song you hear behind fast edits — while the 1× speed keeps the original tempo and the original length intact. Every number is one control in the panel, so you can dial it back if a particular song turns shrill: drop the pitch towards 0 st and the brightness comes down with it."
+      "id": "one-line-answer",
+      "title": "One-line answer: speed 1.0×, pitch +5 semitones",
+      "body": "Nightcore is one setting pair: playback speed 1.0× and the pitch raised 5 semitones. Speed 1.0× keeps the song's tempo and length exactly as they were, and the +5 st lift is the whole nightcore sound — the bright, forward, higher-keyed version you hear behind fast edits. Both numbers are one control each in the [panel](#tool) below, already set to this pair, so the answer is a setting you can see and change, not a rule to memorise."
     },
     {
-      "id": "why-this-page",
-      "title": "Why make it here",
-      "body": "The preset is already sitting in the panel — you do not configure it, you just load a song. The full track plays back before you commit, so you hear the exact result over the whole song, not a short demo clip. And the export happens on your device: no extension to install, no email gate in front of the download, no sign-up. The audio never leaves your browser tab."
+      "id": "why-this-setting",
+      "title": "Why this setting",
+      "body": "Speed and pitch are separate controls, and nightcore asks for only one of them to move. Holding speed at 1.0× means the groove, the bar lines and the total length stay untouched: the song does not run short, the drums do not tighten, and the ending lands where it always did. Lifting the pitch by five semitones does all the work instead — every frequency in the recording moves up together, so the vocal sits higher and brighter and the whole track gains the lifted, urgent feel, while nothing is added to or removed from the mix. It suits songs that tolerate brightness: dull or dark recordings gain the most, and on an already-bright one you can pull the pitch back a semitone or two rather than abandoning the edit."
     },
     {
-      "id": "three-steps",
-      "title": "Three steps to a nightcore version",
-      "body": "The whole job happens in the one panel at the top of this page, and the flow is the same in a phone browser — no app.",
+      "id": "make-it-in-the-panel",
+      "title": "Make it in the panel above — the preset is already chosen",
+      "body": "The whole job happens in the [panel](#tool) at the top of this page, and the nightcore preset is selected for you: speed 1.0×, pitch +5 st, a touch of reverb. You do not configure anything — you load a song and listen.",
       "items": [
         {
           "title": "1. Load a song",
-          "body": "Pick the file from your phone or computer. It loads straight into the panel with the nightcore preset already applied."
+          "body": "Pick the file from your phone or computer (MP3, WAV, M4A or OGG, up to 40 MB). It loads straight into the panel with the nightcore preset already applied, and the full track plays back inline."
         },
         {
-          "title": "2. Pick the preset — or move one control",
-          "body": "The nightcore preset is the default. Nudge the pitch only if this particular song asks for it — one control is usually enough."
+          "title": "2. Keep the preset — or nudge one control",
+          "body": "The preset chips sit in Settings, so the nightcore pair is one tap away if you switch. Nudge the pitch only if this particular song asks for it; one control is usually enough."
         },
         {
           "title": "3. Listen to the whole track, then export",
-          "body": "Play the full result in the panel. Preview and export use the same render path, so the WAV you download is the render you just heard."
+          "body": "Play the full result in the panel. Preview and export run the same render path, so the WAV you download is the render you just heard."
         }
       ]
     },
     {
-      "id": "before-and-after",
-      "title": "Hear the before and after on the same song",
-      "body": "The panel makes both versions from the same upload, so the comparison runs on your own song, not a demo.",
-      "items": [
-        {
-          "title": "The original first",
-          "body": "Play the loaded track with the pitch at 0 st — that is your before, the mix as it was."
-        },
-        {
-          "title": "Flip to the nightcore preset",
-          "body": "Switch the pitch to +5 st and the same file plays as the after: same tempo, same length, five semitones brighter."
-        },
-        {
-          "title": "What to listen for",
-          "body": "The vocal is where the difference lives — it sits noticeably higher and sharper. On thin or already-bright recordings, pull the pitch back a semitone or two rather than abandoning the edit."
-        }
-      ]
-    },
-    {
-      "id": "nightcore-vs",
-      "title": "Nightcore vs sped up vs daycore",
-      "body": "The three names travel together, but they are three different edits of the same song. Keep the speed pinned at 1× and want only the space behind the song? The [reverb adder](/reverb-adder/) does exactly that, in the same panel.",
-      "items": [
-        {
-          "title": "Nightcore",
-          "body": "Raises speed and pitch together, or pitch alone as on this page's 1× preset. It fits songs that tolerate brightness — thin on dull, dark recordings."
-        },
-        {
-          "title": "Sped up",
-          "body": "Changes playback speed only, pitch riding up with it as it would on a fast-turning record. It fits when you want a shorter, more energetic cut, not a new key. For a faster version with the pitch control at 0 st, use the [sped up song maker](/sped-up-song-maker/)."
-        },
-        {
-          "title": "Daycore",
-          "body": "The slowed counterpart: tempo and pitch go down and a heavy reverb sits on top. It fits when you want the same song calmer and heavier — the [daycore maker](/daycore-maker/) is its own page with its own preset."
-        }
-      ]
-    },
-    {
-      "id": "export-and-limits",
-      "title": "Export and limits",
-      "body": "The export is a whole-track WAV, processed on your device and never uploaded — no clock counting down to a deleted file, and no sign-in anywhere in the path from load to download. Duration follows the preset: at this page's 1× nightcore preset the export is the same length as the original; raise the speed and the export comes out shorter, exactly as fast as the track plays. The [how to make slowed and reverb](/how-to-make-slowed-and-reverb/) guide covers the plain slowed version, and the panel below does the rest. For the slow side of the same panel, the [slow and reverb studio](/slowed-and-reverb-studio/) leaves speed, pitch, reverb and decay open for fine tuning.",
-      "items": [
-        {
-          "title": "Make your nightcore now",
-          "body": "Load your song into the panel above, keep the +5 st preset and export the WAV — the whole thing happens on this page."
-        }
-      ]
-    },
-    {
-      "id": "speed-up-vs-nightcore",
-      "title": "A generic speed-up or nightcore: which to choose",
-      "body": "Both come from the same sped up songs maker panel, but they are different edits. A generic speed-up raises only the playback speed, so the pitch rides up with it as it would on a fast-turning record: the song gets shorter and more energetic in the same key relationships. Nightcore holds the length and raises the key instead. Choose the speed-up when you want a shorter, punchier cut; choose nightcore when you want the same song brighter, not shorter. As an audio speed changer this panel does both — one slider each for speed and pitch, set independently."
-    },
-    {
-      "id": "starting-preset-115",
-      "title": "The starting preset: 1.15× with the pitch unchanged",
-      "body": "If you came here to make a sped-up version and nothing else, start at 1.15× with the pitch at 0 st. That is the standard sped-up edit you hear on short-form video: about 15% shorter than the original, vocals and instruments still in their original key, and no brightness added. At 1.15× a 3:00 song exports as roughly 2:37. Keep the pitch slider at 0 until the edit asks for it — you can always add the nightcore lift on top."
-    },
-    {
-      "id": "when-plus-five",
-      "title": "When to switch to +5 semitones",
-      "body": "Move the pitch to +5 st when you want the nightcore sound itself: the bright, forward, higher-keyed version that runs behind fast edits. It suits songs that tolerate brightness — dull, dark or thin recordings gain the most — and you can keep it with any speed, including 1× (this page's default) or the 1.15× starting preset. Switch back toward 0 st when a vocal turns shrill: on already-bright recordings, pulling the pitch down a semitone or two fixes it without abandoning the edit."
-    },
-    {
-      "id": "checkable-example",
-      "title": "A speed-up example you can check",
-      "body": "One song, checked end to end, so you can verify your own result against it:",
+      "id": "checked-example",
+      "title": "A checked example: the same song before and after",
+      "body": "One song, checked end to end, so you can verify your own result against it. The panel makes both versions from the same upload, so the comparison runs on your own song, not a demo.",
       "items": [
         {
           "title": "Load the original",
-          "body": "A 3:00 track at 1× is your reference: 180 seconds, original pitch, original key."
+          "body": "A 3:00 track at 1× is your reference: 180 seconds, original pitch, original key. Play it with the pitch at 0 st — that is your before."
         },
         {
-          "title": "Set 1.15×, pitch 0 st",
+          "title": "Set the speed-up: 1.15×, pitch 0 st",
           "body": "180 ÷ 1.15 ≈ 157 seconds, so the export should read about 2:37 — a checkable number that proves the speed applied and nothing else changed."
         },
         {
-          "title": "Add +5 st and compare",
-          "body": "Same 2:37 length, with only the pitch setting changed. Export both versions: the filenames include their pitch values, so you can switch between them in a music player without losing track of which setting you are hearing."
+          "title": "Flip to nightcore: +5 st, and compare",
+          "body": "Same song, now with the pitch lifted five semitones: same tempo, same length, brighter by exactly the preset. Export both versions — the filenames include their pitch values, so you can switch between them in a music player without losing track of which setting you are hearing."
         }
       ]
     },
     {
-      "id": "pre-export-checks",
-      "title": "Check vocals and the ending before you export",
-      "body": "Before the WAV leaves the panel, two checks take a minute and catch nearly every bad export. First the vocals: play the opening verse at your final settings and confirm the words still read — this is where too much speed or pitch shows first, and it is one slider away from fixed. Then the ending: a sped-up file finishes earlier than the original, so scrub to the last chorus and confirm the fade lands where you want it instead of stopping abruptly. Preview and export run the same render path, so what you check is exactly what the WAV contains."
+      "id": "length-and-quality",
+      "title": "How length and quality change",
+      "body": "Length follows the speed, not the pitch. At this page's 1.0× nightcore preset the export is the same length as the original — a 3:00 song stays 3:00 — because the pitch lift shifts frequencies, not time. Raise the speed and the track shortens exactly in proportion: at 1.15× that same 3:00 song exports as about 2:37, and at 1.25× as 2:24. Quality: the pitch shift is done in the browser on your own device, and preview and export share one render path, so what you hear is what the WAV contains. Two checks take a minute and catch nearly every bad export. First the vocals: play the opening verse at your final settings and confirm the words still read — this is where too much pitch shows first, and it is one slider away from fixed. Then the ending: a sped-up file finishes earlier than the original, so scrub to the last chorus and confirm the fade lands where you want it instead of stopping abruptly."
+    },
+    {
+      "id": "export-and-formats",
+      "title": "Export the whole track and formats",
+      "body": "The export is a whole-track WAV, processed on your device and never uploaded — no clock counting down to a deleted file, and no sign-in anywhere in the path from load to download. At the 1.0× preset the WAV is the original length; the download name carries the settings you used, so a file you come back to days later still tells you what it is. The [how to make slowed and reverb](/how-to-make-slowed-and-reverb/) guide covers the plain slowed version, and for the slow side of the same panel the [slow and reverb studio](/slowed-and-reverb-studio/) leaves speed, pitch, reverb and decay open for fine tuning. The [reverb adder](/reverb-adder/) does the space-only version in the same panel."
+    },
+    {
+      "id": "back-to-the-panel",
+      "title": "Back to the panel for another song",
+      "body": "Everything on this page runs without a password and without leaving your browser: load another file into the [panel](#tool), keep or change the preset, and export. If this page's nightcore preset is not quite what you wanted, the [sped up song maker](/sped-up-song-maker/) keeps the speed control at the front and the [daycore maker](/daycore-maker/) runs the same panel in the opposite direction."
     }
   ],
   "faq": [

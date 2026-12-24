@@ -9,7 +9,7 @@
     {
       "id": "sped-up-vs-nightcore",
       "title": "Ordinary sped up versus nightcore",
-      "body": "A sped-up edit is a faster version of the same song: the performance, arrangement and lyric order stay intact, but the recording reaches its end sooner. This sped up songs maker keeps pitch unchanged by default, so its preset increases the tempo without an intentional key change. Nightcore is different because it combines speed-up with pitch-up, giving the voice and melody a higher character as well as a shorter runtime. Use the panel as an audio speed changer when tempo is the effect you want; a faster edit does not have to raise the singer’s pitch."
+      "body": "A sped-up edit is a faster version of the same song: the performance, arrangement and lyric order stay intact, but the recording reaches its end sooner. This sped up songs maker keeps pitch unchanged by default, so its preset increases the tempo without an intentional key change. Nightcore is different because it combines speed-up with pitch-up, giving the voice and melody a higher character as well as a shorter runtime. Use the panel as an audio speed changer when tempo is the effect you want; a faster edit does not have to raise the singer’s pitch. When you do want that higher key as well as the speed, the [nightcore maker](/nightcore-maker/) runs the same panel with the pitch lift built in."
     },
     {
       "id": "three-steps",
