@@ -44,6 +44,58 @@
       ]
     },
     {
+      "id": "worked-example",
+      "title": "A worked example: a 96 BPM rap verse, end to end",
+      "body": "Numbers make the decision easier, so here is one song taken the whole way. Load a verse that sits at 96 BPM and the preset applies itself: 0.75× speed puts the effective tempo at 96 × 0.75 = 72 BPM, which lands inside the style's 60–70 BPM neighbourhood once you count the beat that the reverb tail seems to add; the −4 st pitch drop moves every note down roughly a major third, so a vocal that sat around C4 now sits near A3. Play the first chorus and check three things in order. First the vocal: if the singer has slipped into a register that no longer sounds like them, raise the pitch one semitone at a time (−3 st, then −2 st) until the timbre reads right — the tempo does not move when you do this. Second the low end: at 0.75× a bass line written around 60 Hz now plays around 45 Hz, and small phone speakers simply cannot reproduce it, so judge the mix on headphones or anything with a real woofer before you decide the export is muddy. Third the reverb: the preset's 45% mix is tuned for a dense verse; on a sparse beat with gaps between phrases, drop the mix toward 30% and lengthen the decay slightly so the tail fills the space instead of smearing it. The whole pass takes about two minutes, and every setting you land on stays in the panel for the export."
+    },
+    {
+      "id": "decision-criteria",
+      "title": "Choosing your settings: a short decision guide",
+      "body": "The preset is a starting point, and the fastest way to leave it is to decide what you are optimising for. Use this table as the shortcut:",
+      "table": {
+        "columns": ["If your song is…", "Speed", "Pitch", "Reverb"],
+        "rows": [
+          { "cells": ["A dense rap or trap beat with little space", "keep 0.75×", "keep −4 st", "45% mix, preset decay"] },
+          { "cells": ["A sparse beat with long gaps between phrases", "keep 0.75×", "keep −4 st", "drop to ~30% mix, longer decay"] },
+          { "cells": ["A pop or rock track with a familiar vocal", "0.80–0.85×", "−2 to −3 st", "35–40% mix"] },
+          { "cells": ["An instrumental or ambient piece", "0.70–0.75×", "−4 to −5 st", "40–50% mix, long decay"] },
+          { "cells": ["Anything where the singer stops sounding like themselves", "unchanged", "raise 1 st at a time", "unchanged"] }
+        ]
+      }
+    },
+    {
+      "id": "worked-example-ballad",
+      "title": "A second worked example: a 78 BPM acoustic ballad",
+      "body": "Slow songs behave differently, so here is the opposite case worked through. A fingerpicked acoustic ballad at 78 BPM already sits near the style's slow end, and the preset's 0.75× would drop it to 58 BPM — technically inside the reference zone, but in practice the guitar's picking pattern turns to syrup and the attack of every plucked string disappears. The fix is to hold the speed higher and lean on pitch and reverb instead: 0.85× keeps the tempo at about 66 BPM while the −3 st drop gives the voice the deep, heavy colour the style is known for, and a 40% reverb mix with a longer decay lets the guitar ring between the phrases. Check the quiet verse first, not the loud chorus: quiet passages expose smeared reverb and lost transients long before the chorus does, so if the fingerpicks stay crisp there, the settings will hold everywhere. This is also the case where the preset's reverb decay matters more than its mix — decay shapes how long each note blooms after it ends, and a slow song with a long decay sounds doubled in tempo loss while the same decay on a dense beat just reads as space."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When the result sounds wrong",
+      "body": "Almost every disappointing export traces to one of five causes, and each has a one-move fix:",
+      "items": [
+        {
+          "title": "The vocal sounds like a different person",
+          "body": "The pitch drop has gone past the point where the timbre still reads as the singer. Raise the pitch control one semitone at a time until it does; speed and reverb stay where they are."
+        },
+        {
+          "title": "The export is muddy or rumbling",
+          "body": "Slowing drops the bass into a range small speakers cannot play. Listen on headphones to confirm, and if it is still heavy, raise the speed slightly (0.80×) — that lifts the whole spectrum back up."
+        },
+        {
+          "title": "The reverb wash buries the words",
+          "body": "The mix is too high for a mix this dense. Pull the reverb mix down 10 points at a time until each phrase stays intelligible, then adjust the decay for the tail."
+        },
+        {
+          "title": "It is slow but does not feel 'screwed'",
+          "body": "That is the honest limit stated at the top of this page: this preset slows and deepens; it does not chop or repeat phrases. The deep 0.75×, −4 st sound is here; the stutter edits belong to an arrangement step outside the panel."
+        },
+        {
+          "title": "The export does not start",
+          "body": "Give the render a moment on long files — a full track is written in real time on the device, and the phone's own speed sets it. If a preview plays fine but export fails, reload the page and load the file again; the panel keeps no state between loads."
+        }
+      ]
+    },
+    {
       "id": "same-song-comparison",
       "title": "Hear the preset: the same song at 0.85× and at 0.75×, −4 st",
       "body": "Both renders below start from the identical sample track so the only difference is the settings. Listening guidance: the 0.85× version keeps the original's pace recognisably intact — a gentle drag with the room behind it. The 0.75×, −4 st version is the chopped-and-screwed flavour: the tempo falls further, every note sits lower, and the preset reverb fills the gaps the slowdown opens. If the deeper version feels like too much for your song, that is exactly what the comparison is for.",
