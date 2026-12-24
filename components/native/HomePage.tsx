@@ -2,7 +2,8 @@ import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Rich } from "@/components/site/Rich";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
-import { Closing, Faq, Sections, type SectionArt } from "./Sections";
+import { Faq, Closing, type SectionArt } from "./Sections";
+import { HomeSections } from "./HomeSections";
 import { SlowTool } from "./SlowTool";
 import { formatUpdated } from "@/lib/format-updated";
 
@@ -49,7 +50,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
           </div>
         </section>
 
-        <Sections sections={content.sections} art={ART} />
+        <HomeSections sections={content.sections} art={ART} />
         <Faq entries={content.faq} />
         <Closing
           title="Slow the next song"
