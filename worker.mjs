@@ -1,5 +1,13 @@
 import { createRemoteJWKSet, jwtVerify } from "jose";
 
+// Two platform-owned, read-only modules. They answer /api/_shipsite/*, the
+// broker sign-in routes and the signed /api/pay/relay. Both are mounted at the
+// top of fetch below, before this Worker's own /api/ routes, and neither
+// answers anything outside its own routes — so /api/auth/me, /api/auth/logout
+// and /api/pay/webhook keep reaching this site's handlers.
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+
 // The site's Worker: the exported pages, the /api routes the site's tool,
 // contact form, presets and billing use, and the transport rules (https,
 // trailing slash, hashed-asset cache, preview noindex, security headers).
@@ -575,21 +583,6 @@ async function hmacHex(secret, message) {
   return [...new Uint8Array(signature)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-async function verifyRelaySignature(payload, header, secret) {
-  const match = /^t=(\d+),v1=([a-f0-9]{64})$/i.exec(String(header ?? "").trim());
-  if (!match || !secret) return false;
-  const timestamp = Number(match[1]);
-  if (!Number.isSafeInteger(timestamp) || Math.abs(Math.floor(Date.now() / 1000) - timestamp) > 300) return false;
-  const expected = await hmacHex(secret, `${match[1]}.${payload}`);
-  const left = new TextEncoder().encode(expected);
-  const right = new TextEncoder().encode(match[2].toLowerCase());
-  let difference = left.length ^ right.length;
-  for (let index = 0; index < Math.max(left.length, right.length); index += 1) {
-    difference |= (left[index % left.length] ?? 0) ^ (right[index % right.length] ?? 0);
-  }
-  return difference === 0;
-}
-
 // One D1 receipt is shared by Stripe's direct webhook and the owner relay.
 // Effects and the relay's committed receipt are written in the same D1 batch.
 async function claimPaymentEvent(env, event, payload, source) {
@@ -598,49 +591,48 @@ async function claimPaymentEvent(env, event, payload, source) {
   const digest = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(payload)))]
     .map((byte) => byte.toString(16).padStart(2, "0")).join("");
   const at = nowIso();
-  const existing = await env.DB.prepare("SELECT payload_hash, status, processed_at FROM payment_event_receipts WHERE provider_event_id = ?1").bind(id).first();
+  const project = String(env.SHIPSITE_PROJECT_ID ?? "").trim();
+  const existing = await env.DB.prepare("SELECT payload_hash, status, updated_at FROM payment_event_receipts WHERE event_id = ?1").bind(id).first();
   if (existing) {
     if (existing.payload_hash !== digest) throw new Error("provider_event_conflict");
     if (existing.status === "committed") return { duplicate: true, id };
-    const stale = !existing.processed_at || Date.now() - Date.parse(existing.processed_at) > 120000;
+    const stale = !existing.updated_at || Date.now() - Date.parse(existing.updated_at) > 120000;
     if (existing.status !== "failed" && !stale) return { retry: true, id };
-    await env.DB.prepare("UPDATE payment_event_receipts SET status = 'processing', source = ?2, processed_at = ?3 WHERE provider_event_id = ?1").bind(id, source, at).run();
+    await env.DB.prepare("UPDATE payment_event_receipts SET status = 'processing', source = ?2, updated_at = ?3 WHERE event_id = ?1").bind(id, source, at).run();
     return { duplicate: false, id };
   }
   try {
-    await env.DB.prepare("INSERT INTO payment_event_receipts (provider_event_id, source, event_type, payload_hash, status, processed_at) VALUES (?1, ?2, ?3, ?4, 'processing', ?5)")
-      .bind(id, source, String(event.type ?? ""), digest, at).run();
+    await env.DB.prepare("INSERT INTO payment_event_receipts (event_id, source, event_type, payload_hash, project_id, status, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, 'processing', ?6, ?6)")
+      .bind(id, source, String(event.type ?? ""), digest, project, at).run();
     return { duplicate: false, id };
   } catch (error) {
-    const raced = await env.DB.prepare("SELECT status FROM payment_event_receipts WHERE provider_event_id = ?1").bind(id).first();
+    const raced = await env.DB.prepare("SELECT status FROM payment_event_receipts WHERE event_id = ?1").bind(id).first();
     if (raced?.status === "committed") return { duplicate: true, id };
     throw error;
   }
 }
 
-function paymentEventCommittedStatement(eventId) {
-  return { sql: "UPDATE payment_event_receipts SET status = 'committed', processed_at = ?2 WHERE provider_event_id = ?1", params: [eventId, nowIso()] };
+function paymentEventCommittedStatement(eventId, orderId) {
+  return { sql: "UPDATE payment_event_receipts SET status = 'committed', order_id = ?2, updated_at = ?3 WHERE event_id = ?1", params: [eventId, orderId ?? null, nowIso()] };
 }
 
 async function paymentEventFailed(env, eventId) {
-  await env.DB.prepare("UPDATE payment_event_receipts SET status = 'failed', processed_at = ?2 WHERE provider_event_id = ?1").bind(eventId, nowIso()).run();
+  await env.DB.prepare("UPDATE payment_event_receipts SET status = 'failed', updated_at = ?2 WHERE event_id = ?1").bind(eventId, nowIso()).run();
 }
 
 async function loadRelayOrder(env, object) {
   const metadata = object?.metadata ?? {};
   const orderId = String(metadata.shipsite_order_id ?? object?.subscription_details?.metadata?.shipsite_order_id ?? "");
   const subscription = typeof object?.subscription === "string" ? object.subscription : object?.subscription?.id;
-  const invoice = typeof object?.invoice === "string" ? object.invoice : object?.invoice?.id;
   const paymentIntent = typeof object?.payment_intent === "string" ? object.payment_intent : object?.payment_intent?.id;
   if (/^ord_[a-f0-9]{32}$/.test(orderId)) {
     return env.DB.prepare("SELECT * FROM payment_orders WHERE id = ?1").bind(orderId).first();
   }
   if (object?.id && String(object.id).startsWith("cs_")) {
-    return env.DB.prepare("SELECT * FROM payment_orders WHERE stripe_session_id = ?1").bind(object.id).first();
+    return env.DB.prepare("SELECT * FROM payment_orders WHERE provider_session_id = ?1").bind(object.id).first();
   }
-  if (subscription) return env.DB.prepare("SELECT * FROM payment_orders WHERE stripe_subscription_id = ?1").bind(subscription).first();
-  if (invoice) return env.DB.prepare("SELECT * FROM payment_orders WHERE stripe_invoice_id = ?1").bind(invoice).first();
-  if (paymentIntent) return env.DB.prepare("SELECT * FROM payment_orders WHERE stripe_payment_intent_id = ?1").bind(paymentIntent).first();
+  if (subscription) return env.DB.prepare("SELECT * FROM payment_orders WHERE provider_subscription_id = ?1").bind(subscription).first();
+  if (paymentIntent) return env.DB.prepare("SELECT * FROM payment_orders WHERE provider_payment_intent_id = ?1").bind(paymentIntent).first();
   return null;
 }
 
@@ -655,7 +647,10 @@ async function processRelayEvent(env, event, eventId) {
   const object = event?.data?.object ?? {};
   const metadata = object?.metadata ?? object?.subscription_details?.metadata ?? {};
   const project = String(env.SHIPSITE_PROJECT_ID ?? "").trim();
-  if (!project || event.livemode !== true || String(metadata.shipsite_project_id ?? "") !== project) {
+  // The relay's livemode gate already ran for relay-delivered events; the direct
+  // webhook receives the mode its own keys charge in (preview: test). The strong
+  // cross-check for both paths is this project tag on the event's own metadata.
+  if (!project || String(metadata.shipsite_project_id ?? "") !== project) {
     throw relayFailure("project_mismatch");
   }
   const order = await loadRelayOrder(env, object);
@@ -666,7 +661,6 @@ async function processRelayEvent(env, event, eventId) {
   const statements = [];
   const subscription = typeof object?.subscription === "string" ? object.subscription : object?.subscription?.id;
   const paymentIntent = typeof object?.payment_intent === "string" ? object.payment_intent : object?.payment_intent?.id;
-  const invoice = typeof object?.invoice === "string" ? object.invoice : object?.invoice?.id;
   const customer = typeof object?.customer === "string" ? object.customer : object?.customer?.id;
   const amount = Number(object?.amount_total ?? object?.amount_paid ?? object?.amount_refunded ?? object?.amount ?? 0);
   const currency = String(object?.currency ?? "usd").toLowerCase();
@@ -676,61 +670,90 @@ async function processRelayEvent(env, event, eventId) {
   const visitor = String(order.visitor_id);
 
   if (type === "checkout.session.completed") {
-    if (object.id !== order.stripe_session_id || object.status !== "complete" || object.payment_status !== "paid") throw relayFailure("checkout_state_invalid");
+    if (object.id !== order.provider_session_id || object.status !== "complete" || object.payment_status !== "paid") throw relayFailure("checkout_state_invalid");
     const sessionBuyer = String(object?.customer_details?.email ?? object?.customer_email ?? "").trim().toLowerCase();
     if (!buyer || sessionBuyer !== buyer || !customer || !subscription || !paymentIntent) throw relayFailure("buyer_or_reference_missing");
-    if (amount !== order.initial_amount || currency !== "usd") throw relayFailure("amount_or_currency_mismatch");
+    if (amount !== order.checkout_amount_cents || currency !== "usd") throw relayFailure("amount_or_currency_mismatch");
     const price = object?.line_items?.data?.[0]?.price ?? object?.subscription?.items?.data?.[0]?.price;
-    if (price && (price.id !== order.stripe_price_id || Number(price.unit_amount) !== order.amount || String(price.currency).toLowerCase() !== "usd")) throw relayFailure("price_mismatch");
-    if (order.last_event_type === "customer.subscription.deleted" && Number(event.created) <= Number(order.last_event_created)) {
-      statements.push(paymentEventCommittedStatement(eventId));
-      return statements;
-    }
+    if (price && (price.id !== order.price_id || Number(price.unit_amount) !== order.amount_cents || String(price.currency).toLowerCase() !== "usd")) throw relayFailure("price_mismatch");
     const periodEnd = typeof object.subscription === "object" && object.subscription.current_period_end
       ? new Date(object.subscription.current_period_end * 1000).toISOString() : null;
     statements.push(
-      { sql: "UPDATE payment_orders SET status = 'active', stripe_customer_id = ?2, stripe_subscription_id = ?3, stripe_payment_intent_id = ?4, stripe_invoice_id = ?5, buyer_email = ?6, current_period_end = COALESCE(?7, current_period_end), last_event_created = ?8, last_event_type = ?9, updated_at = ?10 WHERE id = ?1", params: [order.id, customer, subscription, paymentIntent, invoice ?? null, buyer, periodEnd, Number(event.created), type, at] },
-      { sql: "INSERT INTO visitors (id, tier, plan_id, period, status, stripe_customer_id, stripe_subscription_id, current_period_end, created_at, updated_at) VALUES (?1, ?2, ?2, ?3, 'active', ?4, ?5, ?6, ?7, ?7) ON CONFLICT(id) DO UPDATE SET tier = ?2, plan_id = ?2, period = ?3, status = 'active', stripe_customer_id = ?4, stripe_subscription_id = ?5, current_period_end = COALESCE(?6, current_period_end), updated_at = ?7", params: [visitor, tier, period, customer, subscription, periodEnd, at] },
-      { sql: "INSERT INTO guest_purchases (email, tier, period, status, stripe_customer_id, stripe_subscription_id, current_period_end, created_at, updated_at) VALUES (?1, ?2, ?3, 'active', ?4, ?5, ?6, ?7, ?7) ON CONFLICT(email) DO UPDATE SET tier = ?2, period = ?3, status = 'active', stripe_customer_id = ?4, stripe_subscription_id = ?5, current_period_end = COALESCE(?6, current_period_end), updated_at = ?7", params: [buyer, tier, period, customer, subscription, periodEnd, at] },
+      { sql: "UPDATE payment_orders SET status = 'active', provider_customer_id = ?2, provider_subscription_id = ?3, provider_payment_intent_id = ?4, buyer_email = ?5, current_period_end = COALESCE(?6, current_period_end), last_subscription_event_at = ?7, updated_at = ?8 WHERE id = ?1", params: [order.id, customer, subscription, paymentIntent, buyer, periodEnd, Number(event.created), at] },
+      { sql: "INSERT INTO visitors (id, tier, plan_id, period, status, provider_customer_id, provider_subscription_id, current_period_end, created_at, updated_at) VALUES (?1, ?2, ?2, ?3, 'active', ?4, ?5, ?6, ?7, ?7) ON CONFLICT(id) DO UPDATE SET tier = ?2, plan_id = ?2, period = ?3, status = 'active', provider_customer_id = ?4, provider_subscription_id = ?5, current_period_end = COALESCE(?6, current_period_end), updated_at = ?7", params: [visitor, tier, period, customer, subscription, periodEnd, at] },
+      { sql: "INSERT INTO guest_purchases (email, tier, period, status, provider_customer_id, provider_subscription_id, current_period_end, created_at, updated_at) VALUES (?1, ?2, ?3, 'active', ?4, ?5, ?6, ?7, ?7) ON CONFLICT(email) DO UPDATE SET tier = ?2, period = ?3, status = 'active', provider_customer_id = ?4, provider_subscription_id = ?5, current_period_end = COALESCE(?6, current_period_end), updated_at = ?7", params: [buyer, tier, period, customer, subscription, periodEnd, at] },
       { sql: "INSERT INTO events (id, visitor_id, name, props, created_at) VALUES (?1, ?2, 'purchase', ?3, ?4)", params: [`e_${crypto.randomUUID().replaceAll("-", "").slice(0, 16)}`, visitor, JSON.stringify({ amount_usd: amount / 100, tier, order: order.id }), at] },
       { sql: "UPDATE abandoned_checkouts SET resolved_at = ?2, outcome = 'purchased' WHERE visitor_id = ?1 AND resolved_at IS NULL", params: [visitor, at] },
     );
   } else if (["customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted"].includes(type)) {
-    if (object.id !== order.stripe_subscription_id || !customer || customer !== order.stripe_customer_id) throw relayFailure("subscription_reference_mismatch");
+    if (object.id !== order.provider_subscription_id || !customer || customer !== order.provider_customer_id) throw relayFailure("subscription_reference_mismatch");
     const item = object?.items?.data?.[0];
-    if (!item || item?.price?.id !== order.stripe_price_id || Number(item?.price?.unit_amount) !== order.amount || String(item?.price?.currency ?? "").toLowerCase() !== "usd") throw relayFailure("price_mismatch");
+    if (!item || item?.price?.id !== order.price_id || Number(item?.price?.unit_amount) !== order.amount_cents || String(item?.price?.currency ?? "").toLowerCase() !== "usd") throw relayFailure("price_mismatch");
     const itemBuyer = String(object?.metadata?.buyer_email ?? buyer).trim().toLowerCase();
     if (itemBuyer !== buyer) throw relayFailure("buyer_mismatch");
     const periodEnd = object.current_period_end ? new Date(object.current_period_end * 1000).toISOString() : null;
     const active = type !== "customer.subscription.deleted" && ["active", "trialing"].includes(String(object.status));
-    const newer = Number(event.created) >= Number(order.last_event_created ?? 0);
-    statements.push({ sql: "UPDATE payment_orders SET status = ?2, current_period_end = COALESCE(?3, current_period_end), last_event_created = ?4, last_event_type = ?5, updated_at = ?6 WHERE id = ?1", params: [order.id, active ? "active" : "cancelled", periodEnd, Number(event.created), type, at] });
+    const newer = Number(event.created) >= Number(order.last_subscription_event_at ?? 0);
+    statements.push({ sql: "UPDATE payment_orders SET status = ?2, current_period_end = COALESCE(?3, current_period_end), last_subscription_event_at = ?4, updated_at = ?5 WHERE id = ?1", params: [order.id, active ? "active" : "cancelled", periodEnd, Number(event.created), at] });
     if (newer) {
       statements.push(
-        { sql: "UPDATE visitors SET tier = ?2, status = ?3, current_period_end = COALESCE(?4, current_period_end), updated_at = ?5 WHERE stripe_subscription_id = ?1", params: [order.stripe_subscription_id, active ? tier : "free", active ? "active" : "cancelled", periodEnd, at] },
-        { sql: "UPDATE guest_purchases SET tier = ?2, status = ?3, current_period_end = COALESCE(?4, current_period_end), updated_at = ?5 WHERE stripe_subscription_id = ?1", params: [order.stripe_subscription_id, active ? tier : "free", active ? "active" : "cancelled", periodEnd, at] },
+        { sql: "UPDATE visitors SET tier = ?2, status = ?3, current_period_end = COALESCE(?4, current_period_end), updated_at = ?5 WHERE provider_subscription_id = ?1", params: [order.provider_subscription_id, active ? tier : "free", active ? "active" : "cancelled", periodEnd, at] },
+        { sql: "UPDATE guest_purchases SET tier = ?2, status = ?3, current_period_end = COALESCE(?4, current_period_end), updated_at = ?5 WHERE provider_subscription_id = ?1", params: [order.provider_subscription_id, active ? tier : "free", active ? "active" : "cancelled", periodEnd, at] },
       );
     }
     if (type === "customer.subscription.updated") {
-      statements.push({ sql: "INSERT INTO events (id, visitor_id, name, props, created_at) VALUES (?1, ?2, 'purchase', ?3, ?4)", params: [`e_${crypto.randomUUID().replaceAll("-", "").slice(0, 16)}`, visitor, JSON.stringify({ amount_usd: order.amount / 100, tier, order: order.id, renewal: true }), at] });
+      statements.push({ sql: "INSERT INTO events (id, visitor_id, name, props, created_at) VALUES (?1, ?2, 'purchase', ?3, ?4)", params: [`e_${crypto.randomUUID().replaceAll("-", "").slice(0, 16)}`, visitor, JSON.stringify({ amount_usd: order.amount_cents / 100, tier, order: order.id, renewal: true }), at] });
     }
   } else if (["charge.refunded", "refund.created", "refund.updated"].includes(type)) {
-    if (!Number.isInteger(amount) || amount <= 0 || amount > order.initial_amount || currency !== "usd") throw relayFailure("refund_amount_invalid");
+    if (!Number.isInteger(amount) || amount <= 0 || amount > order.checkout_amount_cents || currency !== "usd") throw relayFailure("refund_amount_invalid");
     const providerRefund = String(object.id ?? "");
     const charge = typeof object.charge === "string" ? object.charge : object?.charge?.id;
     if (!providerRefund.startsWith("ch_") && !providerRefund.startsWith("re_")) throw relayFailure("refund_reference_missing");
     statements.push(
-      { sql: "INSERT INTO payment_refunds (id, order_id, provider_refund_id, provider_charge_id, amount, currency, status, event_created, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, 'usd', ?6, ?7, ?8, ?8) ON CONFLICT(order_id, provider_refund_id) DO UPDATE SET amount = excluded.amount, status = excluded.status, event_created = excluded.event_created, updated_at = excluded.updated_at", params: [`rfd_${crypto.randomUUID().replaceAll("-", "")}`, order.id, providerRefund, charge ?? null, amount, String(object.status ?? "succeeded"), Number(event.created), at] },
-      { sql: "UPDATE payment_orders SET status = 'refunded', last_event_created = ?2, last_event_type = ?3, updated_at = ?4 WHERE id = ?1", params: [order.id, Number(event.created), type, at] },
-      { sql: "UPDATE visitors SET tier = 'free', status = 'refunded', updated_at = ?2 WHERE stripe_customer_id = ?1", params: [order.stripe_customer_id, at] },
-      { sql: "UPDATE guest_purchases SET tier = 'free', status = 'refunded', updated_at = ?2 WHERE stripe_customer_id = ?1", params: [order.stripe_customer_id, at] },
+      { sql: "INSERT INTO payment_refunds (provider_refund_id, order_id, provider_charge_id, amount_cents, currency, status, event_created, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, 'usd', ?5, ?6, ?7, ?7) ON CONFLICT(provider_refund_id) DO UPDATE SET amount_cents = excluded.amount_cents, status = excluded.status, event_created = excluded.event_created, updated_at = excluded.updated_at", params: [providerRefund, order.id, charge ?? null, amount, String(object.status ?? "succeeded"), Number(event.created), at] },
+      { sql: "UPDATE payment_orders SET status = 'refunded', refunded_amount_cents = refunded_amount_cents + ?2, last_subscription_event_at = ?3, updated_at = ?4 WHERE id = ?1", params: [order.id, amount, Number(event.created), at] },
+      { sql: "UPDATE visitors SET tier = 'free', status = 'refunded', updated_at = ?2 WHERE provider_customer_id = ?1", params: [order.provider_customer_id, at] },
+      { sql: "UPDATE guest_purchases SET tier = 'free', status = 'refunded', updated_at = ?2 WHERE provider_customer_id = ?1", params: [order.provider_customer_id, at] },
       { sql: "INSERT INTO events (id, visitor_id, name, props, created_at) VALUES (?1, ?2, 'refund', ?3, ?4)", params: [`e_${crypto.randomUUID().replaceAll("-", "").slice(0, 16)}`, visitor, JSON.stringify({ amount_usd: amount / 100, tier, order: order.id }), at] },
     );
   } else {
     throw relayFailure("event_type_unsupported", 400);
   }
-  statements.push(paymentEventCommittedStatement(eventId));
+  statements.push(paymentEventCommittedStatement(eventId, order.id));
   return statements;
+}
+
+// The shared fulfillment for Stripe's direct webhook and the owner relay: the
+// event arrives already verified (signature check lives with the caller), the
+// receipt claims dedupe by provider event id, and the receipt commit rides the
+// same D1 batch as the order/entitlement writes — { received: true } only
+// after those writes land. Throws on failure; callers map that to their status.
+async function fulfillStripeEvent(event, env, payload, source) {
+  const claim = await claimPaymentEvent(env, event, payload, source);
+  if (claim.duplicate) return { received: true, duplicate: true };
+  if (claim.retry) return { received: true, deferred: true };
+  let statements;
+  try {
+    statements = await processRelayEvent(env, event, claim.id);
+  } catch (error) {
+    await paymentEventFailed(env, claim.id).catch(() => {});
+    throw error;
+  }
+  await env.DB.batch(statements.map((statement) => env.DB.prepare(statement.sql).bind(...statement.params)));
+  // The purchase/refund analytics event rides after the committed receipt, so a
+  // retried event records nothing twice (the claim above already deduped it).
+  const type = String(event.type ?? "");
+  const object = event.data?.object ?? {};
+  const tierId = String(object?.metadata?.shipsite_tier_id ?? "");
+  const cents = Number(object?.amount_total ?? object?.amount_paid ?? object?.amount_refunded ?? 0);
+  const amountUsd = Number.isFinite(cents) ? cents / 100 : 0;
+  const path = source === "relay" ? "/api/pay/relay" : "/api/pay/webhook";
+  if (type === "checkout.session.completed" || type === "invoice.paid") {
+    await recordSiteEvent(env, "purchase", path, { plan: tierId || "pro", amount_usd: amountUsd });
+  } else if (type === "charge.refunded") {
+    await recordSiteEvent(env, "refund", path, { plan: tierId || "pro", amount_usd: amountUsd });
+  }
+  return { received: true };
 }
 
 // ---- API ------------------------------------------------------------------
@@ -738,40 +761,9 @@ async function processRelayEvent(env, event, eventId) {
 async function handleApi(request, env, url) {
   const path = url.pathname.replace(/\/+$/, "");
   const method = request.method.toUpperCase();
-  if (path === "/api/pay/relay" && method === "POST") {
-    const secret = String(env.OWNER_RELAY_SECRET ?? "").trim();
-    if (!secret) return json({ error: "relay_not_configured" }, 503);
-    const payload = await request.text();
-    if (!(await verifyRelaySignature(payload, request.headers.get("Stripe-Signature"), secret))) {
-      return json({ error: "invalid_signature" }, 400);
-    }
-    let event;
-    try { event = JSON.parse(payload); } catch { return json({ error: "invalid_payload" }, 400); }
-    const object = event?.data?.object ?? {};
-    const metadata = object?.metadata ?? {};
-    if (event?.type === "shipsite.relay.probe") {
-      const host = url.hostname.toLowerCase();
-      if (event.livemode !== true || metadata.shipsite_project_id !== env.SHIPSITE_PROJECT_ID || String(metadata.shipsite_host ?? "").toLowerCase() !== host) {
-        return json({ error: "probe_mismatch" }, 422);
-      }
-      return new Response(null, { status: 204 });
-    }
-    let claim;
-    try {
-      claim = await claimPaymentEvent(env, event, payload, "relay");
-      if (claim.duplicate) return json({ received: true, duplicate: true });
-      if (claim.retry) return json({ error: "event_in_progress" }, 503);
-      const statements = await processRelayEvent(env, event, claim.id);
-      const batch = statements.map((statement) => env.DB.prepare(statement.sql).bind(...statement.params));
-      await env.DB.batch(batch);
-      return json({ received: true });
-    } catch (error) {
-      if (claim?.id) await paymentEventFailed(env, claim.id).catch(() => {});
-      if (error?.relayStatus) return json({ error: String(error.message).slice(0, 100) }, error.relayStatus);
-      console.error("relay error", error);
-      return json({ error: "relay_write_failed" }, 500);
-    }
-  }
+  // /api/pay/relay is answered above fetch by handleShipsiteRelay (signature,
+  // replay and project checks in the platform module), which forwards verified
+  // events into fulfillStripeEvent. It never reaches handleApi.
 
   if (!env.DB) return json({ error: "db_missing" }, 503);
   await ensureSchema(env);
@@ -1246,104 +1238,15 @@ async function handleApi(request, env, url) {
     } catch {
       return json({ error: "bad_json" }, 400);
     }
-    const type = String(event.type ?? "");
-    const object = event?.data?.object ?? {};
-    const customer = typeof object.customer === "string" ? object.customer : object?.customer?.id;
-    const tierId = object?.metadata?.shipsite_tier_id ?? object?.subscription_details?.metadata?.shipsite_tier_id ?? null;
-    const period = object?.metadata?.shipsite_period ?? object?.subscription_details?.metadata?.shipsite_period ?? null;
-    const visitorRef = object?.client_reference_id ?? object?.metadata?.visitor_id ?? null;
-    const amount = Number(object?.amount_total ?? object?.amount_paid ?? object?.amount ?? 0) / 100;
-
-    if (type === "checkout.session.completed") {
-      if (visitorRef) {
-        try {
-          await env.DB.prepare(
-            "UPDATE abandoned_checkouts SET resolved_at = ?2, outcome = 'purchased' WHERE visitor_id = ?1 AND resolved_at IS NULL",
-          )
-            .bind(visitorRef, nowIso())
-            .run();
-        } catch (err) {
-          console.warn(`abandoned-webhook-resolve-failed: ${err?.message ?? err}`);
-        }
-      }
-    } else if (type === "checkout.session.expired") {
-      await recordSiteEvent(env, "checkout_expired", "/api/pay/webhook", {
-        plan: tierId ?? null,
-        visitor: visitorRef ?? null,
-      });
-      // The row stays open on purpose: recovery shows the plan this visitor left.
-    } else if (type === "checkout.session.completed" && (tierId || visitorRef)) {
-      const id = visitorRef;
-      if (id) {
-        await ensureVisitor(env, id);
-        await env.DB.prepare(
-          "UPDATE visitors SET tier = ?2, plan_id = ?3, period = ?4, status = 'active', stripe_customer_id = ?5, stripe_subscription_id = ?6, updated_at = ?7 WHERE id = ?1",
-        )
-          .bind(id, tierId ?? "pro", tierId ?? "pro", period ?? "month", customer ?? null, object?.subscription ?? null, nowIso())
-          .run();
-      }
-      const buyerEmail = String(
-        object?.customer_details?.email ?? object?.customer_email ?? object?.customer?.email ?? "",
-      )
-        .trim()
-        .toLowerCase();
-      const subscriptionId = typeof object?.subscription === "string" ? object.subscription : object?.subscription?.id ?? null;
-      if (buyerEmail) {
-        await env.DB.prepare(
-          "INSERT INTO guest_purchases (email, tier, period, status, stripe_customer_id, stripe_subscription_id, current_period_end, created_at, updated_at) VALUES (?1, ?2, ?3, 'active', ?4, ?5, ?6, ?7, ?7) ON CONFLICT(email) DO UPDATE SET tier = ?2, period = COALESCE(?3, guest_purchases.period), status = 'active', stripe_customer_id = COALESCE(?4, guest_purchases.stripe_customer_id), stripe_subscription_id = COALESCE(?5, guest_purchases.stripe_subscription_id), current_period_end = COALESCE(?6, guest_purchases.current_period_end), updated_at = ?7",
-        )
-          .bind(buyerEmail, tierId ?? "pro", period ?? "month", customer ?? null, subscriptionId, null, nowIso())
-          .run();
-      }
-    } else if (
-      type === "customer.subscription.created" ||
-      type === "customer.subscription.updated" ||
-      type === "customer.subscription.deleted"
-    ) {
-      const active = type !== "customer.subscription.deleted" && ["active", "trialing"].includes(String(object.status));
-      const tier = active ? tierId ?? "pro" : "free";
-      await env.DB.prepare(
-        "UPDATE visitors SET tier = ?2, status = ?3, current_period_end = ?4, updated_at = ?5 WHERE stripe_customer_id = ?1",
-      ).bind(customer ?? "", tier, active ? "active" : "cancelled", object?.current_period_end ? new Date(object.current_period_end * 1000).toISOString() : null, nowIso()).run();
-      await env.DB.prepare(
-        "UPDATE guest_purchases SET tier = ?2, status = ?3, current_period_end = ?4, updated_at = ?5 WHERE stripe_customer_id = ?1",
-      ).bind(customer ?? "", tier, active ? "active" : "cancelled", object?.current_period_end ? new Date(object.current_period_end * 1000).toISOString() : null, nowIso()).run();
-    } else if (type === "invoice.paid" || type === "charge.refunded") {
-      if (type === "invoice.paid" && customer) {
-        await env.DB.prepare(
-          "UPDATE visitors SET tier = COALESCE(?2, tier), status = 'active', current_period_end = COALESCE(?3, current_period_end), updated_at = ?4 WHERE stripe_customer_id = ?1",
-        )
-          .bind(
-            customer,
-            tierId,
-            object?.lines?.data?.[0]?.period?.end
-              ? new Date(object.lines.data[0].period.end * 1000).toISOString()
-              : object?.period_end
-                ? new Date(object.period_end * 1000).toISOString()
-                : null,
-            nowIso(),
-          )
-          .run();
-      }
-      if (type === "invoice.paid" && customer) {
-        await env.DB.prepare(
-          "UPDATE guest_purchases SET status = 'active', updated_at = ?2 WHERE stripe_customer_id = ?1",
-        )
-          .bind(customer, nowIso())
-          .run();
-      }
-      await env.DB.prepare("INSERT INTO events (id, visitor_id, name, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)")
-        .bind(`e_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`, visitorRef, type, JSON.stringify({ amount_usd: amount, tier: tierId }), nowIso())
-        .run();
+    // The event is verified; the same shared fulfillment serves the signed
+    // platform relay, with the same dedupe and the same grant rules.
+    try {
+      return await fulfillStripeEvent(event, env, raw, "stripe_webhook");
+    } catch (err) {
+      if (err?.relayStatus) return json({ error: String(err.message).slice(0, 100) }, err.relayStatus);
+      console.warn(`webhook-fulfillment-failed: ${err?.message ?? err}`);
+      return json({ error: "fulfillment_failed" }, 500);
     }
-    if (type === "checkout.session.completed") {
-      await recordSiteEvent(env, "purchase", "/api/pay/webhook", { plan: tierId ?? "pro", amount_usd: amount });
-    } else if (type === "invoice.paid") {
-      await recordSiteEvent(env, "purchase", "/api/pay/webhook", { plan: tierId ?? "pro", amount_usd: amount });
-    } else if (type === "charge.refunded") {
-      await recordSiteEvent(env, "refund", "/api/pay/webhook", { plan: tierId ?? "pro", amount_usd: amount });
-    }
-    return json({ received: true, type });
   }
 
   // ---- sign-in with the site's own Google client ---------------------------
@@ -1719,6 +1622,22 @@ export default {
       }
     }
 
+    // The platform's two read-only modules first: the broker sign-in
+    // (/api/_shipsite/*, /api/auth/config, /start, /callback) and the signed
+    // /api/pay/relay. They answer nothing outside their own routes, so
+    // /api/auth/me, /api/auth/logout and /api/pay/webhook below keep reaching
+    // this site's own handlers.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+
+    const relayResponse = await handleShipsiteRelay(request, env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      fulfill: (event, e) => fulfillStripeEvent(event, e),
+    });
+    if (relayResponse) return relayResponse;
+
+    // Every /api/ route below is this Worker's own, with its own transport
+    // headers, cache rules and noindex; the static asset binding never sees it.
     if (url.pathname.startsWith("/api/")) {
       let response;
       try {
