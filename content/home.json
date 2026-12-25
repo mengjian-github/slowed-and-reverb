@@ -19,29 +19,19 @@
     {
       "id": "how-it-works",
       "title": "From upload to first listen",
-      "body": "The tool turns one audio file into a new version you can hear and download on the same page, and your original file remains untouched. For the full walkthrough with tested starting values, follow the [slowed and reverb guide](/how-to-make-slowed-and-reverb/).",
-      "items": [
-        {
-          "title": "Duration follows speed",
-          "body": "Output length equals source length divided by speed. At 0.8× speed, a four-minute song becomes five minutes; the reverb tail inside the mix is shaped along with the program material rather than appended as silence."
-        },
-        {
-          "title": "Empty inputs stay honest",
-          "body": "Before you choose a file, the workspace waits for your own song. Use the explicit sample action when you only want to hear what the effect does before committing one of your tracks."
-        }
-      ],
+      "body": "One audio file becomes a new version you can hear and download on the same page; your original stays untouched. For the full walkthrough with tested starting values, follow the [slowed and reverb guide](/how-to-make-slowed-and-reverb/).",
       "steps": [
         {
           "title": "Load a song or open a preset",
-          "body": "Choose an audio file from your phone or computer. The browser decodes it into memory and applies a starting balance of slower playback and room ambience; a preset page or guide link can supply those starting values for you."
+          "body": "Pick an audio file; the browser decodes it and applies a starting balance of slower playback and room ambience."
         },
         {
           "title": "Shape the result while listening",
-          "body": "Change playback speed, shift pitch and set the reverb amount for a small room or a washed-out tail. Each adjustment updates the processed version in place."
+          "body": "Change speed, pitch and reverb — each adjustment updates the processed version in place."
         },
         {
           "title": "Compare, then export",
-          "body": "Play the opening, a vocal chorus and the final chord rather than judging only the first five seconds, then export the full result as a separate audio file."
+          "body": "Judge the chorus, not just the opening, then export the whole result."
         }
       ]
     },
@@ -52,67 +42,63 @@
       "items": [
         {
           "title": "Slowed + Reverb",
-          "body": "A balanced starting point near 0.85× speed, −2 semitones of pitch and 35% reverb. It suits pop, R&B and melodic hip-hop where you want a heavier feel without pushing vocals into a muddy register."
+          "body": "Near 0.85× speed, −2 semitones and 35% reverb — a heavier feel without muddy vocals."
         },
         {
           "title": "Nightcore",
-          "body": "Nightcore runs around 1.25x speed with raised pitch and a lighter touch of space, giving vocals a bright, animated edge. If that sound is your main destination, the [nightcore maker](/nightcore-maker/) opens a page dedicated to it."
+          "body": "Around 1.25x speed with raised pitch and a lighter touch of space; the [nightcore maker](/nightcore-maker/) opens a page dedicated to it."
         },
         {
           "title": "Sped Up",
-          "body": "A clean starting lift near 1.15× speed with neutral pitch adjustment and modest ambience. Use it when you want extra momentum for a short clip; visit the [sped up song maker](/sped-up-song-maker/) for a focused workflow."
+          "body": "A clean lift near 1.15× speed with neutral pitch and modest ambience; the [sped up song maker](/sped-up-song-maker/) gives it a focused workflow."
         },
         {
           "title": "Daycore",
-          "body": "Daycore leans much slower, around 0.7× speed with a lower pitch setting near −3 semitones and 35% reverb. It creates a hazy, worn-through-the-wall character. The [daycore maker](/daycore-maker/) centers on this mood."
+          "body": "Around 0.7× speed, −3 semitones and 35% reverb — hazy and worn-through-the-wall; the [daycore maker](/daycore-maker/) centers on it."
         },
         {
           "title": "Reverb",
-          "body": "Keep original speed and pitch while adding ambience alone. For deeper tails or instrumental decoration, the [reverb adder](/reverb-adder/) gives space its own page; for heavy, slowed Houston-inspired settings, try the [chopped and screwed preset](/chopped-and-screwed-preset/)."
+          "body": "Original speed and pitch with ambience alone; the [reverb adder](/reverb-adder/) gives space its own page, and the [chopped and screwed preset](/chopped-and-screwed-preset/) covers heavy Houston settings."
         }
       ]
     },
     {
       "id": "files-and-exports",
       "title": "Files, formats and memory",
-      "body": "Compressed downloads are convenient for transport, while uncompressed exports are predictable to render and edit. Browser decoding and available device memory set the practical boundaries.",
+      "body": "Browser decoding and device memory set the practical boundaries; the guide covers exporting and editing in detail.",
       "items": [
         {
           "title": "Common input formats",
-          "body": "MP3, WAV, M4A, AAC, OGG, Opus, FLAC and WebM audio can be read where your browser supplies a working decoder. Codec support varies between browsers. If one download fails to decode, try another export of the same recording or a WAV copy rather than assuming the song itself is damaged."
+          "body": "MP3, WAV, M4A, AAC, OGG, Opus, FLAC and WebM audio, wherever your browser supplies a working decoder."
         },
         {
           "title": "Why WAV files grow",
-          "body": "A 16-bit WAV stores uncompressed sample data, so it is much larger than an MP3 of the same performance. Slower playback also produces more samples because the track lasts longer. Leave spare storage space on a phone before a long WAV export, especially when saving into a cloud folder."
+          "body": "A 16-bit WAV stores uncompressed sample data, so it is much larger than an MP3, and slower playback lasts longer."
         },
         {
           "title": "When you need more",
-          "body": "Paid plans add higher-resolution 24-bit WAV, 320 kbps MP3 export and finer tone shaping alongside larger monthly allowances. Current plan prices and limits live on the [plans and account page](/pricing/), so you can check them only when a free export no longer fits the job."
-        },
-        {
-          "title": "Move a clip between apps",
-          "body": "For TikTok, Reels or YouTube Shorts, import the exported audio into your video editor rather than screen-recording playback. Direct file import avoids capturing room noise and preserves the timing you approved during listening."
+          "body": "Paid plans add 24-bit WAV, 320 kbps MP3 and finer tone shaping; current prices and limits live on the [plans and account page](/pricing/)."
         }
       ]
     },
     {
       "id": "faq",
       "title": "Questions before you export",
-      "body": "Short answers on cutting a clip, spatial effects, live preview and tempo preparation."
+      "body": "Short answers here; the [full walkthrough](/how-to-make-slowed-and-reverb/) covers tested starting values step by step."
     }
   ],
   "faq": [
     {
       "question": "Can I export only the chorus instead of the whole song?",
-      "answer": "This workspace renders and exports the complete uploaded track rather than trimming a selected region. If you only need a chorus for a short video, make your speed, pitch and reverb adjustments here first, download the full result, and cut the exact section inside your video editor."
+      "answer": "This workspace exports the complete uploaded track. Adjust, download the full result, then cut the section you need inside your video editor — the guide's [exporting steps](/how-to-make-slowed-and-reverb/) cover the rest."
     },
     {
       "question": "Is reverb the same thing as delay or echo?",
-      "answer": "No. Delay repeats a sound as distinct copies after a set interval, so you can often count individual echoes. Reverb blends many reflections into a continuous tail that suggests room size and distance. On this page you are shaping that blended ambience rather than adding rhythmic repeats."
+      "answer": "No. Delay repeats a sound as distinct copies you can often count, while reverb blends many reflections into a continuous tail that suggests room size. This page shapes that blended ambience."
     },
     {
       "question": "Should I judge reverb on a phone speaker or headphones?",
-      "answer": "Headphones reveal the tail's width and small timing details, while a phone speaker exposes whether the vocal still cuts through a tiny mono-like driver. Check both if you can. Judge the ending decay on headphones first, then confirm at normal phone volume that the lead stays clear."
+      "answer": "Headphones reveal the tail's width, while a phone speaker shows whether the vocal still cuts through. Judge the decay on headphones first, then confirm at normal phone volume."
     },
     {
       "question": "How do I choose speed when matching a known tempo?",
@@ -148,7 +134,7 @@
             "name": "Can I export only the chorus instead of the whole song?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "This workspace renders and exports the complete uploaded track rather than trimming a selected region. If you only need a chorus for a short video, make your speed, pitch and reverb adjustments here first, download the full result, and cut the exact section inside your video editor."
+              "text": "This workspace exports the complete uploaded track. Adjust, download the full result, then cut the section you need inside your video editor."
             }
           },
           {
@@ -156,7 +142,7 @@
             "name": "Is reverb the same thing as delay or echo?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Delay repeats a sound as distinct copies after a set interval, so you can often count individual echoes. Reverb blends many reflections into a continuous tail that suggests room size and distance. On this page you are shaping that blended ambience rather than adding rhythmic repeats."
+              "text": "No. Delay repeats a sound as distinct copies you can often count, while reverb blends many reflections into a continuous tail that suggests room size. This page shapes that blended ambience."
             }
           },
           {
@@ -164,7 +150,7 @@
             "name": "Should I judge reverb on a phone speaker or headphones?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Headphones reveal the tail's width and small timing details, while a phone speaker exposes whether the vocal still cuts through a tiny mono-like driver. Check both if you can. Judge the ending decay on headphones first, then confirm at normal phone volume that the lead stays clear."
+              "text": "Headphones reveal the tail's width, while a phone speaker shows whether the vocal still cuts through. Judge the decay on headphones first, then confirm at normal phone volume."
             }
           },
           {

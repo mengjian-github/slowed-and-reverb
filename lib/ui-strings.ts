@@ -87,7 +87,7 @@ const en = {
   comparePlans: "Compare the plans",
   onThisPage: "On this page",
   backToTool: "Back to the tool",
-  slowASong: "Slow a song",
+  slowASong: "Slow it down",
   startFree: "Start free",
   salesPaused: "Plans are not on sale in this preview yet.",
 
