@@ -114,6 +114,10 @@ function planRowFor(planId, period) {
   // A yearly checkout names its period: ?plan=pro&period=year charges pro-year,
   // never the monthly row.
   if (period === "year" && !key.endsWith("-year")) key = `${key}-year`;
+  // A supplied period must be one the pricing contract sells: month or year.
+  // Anything else (?period=week) is rejected, never silently charged monthly.
+  if (period !== undefined && period !== null && period !== "" &&
+      period !== "month" && period !== "year") return null;
   if (PLAN_ROWS[key]) return { key, ...PLAN_ROWS[key] };
   if (key === "pro") return { key: "pro-month", ...PLAN_ROWS["pro-month"] };
   if (key === "studio") return { key: "studio-month", ...PLAN_ROWS["studio-month"] };
@@ -227,7 +231,8 @@ function visitorCookie(id) {
 // page with ?sign_in=unavailable instead of a broken Google screen.
 
 const SESSION_COOKIE = "shipsite_session";
-const HINT_COOKIE = "shipsite_signed_in";
+// The hint cookie is named shipsite_session_hint (platform session contract).
+const HINT_COOKIE = "shipsite_session_hint";
 const STATE_COOKIE = "shipsite_oauth_state";
 const SESSION_DAYS = 30;
 // Google's published signing keys (https://www.googleapis.com/oauth2/v3/certs):
@@ -1267,7 +1272,16 @@ async function handleApi(request, env, url) {
     const origin = siteOrigin(env, request);
     const returnTo = safeReturnTo(url.searchParams.get("returnTo"));
     const client = googleClient(env);
-    if (!client) return redirect(`${origin}${withParam(returnTo, "sign_in", "unavailable")}`, 303);
+    // Without a configured provider this site's sign-in is unavailable, not a
+    // dead link: a browser navigation lands on the tool with the reason, a
+    // fetch gets the JSON 409 (owner-accounts.md, "Sign in with Google").
+    if (!client) {
+      const accept = request.headers.get("accept") ?? "";
+      if (!request.headers.get("x-requested-with") && accept.includes("text/html")) {
+        return redirect(`${origin}${withParam(returnTo, "sign_in", "unavailable")}`, 303);
+      }
+      return json({ error: "sign_in_unavailable", provider: "google" }, 409);
+    }
     const state = randomToken(24);
     const nonce = randomToken(24);
     const redirectUri = `${origin}/api/auth/google/callback`;
@@ -1632,7 +1646,7 @@ export default {
 
     const relayResponse = await handleShipsiteRelay(request, env, {
       projectId: env.SHIPSITE_PROJECT_ID,
-      fulfill: (event, e) => fulfillStripeEvent(event, e),
+      fulfill: (event, e) => fulfillStripeEvent(event, e, event?.data?.raw ?? "", "relay"),
     });
     if (relayResponse) return relayResponse;
 
