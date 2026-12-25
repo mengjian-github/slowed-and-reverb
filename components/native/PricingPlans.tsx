@@ -110,8 +110,13 @@ function PlanGrid({
                 style={{ margin: "0.5rem 0 0", fontSize: "0.8125rem", color: "inherit", opacity: 0.85 }}
               >
                 {plan.recommended ? (
-                  <>
-                    <span style={{ display: "block" }}>7-day money-back · cancel anytime</span>
+            <>
+              <span style={{ display: "block" }}>
+                7-day money-back · cancel anytime from the{" "}
+                <a href="/api/pay/portal" data-shipsite-billing-portal="true">
+                  billing portal
+                </a>
+              </span>
                     <span>Card · Apple Pay · Google Pay · Link</span>
                   </>
                 ) : (
@@ -154,7 +159,7 @@ export function PlanEntryOffer() {
 
   return (
     <p className="plan-entry-offer">
-      <strong>$1 for the first month, then $6 a month on Pro — new customers only.</strong>{" "}
+      <strong>$2.99 for the first month, then $6.49 a month on Pro — new customers only.</strong>{" "}
       {limits
         ? [
             byId("free") &&
@@ -300,8 +305,11 @@ export function PricingPlans({
             : `${results} ${results === 1 ? "song" : "songs"} slowed on this site this week.`}
       </p>
       <p className="plan-terms">
-        Full refund inside the money-back window · Cancel anytime from your{" "}
-        <a href="/account/">account page</a> — <a href="/refunds/">refund policy</a>.
+        Full refund inside the money-back window · Cancel anytime from the{" "}
+        <a href="/api/pay/portal" data-shipsite-billing-portal="true">
+          billing portal
+        </a>{" "}
+        — <a href="/refunds/">refund policy</a>.
       </p>
     </div>
   );
