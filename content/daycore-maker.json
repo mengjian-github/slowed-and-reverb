@@ -128,7 +128,7 @@
     {
       "id": "source-and-export",
       "title": "Source files and clean WAV export",
-      "body": "The browser tool reads common compressed and uncompressed audio formats, including MP3, WAV, M4A, AAC, OGG, OGA, OPUS, FLAC and WebM audio, up to 40 MB per file. It writes a 16-bit WAV whose running length follows the source divided by your chosen speed.",
+      "body": "The file hint by the upload area names the accepted formats and the 40 MB per-file limit; the export writes a 16-bit WAV whose running length follows the source divided by your chosen speed.",
       "steps": [
         {
           "title": "Start from the cleanest source you own",

@@ -52,6 +52,15 @@ export function NightcoreMakerPage({ content, config }: NativeRouteProps) {
             </p>
           </div>
         </section>
+        <section className="section">
+          <h2>Nightcore maker questions</h2>
+          <div className="body">
+            <p>
+              These answers cover practical details that come up once you
+              start experimenting with tracks of your own.
+            </p>
+          </div>
+        </section>
         <Faq entries={content.faq} />
         <Closing
           title="Pitch up the next song"
