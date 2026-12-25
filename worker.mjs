@@ -99,10 +99,10 @@ const TIERS = {
 };
 
 const PLAN_ROWS = {
-  "pro-month": { tierId: "pro", period: "month", amount: 600, interval: "month" },
-  "pro-year": { tierId: "pro", period: "year", amount: 6000, interval: "year" },
-  "studio-month": { tierId: "studio", period: "month", amount: 1200, interval: "month" },
-  "studio-year": { tierId: "studio", period: "year", amount: 12000, interval: "year" },
+  "pro-month": { tierId: "pro", period: "month", amount: 649, interval: "month" },
+  "pro-year": { tierId: "pro", period: "year", amount: 6490, interval: "year" },
+  "studio-month": { tierId: "studio", period: "month", amount: 1199, interval: "month" },
+  "studio-year": { tierId: "studio", period: "year", amount: 11990, interval: "year" },
 };
 
 function planRowFor(planId, period) {
@@ -155,10 +155,10 @@ function plansPayload(env) {
       {
         id: "pro",
         name: "Pro",
-        price: 6,
+        price: 6.49,
         period: "month",
-        annualPrice: 60,
-        introPrice: 1,
+        annualPrice: 64.9,
+        introPrice: 2.99,
         introPeriod: "month",
         ...tierLimits("pro"),
         checkout: "/api/pay/checkout?plan=pro",
@@ -167,9 +167,9 @@ function plansPayload(env) {
       {
         id: "studio",
         name: "Studio",
-        price: 12,
+        price: 11.99,
         period: "month",
-        annualPrice: 120,
+        annualPrice: 119.9,
         ...tierLimits("studio"),
         checkout: "/api/pay/checkout?plan=studio",
         checkoutAnnual: "/api/pay/checkout?plan=studio&period=year",
@@ -549,14 +549,14 @@ async function productsFor(env) {
 // who cancels does not get it again. Stored once per mode in D1.
 async function introPromo(env) {
   const mode = stripeMode(env);
-  const key = `intro_promo:pro-month:${mode}`;
+  const key = `intro_promo:pro-month:350:${mode}`;
   const row = await env.DB.prepare("SELECT value FROM settings WHERE key = ?1").bind(key).first();
   if (row?.value) return row.value;
   const coupon = await stripe(env, "coupons", {
-    amount_off: 500,
+    amount_off: 350,
     currency: "usd",
     duration: "once",
-    name: "Pro: $1 first month",
+    name: "Pro: $2.99 first month",
     "metadata[shipsite_project_id]": String(env.SHIPSITE_PROJECT_ID ?? ""),
     "metadata[shipsite_tier_id]": "pro",
   });
@@ -1066,7 +1066,7 @@ async function handleApi(request, env, url) {
         try {
           params["discounts[0][promotion_code]"] = await introPromo(env);
           delete params.allow_promotion_codes;
-          checkoutAmount = Math.max(0, row.amount - 500);
+          checkoutAmount = Math.max(0, row.amount - 350);
         } catch (error) {
           console.warn(`intro-promo-unavailable: ${error?.message ?? error}`);
         }
