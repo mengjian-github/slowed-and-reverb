@@ -1,121 +1,153 @@
 {
-  "title": "Slowed and Reverb Studio — Fine-Tune, Preview, Export WAV",
-  "description": "A slowed and reverb studio in your browser — the slow and reverb studio where you tune speed, pitch, reverb mix and decay by hand in real time, hear the whole track, and export a WAV. All processing stays on your device.",
+  "title": "Slowed and Reverb Studio — Free Browser Audio Processor",
+  "description": "Use a free slowed and reverb studio in your browser: slow or speed up a song, shape pitch and reverb, preview instantly and export WAV without uploading files.",
   "h1": "Slowed and Reverb Studio",
-  "updated": "2026-12-14",
-  "heroText": "This page is a real working studio: upload a song, tune speed, pitch, reverb mix and decay in real time while it plays, and export a WAV — the whole job processed locally on your own device. Drop a song into the panel, the slowed preset is already on, and you hear sound within seconds — nothing to install, no account to make, and the audio never leaves your device. Tune it by hand until it matches the edit in your head, then export the whole track as a WAV. Drop a song into the panel, the slowed preset is already on, and you hear sound within seconds — nothing to install, no account to make, and the audio never leaves your device. Tune it by hand until it matches the edit in your head, then export the whole track as a WAV.",
-  "ctas": [],
+  "heroText": "This slowed and reverb studio processes your song directly inside your browser tab: pick a speed, shape pitch and reverb, listen back immediately and export a WAV of the whole track. It is free to start, needs no sign-up, and keeps your audio on your own device.",
+  "ctas": [
+    {
+      "label": "Slow my song now",
+      "href": "/slowed-and-reverb-studio/",
+      "primary": true
+    },
+    {
+      "label": "Read the step-by-step guide",
+      "href": "/how-to-make-slowed-and-reverb/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "studio",
-      "title": "The studio, on this page",
-      "body": "This panel is the working tool, not a picture of it. Add a song from your phone or computer, and the slowed preset loads with it so you are auditioning an actual slowed and reverb edit almost immediately. Every control stays live while the track plays, and the export button sits in the same panel — from file to finished WAV without leaving this page or handing over an email address."
-    },
-    {
-      "id": "why-a-studio",
-      "title": "What a studio adds over a one-click maker",
-      "body": "A one-click generator hands you one locked result: its speed, its reverb, take it or leave it. That is fine when the default happens to fit the song, but most songs need a nudge — a vocal that sits lower, a tail that rings longer, a lean that stops just short of smearing the words. A studio gives you those decisions. You set four axes by hand, hear the result while you move them, and judge the mix in the preview before you commit anything to a file."
-    },
-    {
-      "id": "the-four-controls",
-      "title": "The four controls",
-      "body": "Each of these moves while the track plays, so you tune by ear instead of guessing at numbers and re-rendering:",
+      "id": "sound-workspace",
+      "title": "One connected workspace",
+      "body": "Speed runs from 0.5× to 1.5×, pitch shifts between −6 and +6 semitones, and reverb blends from 0% to 100%. Each export lasts exactly the source length divided by the speed factor.",
       "items": [
         {
-          "title": "Playback speed",
-          "body": "From a subtle lean to daycore-slow. This is the axis that sets the whole mood, and small moves matter — a step of a few percent changes the character more than most people expect."
+          "title": "Slower, lower and spacious",
+          "body": "At 0.85× speed, a 3:00 recording stretches to about 3:32. Pitch shifts by semitones without forcing you to change tempo separately."
         },
         {
-          "title": "Pitch shift",
-          "body": "Set independently of speed. The classic slowed sound drops the pitch along with the tempo, but you can slow a track while keeping the voice in its original key, or drop the key while leaving the tempo alone."
+          "title": "Independent pitch control",
+          "body": "Lowering pitch darkens vocals and bass; raising it brightens them. Pitch and speed are set independently so you can tune the mood."
         },
         {
-          "title": "Reverb mix",
-          "body": "Dry to wet. Low keeps the vocal in front with just a haze around it; high drowns the track in the tail. Around half wet is where most edits sit."
-        },
-        {
-          "title": "Reverb decay",
-          "body": "The tail length — how long the reverb rings after each hit. Longer decay suits sparse arrangements; shorter keeps dense mixes tight."
+          "title": "Room-sized reverb",
+          "body": "Higher reverb values add a tail around drums and vocals. Keep it moderate on dense mixes so transients stay clear."
         }
       ]
     },
     {
-      "id": "preset-to-your-sound",
-      "title": "From preset to your own sound in three moves",
-      "body": "You never start from a blank panel. The route from loaded song to finished edit is three moves, and the settings stay live on the panel the whole time so you can loop back and adjust at any point."
-    },
-    {
-      "id": "preview-before-export",
-      "title": "Hear the whole track back before you export",
-      "body": "Preview and export run the same on-device render path, so the WAV contains exactly what you auditioned — the same speed, the same tail, the same balance. There is no second render on a server that might interpret your settings differently, because there is no server: the audio never leaves your browser. What you approve in the preview is, byte for byte in character, what you download."
-    },
-    {
-      "id": "export-wav",
-      "title": "Export the entire track as a WAV",
-      "body": "The export button writes the full-length track to your downloads right in the page. No email gate before the download, no sign-in, no browser extension to install. That last one matters: studio.slowed.app asks you to add an extension to audition and hand over an email to download. Here the whole job — audition and export — happens in the tab you already have open. The trade-off is stated plainly: the free export is WAV only, and the paid tier adds batch exports, MP3 and lossless-quality options and saved presets on top of it. The free tier is not a stripped trial of the panel — every control on this page works without an account, on your device, with no quota attached.",
+      "id": "files-and-limits",
+      "title": "Files and free limits",
+      "body": "The studio reads MP3, WAV, M4A, AAC, OGG, OGA, Opus, FLAC and WebM files. Free use covers uploads up to 40 MB and tracks up to 10 minutes long, with 10 free exports a day.",
       "items": [
         {
-          "title": "Full length, not a sample",
-          "body": "The WAV covers the entire song, not a thirty-second demo — finish the mix, export once, and the file is ready to post."
+          "title": "16-bit WAV output",
+          "body": "Exports download as uncompressed 16-bit WAV files, which slot cleanly into video editors, DAWs and audio converters."
+        },
+        {
+          "title": "Paid headroom",
+          "body": "If your library has larger masters or longer mixes, Pro and Studio lift the size, duration and monthly export caps through [your account](/account/)."
         }
       ]
     },
     {
-      "id": "one-panel-four-directions",
-      "title": "One panel, other directions too",
-      "body": "Because the same axes do double duty, this studio is also where a nightcore or daycore edit gets made — the presets just move the sliders to a different corner of the same controls. If you know the single direction you want and nothing else, the focused tools do that one job with fewer decisions: the [nightcore maker](/nightcore-maker/) for the sped-up bright end, the [daycore maker](/daycore-maker/) for the slow dreamy end, and the [reverb adder](/reverb-adder/) when the tempo is right and only the space is missing. This page is the one to use when you want a hand on all four axes at once."
-    },
-    {
-      "id": "another-name",
-      "title": "Slow and reverb studio: another name for this same panel",
-      "body": "Searchers arrive here under both names — some type \"slow and reverb studio\", others \"slowed and reverb studio\" — and they are asking for the same thing: a page where you load a song, shape it and keep the result. Both phrases point at this panel. It is one real studio, not a demo: upload a song, adjust speed, pitch, reverb mix and decay in real time while you listen, and export the finished track as a WAV, with every step of the processing done locally on your own device."
-    },
-    {
-      "id": "duration-math",
-      "title": "A checkable example: a 3:30 song at 0.85× runs about 4:07",
-      "body": "Slowing a track stretches it, and the stretch is simple arithmetic you can check against your own export. A 3:30 song is 210 seconds. At 0.85× speed it plays for 210 ÷ 0.85 ≈ 247 seconds — about 4:07. The same rule runs in any direction: divide the original length by the speed and you have the new one, so a 0.85× export of a 3:30 song should land a few seconds either side of 4:07 depending on the reverb tail. If the file you download is near that length, the slowdown did exactly what the slider promised."
-    },
-    {
-      "id": "phone-three-steps",
-      "title": "Using the studio on a phone: three steps to your WAV",
-      "body": "The panel works in the phone's browser with nothing to install, and the whole job is three steps.",
+      "id": "presets-and-styles",
+      "title": "Presets for every mood",
+      "body": "Built-in starting points give you a working balance of tempo, pitch and space before you fine-tune by ear.",
       "items": [
         {
-          "title": "Load the song",
-          "body": "Tap the upload area and pick the track from your phone's files. It stays on the device — the tuning and the render both happen locally."
+          "title": "Slowed",
+          "body": "0.85× speed, −2 semitones and 35% reverb for the classic warm, drifting feel."
         },
         {
-          "title": "Tune with the preview",
-          "body": "Move speed, pitch, reverb mix and decay while the track plays, and hear every change in real time. A three-minute song renders in well under a minute on a recent phone, and the export always produces the full track, never a clip."
+          "title": "Sped up",
+          "body": "1.15× speed, 0 semitones and 15% reverb for brighter, punchier hooks — or visit the [sped up song maker](/sped-up-song-maker/)."
+        },
+        {
+          "title": "Daycore",
+          "body": "0.7× speed, −3 semitones and 35% reverb for heavy, sunken versions, also on our [daycore maker](/daycore-maker/)."
+        },
+        {
+          "title": "Nightcore",
+          "body": "1.0× speed, +5 semitones and 15% reverb, or open the [nightcore maker](/nightcore-maker/) for faster, higher presets."
+        }
+      ]
+    },
+    {
+      "id": "studio-steps",
+      "title": "From file to export",
+      "body": "Three passes are usually enough to land on a version worth keeping.",
+      "steps": [
+        {
+          "title": "Load a song",
+          "body": "Drop an audio file into the tool above; decoding happens locally in this tab."
+        },
+        {
+          "title": "Shape and listen",
+          "body": "Choose a starting preset or adjust speed, pitch and reverb, then play the processed preview to check vocals and bass."
         },
         {
           "title": "Export the WAV",
-          "body": "Press export and the finished WAV lands in your downloads, full length, ready to post."
+          "body": "Once the balance sounds right, render and download the full-length WAV to your device."
         }
       ]
     },
     {
-      "id": "start-now",
-      "title": "Scroll up and make the edit",
-      "body": "This studio is this site's own browser tool — the same panel as the homepage, opened here for the fine-tuning job. Nothing above it stands between you and the export: tune the track with the preview, then export the WAV. Open the panel and drop your song in."
+      "id": "start-slowed-and-reverb",
+      "title": "Start a slowed and reverb track",
+      "body": "Drop a song into the player above and hear your first pass in seconds."
     }
   ],
   "faq": [
     {
-      "question": "Does a slowed and reverb studio work on a phone?",
-      "answer": "Yes — the panel is built for the phone's browser first. Load the song from your files, tune with the preview, and export straight to your downloads; nothing to install, and the render never leaves the phone."
+      "question": "Does this slowed and reverb studio upload my music to a server?",
+      "answer": "No. Decoding, speed change, pitch shifting and reverb all run inside your browser tab. Your source file stays on your device, and the exported WAV downloads straight to your folder."
     },
     {
-      "question": "What is the difference between slowed and daycore?",
-      "answer": "Daycore is the name for the deep end of the same effect: a heavier slowdown with the pitch dropped along with it. In this studio it is one preset among the five, and the speed and pitch axes take you anywhere between a subtle lean and full daycore."
+      "question": "Why is WAV export useful if I share clips online?",
+      "answer": "WAV keeps full uncompressed quality for editing in a DAW or video editor. If a social platform asks for a smaller file, compress a copy of the WAV rather than re-editing the original."
     },
     {
-      "question": "Do I need to create an account to export?",
-      "answer": "No. The free export asks for no email, no sign-in and no extension — the WAV downloads straight from the page once the render finishes."
+      "question": "Is Slowed and Reverb Studio affiliated with recording artists or labels?",
+      "answer": "No. Slowed and Reverb is an independent site run by its owner, with no affiliation with TikTok, YouTube or the artists and labels whose recordings you process."
     },
     {
-      "question": "Can I use the exported track in a cover or a remix I post?",
-      "answer": "The file is yours to use, but an edit of a song you do not own is a derivative work, so credit the original artist and check the platform you post to — it decides what is allowed."
+      "question": "Can I process more than one song at once?",
+      "answer": "The workspace is built around one song at a time so you can judge its tempo, pitch and reverb carefully. Export one version, then load the next track."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Slowed and Reverb",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "url": "https://slowed-and-reverb.com/slowed-and-reverb-studio/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://slowed-and-reverb.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Slowed and Reverb Studio",
+            "item": "https://slowed-and-reverb.com/slowed-and-reverb-studio/"
+          }
+        ]
+      }
+    ]
+  }
 }

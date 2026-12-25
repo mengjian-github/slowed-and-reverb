@@ -1,209 +1,252 @@
 {
-  "title": "Daycore Maker — Slow Any Song With Reverb in Your Browser",
-  "updated": "2026-12-13",
-  "description": "Make a daycore edit in your browser: slow the song, add reverb, hear the exact export, then download the full WAV free. No sign-up; audio stays on your device.",
-  "h1": "Daycore Maker: slow a song and add reverb",
-  "heroText": "The panel below is the whole tool, and it is already set to daycore: choose the song you own and it loads into the panel slowed, with the reverb on, so the result plays inline before you decide anything. Nothing to install, no account.",
-  "ctas": [],
-  "sections": [
+  "title": "Daycore Maker — Slow Down Any Song for Daycore Online",
+  "description": "Use this daycore maker to slow a song to 0.7x, lower pitch by 3 semitones and add 35% reverb, then preview and export a WAV locally in your browser.",
+  "h1": "Daycore Maker for slower songs",
+  "heroText": "This daycore maker opens on the classic slow, low and spacious starting point: 0.7× speed, 3 semitones down and 35% reverb. Drop in a song to hear the change in your browser, adjust the balance until the vocal sits right, and export the whole result as a WAV. Your file is processed on your own device rather than sent to a remote studio queue.",
+  "ctas": [
     {
-      "id": "what-daycore-is",
-      "title": "What the three daycore numbers each solve",
-      "body": "Daycore is three numbers working together, not just a slowdown. On this page the preset sets all three before you touch anything: 0.7× speed, −3 semitones and a 35% reverb mix. Each one answers a different question about the sound:",
-      "table": {
-        "caption": "The daycore preset, one number at a time",
-        "columns": [
-          "Value",
-          "What it solves",
-          "What happens to your song"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "0.7× speed",
-              "The weight",
-              "The track plays at 70% of its original tempo — the drag that makes the edit feel heavy. A three-minute song runs about four and a quarter minutes."
-            ]
-          },
-          {
-            "cells": [
-              "−3 semitones",
-              "The tone",
-              "Slowing a real tape drops the pitch with the tempo, so −3 st is what keeps the result honest: every note sits a minor third lower, and the vocal darkens with it."
-            ]
-          },
-          {
-            "cells": [
-              "35% reverb",
-              "The glue",
-              "A third of what you hear is the tail. It bridges the gaps the slower tempo opens between hits, so the edit sounds like one performance in one room instead of a stretched file."
-            ]
-          }
-        ]
-      }
+      "label": "Make a daycore version",
+      "href": "/daycore-maker/",
+      "primary": true
     },
     {
-      "id": "preset-numbers",
-      "anchors": [
-        "preset-and-controls"
+      "label": "Read the slowed and reverb guide",
+      "href": "/how-to-make-slowed-and-reverb/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How daycore changes a song",
+      "body": "Daycore combines slower playback, a lower key and a longer sense of space. In this tool those three choices are separate musical decisions, so a darker vocal does not have to mean a washed-out mix, and a slower tempo does not force you to accept a specific pitch offset.",
+      "steps": [
+        {
+          "title": "Slow tempo and hear time stretch",
+          "body": "The daycore preset starts at 0.7× speed, meaning every second of source music takes 1 ÷ 0.7, or about 1.43 seconds, to play. A three-minute track therefore becomes roughly 4 minutes 17 seconds long, and the exported file runs for that full stretched duration. People sometimes call very slow audio half speed, but literal half speed is 0.5× and makes a track twice as long; daycore sits noticeably faster than that. The speed range runs from 0.5× to 1.5×, giving you room to test anything from an extreme crawl to a gentle relaxation of the original groove without touching the other settings."
+        },
+        {
+          "title": "Lower pitch independently of tempo",
+          "body": "The preset pairs its tempo with a shift of 3 semitones down. One semitone is one step on a piano keyboard, so moving down 3 semitones takes A to F♯ and turns a bright major-key refrain into a noticeably more melancholy colour. Because pitch is handled as its own setting here, you can test a lower vocal register without changing the running time again. The available pitch range runs from 6 semitones down to 6 semitones up. Start at the preset value, then try 2 semitones down if the singer's voice becomes too muffled or 4 semitones down if you want a deeper, more cartoon-heavy weight. Jot down the combinations you prefer rather than chasing an extreme number."
+        },
+        {
+          "title": "Shape the space with reverb",
+          "body": "Reverb at 35% places the slowed signal inside a noticeable room or hall so that notes do not simply stop dead when playback stretches them. A 0 to 100% range covers everything from a nearly dry room to a heavily washed-out atmosphere. Higher reverb fills the silence created by slower phrasing, which suits ambient pop and sparse piano, but it also blurs sharp snare hits and stacked vocal harmonies. When you compare two reverb amounts, keep the reverb tail from fooling your ears about loudness by judging clarity of the lead line first and spaciousness second."
+        }
+      ]
+    },
+    {
+      "id": "starting-points",
+      "title": "Presets and when to leave them",
+      "body": "The preset chip is a starting balance, not a rule about what a finished edit must sound like. These four built-in combinations show how speed, pitch and reverb pull in different directions; pick the one nearest your intention and adjust from there.",
+      "steps": [
+        {
+          "title": "Stay near daycore for melodic songs with space",
+          "body": "Pop ballads, dreamy synth tracks and vocal-led indie songs often respond well to the 0.7× starting point because their melodies already have sustained notes that can carry a longer tail. Leave the pitch at −3 semitones for the first full listen. Only if the lead singer sounds unnaturally chesty or the bass line loses definition should you move pitch upward by one semitone. This measured approach preserves the contrast that made the style appealing in the first place. Listeners looking for a broader family of slow, atmospheric edits can also compare the [slowed and reverb home tool](/) with this preset, since a gentler 0.85× tempo keeps more of the source recording's original bounce."
+        },
+        {
+          "title": "Move toward chopped or heavier territory deliberately",
+          "body": "Chopped starts faster than daycore at 0.75×, yet drops pitch further to −4 semitones and raises reverb to 45%. That difference is useful when a beat feels too sluggish at very low tempo but you still want the menacing, low-register vocal colour. Try changing one variable at a time from the daycore chip: first nudge speed up from 0.7× to 0.75× while leaving everything else fixed, then decide whether pitch or room size is responsible for the muddiness you hear. Our [chopped and screwed preset page](/chopped-and-screwed-preset/) explores that heavier direction in more detail, so you do not have to push reverb upward blindly on a dense hip-hop mix."
+        },
+        {
+          "title": "Avoid borrowing settings from faster styles",
+          "body": "Nightcore and sped up edits chase lift, momentum and brightness, which is the opposite problem from daycore. Their starting balances use little or no slowdown and either raise pitch or keep it neutral with minimal reverb. Applying a bright, high-energy preset and then dragging speed down afterward often leaves too little atmosphere and an awkward pitch centre. If your goal is energetic rather than reflective, open the [nightcore maker](/nightcore-maker/) or the [sped up song maker](/sped-up-song-maker/) directly. You will reach a convincing result faster by starting from the preset built for the mood you want."
+        }
       ],
-      "title": "Five presets side by side: speed, pitch, reverb and a 3-minute song's real length",
-      "body": "The panel's five presets all start from the same upload, so the fastest way to choose is to see what each does to the same three-minute song. Length is simple arithmetic: divide the original by the speed.",
       "table": {
-        "caption": "The panel's five presets on a 3:00 song",
+        "caption": "Built-in starting combinations in the song tool",
         "columns": [
-          "Preset",
+          "Style",
           "Speed",
-          "Pitch",
+          "Pitch shift",
           "Reverb",
-          "New length"
+          "What to listen for"
         ],
         "rows": [
           {
             "cells": [
               "Daycore",
               "0.7×",
-              "−3 st",
+              "−3 semitones",
               "35%",
-              "4:17"
+              "Slowed phrases, a clearly darker key and an open tail behind the vocal"
             ]
           },
           {
             "cells": [
-              "Slowed",
+              "Slowed and reverb",
               "0.85×",
-              "−2 st",
+              "−2 semitones",
               "35%",
-              "3:32"
+              "A milder slowdown that keeps more of the original groove and vocal brightness"
             ]
           },
           {
             "cells": [
               "Chopped",
               "0.75×",
-              "−4 st",
+              "−4 semitones",
               "45%",
-              "4:00"
+              "A heavier drop in register with a thicker, deeper wash around the beat"
             ]
           },
           {
             "cells": [
-              "Deep",
-              "0.6×",
-              "−1 st",
-              "80%",
-              "5:00"
-            ]
-          },
-          {
-            "cells": [
-              "Nightcore",
-              "1×",
-              "+5 st",
+              "Sped up",
+              "1.15×",
+              "0 semitones",
               "15%",
-              "3:00"
+              "Faster energy with the original key preserved and only a light room tail"
             ]
           }
         ]
       }
     },
     {
-      "id": "daycore-vs",
-      "anchors": [
-        "before-and-after"
-      ],
-      "title": "How daycore and chopped and screwed sound different",
-      "body": "Play them back to back and the difference is in the seams. Daycore slows the whole track evenly and lets the pitch fall with it, so phrases stay whole — a vocal line is the same vocal line, just lower and lazier, with the reverb smoothing over the stretched gaps. Chopped and screwed cuts the track into short segments and repeats or stutters them at a slow speed while the pitch stays put, so the tell is rhythmic: hits double up, phrases restart mid-word, and the style is carried by the cut, not the slowdown. If your edit keeps the melody intact but heavier, it is daycore; if it stutters, it is the other style. Its mirror image — the same song sped up and brightened — lives in the [nightcore maker](/nightcore-maker/). For a faster song with the pitch control at 0 st, use the [sped up song maker](/sped-up-song-maker/). The other half of the family — slower, lower, reverb on top — opens on its own with the [chopped and screwed preset](/chopped-and-screwed-preset/) already set to 0.75×, −4 st and 45% mix. Keep the tempo exactly where it is and only add the room behind it? The [reverb adder](/reverb-adder/) does just that, in the same panel."
-    },
-    {
-      "id": "three-steps",
-      "anchors": [
-        "back-at-the-panel"
-      ],
-      "title": "Make a daycore version on your phone in three steps, then check the export",
-      "body": "The whole job happens in the one panel at the top of this page, and it works in the phone's browser. For the slowed side of the family, the step-by-step [how to make slowed and reverb](/how-to-make-slowed-and-reverb/) guide walks the same panel at slower speeds.",
-      "items": [
+      "id": "worked-example",
+      "title": "A worked example from start to WAV",
+      "body": "Take a 3 minute 30 second stereo song, which is 210 seconds long, as a concrete test. With the daycore preset applied unchanged, the arithmetic and the listening checks below give you a clear standard for judging whether your export behaved correctly.",
+      "steps": [
         {
-          "title": "1. Load the song",
-          "body": "Pick the file from your phone's storage. It loads into the panel with the daycore preset — 0.7×, −3 st, 35% — already applied."
+          "title": "Predict the output length before exporting",
+          "body": "Output duration equals source duration divided by speed. For this file, 210 ÷ 0.7 = 300 seconds, which is 5 minutes exactly. The exported WAV should contain the whole track and run about 43% longer in clock time than the source, not merely a slowed-down preview loop. If you are testing with a 4 minute song instead, the source is 240 seconds and the expected result is 240 ÷ 0.7 ≈ 342.86 seconds, or about 5 minutes 43 seconds. Write the expected figure down before you press play on the exported file. Checking duration is the quickest way to catch an accidental trim or an export that finished early."
         },
         {
-          "title": "2. Preview, and move one control if the song asks",
-          "body": "Play the result in the panel. One adjustment is usually enough: a touch more reverb for a sparse mix, a little less for a dense one."
+          "title": "Check three landmarks during playback",
+          "body": "Pick three moments you know well in the original: the first sung line, the busiest drum fill and the final sustained note. Listen to each in the processed preview and compare its position in the musical phrase rather than expecting it to arrive at the same timestamp. At 0.7×, a vocal line that began at 0:30 now lands around 0:43 because earlier material has stretched as well. The first sung line should still have intelligible consonants, the drum fill should sound heavy without individual hits smearing together, and the final note should decay smoothly into the reverb tail instead of cutting off abruptly at the end of the file."
         },
         {
-          "title": "3. Export the WAV and check it against the file",
-          "body": "Export, then open the downloaded file in your player and confirm two things: it plays the whole song, and its length matches the preset's arithmetic — a 3:00 original comes back near 4:17. Preview and export use the same render path, so what you heard is what downloaded."
+          "title": "Run one controlled pitch experiment",
+          "body": "Once the unchanged preset is familiar, render or preview a second pass at the same 0.7× speed with pitch changed from −3 to −2 semitones and reverb left at 35%. A semitone difference is subtle enough to compare honestly but large enough to hear on sustained vowels and keyboard chords. Notice whether the vocal feels more natural or merely less distinctive. If you play an instrument along with the track, the −3 semitone version also transposes the music into a different key from the original recording. Choose a starting pitch that matches how you intend to use the WAV, whether that is casual listening, a personal edit or practice in a comfortable register."
+        },
+        {
+          "title": "Export WAV and verify the downloaded file",
+          "body": "After playback sounds right, export the result and open the downloaded WAV in a separate player rather than judging only the browser preview. Confirm that the player reports roughly the predicted 5 minute running time for our 210 second example and that stereo channels remain balanced. Listen again to the opening two seconds and the closing five seconds, because rendering boundaries are where fades and reverb tails most often disappoint. WAV stores uncompressed audio, so the file will be much larger than the compressed song you uploaded. That larger size is a storage trade-off, not evidence that slowing a low-quality source created extra musical detail."
         }
       ]
     },
     {
-      "id": "too-far",
-      "title": "Three signs to read before you go slower",
-      "body": "Below about 0.7× the effect stops gaining atmosphere and starts losing the song. Read these three signals before you drag the speed down further: And when you want to move speed, pitch, reverb and decay separately instead of on one preset, the [slow and reverb studio](/slowed-and-reverb-studio/) opens the same panel with all four axes left open.",
-      "items": [
+      "id": "source-and-export",
+      "title": "Source files and clean WAV export",
+      "body": "The browser tool reads common compressed and uncompressed audio formats, including MP3, WAV, M4A, AAC, OGG, OGA, OPUS, FLAC and WebM audio, up to 40 MB per file. It writes a 16-bit WAV whose running length follows the source divided by your chosen speed.",
+      "steps": [
         {
-          "title": "Words stop resolving",
-          "body": "When you can no longer follow a lyric without effort, the syllables have smeared into the reverb tail. Pull the mix down before you pull the speed down."
+          "title": "Start from the cleanest source you own",
+          "body": "A lossless WAV or FLAC source preserves cymbal texture and quiet vocal breaths that aggressive compression can already flatten, though a well-encoded MP3 or M4A is perfectly workable for a first listen. Because slowing playback stretches high-frequency artefacts as well as music, a heavily compressed rip with a harsh, metallic shimmer may sound more obvious at 0.7× than it did at normal speed. Check the original at normal volume before blaming the effect. Keeping your source below 40 MB avoids the size error, and shorter songs naturally give you room to test several creative versions without filling a phone or laptop download folder."
         },
         {
-          "title": "The low end turns to mush",
-          "body": "Bass and kick occupy the same seconds when the tempo drops, and the tail packs on top of them. If the bottom turns to one continuous hum, shorten the decay instead of slowing more."
+          "title": "Match file expectations to the longer runtime",
+          "body": "Uncompressed PCM audio stores samples continuously, which is why a stereo 16-bit WAV of several minutes can occupy tens of megabytes even when the uploaded MP3 was only a fraction of that size. Slower speed also lengthens the exported programme, adding more audio frames and therefore more bytes. Do not convert the result back and forth between compressed formats repeatedly just to save space on a temporary phone. Keep the WAV as your master copy for further editing in an audio editor, and make a compressed listening copy afterward only if a particular player or messaging app refuses WAV playback."
         },
         {
-          "title": "The key sits wrong for the vocal",
-          "body": "Every extra semitone down takes the singer further out of their recorded range. If the voice starts to sound like a different person rather than a slower take, raise the pitch toward 0 st and keep the speed."
+          "title": "Keep local processing uninterrupted",
+          "body": "Audio decoding and rendering happen inside the browser tab on your device, which means no account is required to upload a song and listen to the processed result. That convenience depends on the tab staying alive while the work finishes. On a phone, avoid locking the screen immediately after starting playback or export, and do not open memory-heavy video apps in parallel if an older device is struggling. If you are using a public or shared computer, remember that downloaded WAV files remain in that machine's downloads folder even though your song was not uploaded to a processing server."
         }
       ]
     },
     {
-      "id": "export-and-limits",
-      "title": "Export and limits",
-      "body": "The export is a whole-track WAV, processed on your device and never uploaded — no clock counting down to a deleted file, and no sign-in anywhere in the path from load to download. Duration follows the preset: at this page's daycore preset the export runs longer than the original, exactly as long as the track plays — a 3:00 song comes back near 4:17. The WAV the free plan writes is 16-bit and the paid plan raises it to 24-bit; the free plan takes a file up to 40 MB and a track up to 10 minutes, and the paid plans stretch that to 30 and then 60 minutes. Because the pitch travels down with the speed, a song pushed much below the preset can push the low end past full scale, and the export warns you before clipping creeps in — shorten the decay or raise the pitch toward 0 st before you re-export. The [how to make slowed and reverb](/how-to-make-slowed-and-reverb/) guide covers the plain slowed version, and the panel above does the rest. For fine tuning, the [slow and reverb studio](/slowed-and-reverb-studio/) leaves speed, pitch, reverb and decay open."
-    },
-    {
-      "id": "faq-numbers",
-      "title": "Common questions: can the pitch be turned off on its own, and how big can the file be",
-      "items": [
+      "id": "troubleshooting",
+      "title": "Fix muddy or tiring results",
+      "body": "When a daycore edit sounds wrong, the cause is usually a clash between room tail, bass weight and source density rather than a need for maximum settings. Diagnose one element at a time with a short, familiar section before exporting the full track.",
+      "steps": [
         {
-          "title": "Can I keep the original pitch while slowing?",
-          "body": "Yes. The pitch slider moves independently of speed, so set it to 0 st and the song slows at its original key — a cleaner, more modern daycore that some mixes prefer. Note that pitch correction on a heavy slowdown is where the mush in the section above usually starts."
+          "title": "When vocals disappear into the reverb",
+          "body": "Lower reverb first, ideally from 35% down toward 25% or 20%, and leave speed and pitch untouched for one comparison. Dense pad chords, stacked backing vocals and wide synth arpeggios all generate overlapping reflections, so the space that sounded lush on a solo piano intro can swallow the chorus hook. If reducing reverb clears the lead vocal but makes the drum intro feel dry, accept a middle setting such as 28% rather than treating the preset number as sacred. Listen on more than one playback device when possible; small phone speakers hide low-mid mud that headphones or studio monitors reveal immediately."
         },
         {
-          "title": "How large a file can the panel take?",
-          "body": "Up to a 40 MB audio file and a track of up to 10 minutes on the free plan; the formats the panel reads are listed right beside the upload. Longer tracks are one of the things the paid plan adds."
+          "title": "When bass and vocals sound too thick",
+          "body": "A 3 semitone drop moves low instruments downward into a range where small speakers produce little fundamental energy while larger speakers exaggerate warmth. If the mix turns woolly, raise pitch back to −2 semitones before touching tempo. You can also test slightly faster playback such as 0.75×, which shortens the overlap between sustained bass notes without making the track feel bright. Avoid compensating by adding more reverb to create separation, since a longer tail adds low-frequency wash alongside the highs. Clean separation in the source arrangement matters more than any single preset value."
+        },
+        {
+          "title": "When drums lose punch or sound grainy",
+          "body": "Fast transients behave differently under heavy slowdown, and material with dense hi-hat rolls or sharp electronic claps can reveal graininess when stretched far from its recorded tempo. Compare a drum-only moment at 0.8× against 0.7× to find the point where impact returns without giving up the mood. Very high reverb also softens perceived punch by placing reflections right on top of each hit. Bringing the tail down toward 25–30% often restores the attack more effectively than raising playback speed. If grain remains on one specific vocal run, remember that extreme source compression can be exposed by any dramatic tempo change."
+        },
+        {
+          "title": "When export fails or playback stops",
+          "body": "Confirm first that the file is genuinely audio and stays under the 40 MB size limit, since a renamed video container or oversized lossless rip will fail before useful processing begins. If an error message reports that the track is too long, choose a shorter recording rather than repeatedly pressing export on the same file. For a stalled preview or an interrupted render, keep the tab in the foreground and pause other audio apps that may compete for output. When a full song still renders badly, test whether the issue follows the file or follows one parameter combination by returning temporarily to the unmodified daycore preset."
         }
       ]
+    },
+    {
+      "id": "comparisons-and-next",
+      "title": "Daycore next to neighbouring styles",
+      "body": "Daycore sits inside the wider family of slowed edits, but its lower key and deliberate tempo make it a distinct listening experience. Choosing between neighbours is easier when you name the feeling you want rather than treating the labels as interchangeable.",
+      "steps": [
+        {
+          "title": "Against slowed and reverb and chopped edits",
+          "body": "Slowed and reverb is the broad umbrella: any tasteful slowdown paired with space can belong to it, from a barely perceptible 0.95× drift to something deeply submerged. Daycore names a more specific corner of that umbrella, generally darker and more unhurried than a standard 0.85× preset. Chopped and screwed traditions add their own regional history, rhythmic chopping and hip-hop context, so using the chopped chip is not a claim of authenticity about a culture's technique; it is simply a convenient heavy starting balance. Our [step-by-step slowed and reverb guide](/how-to-make-slowed-and-reverb/) walks through the broader method if you want to build a custom recipe from scratch."
+        },
+        {
+          "title": "When reverb alone is what you miss",
+          "body": "Sometimes a song does not need to be slower at all. If the original tempo already feels right but the vocal sounds flat and close, opening the [reverb adder](/reverb-adder/) keeps the arrangement's timing intact while giving it a room around the performance. Conversely, if your daycore experiment makes you realise you actually wanted brighter energy and a higher key, switching to the nightcore page saves you from fighting three settings against their purpose. Use the preset that matches your destination, then make small departures only for reasons you can hear."
+        }
+      ]
+    },
+    {
+      "id": "make-your-daycore",
+      "title": "Make your daycore version",
+      "body": "Drop a song into the daycore maker above, listen to the slower take and export your WAV."
     }
   ],
   "faq": [
     {
-      "question": "Is daycore just slowed and reverb?",
-      "answer": "It is slowed and reverb at daycore values: slowing a track lowers tempo and pitch together, and the heavy reverb is the other half of the sound. Take the reverb away and you are left with a plain slowdown — recognisable, but not the effect people mean by daycore."
+      "question": "Can I upload a daycore edit of a copyrighted song to TikTok or YouTube?",
+      "answer": "The tool changes audio; it does not grant copyright permission or clear a recording for distribution. Platform music libraries, content-matching systems and the rights holders' own licences still apply, and altering speed or pitch does not automatically avoid a copyright claim. Check the terms of the platform and the rights attached to your source recording before publishing. Daycore is an independent preset here, with no affiliation with TikTok, YouTube or any artist or label."
     },
     {
-      "question": "What is the difference between daycore and nightcore?",
-      "answer": "Direction. Nightcore pushes tempo and pitch up, daycore pulls both down, and the reverb weight follows the slow version. Neither one adds a new vocal or a new arrangement to the recording."
+      "question": "Is daycore just another name for slowed and reverb?",
+      "answer": "The two overlap, and many listeners use daycore as a flavour within slowed and reverb rather than a strictly separate genre. In practice, daycore labels the distinctly slower, lower-pitched and dreamlike end of the family, often associated with softer or more wistful source material. A gentle slowdown that preserves the original vocal register is usually described more simply as slowed and reverb."
     },
     {
-      "question": "Is daycore the same as chopped and screwed?",
-      "answer": "No. Both are slower than the original, but chopped and screwed repeats and stutters short segments of the track and leaves the pitch alone; daycore slows the whole track evenly and drops the pitch with it."
+      "question": "Why is my exported WAV so much larger than the uploaded MP3?",
+      "answer": "MP3 and similar formats compress audio by discarding data and encoding the rest efficiently, whereas a 16-bit WAV stores uncompressed samples. Slowing the track also increases its total duration, which adds more samples to the file. Keep the WAV as an editable master and export a separate compressed copy only when file size matters for sharing."
     },
     {
-      "question": "Does the daycore export change the key of my song?",
-      "answer": "Yes — at the preset's −3 semitones the song plays a minor third lower. Setting the pitch slider to 0 st brings the key back while keeping the slow feel."
+      "question": "Can I make daycore without headphones?",
+      "answer": "Yes, and listening on ordinary speakers is a useful reality check. Phone and laptop speakers cannot reproduce the deepest bass well, so they quickly reveal whether you have pushed pitch so low that vocals and kick drums vanish. Headphones or decent monitors are better for judging stereo space and quiet reverb tails, but neither is required to preview or export a track."
     },
     {
-      "question": "Is the daycore maker free?",
-      "answer": "Yes. The tool and the export are free, with no account in between; the paid extras are additions on top, not an unlock of the thing you came for."
-    },
-    {
-      "question": "Does my song get uploaded?",
-      "answer": "No. The render happens inside the browser tab, so the file is never sent anywhere and no copy of it exists to be removed later."
-    },
-    {
-      "question": "Can I export a whole song on a phone?",
-      "answer": "Yes, in the phone's browser: pick the file from storage, preview in the panel and download the WAV the way you would save a photo. The panel shows progress while it renders, and a long track simply takes longer than a short one."
+      "question": "Can I use the slower version for music practice?",
+      "answer": "A slower, lower-pitch WAV can help you hear inner chord movement, phrasing and timing that pass quickly at normal speed, and singing along may feel easier in a lowered key. Treat the exported file as a personal practice reference. If you transpose songs regularly by exact semitone intervals for performance preparation, note your chosen offset so you return to the original key when rehearsing with other musicians."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Slowed and Reverb",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "url": "https://slowed-and-reverb.com/daycore-maker/",
+        "description": "Browser tool for making daycore versions of songs with slower playback, lower pitch and adjustable reverb, with WAV export.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I upload a daycore edit of a copyrighted song to TikTok or YouTube?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tool changes audio; it does not grant copyright permission or clear a recording for distribution. Platform music libraries, content-matching systems and the rights holders' own licences still apply, and altering speed or pitch does not automatically avoid a copyright claim. Check the terms of the platform and the rights attached to your source recording before publishing. Daycore is an independent preset here, with no affiliation with TikTok, YouTube or any artist or label."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is daycore just another name for slowed and reverb?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The two overlap, and many listeners use daycore as a flavour within slowed and reverb rather than a strictly separate genre. In practice, daycore labels the distinctly slower, lower-pitched and dreamlike end of the family, often associated with softer or more wistful source material. A gentle slowdown that preserves the original vocal register is usually described more simply as slowed and reverb."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

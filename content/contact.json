@@ -1,70 +1,68 @@
 {
-  "title": "Contact Slowed and Reverb — Help With an Export or a Plan",
-  "description": "Write to Slowed and Reverb about an export that sounds wrong, a missing feature, a plan or charge, or a privacy and deletion request. One form.",
+  "title": "Contact Slowed and Reverb — Help, Billing and Privacy",
+  "description": "Contact Slowed and Reverb through the message form on this page for help with wrong audio results, subscriptions, refunds or privacy requests.",
   "h1": "Contact Slowed and Reverb",
-  "updated": "2026-12-11",
-  "heroText": "Every message through the form below is read by the person who runs this site, and a reply goes to the address you type there. Use it for an export that came out wrong, a plan or a charge, or a request about your data.",
+  "heroText": "Send a message through the form on this page to reach the person who runs Slowed and Reverb. Messages are stored for the site owner, and telling us the details below helps us give you a useful reply the first time.",
   "ctas": [
     {
-      "label": "Compare the plans",
-      "href": "/pricing/",
-      "primary": true
+      "label": "Manage billing in your account",
+      "href": "/account/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-to-write-about",
+      "id": "what-to-include",
       "title": "What to write about",
-      "body": "Four kinds of message arrive most often, and each needs a little different detail to be answered well.",
+      "body": "A specific description is the fastest way to get a fix or a straight answer.",
       "items": [
         {
-          "title": "An export that sounds wrong",
-          "body": "Add roughly how long the track was, too — a file that comes out the wrong length is usually a speed setting."
+          "title": "A result that sounds wrong",
+          "body": "Include the audio format, track length, speed, pitch and reverb values you used, what you heard, and what you expected. Mention your browser name and whether export or playback failed."
         },
         {
-          "title": "A sound the tool does not make",
-          "body": "Describe what you were after — a daycore edit at 0.7x with a long, dark reverb, for example — and what the tool did instead."
+          "title": "Billing, cancelling or refunds",
+          "body": "Give the plan name (Pro or Studio), the charge date and the email you sign in with. Never include full card numbers or passwords in your message."
         },
         {
-          "title": "A plan, a charge or a refund",
-          "body": "Include the email address on the Stripe receipt and the date of the charge. Refunds and cancellations are handled from this same form; the [refund policy](/refunds/) says what applies."
+          "title": "Privacy or deletion requests",
+          "body": "Tell us the account email and whether you want specific saved data or the whole account removed."
         },
         {
-          "title": "A privacy, deletion or copyright request",
-          "body": "Say what the request concerns and what you want done. What this browser keeps, and how to clear it, is in the [privacy policy](/privacy/)."
+          "title": "A feature that would help",
+          "body": "Describe the workflow you are trying to finish — for example exporting stems or a specific file format — and what blocks you today."
         }
       ]
     },
     {
-      "id": "when-an-answer-comes",
-      "title": "When an answer comes",
-      "body": "Replies come from the site's owner, usually within two working days, to the address in the form. There is no ticket number and no support queue to check. The [privacy policy](/privacy/) and the [terms of service](/terms/) govern this form and the plans."
-    },
-    {
-      "id": "what-this-site-cannot-help-with",
-      "title": "What this site cannot help with",
-      "body": "A few requests land here that belong elsewhere, and saying so saves a round trip.",
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "Slowed and Reverb is an independent audio tool, so a few requests sit outside what the site can do.",
       "items": [
         {
-          "title": "A file you lost",
-          "body": "Exports are made in your browser and never stored on a server, so there is no copy to resend. Run the song through [the tool](/) again with the same settings."
+          "title": "Copyright clearance",
+          "body": "We cannot license commercial recordings or grant permission to release slowed versions of other artists' songs on streaming services."
         },
         {
-          "title": "Someone else's slowed version",
-          "body": "A slowed version posted on another site is that site's to remove: its copyright host handles the notice, not this one."
+          "title": "Third-party platform actions",
+          "body": "We cannot remove strikes, content ID claims or takedowns issued by YouTube, TikTok or other platforms."
         },
         {
-          "title": "A charge from another tool",
-          "body": "Payments here are taken by Stripe for Slowed and Reverb plans only. A charge from a different tool has to be refunded by that tool."
+          "title": "Other accounts or files on your device",
+          "body": "We cannot recover passwords for external services, and audio processed in your browser tab is never stored on our servers for retrieval later."
         }
       ]
+    },
+    {
+      "id": "what-happens-next",
+      "title": "After you send",
+      "body": "Your message goes into the site's message store for the owner to read, along with any reply address you enter in the form. For questions already covered by our policies, check the [terms of service](/terms/) or [privacy policy](/privacy/) while you wait."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     "name": "Contact Slowed and Reverb",
-    "url": "https://slowed-and-reverb.com/contact/",
-    "description": "How to write to Slowed and Reverb about an export, a plan, a charge or a data request."
+    "url": "https://slowed-and-reverb.com/contact/"
   }
 }

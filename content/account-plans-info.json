@@ -1,0 +1,193 @@
+{
+  "title": "Slowed and Reverb Pro — Plans and Account Info",
+  "description": "Compare Slowed and Reverb Pro and Studio plans, monthly and yearly billing, export limits, cancellation and the 7-day refund window in one place.",
+  "h1": "Slowed and Reverb Pro Plans and Account Info",
+  "heroText": "Looking for Slowed and Reverb Pro? Paid plans raise your monthly export count, file size and track length limits, and you can review your current subscription, cancel it or request a refund inside [your account](/account/). This page keeps older bookmarks working and summarises what each plan buys.",
+  "ctas": [
+    {
+      "label": "Manage my plan",
+      "href": "/account/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Choose monthly billing for flexibility or yearly billing for a lower effective monthly rate. Free stays $0, and new customers get a reduced first month on Pro.",
+      "items": [
+        {
+          "title": "Free — $0",
+          "body": "$0 with no account needed for everyday browser processing, WAV exports and trying presets before you commit to a paid plan."
+        },
+        {
+          "title": "Pro — monthly",
+          "body": "For regular listeners: $2.99 for your first month for new customers, then $6.49/month."
+        },
+        {
+          "title": "Pro — yearly",
+          "body": "Yearly commitment at $64.90 a year ($5.41/month equivalent, save 17% against twelve monthly payments), billed $64.90 yearly. Suits a year of steady listening and remixing."
+        },
+        {
+          "title": "Studio — monthly",
+          "body": "$11.99/month. The higher monthly tier for creators who export batches of tracks and work with larger or longer source files."
+        },
+        {
+          "title": "Studio — yearly",
+          "body": "$119.90 a year ($9.99/month equivalent, save 17% against twelve monthly payments), billed $119.90 yearly. Yearly commitment at the lower effective rate."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Comparison",
+      "body": "The differences between Pro and Studio come down to how much audio you process each month and how large each song is.",
+      "table": {
+        "caption": "Plan limits and billing comparison",
+        "columns": [
+          "Feature",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Monthly price",
+              "$6.49/month",
+              "$11.99/month"
+            ]
+          },
+          {
+            "cells": [
+              "Yearly price",
+              "$64.90/year",
+              "$119.90/year"
+            ]
+          },
+          {
+            "cells": [
+              "First-month intro offer",
+              "$2.99 for new customers",
+              "Not included"
+            ]
+          },
+          {
+            "cells": [
+              "Track exports per month",
+              "60",
+              "200"
+            ]
+          },
+          {
+            "cells": [
+              "Maximum upload size",
+              "100 MB",
+              "250 MB"
+            ]
+          },
+          {
+            "cells": [
+              "Maximum track length",
+              "15 minutes",
+              "25 minutes"
+            ]
+          },
+          {
+            "cells": [
+              "Saved presets",
+              "25",
+              "100"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Common billing topics",
+      "body": "Cancellation, renewal and refund details are answered in the FAQ below, and full repayment conditions sit in our [refund policy](/refunds/). For one-to-one help, write through our [contact page](/contact/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I cancel a Slowed and Reverb subscription?",
+      "answer": "Sign in to your account and choose to cancel your subscription in the billing section. Cancellation stops future renewals, and your paid access continues until the end of the billing period you already paid for."
+    },
+    {
+      "question": "How do the 7-day refunds work?",
+      "answer": "You can submit a refund request within 7 days of a charge from your account page. Approved refunds go back through the original payment method. Full conditions are listed in the refund policy."
+    },
+    {
+      "question": "What changes after the first month on Pro?",
+      "answer": "New customers pay the intro offer of $2.99 for their first month on monthly Pro. After that first billing period, the subscription renews at the standard $6.49/month unless you cancel beforehand."
+    },
+    {
+      "question": "Do yearly plans include more exports than monthly plans?",
+      "answer": "No. Yearly Pro and monthly Pro carry the same export, upload, track length and preset limits; the same applies to Studio. The yearly option changes the billing period and effective monthly price only."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://slowed-and-reverb.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Plans and Account Info",
+            "item": "https://slowed-and-reverb.com/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "name": "Slowed and Reverb Pro — Plans and Account Info",
+        "url": "https://slowed-and-reverb.com/pricing/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I cancel a Slowed and Reverb subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sign in to your account and choose to cancel your subscription in the billing section. Cancellation stops future renewals, and your paid access continues until the end of the billing period you already paid for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do the 7-day refunds work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can submit a refund request within 7 days of a charge from your account page. Approved refunds go back through the original payment method. Full conditions are listed in the refund policy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What changes after the first month on Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "New customers pay the intro offer of $2.99 for their first month on monthly Pro. After that first billing period, the subscription renews at the standard $6.49/month unless you cancel beforehand."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do yearly plans include more exports than monthly plans?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Yearly Pro and monthly Pro carry the same export, upload, track length and preset limits; the same applies to Studio. The yearly option changes the billing period and effective monthly price only."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

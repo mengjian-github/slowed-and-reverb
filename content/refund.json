@@ -1,0 +1,69 @@
+{
+  "title": "Slowed and Reverb — Request a Refund",
+  "description": "Request a refund from Slowed and Reverb: find the details on your Stripe receipt and send your request from your account page or the contact form.",
+  "h1": "Request a Refund",
+  "heroText": "To request a refund from Slowed and Reverb, use the Ask for a refund control on your account page or write one message through the contact form. Keep your Stripe receipt handy so the charge can be matched quickly.",
+  "ctas": [
+    {
+      "label": "Open your account page",
+      "href": "/account/",
+      "primary": true
+    },
+    {
+      "label": "Write with the contact form",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "details-to-copy",
+      "title": "Details to copy from your receipt",
+      "body": "Stripe emailed a receipt when you paid; those details let us find the exact transaction.",
+      "items": [
+        {
+          "title": "Receipt email",
+          "body": "Use the email address entered at Stripe checkout, which may differ from an address you later used to sign in."
+        },
+        {
+          "title": "Order or charge reference",
+          "body": "Copy the receipt or order number rather than typing it from memory, and include the charge date as a cross-check."
+        },
+        {
+          "title": "What went wrong",
+          "body": "A short note is enough: for example, an export error or a renewal you intended to cancel. Screenshots are optional unless the form offers an upload field."
+        }
+      ]
+    },
+    {
+      "id": "sending-and-tracking",
+      "title": "Sending and tracking your request",
+      "body": "A refund request made within 7 days of the charge date can be refunded under the full refund policy.",
+      "steps": [
+        {
+          "title": "Choose one route",
+          "body": "Sending both an account request and a contact message for the same charge can create duplicate tickets, so start with one."
+        },
+        {
+          "title": "Keep the receipt email",
+          "body": "Replies and confirmation go against the details of the original payment, and approved money is returned to the card that paid."
+        },
+        {
+          "title": "Check the full rules",
+          "body": "Read the complete [refund and cancellation policy](/refunds/) for renewal eligibility, non-recognised charges and what happens when you cancel a subscription."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://slowed-and-reverb.com/refund/#webpage",
+    "url": "https://slowed-and-reverb.com/refund/",
+    "name": "Request a Refund",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Slowed and Reverb"
+    }
+  }
+}

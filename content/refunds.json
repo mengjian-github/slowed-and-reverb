@@ -1,68 +1,98 @@
 {
-  "title": "Refunds and Cancellation — Slowed and Reverb",
-  "description": "How refunds and cancellations work at Slowed and Reverb: the 7-day refund window, stopping a renewal in one click on your account page, and where each one is handled.",
-  "h1": "Refunds and Cancellation",
-  "updated": "2026-12-11",
-  "heroText": "Refunds and cancellations at Slowed and Reverb are handled in two ways: a refund is a request from your [account page](/account/) or one message through the [contact form](/contact/), and cancelling a renewal is one click on your account page (or the Stripe billing portal it links to). The rules for each case are on this page.",
+  "title": "Slowed and Reverb Refund Policy & Cancellations",
+  "description": "Read the Slowed and Reverb refund policy: the 7-day refund window, how to request money back, and how cancelling a monthly or yearly plan works.",
+  "h1": "Refund Policy",
+  "heroText": "Slowed and Reverb handles refund requests and subscription cancellations through your account page or the contact form. You do not need to justify a cancellation, and you can reach the right channel below before the next renewal date.",
   "ctas": [
     {
-      "label": "Ask for a refund",
-      "href": "/contact/",
+      "label": "Request a refund in your account",
+      "href": "/account/",
       "primary": true
     },
     {
-      "label": "See what each plan includes",
-      "href": "/pricing/",
+      "label": "Use the contact form",
+      "href": "/contact/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "ask-for-a-refund",
-      "title": "Asking for a refund",
-      "body": "A charge made in the last 7 days can be refunded: sign in on your [account page](/account/) and press Ask for a refund, or send one message with the email address on your receipt and what went wrong. The money goes back to the card that paid it.",
+      "id": "refund-window",
+      "title": "The 7-day refund window",
+      "body": "A charge made within the last 7 days can be refunded, whether it was your first payment or a renewal.",
       "items": [
         {
+          "title": "A first purchase",
+          "body": "If the plan is not right for you, request a refund within 7 days of the purchase date."
+        },
+        {
           "title": "A renewal you did not mean to keep",
-          "body": "The 7-day window runs from the renewal date, so an unexpected renewal is still refundable."
+          "body": "The 7-day period runs from the renewal date, so a charge you meant to stop before renewal can still be refunded."
         },
         {
           "title": "A charge you do not recognise",
-          "body": "Send the email and date on your statement; the charge is traced through Stripe and reversed."
+          "body": "Send the email address and charge date from your bank statement so the payment can be traced through Stripe."
         },
         {
           "title": "An export that did not work",
-          "body": "Say what came out — silence, a wrong pitch, a short file. A fix usually beats a refund."
+          "body": "Describe what came out, such as silence, a wrong pitch or a shortened file. The tool writes WAV files; if a separate program produced your mp3 export, name that step too."
+        }
+      ]
+    },
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Start from your account page or send one message through the contact form.",
+      "steps": [
+        {
+          "title": "Find the charge details",
+          "body": "Open the Stripe receipt emailed at purchase, or check your bank statement for the charge date and the email address used at checkout."
+        },
+        {
+          "title": "Send the request",
+          "body": "Sign in on the [account page](/account/) and press Ask for a refund, or write through the [contact form](/contact/) with the receipt email and what went wrong."
+        },
+        {
+          "title": "Check the original card",
+          "body": "Approved refunds go back to the card that paid the charge, so watch that statement rather than a different card on the account."
         }
       ]
     },
     {
       "id": "cancelling",
-      "title": "Cancelling",
-      "body": "Cancelling stops the next renewal and nothing else: the month or year you paid for runs to its end. Sign in on your [account page](/account/) and press Cancel subscription, or open the Stripe billing portal it links to; one message through the contact form does just as well.",
+      "title": "Cancelling a subscription",
+      "body": "Cancelling stops the next renewal, and the period you already paid for continues until its end.",
       "items": [
         {
-          "title": "Monthly and yearly",
-          "body": "Both stop the same way. A yearly plan is one charge for the year, so stopping it prevents the next year rather than shortening this one."
+          "title": "Monthly and yearly plans",
+          "body": "Both cancel the same way. Stopping a yearly plan prevents the next annual charge rather than shortening the current year."
         },
         {
-          "title": "What stays yours",
-          "body": "Files already exported sit on your device, and cancelling does not recall or lock them."
+          "title": "Where to cancel",
+          "body": "Use Cancel subscription on your [account page](/account/), open the Stripe billing portal it links to, or send a cancellation message through the contact form before the renewal date."
+        },
+        {
+          "title": "Files you already exported",
+          "body": "Downloaded files stay on your own device and are never recalled or locked when a plan ends."
         }
       ]
     },
     {
-      "id": "where-your-plan-lives",
-      "title": "Where your plan lives",
-      "body": "Your [account page](/account/) shows the plan, the amount and the next renewal date, cancels the renewal in one click and takes a refund request. The Stripe receipt emailed at purchase carries the same details, and a message through the [contact form](/contact/) does just as well.",
+      "id": "billing-records",
+      "title": "Receipts and plan details",
+      "body": "Your receipt and account page are the quickest places to confirm what was charged and when the next renewal falls.",
       "items": [
         {
-          "title": "Keeping the receipt",
-          "body": "The email shows the card's last four digits, the amount and the next charge date, and it is what a refund or a cancellation is matched against. If it is missing, the [pricing page](/pricing/) lists what each plan costs."
+          "title": "What the receipt shows",
+          "body": "Stripe's email lists the amount, the card's last four digits and the next charge date. Keep it as the reference for any billing message."
         },
         {
-          "title": "The agreement",
-          "body": "The [terms of use](/terms/) hold the rest of what you agreed to at checkout."
+          "title": "If you have no account sign-in",
+          "body": "A purchase can still be matched by the receipt email; send that address and the order id through the contact form so the charge can be found."
+        },
+        {
+          "title": "Related terms",
+          "body": "The [terms of service](/terms/) cover plan use alongside this policy, the [privacy policy](/privacy/) explains payment and browser data, and [pricing](/pricing/) lists current plan rates."
         }
       ]
     }
@@ -70,7 +100,12 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refunds and Cancellation — Slowed and Reverb",
-    "url": "https://slowed-and-reverb.com/refunds/"
+    "@id": "https://slowed-and-reverb.com/refunds/#webpage",
+    "url": "https://slowed-and-reverb.com/refunds/",
+    "name": "Refund Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Slowed and Reverb"
+    }
   }
 }

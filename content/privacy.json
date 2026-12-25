@@ -1,35 +1,40 @@
 {
   "title": "Privacy Policy — Slowed and Reverb",
-  "updated": "2026-12-08",
-  "description": "What Slowed and Reverb keeps and what it does not: songs are processed in your browser and never uploaded, plus the export count, payments and messages.",
+  "description": "How Slowed and Reverb handles your audio files, account sign-in, billing details and cookies, including why song processing stays inside your browser.",
   "h1": "Privacy Policy",
-  "heroText": "This policy covers the song you process, the small record this browser keeps, the payment Stripe handles and the messages you send. It is short because the site holds very little.",
-  "ctas": [],
+  "heroText": "Slowed and Reverb is designed so your music stays on your device. This policy explains what never leaves your browser, what we keep when you create an account, and how to request deletion.",
+  "ctas": [
+    {
+      "label": "Contact us about privacy",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "songs",
-      "title": "The songs you open",
-      "body": "A file you pick is read and rendered by the browser itself, and no copy of it is uploaded or kept after the tab closes. [The tool](/) does that work on-device, which is also why render time and export length depend on your device."
+      "id": "audio-files",
+      "title": "Your audio files",
+      "body": "Songs you drop into the tool are decoded and processed locally in your browser tab. Audio is not uploaded to a processing server, and we do not keep copies of your source tracks or exported WAV files."
     },
     {
-      "id": "what-this-browser-keeps",
-      "title": "What this browser keeps",
-      "body": "One small record sits in this browser's storage: how many exports you have made today, so the daily limit applies without an account. The [cookies page](/cookies/) lists everything else that is set, and none of it is your audio."
+      "id": "account-data",
+      "title": "Account and billing data",
+      "body": "When you sign in, we store the identifier and email address provided by Google sign-in so your plan and saved presets stay attached to you. For paid plans, we record your subscription status and monthly export usage; card payments are processed by our payment provider and we do not store full card numbers."
     },
     {
-      "id": "payments",
-      "title": "Payments",
-      "body": "Checkout is Stripe's page: Stripe receives the card details and the email address you give there. Slowed and Reverb receives the receipt and the plan bought, and never a card number."
-    },
-    {
-      "id": "your-requests",
-      "title": "Requests about your data",
-      "body": "A message sent through the [contact form](/contact/) is kept so it can be answered, and deleted when you ask. The same form handles a request to see, correct or delete anything else held about you."
+      "id": "cookies-and-storage",
+      "title": "Cookies and browser storage",
+      "body": "We use browser storage to keep you signed in and remember basic preferences. Details of cookie types and how to control them are in our [cookie policy](/cookies/)."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (start, finish and a short outcome code) so we can count how many jobs run and see where one breaks. That summary carries no audio, no file name and no account identifier unless you are signed in, and it is never used to rebuild your track."
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices and requests",
+      "body": "You can use the tool without an account, clear saved site data in your browser settings, or ask for access to or deletion of your account data. Send deletion or privacy requests through our [contact page](/contact/) from the email linked to your account. Slowed and Reverb is an independent site run by its owner and is not affiliated with TikTok, YouTube or the artists and labels whose recordings you process."
     }
   ],
   "schema": {

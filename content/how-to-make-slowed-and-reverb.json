@@ -1,331 +1,206 @@
 {
-  "title": "How to Make Slowed and Reverb Songs — Step-by-Step Guide",
-  "description": "Learn how to make slowed and reverb songs in your browser: copyable starting settings, sample preview, and a full-length WAV export with no app or account.",
-  "h1": "How to Make Slowed and Reverb Songs in Your Browser",
-  "updated": "2026-12-17",
-  "heroText": "Make your own slowed and reverb in three steps: pick a song, set the speed and reverb, export the finished file. Everything happens in one browser session on your phone or computer — no app to install, no account to create. When you are ready, the [tool on the home page](/) is the same one every step below describes.",
+  "title": "How to Make Slowed and Reverb — Slowed and Reverb Guide",
+  "description": "Learn how to make slowed and reverb in your browser: starting settings, speed and pitch pairings, reverb balance, WAV export checks and fixes for common problems.",
+  "h1": "How to Make Slowed and Reverb",
+  "heroText": "Learning how to make slowed and reverb comes down to three linked choices: how far the tempo drops, whether the pitch moves with it, and how much space surrounds the sound. Start at 0.85× speed, −2 semitones of pitch and 35% reverb, then listen before you touch anything else. Slowed and Reverb runs the processing locally in your browser, so you can compare settings and export a WAV without sending the song to a remote audio service.",
   "ctas": [
     {
-      "label": "Open the tool",
+      "label": "Open the slowed and reverb tool",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Try a sample first",
-      "href": "/"
     }
   ],
   "sections": [
     {
-      "id": "quick-answer",
-      "anchors": [
-        "the-effect",
-        "starting-values"
-      ],
-      "title": "The quick answer: start at 0.85×, −2 st, 35%",
-      "body": "To make song slowed reverb in one pass: upload the track, set the playback speed to 0.85×, the pitch to −2 st and the reverb mix to 35%, listen to the preview, then export the WAV. Those three numbers are the tool's own Slowed preset — the classic lean this page walks through — so you can start exactly there and adjust by ear. Slowing plays the song back slower, which drops the pitch with it, and the reverb sits the vocal in a wetter tail; the style traces back to DJ Screw's chopped and screwed tapes in 1990s Houston, minus the chopping. If you want a different starting point, any slowed and reverb generator search leads to the same three numbers; this slowed and reverb maker sets them for you."
-    },
-    {
-      "id": "on-your-phone-ios-android",
-      "title": "Making it on a phone: iOS and Android steps and limits",
-      "body": "The same three steps run in the phone browser, with the same panel, the same Slowed preset and the same export. On iOS, Safari picks the file from the Files app; on Android, Chrome picks it from Files the same way. Nothing to install, no account to create, and the audio never leaves the device — it is decoded and rendered on the phone itself. Two limits are real and worth knowing before you start: a file up to 40 MB, and a track up to 10 minutes."
-    },
-    {
-      "id": "choosing-the-song",
-      "title": "Choosing the song and hearing it first: what suits the effect",
-      "body": "Ballads, R&B and anything with air around the vocal take the effect best — the slowed tempo and the reverb tail have room to breathe between the notes. Packed, fast arrangements turn to mud at 0.85×, because the tail lands on top of every hit. Start from the highest-quality copy you have the right to edit: the original download or rip, not a re-encoded video copy, so the highs the reverb depends on are still there. And before you commit your own file, press the tool's \"try a sample\" action to hear the effect first — it loads a track so you can hear the slowed and reverb sound before uploading anything of your own."
-    },
-    {
-      "id": "presets-compared",
-      "anchors": [
-        "speed-versus-pitch",
-        "before-and-after"
-      ],
-      "title": "Four settings compared: gentle, classic, daycore and chopped",
-      "body": "Four settings cover almost every slowed and reverbed edit people post. All four run in the same panel — pick the row that matches the mood you want and adjust from there. If the daycore row is the sound you are after, the [daycore maker](/daycore-maker/) opens that same panel with its three numbers already set:",
-      "table": {
-        "caption": "Four starting points on a 3:00 song",
-        "columns": [
-          "Setting",
-          "Speed",
-          "Pitch",
-          "Reverb mix",
-          "New length",
-          "What it sounds like"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Gentle",
-              "0.9×",
-              "−1 st",
-              "20%",
-              "3:20",
-              "A light lean — the song recognisable, just calmer."
-            ]
-          },
-          {
-            "cells": [
-              "Classic",
-              "0.85×",
-              "−2 st",
-              "35%",
-              "3:32",
-              "The standard slowed and reverb sound most uploads use."
-            ]
-          },
-          {
-            "cells": [
-              "Daycore",
-              "0.7×",
-              "−3 st",
-              "35%",
-              "4:17",
-              "Heavier and hazier; words may start to smear."
-            ]
-          },
-          {
-            "cells": [
-              "Chopped",
-              "0.75×",
-              "−4 st",
-              "45%",
-              "4:00",
-              "Deep lean with a long tail, closest to the Houston tapes."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "full-example",
-      "anchors": [
-        "alternatives"
-      ],
-      "stepIds": [
-        "step-1",
-        "step-2",
-        "step-3"
-      ],
-      "title": "A complete example: from original song to export",
-      "body": "Here is the whole job on one song, start to finish, using the [tool on the home page](/):",
+      "id": "steps",
+      "title": "How to make the effect",
+      "body": "Use one familiar song for your first pass. A clear chorus gives you a steady reference for tempo, vocal pitch and reverb decay, which makes small adjustments much easier to hear than they would be on an unfamiliar intro.",
       "steps": [
         {
-          "title": "Pick the right file",
-          "body": "MP3, M4A, WAV and FLAC all load the same way, decoded in your browser."
+          "title": "Choose a clean source recording",
+          "body": "Pick a file with an even, undistorted master rather than a clip that was already heavily compressed or edited for social video. The browser tool accepts MP3, WAV, M4A, AAC, OGG, OGA, OPUS, FLAC and WebM audio files up to 40 MB. A lossless source can give you more headroom when you listen critically, but a clean MP3 works well for learning the effect. Keep the original file untouched in its own folder so you always have a reference."
         },
         {
-          "title": "Load it and start at classic",
-          "body": "The Slowed preset is already set when the file lands. Rights matter here too: use audio you own or a platform library licenses, and credit the original artist when you post — an edit is a derivative work the hosting platform rules on."
+          "title": "Load one song into the browser tool",
+          "body": "Drop the track into the upload area or choose it from your device, then wait for the waveform and player to become ready. Browser audio processing decodes and renders the music on your device; closing or refreshing the tab ends that working session. If the file sits right against the size ceiling and fails to decode, try a shorter master of the same mix or re-save it at a standard sampling rate before choosing another effect setting."
         },
         {
-          "title": "Preview, then export the WAV",
-          "body": "Play the whole preview and nudge one slider at a time. Preview and export run the same render path, so the WAV matches what you heard; the export is the full-length track, and a name like \"Song name (slowed + reverb)\" is the convention TikTok, YouTube and Spotify expect."
+          "title": "Apply the 0.85× starting point",
+          "body": "Set speed to 0.85×, pitch to −2 semitones and reverb to 35%. This combination slows the groove without pushing vocals into an unnaturally deep register, while the moderate room effect softens sharp attacks. Choose the built-in slowed preset when you want those values immediately, or type the three values yourself. Play a busy part of the chorus first: percussion, hi-hats and stacked backing vocals reveal excess wash faster than a solo piano passage."
+        },
+        {
+          "title": "Listen at matched volume",
+          "body": "Turn playback up only until the quiet details are clear, then compare a short phrase of the original with the processed version. Perceived bass often rises subjectively when tempo falls, so a louder preview can trick you into preferring more effect. Listen for the attack of the snare and the consonants at the start of sung words. When those stay readable, the room effect is supporting the performance instead of covering it."
+        },
+        {
+          "title": "Adjust one value at a time",
+          "body": "Move speed in steps of 0.05× and reverb in steps of 5% before deciding on a larger jump. If the vocal pitch sounds right but the groove drags, change only speed; pitch adjustment is separate in the tool, so changing tempo does not force you to accept its default transposition. When the vocal feels dark or strained, adjust pitch by one semitone and replay the same two-bar phrase. Give each change a full listen before adding reverb on top."
+        },
+        {
+          "title": "Export the full render and inspect the file",
+          "body": "Once the preview holds together, run the WAV export and save the resulting file under a name that records its settings, such as trackname-085-pm2-r35.wav. Reopen that downloaded file in a media player rather than judging only the live preview. Check that playback begins cleanly, reaches the end of the song and shows the expected longer duration. A filename with explicit numbers also saves you from mixing up several nearly identical exports later."
         }
       ]
     },
     {
-      "id": "vocals-first",
-      "title": "When the vocals are unclear, change this first",
-      "body": "Two failures cover almost every bad first attempt, and both are one slider away from fixed:",
-      "items": [
-        {
-          "title": "The words stop reading",
-          "body": "The pitch has dropped past where the voice resolves, usually below about 0.7× speed — slowing drops pitch roughly a semitone for every 6%. Raise the speed a step at a time, or use the separate pitch control to lift the voice back while the tempo stays slow."
-        },
-        {
-          "title": "It's a muddy wall of sound",
-          "body": "Reverb mix and decay are both too high for a dense song. Pull the mix back toward 20–30%, shorten the decay, and raise the speed a step — the tail should fill the gaps between hits, not sit on top of them. If the tempo is already right and you are only adding reverb to the recording, the [reverb adder](/reverb-adder/) does that one job on its own."
-        },
-        {
-          "title": "The export sounds different from the preview",
-          "body": "Compare the same source file at the same settings before changing anything else. If the exported file is silent or will not open, keep the tab open until the download finishes and try another browser; you can also send the file details through the [contact form](/contact/) so we can reproduce it."
-        }
-      ]
-    },
-    {
-      "id": "on-your-phone",
-      "title": "The same flow on your phone",
-      "body": "The whole job runs in the phone's browser — nothing to install, no account, and the audio never leaves the device.",
+      "id": "parameters",
+      "title": "Speed, pitch and reverb combinations",
+      "body": "The tool covers 0.5× to 1.5× speed, −6 to +6 semitones of pitch and 0 to 100% reverb. Those controls answer different musical questions: speed changes elapsed time and rhythmic weight, pitch shifts the note register, and reverb places the sound in a more pronounced acoustic space.",
       "steps": [
         {
-          "title": "Open the tool and add the song",
-          "body": "Load the track straight from your phone's files; the panel sits on the first screen with no login in the way."
+          "title": "Recipe one: late-night pop at 0.90×",
+          "body": "Try 0.90× speed, 0 semitones of pitch and 25% reverb when you want a relaxed, late-night feel but still want the singer to sound like themselves. Leaving pitch at zero isolates what the slower tempo alone contributes; many modern productions sound good here because the original arrangement is already dense and bass-forward. Use this setting on synth-pop or R&B choruses with sustained backing harmonies. If the kick loses definition, drop reverb to 20% before slowing the tempo any further."
         },
         {
-          "title": "Set the values and preview",
-          "body": "Classic is already set; listen and nudge one slider at a time."
+          "title": "Recipe two: hazy tape mood at 0.80×",
+          "body": "Set speed to 0.80×, pitch to −1 semitone and reverb to 45% for a more noticeably altered color. The single-semitone drop adds a touch of gravity without the cartoonish weight that a larger transposition can bring to a bright pop vocal. A 45% space setting suits sparse tracks with guitar, Rhodes or ambient pads, where there is room between phrases for reflections to decay. On a wall-of-sound rock mix, pull that value back toward 30% so cymbals do not merge into one continuous hiss."
         },
         {
-          "title": "Export before you lock the screen",
-          "body": "The render happens on the phone, so keep the tab in front of you until the WAV lands in your downloads — a phone that locks mid-export starts again."
+          "title": "Recipe three: deep ambient study at 0.65×",
+          "body": "For instrumental listening, try 0.65× speed, −2 semitones and 65% reverb. Long harmonic pads and sustained strings can become almost new pieces at this range, because individual attacks spread apart and the space effect fills the gaps. Half speed at 0.5× belongs at the far experimental end: use it for texture exploration rather than expecting crisp rhythm or natural speech. Beyond half speed the sound is still playable, but tiny timing flaws in the original performance become much easier to notice."
+        },
+        {
+          "title": "Know when pitch should stay put",
+          "body": "Independent pitch is the difference between a tape-like slowdown and a tempo-only edit. A semitone is one step on a piano keyboard, and twelve steps make an octave, so −2 semitones is a modest musical shift rather than a full octave plunge. Keep pitch at 0 when lyrical clarity matters most. Choose −2 or −3 for a deliberate, darker vocal color. If you speed a chorus above 1.15× for a brighter edit, +2 to +4 semitones is often easier on the voice than an extreme +5 or +6 jump; compare the [sped up song maker](/sped-up-song-maker/) approach when tempo, not space, is your main goal."
         }
-      ]
-    },
-    {
-      "id": "export-limits",
-      "title": "Common questions and export limits",
-      "body": "The export is a whole-track WAV, processed on your own device — no server round-trip, no re-encode pass, no watermark, no sign-in anywhere in the path from load to download. Mobile apps for this effect come with a set of complaints users report again and again, and all three are absent here:",
-      "items": [
-        {
-          "title": "Reverb dropped on export",
-          "body": "A common app complaint: the preview plays with a full tail but the saved file comes out dry, because the app renders preview and export through different paths. Here one render path serves both."
-        },
-        {
-          "title": "Extra hiss from re-encoding",
-          "body": "Each compression pass softens the highs the reverb tail depends on. The export here writes the rendered audio straight to WAV with no second encode."
-        },
-        {
-          "title": "Locked features on the full-length file",
-          "body": "Users report apps whose free tier exports only a clip or stamps a watermark. Here the full-length WAV export is free, and nothing stands between you and the file."
-        },
-        {
-          "title": "Same effect, other names",
-          "body": "\"Slow and reverb\" and \"slowed and reverb\" are interchangeable, and so are the tool names people search — generator, maker, converter. They all describe this one job: take a song, slow it, put a reverb tail behind it."
-        }
-      ]
-    },
-    {
-      "id": "duration-math",
-      "title": "How long a 2:30 song runs at each speed (and how to recalculate)",
-      "body": "A slowed edit's length is the original length divided by the playback speed, so the slower the setting, the longer the export. Here is how to make slowed and reverb edits whose length you can plan before you export — the same math works whenever you make song slowed reverb at any of the settings:",
+      ],
       "table": {
-        "caption": "A 2:30 song at each speed",
+        "caption": "Built-in starting presets and the character each one emphasizes",
         "columns": [
           "Preset",
           "Speed",
-          "New length"
+          "Pitch",
+          "Reverb",
+          "Typical starting character"
         ],
         "rows": [
           {
             "cells": [
-              "Gentle",
-              "0.9×",
-              "2:47"
-            ]
-          },
-          {
-            "cells": [
-              "Classic",
-              "0.85×",
-              "2:56"
-            ]
+              "Daycore",
+              "0.7×",
+              "−3 semitones",
+              "35%",
+              "Unhurried tempo with a clearly lowered vocal register"
+            ],
+            "status": "working",
+            "recordKey": "preset-daycore"
           },
           {
             "cells": [
               "Chopped",
               "0.75×",
-              "3:20"
-            ]
+              "−4 semitones",
+              "45%",
+              "Heavy slowdown, deeper pitch and a wider sense of space"
+            ],
+            "status": "working",
+            "recordKey": "preset-chopped"
           },
           {
             "cells": [
-              "Daycore",
-              "0.7×",
-              "3:34"
-            ]
+              "Nightcore",
+              "1.0×",
+              "+5 semitones",
+              "15%",
+              "Original-length timing with bright, raised pitch and light room"
+            ],
+            "status": "working",
+            "recordKey": "preset-nightcore"
+          },
+          {
+            "cells": [
+              "Deep",
+              "0.6×",
+              "−1 semitone",
+              "80%",
+              "Very slow movement, near-original vocal register and a vast wash"
+            ],
+            "status": "working",
+            "recordKey": "preset-deep"
+          },
+          {
+            "cells": [
+              "Sped",
+              "1.15×",
+              "0 semitones",
+              "15%",
+              "Faster tempo with pitch left at the source position"
+            ],
+            "status": "working",
+            "recordKey": "preset-sped"
           }
-        ]
-      },
-      "items": [
+        ],
+        "lastCheckedAt": "2026-12-25"
+      }
+    },
+    {
+      "id": "worked-example",
+      "title": "Predict and verify the exported length",
+      "body": "The exported WAV keeps the whole track, and its duration equals the source duration divided by the speed factor. Pitch and reverb change character, not that timing rule. Use the arithmetic below as a check on the rendered file rather than estimating length by ear.",
+      "steps": [
         {
-          "title": "The formula",
-          "body": "Divide the original duration in seconds by the speed: 150 s ÷ 0.85 = 176 s ≈ 2:56. Pitch and reverb do not change the length — only the speed does."
+          "title": "Calculate a three-minute source at 0.85×",
+          "body": "A 3:00 recording lasts 180 seconds. Divide 180 by 0.85 and you get about 211.76 seconds, which is 3 minutes 31.8 seconds. The slowdown adds roughly 31.8 seconds of listening time. Before exporting, note the source duration shown by your file player; after downloading the render, compare its reported duration with 3:32 at normal player rounding. A one-tenth-second difference comes from rounding and sample boundaries, whereas several missing seconds points to an interrupted render or a trimmed playback check."
         },
         {
-          "title": "Recalculate for any track",
-          "body": "Take minutes × 60 + seconds, divide by 0.85, and round the answer: a track runs roughly 18% longer at the classic 0.85× setting. That is useful when a slowed and reverb version must fit a video or an upload limit, and it helps when you plan how to make slowed songs of any length."
+          "title": "Compare two candidate speeds before rendering",
+          "body": "On the same 180-second source, 0.80× produces 225 seconds, exactly 3:45, while 0.75× produces 240 seconds, exactly 4:00. That four-minute result is 33.3% longer than the original, even though the speed number looks only a quarter lower than normal playback. Writing the expected durations beside your two preset candidates keeps you from confusing a musical preference with a simple arithmetic difference. If you also test 1.25x speed on an upbeat section, the same 180-second source finishes in 144 seconds, or 2:24."
+        },
+        {
+          "title": "Do a start-to-finish playback pass",
+          "body": "Scrubbing only the loudest chorus cannot confirm that the whole render is sound. Start the exported WAV from zero, listen through the first transition where vocals enter, and then check the final chorus and last chord. Pay attention to the moment where the original recording ends: the tool's exported length follows the source length divided by speed, so judge the tail as part of that slowed musical passage. Keep a short note with the filename, speed, pitch, reverb and observed duration for your next session."
         }
       ]
     },
     {
-      "id": "export-self-check",
-      "title": "Before you post: check the exported WAV",
-      "body": "A 10-second listen and three quick checks catch almost every bad export, whatever slowed reverb converter you used:",
-      "items": [
+      "id": "troubleshooting",
+      "title": "Troubleshooting common sound problems",
+      "body": "Most disappointing results come from stacking three large changes at once or judging reverb too soon. Diagnose the sound in the order below: clarity first, pitch second, space last.",
+      "steps": [
         {
-          "title": "Length matches the table",
-          "body": "Compare the exported duration against original ÷ speed; if it is shorter, the browser may have interrupted the render — keep the tab open and export again."
+          "title": "The track sounds muffled",
+          "body": "A darker vocal tone often comes from pitch, not from reverb alone. Return pitch to 0 semitones while leaving speed and reverb untouched; if consonants immediately regain their edge, choose a milder transposition such as −1 instead of −3. Also test with headphones and one pair of speakers, because small phone speakers exaggerate the loss of bright detail. Raising volume is not a reliable cure when the preview is already loud."
         },
         {
-          "title": "No clipping or dropouts",
-          "body": "If the loudest hits crackle, pull the reverb mix back a step; if there is a gap or stutter, re-export from the same tab without switching apps."
+          "title": "The mix becomes a blur of echo",
+          "body": "Dense arrangements with busy hi-hats, double-tracked vocals and sustained synth chords fill a reverb space quickly. Reduce the percentage by 10 points and listen to the gaps between vocal lines rather than the loudest beat. For a drier starting direction that still leaves room around the sound, drop below 20%. When you want detailed space settings on an otherwise unchanged track, use the [reverb adder](/reverb-adder/) with a restrained starting level and compare short phrases."
         },
         {
-          "title": "Name and credit",
-          "body": "Save as \"Song name (slowed + reverb)\" and credit the original artist."
+          "title": "Singing sounds strained or unnatural",
+          "body": "Large positive pitch shifts can make formants—the resonant peaks that give a voice its recognizable vowel character—sound higher even when the melody remains intact. Bring pitch back toward 0 and compensate with a smaller speed adjustment. A bright, raised-register direction has its own logic and audience, so for that style compare dedicated guidance on the [nightcore maker](/nightcore-maker/) or the slower, lowered-register [daycore maker](/daycore-maker/) rather than forcing one preset to cover both."
+        },
+        {
+          "title": "The render fails or playback stops early",
+          "body": "Keep the page visible while rendering and avoid opening several heavy tabs at once on a phone. If an export stops early, reload the page, reselect the original file and return to modest settings such as 0.85× and 35% reverb before testing a simpler render. A chopped and screwed style experiment at very low speed creates a much longer output than a gentle slowdown, so render time and patience needs rise with it; see the [chopped and screwed preset](/chopped-and-screwed-preset/) for that direction once basic playback is stable."
         }
       ]
     },
     {
-      "id": "slow-and-reverb-variant",
-      "title": "Slow and reverb vs slowed and reverb: same method, same three numbers",
-      "body": "Search \"slow and reverb\" or \"slowed and reverb\" and you have found the same thing — the two phrases name one sound, and the method behind it never changes. Both start from the same three numbers: 0.85× speed, −2 st pitch and 35% reverb mix. Whether you call the tool a generator, a slow and reverb maker or a slow and reverb converter, the steps are identical: load the track, set those three numbers, listen to the preview, then export the WAV. So whichever phrase you searched, follow every step below exactly as written. Want a deeper direction of the same method — 0.75× speed, −4 st pitch, 45% reverb — the [chopped and screwed preset](/chopped-and-screwed-preset/) opens the same panel already set to it."
-    },
-    {
-      "id": "export-format-mp3",
-      "title": "What you export: a full-length 16-bit WAV, and how to turn it into an MP3 before uploading",
-      "body": "The tool writes a full-length 16-bit WAV, processed entirely on your device — nothing is uploaded, and no watermark is added. Many social platforms accept WAV directly but prefer a smaller MP3, so after the download finishes you can convert the WAV to MP3 with any free audio converter or with Audacity, at 192–320 kbps, and keep the original WAV as your master copy. Converting does not change the slowed sound in any way; it only reduces the file size, and an MP3 at 192 kbps comes out about a tenth the size of the WAV."
-    },
-    {
-      "id": "platform-length-volume",
-      "title": "Length and volume tips before uploading to each platform (recalculable by speed)",
-      "body": "The new length is the original duration divided by the speed, so a 3:00 song runs about 3:32 at 0.85× and 4:17 at 0.7×. If a platform caps clips — many short-form platforms limit clips to 60 s or a few minutes — either pick a shorter source, use a higher speed, or trim a section before slowing, because slowing stretches every second of the track. For loudness, remember that the export adds no loudness boost: platforms lower hot tracks to their own loudness target anyway, so if the loudest hits clip, pull the reverb mix back a step instead of raising the volume. Those two checks keep every platform upload predictable, and they are the same recipe for how to make songs slowed and reverb at any length."
-    },
-    {
-      "id": "home-tool-preset",
-      "title": "Back to the home-page tool: make your own version with the same preset",
-      "body": "Ready to make your own? Open the [in-browser tool on the home page](/): it is the same panel described above, already set to 0.85× speed, −2 st pitch and 35% reverb mix, with a free full-length WAV export and no sign-in. Load a song, press play to hear the preview, and export when it sounds right."
-    },
-    {
-      "id": "back-to-the-tool",
-      "stepIds": [
-        "step-1",
-        "step-2",
-        "step-3"
-      ],
-      "title": "Back to the tool to make your version",
-      "body": "Use this site's in-browser tool: upload your song, adjust the speed, the pitch and the reverb, hear the preview, and export the WAV — everything happens on your device, free, with no sign-in.",
-      "items": [
-        {
-          "title": "Slowed and reverb studio",
-          "body": "Once the preset gets you close, the [slowed and reverb studio](/slowed-and-reverb-studio/) opens the same panel with each slider free for fine tuning."
-        },
-        {
-          "title": "Daycore and nightcore makers",
-          "body": "The [daycore maker](/daycore-maker/) is pre-set for the slow-and-low direction, and the [nightcore maker](/nightcore-maker/) for the bright sped-up one. For a faster song at its original pitch, use the [sped up song maker](/sped-up-song-maker/)."
-        },
-        {
-          "title": "Reverb adder",
-          "body": "When the job is reverb only — a vocal, a podcast or an ambient bed that must keep its tempo — the [reverb adder](/reverb-adder/) opens the same panel locked at 1× speed and 0 pitch."
-        }
-      ]
+      "id": "closing",
+      "title": "Make your own slowed track",
+      "body": "Return to the tool with one reference track and change only one setting after each listen."
     }
   ],
   "faq": [
     {
-      "question": "How do I make slowed songs?",
-      "answer": "Upload the song to the tool on the home page, set the playback speed below 1× — 0.85× is the default — add the reverb mix and decay, preview, and export the full-length WAV. All three steps happen in one browser session with no app and no account."
+      "question": "Can I add reverb to vocals only and leave the drums dry?",
+      "answer": "Not with this single-track workflow. The tool processes the complete stereo mix you load, so a vocal, its backing instruments and drums receive the same speed, pitch and room settings. To treat vocals separately, you would need isolated stems from the rights holder or a multitrack session in a desktop editor. Export those parts separately, then combine them later rather than trying to remove reverb from an already mixed recording."
     },
     {
-      "question": "How do I make a song slowed without it sounding too slow?",
-      "answer": "Start at 0.85× and preview before changing anything. If the words smear, raise the speed a step at a time; slowing past about 0.7× is where vocals usually stop reading clearly."
+      "question": "Can I upload a slowed version of someone else's song to TikTok or YouTube?",
+      "answer": "Changing tempo, pitch and ambience does not by itself grant copyright permission. A slowed cover or remix can still trigger platform copyright matching, revenue claims or takedown requests, especially on YouTube and TikTok. Check the rights attached to your source recording and composition, obtain permission where required, and review the platform's current music rules before publishing. Crediting an artist is polite, but a credit line is not a substitute for a license."
     },
     {
-      "question": "Does slowing a song change its pitch?",
-      "answer": "Yes — slowing playback drops the pitch with it, roughly a semitone for every 6% of slowdown, and that combined drop is what the style sounds like. If a vocal sinks too low to follow the words, raise the pitch a step at a time until it reads again."
+      "question": "How do these presets relate to nightcore and daycore?",
+      "answer": "The names describe listening directions rather than strict technical standards. In the presets above, nightcore keeps source-length timing at 1.0× while raising pitch to +5 semitones, and daycore drops to 0.7× with −3 semitones and 35% room. Other creators use different recipes, sometimes changing speed and pitch together on tape-style edits. Treat the names as starting points for an ear-led comparison, not as rules every track must follow."
     },
     {
-      "question": "What reverb settings should I use?",
-      "answer": "A mix of 50–60% is the working range: wet enough for the tail, dry enough that the vocal stays in front. Set the decay to taste — longer rings behind each hit, shorter keeps the mix tight."
+      "question": "Can I reuse these numbers in a desktop audio editor?",
+      "answer": "Yes, the musical starting points transfer well. Convert 0.85× to an 85% tempo or rate setting, enter −2 semitones in the pitch shifter, and treat 35% as a rough wet-space reference rather than a universal laboratory measurement. Different reverbs label their controls as wet/dry mix, room size or decay time, so match by listening instead of expecting an identical percentage in every plugin to sound identical."
     },
     {
-      "question": "Can I hear the effect before using my own song?",
-      "answer": "Yes. The 'try a sample' action on the tool loads a track so you can hear the effect first, without uploading anything of your own."
-    },
-    {
-      "question": "Can I make nightcore or daycore versions the same way?",
-      "answer": "Yes — the same panel switches between slowed, sped up, nightcore and daycore in one step, and the [daycore maker](/daycore-maker/) page opens it pre-set for the slow-and-low direction and the [nightcore maker](/nightcore-maker/) for the bright sped-up one."
+      "question": "Does 35% reverb mean the room is 35% of a hall size?",
+      "answer": "No. The percentage here is the tool's reverb amount setting, not an architectural measurement of room volume or ceiling height. A higher value gives more audible room character under these processing settings, but your perception of spaciousness also depends on the source's density, stereo width and how loud the preview is playing. Judge the amount by whether lyric consonants and drum transients remain clear, not by a fixed acoustic formula."
     }
   ]
 }

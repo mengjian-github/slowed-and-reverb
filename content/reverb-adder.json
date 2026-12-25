@@ -1,215 +1,230 @@
 {
-  "title": "Reverb Adder — Add Reverb to Any Song, Speed Unchanged",
-  "description": "A free audio reverb adder for songs and recordings: add reverb to a recording without changing its speed or key, preview the full track in your browser, then export the WAV. No sign-up.",
-  "h1": "Reverb Adder — Add Space to Any Song or Vocal, Speed Unchanged",
-  "updated": "2026-12-13",
-  "heroText": "The panel below is the site's tool, preset for this page's one job: speed at 1× and pitch at 0, so only the reverb moves. Pick a song or a recorded vocal, hear the space appear as you slide, and export the full track as a WAV — nothing to install, no account.",
+  "title": "Reverb Adder — Add Space to Songs | Slowed and Reverb",
+  "description": "Use this reverb adder at original speed and pitch. Shape a small room or a wide hall, preview locally in your browser, and export your song as a WAV.",
+  "h1": "Reverb Adder for Songs at Original Speed",
+  "heroText": "This reverb adder opens at 1× speed and 0 semitones, so your song keeps its original tempo and key while you shape the surrounding space. Choose a track up to 40 MB, listen to the result as you go, and export a WAV from your browser. Processing happens on your device, and you can try it free before deciding whether a paid plan fits your workflow.",
   "ctas": [
     {
-      "label": "Add reverb to your track",
-      "href": "/reverb-adder/#tool",
+      "label": "Add reverb to my song",
+      "href": "/reverb-adder/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "phone-recording",
-      "anchors": ["three-steps"],
-      "title": "Record a dry take on your phone: Voice Memos on iPhone, Recorder on Android",
-      "body": "The flow for this voice recorder and reverb adder is two apps, not one, and the first is the phone's own recorder — on an iPhone that is the Voice Memos app, on Android the Recorder app. The recording you make here is a voice memo; the reverb is added next, in the browser, so record it dry rather than expecting a room in it:",
+      "id": "how-it-works",
+      "title": "How the Reverb Adder Works",
+      "body": "A reverb adder blends your unchanged dry recording with a computed tail of reflections, rather than repeating whole phrases like an echo. The Reverb Adder starts at 0% ambience with speed and pitch untouched, and each new setting updates the preview you hear.",
       "steps": [
         {
-          "title": "Record the dry take on your phone",
-          "body": "Hold the phone roughly a hand's width away, keep the room quiet behind you, and record the whole take in one pass rather than stitching clips. Nothing is added at this stage: what comes out is a dry recording, and the room you want comes next, in the browser."
+          "title": "Start from the dry signal",
+          "body": "Load your file and listen once before adding space. At the opening 1× speed and 0 semitones, a four-minute song stays four minutes long, and every note lands at its original musical pitch. That clean reference makes later changes easier to judge."
         },
         {
-          "title": "Bring the memo back to this page",
-          "body": "Save the memo to Files or Photos, then open this page on the same device — the panel below accepts the file straight from your phone's picker as well as from a computer."
+          "title": "Blend reflections into the room",
+          "body": "The reverb setting controls how much of the processed tail sits beside the direct signal. Lower values leave the original attack forward and add only a short sense of air; higher values let reflected sound linger after each sung word or drum hit has stopped."
+        },
+        {
+          "title": "Compare short phrases instead of the intro",
+          "body": "Play a line where a vocal ends cleanly and leaves a gap before the next beat. That pause exposes the tail length without percussion masking it, so you can hear whether the decay finishes naturally or crowds the next entrance."
+        },
+        {
+          "title": "Move to a fuller effect only when you want it",
+          "body": "Space alone and a slowed, pitched-down treatment solve different listening goals. If you decide the chorus also needs a heavier tempo change, follow the step-by-step guide to [making slowed and reverb tracks](/how-to-make-slowed-and-reverb/) and carry both parts deliberately."
         }
       ]
     },
     {
-      "id": "import",
-      "title": "Bring the recording into the browser: drag in or pick the file (.m4a, .wav, .mp3)",
-      "body": "Open this page and drop the memo into the panel above, or press the picker and choose it from your files. The file loads in your browser, so the recording never leaves your device.",
-      "items": [
+      "id": "starting-points",
+      "title": "Starting Points by Room",
+      "body": "Treat reverb percentages as listening landmarks, not mastering rules. Begin below the point where you first notice an obvious effect, then raise it until the room supports the performance instead of drawing attention to itself.",
+      "steps": [
         {
-          "title": "Drag in or pick the file",
-          "body": "Drop the recording onto the panel's dropzone, or press it to open the file picker — either way it loads from your own files, with no upload."
+          "title": "Small room: 15–25%",
+          "body": "Try this range on intimate vocals, fingerpicked guitar, or a voice memo where intimacy matters. The opening words stay dry and immediate, while the ends of phrases lose their clipped, bathroom-free abruptness and settle into a short, believable tail."
         },
         {
-          "title": "Formats .m4a, .wav and .mp3",
-          "body": "The extensions the job needs are accepted: .m4a from a phone memo, .wav and .mp3 from anywhere else. OGG and FLAC load too, and the panel's note under the dropzone lists them with the limit."
+          "title": "Rehearsal room: 30–40%",
+          "body": "Use a moderate setting when drums and electric instruments need to sit together. Snare hits gain a rounder decay and distorted guitars soften at the edges, yet a kick drum still keeps enough separation to read clearly on a laptop speaker."
         },
         {
-          "title": "Up to 40 MB, nothing uploaded",
-          "body": "A loaded file can be up to 40 MB, which comfortably covers a long voice memo or a full song, and the decode happens locally, so the file never leaves your device."
+          "title": "Concert hall: 45–60%",
+          "body": "A larger tail suits sparse ballads, ambient synth pads, and slow builds with generous rests. Dense verses usually need the lower half of this range, because overlapping vocal tails can hide the syllables that carry the story."
+        },
+        {
+          "title": "Ambient wash: 65–80%",
+          "body": "Reserve the heaviest settings for drones, atmospheric transitions, or an instrumental interlude where texture matters more than lyric detail. At this level the tail becomes part of the arrangement itself, so listen on speakers as well as headphones before exporting."
         }
       ]
     },
     {
-      "id": "what-a-reverb-adder-does",
-      "anchors": ["what-a-reverb-adder-does", "what-it-does"],
-      "title": "What a reverb adder does to a recording",
-      "body": "A reverb adder puts a recorded sound into a simulated space. Every note your file plays is fed through a model of a room — early reflections arrive first as the sound bounces off nearby walls, then a tail of ever-denser echoes fades out behind the performance. Mixed against the dry original, that tail is what turns a close, dead recording into a vocal with air around it or a song that sounds played in a hall. Nothing about the performance changes: the notes, the tempo and the tuning are untouched, and only the sense of space is added. That is why a reverb adder is its own tool rather than a speed changer with one slider — the whole job is the space, and the mix and decay sliders are the two decisions that shape it. The mix sets how loud the room is against the voice; the decay sets how long its echo takes to die away. If you actually want the slowed treatment as well as the space, follow [how to make slowed and reverb](/how-to-make-slowed-and-reverb/) — it walks through that slower method in detail, step by step."
-    },
-    {
-      "id": "reverb-types",
-      "anchors": ["room-hall-plate"],
-      "title": "Room, hall and plate: which reverb to pick, and the decay to start from",
-      "body": "The panel's decay slider covers the three spaces producers reach for most, and each has a range that works. Start inside the range, then judge with your ears — the numbers below are starting points, not rules:",
-      "table": {
-        "caption": "Reverb types and suggested decay values",
-        "columns": [
-          "Type",
-          "What it imitates",
-          "Suggested decay",
-          "Works on"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Room",
-              "A small, live-sounding space — a bedroom with hard walls, a vocal booth with the door open.",
-              "0.6–1.2 s",
-              "Speech, narration, vocals that must stay close and clear."
-            ]
-          },
-          {
-            "cells": [
-              "Hall",
-              "A large concert space — long early reflections and a tail that takes its time.",
-              "1.8–2.5 s",
-              "Whole songs, ambient hooks, anything meant to sound big."
-            ]
-          },
-          {
-            "cells": [
-              "Plate",
-              "A vintage studio plate: bright, dense and smooth, with none of a room's boxy colour.",
-              "1.5–2 s",
-              "Sung vocals that need to sit behind a band without losing sparkle."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "speed-and-pitch-unchanged",
-      "title": "Speed stays at 1×, pitch at 0: move only the reverb sliders",
-      "body": "This reverb adder pins the two speed-side controls to the values the job asks for: playback speed stays at 1× and pitch shift stays at 0. A reverb is added on top of the recording — it smears what is already there into the room behind it, so it has no reason to touch timing or tuning. The tempo you recorded at is the tempo that exports, the length of the file does not grow beyond the natural tail, and a vocal stays in tune with any backing track it has to sit on. Leave both controls where they start and move only the reverb mix slider: that is the whole job on this page. If you want the slowed-and-reverb treatment instead, the panel above does that too: turn speed down and pitch follows."
-    },
-    {
-      "id": "listen-three-levels",
-      "anchors": ["before-and-after"],
-      "title": "Hear it at three settings: dry, room, hall — then pick an amount",
-      "body": "The fastest way to understand what this audio reverb adder does is to hear one take at three settings. Load the same vocal and move only the reverb mix, leaving decay where it starts, and you cross three distinct spaces — compare them, then pick the one the take needs:",
-      "table": {
-        "caption": "One vocal take, three reverb settings",
-        "columns": [
-          "Setting",
-          "What you hear on the same take",
-          "Suits"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Dry (reverb mix near 0)",
-              "The voice sits flat against the front of the speakers; every breath and lip sound is exposed.",
-              "Podcast speech, voice notes, anything that must sound close and direct."
-            ]
-          },
-          {
-            "cells": [
-              "Room (around 20%)",
-              "A small space appears behind the voice — it stays in front, but the words stop sounding recorded in a closet.",
-              "Lead vocals, narration, most voice-overs."
-            ]
-          },
-          {
-            "cells": [
-              "Hall (40% and up)",
-              "The take sounds like it was performed in a large room; the voice steps back and an atmosphere takes over.",
-              "Ambient hooks, dreamy pop, spoken-word poetry."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "vocals-narration-podcasts",
-      "anchors": ["recorded-vocal"],
-      "title": "Vocals, podcasts and ambient: choosing the reverb amount",
-      "body": "The right amount of space depends on whether the listener is meant to lean in or drift:",
-      "items": [
+      "id": "clean-mix",
+      "title": "Keep Vocals Clear Over the Tail",
+      "body": "Clean ambience depends more on phrase spacing and source balance than on finding one magic percentage. Check the parts of a mix that fail first when reflections accumulate: consonants, bass notes, sharp transients, and mono playback.",
+      "steps": [
         {
-          "title": "Sung lead vocal",
-          "body": "Around 20% mix with a decay near 1.5 seconds. The voice keeps its edge and the words stay intelligible; push the decay past 3 seconds only when the hook is meant to sound distant and dreamy."
+          "title": "Protect the consonants",
+          "body": "Listen to hard consonants such as t, k, and s at the ends of lines. If they smear into the following word, step the reverb down in small increments and test again on the same ten-second passage rather than judging from a new random spot."
         },
         {
-          "title": "Narration and voice-over",
-          "body": "Lower still — 10–15% mix with a short decay. The listener should hear a room, not notice one: any tail that outlasts a sentence reads as an echo, not space."
+          "title": "Leave low frequencies dry enough to anchor the beat",
+          "body": "Basslines and kick drums carry timing, and a heavy wash around them can make the groove feel late or soft. Compare the low end at your chosen setting against the dry reference; the bottom should still feel compact even when the vocal has room around it."
         },
         {
-          "title": "Podcast speech",
-          "body": "The driest of the three. Most published podcasts use almost no reverb on speech; if the recording sounds dead, a small room setting under 10% adds warmth without muddying the words, and music beds carry whatever atmosphere the episode needs."
+          "title": "Watch bright sources for harsh buildup",
+          "body": "Cymbals, brass, and bright synthesizers already contain energy in the upper register. Reflections can stack that energy into a sharp sheen, so a source that sounds dull dry may need less ambience, not more, to stay comfortable over a full chorus."
         },
         {
-          "title": "Ambient pads and loops",
-          "body": "The opposite extreme: long decays of 3–5 seconds with a generous mix, so each chord melts into the next before the tail has finished. A single sustained note becomes a shifting bed — let the decay overlap the loop point and the seam disappears."
+          "title": "Check the result away from headphones",
+          "body": "Wide, diffuse reflections often sound dramatic on closed headphones and vague from a phone across the room. Play the preview from a single small speaker or mono device to confirm that the lead vocal still sits above the instrumental bed."
         }
       ]
     },
     {
-      "id": "browser-export",
-      "title": "Why a browser export keeps the reverb exactly as you set it",
-      "body": "Some online tools render the preview and the export through different render paths, and that is where a setting quietly changes between what you heard and what lands in your downloads. Here both happen in the same place, and nothing is uploaded: the panel and the export run one render path in your browser, using the same audio engine with the same mix and decay values you dialled in. The audio is decoded locally, the reverb is applied offline to the whole track at full quality, and the WAV is written from that same render — so the space you previewed is the space you export, with no upload, no second pass and no setting that can drift."
-    },
-    {
-      "id": "export-check",
-      "anchors": ["reading-the-numbers", "export-and-privacy"],
-      "title": "Export the WAV, then check the length and that the tail is not cut off",
-      "body": "Press the single amber Export button in the panel and the file arrives as a WAV, built from the same render path you heard in the preview. Two things to verify after you add reverb to a recording and export, and both hold by design here. First, length: with speed pinned at 1×, the exported WAV lasts as long as the file you loaded — the original's length plus only the ring-out of the final tail, so a 3-minute memo comes back at 3 minutes and a couple of seconds, not stretched. Second, the tail: the export renders past the last word until the reverb has faded to silence, so nothing chops off mid-ring. Play the end of your export once before you publish it — that last fade is the part listeners notice if it is wrong. To set the reverb amount, decay, speed and pitch each on their own slider, the [slowed and reverb studio](/slowed-and-reverb-studio/) is the same panel with all four axes open."
-    },
-    {
-      "id": "faq-numbers",
-      "title": "Common questions: recording format, length limit, processing one section only",
-      "items": [
+      "id": "tempo-and-pitch",
+      "title": "When Speed or Pitch Should Move",
+      "body": "Original tempo is the right default when you want space without changing the performance, but some arrangements benefit from a slower pulse or a lower key. Speed and pitch are separate choices, and changing one should answer a musical problem rather than decorate the preset.",
+      "steps": [
         {
-          "title": "Which formats can I load?",
-          "body": "Anything your browser can play: MP3, WAV, M4A, OGG and FLAC all load into the panel, and the export always comes back as a WAV."
+          "title": "Keep 1× for edits that must sync to video",
+          "body": "A clip cut to an existing edit, dance routine, or spoken cue keeps its frame-to-frame timing only while playback speed stays at 1×. Adding reflections lengthens the decay you hear, not the rendered file, so cuts and scene changes remain where you placed them."
         },
         {
-          "title": "How big a file, and how much per day?",
-          "body": "A loaded file can be up to 40 MB, which comfortably covers a long voice memo or a full song, and the free plan handles tracks up to 10 minutes with 10 exports a day. A single section of a longer recording is fine too — trim the clip first, or use the paid plan's 30-minute tracks."
+          "title": "Slow down when the groove itself should breathe",
+          "body": "At a speed factor s, the rendered length equals source length divided by s. A 3:00 track at 0.85× runs about 3:32 because 180 seconds divided by 0.85 gives 211.8 seconds; use that longer canvas for a lazy tail. For a dedicated preset workflow, visit the [daycore song tool](/daycore-maker/)."
+        },
+        {
+          "title": "Raise tempo for a lighter, forward-driving take",
+          "body": "A 2:00 chorus at 1.15× shortens to about 1:44, since 120 seconds divided by 1.15 is 104.3 seconds. Brighter, quicker playback pairs well with a restrained room rather than a cavernous tail; the [sped up song maker](/sped-up-song-maker/) starts with that direction in mind."
+        },
+        {
+          "title": "Use pitch for key, and nightcore for its signature lift",
+          "body": "Pitch in semitones transposes the musical key: +2 moves up two half steps and −2 moves down two. If you want the bright, lifted combination associated with nightcore rather than space alone, the [nightcore maker](/nightcore-maker/) is a better starting point than pushing reverb higher."
         }
       ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked Example: Chorus in a Hall",
+      "body": "Here is a reproducible pass on a four-minute song whose chorus needs more scale without losing its hook. The duration below follows directly from playback length, and the checks tell you what to verify on your own recording before keeping the file.",
+      "steps": [
+        {
+          "title": "Record the baseline measurements",
+          "body": "Note a source length of 4:00 and listen from 1:42 to 1:56, where the lead line resolves into an instrumental bar. Confirm that the file loads cleanly and that the dry vocal peak does not distort at your normal listening volume."
+        },
+        {
+          "title": "Apply 38% reverb with the variant defaults",
+          "body": "Enter 38% ambience while leaving speed at 1× and pitch at 0 semitones in the reverb adder. This sits inside the rehearsal-room starting range: the tail should be audible in the one-bar gap without turning the preceding vocal phrase into a blur."
+        },
+        {
+          "title": "Make the A/B judgment at matched moments",
+          "body": "Jump between the dry reference and the processed preview at the last syllable of the phrase, not by restarting from the beginning each time. Accept the setting if the syllable attack feels equally present and the empty bar fills with a smooth decay."
+        },
+        {
+          "title": "Render and inspect the exported result",
+          "body": "Export the WAV and check three things in your music player: total time reads approximately 4:00, the ending includes the natural decay rather than cutting abruptly, and the file opens without crackle. If any check fails, return to the troubleshooting checks below before changing the musical balance."
+        }
+      ]
+    },
+    {
+      "id": "file-export",
+      "title": "Files, Formats, and WAV Export",
+      "body": "The tool accepts common compressed and lossless audio containers and writes an uncompressed 16-bit WAV. Knowing what changes inside the file helps when you hand the result to a video editor, sampler, or mastering session.",
+      "steps": [
+        {
+          "title": "Choose a supported source file",
+          "body": "Supported names include .mp3, .wav, .m4a, .aac, .ogg, .oga, .opus, .flac, and .webm audio, with a 40 MB file-size ceiling. If your clip comes from a voice recorder or video project with an unusual extension, convert a copy to WAV or MP3 first."
+        },
+        {
+          "title": "Understand why WAV is larger",
+          "body": "Sixteen-bit PCM audio stores waveform samples without MP3-style compression, which makes the exported file straightforward for editing software to seek and place on a timeline. A several-minute stereo track can therefore occupy tens of megabytes even when the original MP3 was much smaller."
+        },
+        {
+          "title": "Leave headroom for the project around it",
+          "body": "Import the WAV into your editor and align it to the exact position of the original file, since a 1× render follows the source clock. When you bounce the final mix later, let the editor apply any master fade so the decay ends musically."
+        },
+        {
+          "title": "Keep the untouched master beside the export",
+          "body": "A rendered WAV already contains the reflections you printed into it. Save your original recording separately and name versions by setting, such as chorus-r38.wav, so you can compare alternatives or rebuild the effect from clean audio months later."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Fix Muddy, Metallic, or Failed Exports",
+      "body": "When a result sounds wrong, change one variable at a time and replay the same passage. Most problems trace back to an over-heavy tail, a crowded source mix, or a file that exceeds the browser tool's input limits.",
+      "steps": [
+        {
+          "title": "Symptom: words sound far away or muffled",
+          "body": "Reduce the reverb percentage by about ten points and retest the phrase ending. If intelligibility returns immediately, the tail was masking the next syllable; if the whole track still sounds veiled, check whether the source recording itself is dull or heavily compressed."
+        },
+        {
+          "title": "Symptom: a metallic ring after chords stop",
+          "body": "Lower the ambience in five-point steps and listen specifically to sustained guitar or piano chords. Dense harmonic material excites many frequencies at once, and a shorter, softer tail usually hides that ringing better than adding more wet signal."
+        },
+        {
+          "title": "Symptom: distortion or crackle at loud peaks",
+          "body": "Stop playback and compare the same bars on the untouched file. Heavy limiting or clipping in the original recording becomes more obvious once reflections extend each peak, so start from a cleaner mix bounce rather than trying to bury distortion in a larger room."
+        },
+        {
+          "title": "Symptom: the file will not load or render",
+          "body": "Check that the file is 40 MB or smaller and has one of the supported audio extensions, then reload the tab if a render stalls. Closing memory-heavy browser tabs can also help with long uncompressed recordings, because decoding and rendering take working memory on your device."
+        }
+      ]
+    },
+    {
+      "id": "reverb-vs-effects",
+      "title": "Reverb Compared With Delay and Chorus",
+      "body": "Producers often reach for the wrong space tool because several effects make a dry signal feel wider. The difference is what happens after the direct sound: reflections merge into a tail, echoes repeat distinctly, and modulation moves pitch or timing.",
+      "steps": [
+        {
+          "title": "Reverb creates a continuous sense of place",
+          "body": "Instead of a separate repeat, you hear many closely spaced reflections that decay together. That continuous bed works when you want a vocal or instrument to sound recorded in a larger room, which is the specific job this page's tool performs."
+        },
+        {
+          "title": "Delay leaves countable repeats",
+          "body": "An echo effect returns a copy of the signal after a set interval, and a rhythmic delay repeats on musical subdivisions. Choose delay when you want a phrase answered after it finishes; choose reverb when you only want the air around it to last longer."
+        },
+        {
+          "title": "Chorus changes motion, not room depth",
+          "body": "Chorus mixes slightly delayed and pitch-modulated copies of the signal, producing a shimmering, doubled quality. Adding a modest amount of room ambience can make a chorus-like source feel natural, but this page does not add modulation or a delay control."
+        },
+        {
+          "title": "Stereo widening is not the same as depth",
+          "body": "A wider stereo image spreads energy between left and right speakers, whereas a well-blended tail places sound behind or around the dry source. Check the centre image on mono playback: depth should survive even when width collapses."
+        }
+      ]
+    },
+    {
+      "id": "closing-use",
+      "title": "Add Space to Your Track",
+      "body": "Pick your song in the tool above and listen to the room open around it."
     }
   ],
   "faq": [
     {
-      "question": "Can I add reverb without changing the speed of the song?",
-      "answer": "Yes — that is exactly what this page's preset does. Speed sits at 1× and pitch at 0, so only the reverb controls move the sound. If you do want a speed-changed version, the [nightcore maker](/nightcore-maker/) handles the sped-up direction and the [daycore maker](/daycore-maker/) the slowed one, each with reverb built in."
+      "question": "Can I use the reverb adder on a solo vocal or instrument recording instead of a full song?",
+      "answer": "Yes. It processes whichever audio file you load, so a dry vocal take, spoken voice, guitar track, or synth line all work. Background noise and room sound already present in that recording receive the effect too, so a clean source gives the most natural result."
     },
     {
-      "question": "Will the reverb change the key of my vocal?",
-      "answer": "No. Pitch shift is fixed at 0 on this page, so the key you recorded in is the key that exports. Reverb adds a tail and a room, but every note stays where you sang it."
+      "question": "Does reverb change the key of a song?",
+      "answer": "No. Ambience changes how sound reflects and decays around the notes, not the pitch of those notes. The key changes only when you apply a semitone pitch shift. Keeping pitch at 0 semitones preserves the original key on every note."
     },
     {
-      "question": "Does the export match what I previewed?",
-      "answer": "Yes. Preview and export take the same render path, so the WAV you download is the full track exactly as you heard it in the panel — same length as the original, with the final tail left to fade."
+      "question": "Why does my mix sound spacious on headphones but flat on a phone speaker?",
+      "answer": "Small speakers reproduce less low-frequency energy and much less of the wide stereo field that headphones present to each ear separately. Check whether the tail also masks midrange vocal detail; clearer midrange usually translates better to a phone than simply adding more effect."
     },
     {
-      "question": "Can I use this on a voice memo?",
-      "answer": "Yes. Any audio file your browser can play loads into the panel — a voice memo, a home-recorded vocal or a full song. The recorded-vocal guidance above gives starting numbers for mix and decay."
+      "question": "Can I publish a song commercially after processing a commercial recording?",
+      "answer": "Processing audio does not grant permission to distribute someone else's music. Commercial release can involve rights in both the underlying composition and the specific master recording, plus sample or platform rules. Use your own recordings or material you have licensed, and get clearance where required."
     },
     {
-      "question": "Why does the exported WAV keep the reverb?",
-      "answer": "Because preview and export share one in-browser render path: the reverb is applied offline to the whole track during export, using the same mix and decay values you heard in the panel. Nothing is re-encoded on a server afterwards, so the tail cannot be dropped or altered between preview and download."
+      "question": "Will this remove vocals, isolate an instrument, or clean background noise?",
+      "answer": "No. The effect is applied to the complete signal you provide rather than separating its parts. If you need stems or noise reduction, do that work before adding room ambience, then load the cleaned audio here so reflections sit naturally on the finished balance."
     },
     {
-      "question": "Which reverb type should I pick — room, hall or plate?",
-      "answer": "Room for speech, narration and any vocal that should stay close and clear, starting around 0.6–1.2 s of decay. Hall for whole songs, ambient hooks and anything meant to sound big, starting around 1.8–2.5 s. Plate for a smooth, dense tail on vocals and drums, usually 1.5–2 s. Use the table above as a starting range and adjust by ear."
+      "question": "Can I remove the effect after exporting the WAV?",
+      "answer": "Not cleanly, because the exported WAV has the dry signal and processed reflections mixed together into one waveform. Keep your untouched source file and export a fresh version whenever you want a different room size, a shorter tail, or a dry master."
     }
   ]
 }
