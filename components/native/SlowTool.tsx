@@ -26,8 +26,8 @@ const VARIANT = "exp_trust_refund_1212";
 const PRO_OFFER: PaywallOffer = {
   id: "pro-intro",
   tierId: "pro",
-  button: "Get Pro — $1 first month",
-  terms: "then $6/month · cancel anytime",
+  button: "Get Pro — $2.99 first month",
+  terms: "then $6.49/month · cancel anytime",
   href: "/api/pay/checkout?plan=pro",
 };
 import {
