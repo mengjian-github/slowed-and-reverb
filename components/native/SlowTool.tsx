@@ -101,9 +101,13 @@ export function SlowTool({
   // "chopped" opens the panel on the chopped-and-screwed preset's own
   // 0.75× / −4 st / 45% settings, for that preset's page.
   initialPreset = "slowed",
+  // The tool-spec id QA's real-use script finds the tool surface by: the
+  // preset-and-guide pages load the same panel under that loader's id.
+  capability = "slowed-and-reverb-processor",
 }: {
   strings: UiStrings;
   initialPreset?: "slowed" | "daycore" | "nightcore" | "space" | "sped" | "chopped";
+  capability?: string;
 }) {
   const openedOnNightcore = initialPreset === "nightcore";
   const openedOnDaycore = initialPreset === "daycore";
@@ -144,6 +148,9 @@ export function SlowTool({
   const [result, setResult] = useState<{ buffer: AudioBuffer; peaks: number[]; seconds: number; settings: SlowSettings } | null>(null);
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
+  // Once the visitor has typed or slid their own speed, a preset chip must not
+  // overwrite it (the preset then only brings pitch and reverb).
+  const touchedRef = useRef(false);
   const [dragging, setDragging] = useState(false);
   const [dragOver, setDragOver] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -348,6 +355,13 @@ export function SlowTool({
   }
 
   const run = useCallback(async () => {
+    if (!Number.isFinite(settings.speed) || settings.speed < SPEED.min || settings.speed > SPEED.max) {
+      setError(strings.errorRange);
+      setPhase("error");
+      setProgress(0);
+      setStatus(strings.statusArrive);
+      return;
+    }
     if (!file) {
       setError(strings.errorNoSong);
       fileInputRef.current?.focus();
@@ -402,9 +416,8 @@ export function SlowTool({
       await tick();
       if (Math.abs(settings.pitch) > 0.01) {
         for (let channel = 0; channel < channels.length; channel += 1) {
-          channels[channel] = pitchShiftChannel(channels[channel], settings.pitch);
+          channels[channel] = await pitchShiftChannel(channels[channel], settings.pitch, tick);
           setProgress(48 + Math.round((24 * (channel + 1)) / channels.length));
-          await tick();
         }
       }
       setStatus(strings.statusReverb);
@@ -441,6 +454,7 @@ export function SlowTool({
 
   const changeSetting = useCallback(
     (patch: Partial<SlowSettings>) => {
+      if (patch.speed !== undefined) touchedRef.current = true;
       setSettings((current) => ({ ...current, ...patch }));
       setPresetId("custom");
       if (result) setStatus(strings.statusAgain);
@@ -512,7 +526,8 @@ export function SlowTool({
   const ready = Boolean(file);
   /** A semitone value with a real minus sign (U+2212) or a plus: an ASCII hyphen next to the "·" separator reads as a second dot at 13px. */
   const signedSt = (v: number) => (v > 0 ? `+${v}` : v < 0 ? `−${Math.abs(v)}` : `${v}`);
-  const describeSettings = (settings: SlowSettings) => `${settings.speed.toFixed(2).replace(/0$/, "")}× · ${signedSt(settings.pitch)} st · ${settings.reverb}%`;
+  const settingsText = (speed: number) => `${speed.toFixed(2)}×`;
+const describeSettings = (settings: SlowSettings) => `${settingsText(settings.speed)} · ${signedSt(settings.pitch)} st · ${settings.reverb}%`;
   const settingsSummary = describeSettings(settings);
   const actionLabel = settings.speed > 1 ? "Speed it up" : settings.speed === 1 ? "Apply effects" : strings.startReady;
   const workingLabel = settings.speed > 1 ? "Speeding it up" : settings.speed === 1 ? "Applying effects" : strings.startWorking;
@@ -537,7 +552,7 @@ return (
                 : "idle"
       }
       data-playing={playing ? "true" : "false"}
-      data-capability="slow-a-song"
+      data-capability={capability}
       data-operation="tool-spec"
       id="tool"
     >
@@ -547,10 +562,11 @@ return (
           id="song-file"
           className="native-file"
           type="file"
+          name="source"
           accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac"
           aria-label={strings.chooseFile}
           aria-describedby={file ? undefined : "song-formats"}
-          data-tool-input="song"
+          data-tool-input="source"
           onChange={(event) => void chooseFile(event.target.files?.[0])}
         />
         {file ? (
@@ -624,24 +640,30 @@ return (
         <div className="settings-body">
           <p className="tool-flow">Drop a song → press {prompt} → export WAV</p>
           {!spaceOnly && (
-          <div className="presets" role="radiogroup" aria-label={strings.presets}>
+          <div className="presets" role="radiogroup" aria-label={strings.presets} data-tool-input="preset">
             {presets.map((preset) => (
-              <button
+              <label
                 key={preset.id}
-                type="button"
                 className="chip"
-                role="radio" aria-checked={presetId === preset.id}
-                onClick={() => {
-                  setSettings(preset.settings);
-                  setPresetId(preset.id);
-                  if (result) setStatus(strings.statusAgain);
-                }}
               >
+                <input
+                  type="radio"
+                  name="preset"
+                  value={preset.id}
+                  className="chip-radio"
+                  checked={presetId === preset.id}
+                  onChange={() => {
+                    const speed = touchedRef.current ? settings.speed : preset.settings.speed;
+                    setSettings({ ...preset.settings, speed });
+                    setPresetId(preset.id);
+                    if (result) setStatus(strings.statusAgain);
+                  }}
+                />
                 <span className="chip-name">{preset.label}</span>
                 <span className="chip-value">
                   {preset.settings.speed}× · {signedSt(preset.settings.pitch)} st
                 </span>
-              </button>
+              </label>
             ))}
           </div>
           )}
@@ -650,9 +672,10 @@ return (
               <label htmlFor="speed">
                 <span>{strings.speedLabel}</span>
                 <output htmlFor="speed" id="speed-out">
-                  {settings.speed.toFixed(2).replace(/0$/, "")}×
+                  {settingsText(settings.speed)}
                 </output>
               </label>
+              <div className="sliderrow">
               <input
                 id="speed"
                 type="range"
@@ -660,9 +683,20 @@ return (
                 max={SPEED.max}
                 step={SPEED.step}
                 value={settings.speed}
+                onChange={(event) => changeSetting({ speed: Number(event.target.value) })}
+              />
+              <input
+                className="num"
+                type="number"
+                min={SPEED.min}
+                max={SPEED.max}
+                step={SPEED.step}
+                value={settings.speed}
+                aria-label={strings.speedLabel}
                 data-tool-input="speed"
                 onChange={(event) => changeSetting({ speed: Number(event.target.value) })}
               />
+              </div>
             </div>
             <div className="slider">
               <label htmlFor="pitch">
@@ -671,6 +705,7 @@ return (
                   {signedSt(settings.pitch)} st
                 </output>
               </label>
+              <div className="sliderrow">
               <input
                 id="pitch"
                 type="range"
@@ -678,9 +713,24 @@ return (
                 max={PITCH.max}
                 step={PITCH.step}
                 value={settings.pitch}
-                data-tool-input="pitch"
                 onChange={(event) => changeSetting({ pitch: Number(event.target.value) })}
               />
+              <input
+                className="num"
+                type="number"
+                min={PITCH.min}
+                max={PITCH.max}
+                step={PITCH.step}
+                value={settings.pitch}
+                aria-label={strings.pitchLabel}
+                data-tool-input="pitch"
+                onChange={(event) =>
+                  changeSetting({
+                    pitch: Math.min(PITCH.max, Math.max(PITCH.min, Number(event.target.value))),
+                  })
+                }
+              />
+              </div>
             </div>
             <div className="slider">
               <label htmlFor="reverb">
@@ -689,6 +739,7 @@ return (
                   {settings.reverb}%
                 </output>
               </label>
+              <div className="sliderrow">
               <input
                 id="reverb"
                 type="range"
@@ -696,9 +747,24 @@ return (
                 max={REVERB.max}
                 step={REVERB.step}
                 value={settings.reverb}
-                data-tool-input="reverb"
                 onChange={(event) => changeSetting({ reverb: Number(event.target.value) })}
               />
+              <input
+                className="num"
+                type="number"
+                min={REVERB.min}
+                max={REVERB.max}
+                step={REVERB.step}
+                value={settings.reverb}
+                aria-label={strings.reverbLabel}
+                data-tool-input="reverb"
+                onChange={(event) =>
+                  changeSetting({
+                    reverb: Math.min(REVERB.max, Math.max(REVERB.min, Number(event.target.value))),
+                  })
+                }
+              />
+              </div>
             </div>
           </div>
         </div>
@@ -731,7 +797,7 @@ return (
       </div>
 
       {error ? (
-        <p className="tool-error" role="alert">
+        <p className="tool-error" role="alert" data-tool-status>
           {error === strings.errorNoSong ? "Pick a song first." : error}
         </p>
       ) : null}
@@ -792,6 +858,7 @@ return (
               onClick={() => void togglePlay()}
               aria-label={playing ? strings.pause : strings.play}
               data-tool-play=""
+              data-play-toggle=""
             >
               <span aria-hidden="true">{playing ? "❚❚" : "▶"}</span>
               {playing ? strings.pause : strings.play}

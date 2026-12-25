@@ -64,6 +64,7 @@ const en = {
 
   errorNotAudio: "That file is not audio this browser can read. Try an MP3, WAV, M4A or OGG file.",
   errorTooLarge: "That file is over 40 MB. Use a shorter file or a smaller bitrate.",
+  errorRange: "Speed must be between 0.5× and 1.5×.",
   errorDecode: "This browser could not decode that file. Try another copy of the song.",
   errorNoSong: "Pick a song first — the Slow it down button needs one.",
   errorRender: "The render stopped before the result. Try the song again, or a shorter file.",

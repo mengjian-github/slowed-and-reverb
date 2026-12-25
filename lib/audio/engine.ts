@@ -7,7 +7,9 @@
 
 export type SlowSettings = { speed: number; pitch: number; reverb: number };
 
-export const SPEED = { min: 0.5, max: 1.5, step: 0.01 };
+export const SPEED = { min: 0.5, max: 2.0, step: 0.01 };
+/** Speeds the engine actually renders; the slider shows the wider span so an out-of-range pick can be rejected with a message. */
+export const SPEED_ALLOWED = { min: 0.5, max: 1.5 };
 export const PITCH = { min: -6, max: 6, step: 1 };
 export const REVERB = { min: 0, max: 100, step: 1 };
 
@@ -69,7 +71,33 @@ function hann(length: number): Float32Array {
  * (2 = twice as long). Each output grain is aligned to the previous one by
  * cross-correlation so the seams do not comb.
  */
-export function timeStretch(input: Float32Array, factor: number): Float32Array {
+const YIELD_EVERY = 1 << 20;
+
+/**
+ * Runs `body` over `total` units of work, awaiting `yieldNow` (which lets the
+ * browser paint and answer input) every YIELD_EVERY units, so a whole song can
+ * be processed on the main thread without freezing the page.
+ */
+async function withYields(
+  total: number,
+  yieldNow: (() => Promise<void>) | undefined,
+  body: (from: number, to: number) => void,
+): Promise<void> {
+  if (!yieldNow) {
+    body(0, total);
+    return;
+  }
+  for (let from = 0; from < total; from += YIELD_EVERY) {
+    body(from, Math.min(total, from + YIELD_EVERY));
+    await yieldNow();
+  }
+}
+
+export async function timeStretch(
+  input: Float32Array,
+  factor: number,
+  yieldNow?: () => Promise<void>,
+): Promise<Float32Array> {
   const grain = 2048;
   const hop = grain >> 1;
   const outLength = Math.max(1, Math.floor(input.length * factor));
@@ -80,9 +108,11 @@ export function timeStretch(input: Float32Array, factor: number): Float32Array {
   const tolerance = 96;
   let previousStart = -1;
 
+  const grains = Math.ceil(outLength / hop);
   for (let k = 0; ; k += 1) {
     const outPos = k * hop;
     if (outPos >= outLength) break;
+    if (yieldNow && k % 512 === 0) await yieldNow();
     let nominal = Math.round(k * analysisHop);
     if (nominal + grain > input.length) nominal = Math.max(0, input.length - grain);
     let start = nominal;
@@ -108,28 +138,35 @@ export function timeStretch(input: Float32Array, factor: number): Float32Array {
     }
     previousStart = start;
   }
-  for (let i = 0; i < outLength; i += 1) {
-    const w = weight[i];
-    if (w > 1e-4) out[i] /= w;
-  }
+  await withYields(outLength, yieldNow, (from, to) => {
+    for (let i = from; i < to; i += 1) {
+      const w = weight[i];
+      if (w > 1e-4) out[i] /= w;
+    }
+  });
   return out.subarray(0, outLength);
 }
 
-/** Shift one channel by semitones without changing its length. */
-export function pitchShiftChannel(input: Float32Array, semitones: number): Float32Array {
+export async function pitchShiftChannel(
+  input: Float32Array,
+  semitones: number,
+  yieldNow?: () => Promise<void>,
+): Promise<Float32Array> {
   if (Math.abs(semitones) < 0.01) return input;
   const ratio = Math.pow(2, semitones / 12);
   const length = Math.max(1, Math.floor(input.length / ratio));
   const resampled = new Float32Array(length);
-  for (let i = 0; i < length; i += 1) {
-    const pos = i * ratio;
-    const i0 = Math.floor(pos);
-    const frac = pos - i0;
-    const a = input[i0] ?? 0;
-    const b = input[i0 + 1] ?? a;
-    resampled[i] = a * (1 - frac) + b * frac;
-  }
-  return timeStretch(resampled, ratio);
+  await withYields(length, yieldNow, (from, to) => {
+    for (let i = from; i < to; i += 1) {
+      const pos = i * ratio;
+      const i0 = Math.floor(pos);
+      const frac = pos - i0;
+      const a = input[i0] ?? 0;
+      const b = input[i0 + 1] ?? a;
+      resampled[i] = a * (1 - frac) + b * frac;
+    }
+  });
+  return timeStretch(resampled, ratio, yieldNow);
 }
 
 function makeImpulse(context: BaseAudioContext, seconds: number): AudioBuffer {

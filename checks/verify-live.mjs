@@ -63,7 +63,8 @@ function readFixtures() {
   if (!file || !fs.existsSync(file)) return null;
   try {
     const manifest = JSON.parse(fs.readFileSync(file, "utf8"));
-    const assignment = (manifest.assignments || []).find((entry) => entry.tool === "slow-a-song");
+    const assignment = (manifest.assignments || []).find((entry) =>
+      entry.tool === "slowed-and-reverb-processor" || entry.tool === "slow-a-song");
     if (!assignment) return null;
     const fixture = manifest.fixtures[assignment.fixture];
     if (!fixture) return null;
@@ -71,6 +72,25 @@ function readFixtures() {
     const full = path.join(dir, fixture.file);
     if (!fs.existsSync(full)) return null;
     return { id: assignment.fixture, path: full, truth: fixture.truth || {}, bytes: fixture.bytes };
+  } catch {
+    return null;
+  }
+}
+
+// The same song for the preset-and-guide-loader tool (the preset pages).
+function readPresetFixture() {
+  const file = process.env.SHIPSITE_FIXTURES;
+  if (!file || !fs.existsSync(file)) return null;
+  try {
+    const manifest = JSON.parse(fs.readFileSync(file, "utf8"));
+    const assignment = (manifest.assignments || []).find((entry) => entry.tool === "preset-and-guide-loader");
+    if (!assignment) return null;
+    const fixture = manifest.fixtures[assignment.fixture];
+    if (!fixture) return null;
+    const dir = path.isAbsolute(manifest.dir) ? manifest.dir : path.join(process.cwd(), manifest.dir);
+    const full = path.join(dir, fixture.file);
+    if (!fs.existsSync(full)) return null;
+    return { id: assignment.fixture, path: full, bytes: fixture.bytes };
   } catch {
     return null;
   }
@@ -121,7 +141,7 @@ function clockToSeconds(text) {
 
 async function runTool(page, file, label, timeoutMs) {
   const started = Date.now();
-  await page.setInputFiles('[data-tool-input="song"]', file);
+  await page.setInputFiles('[data-tool-input="source"]', file);
   await page.locator("[data-tool-primary]").click();
   let sawProgress = false;
   const progressDeadline = Date.now() + 60_000;
@@ -198,10 +218,19 @@ async function exportWav(page, label, expectedSeconds) {
   }
 }
 
+async function nav(page, route) {
+  // One navigation per call: a second goto after a slow load interrupts the first
+  // and reports a navigation error the page itself never made.
+  const response = await page.goto(BASE + route, { waitUntil: "domcontentloaded", timeout: 45_000 });
+  await page.waitForTimeout(600);
+  return response;
+}
+
 async function crawlLinks(page) {
   const seen = new Set();
   for (const route of ROUTES) {
-    await page.goto(BASE + route, { waitUntil: "domcontentloaded" });
+    await nav(page, route);
+    await page.waitForTimeout(400);
     const hrefs = await page.evaluate(() =>
       Array.from(document.querySelectorAll("a[href]")).map((anchor) => anchor.getAttribute("href")),
     );
@@ -232,24 +261,26 @@ async function main() {
   watch(page);
 
   for (const route of ROUTES) {
-    const response = await page.goto(BASE + route, { waitUntil: "networkidle" });
+    const response = await nav(page, route);
     const status = response ? response.status() : 0;
     const heading = await page.locator("h1").first().innerText().catch(() => "");
     ok(`${route} answers`, status === 200 && heading.trim().length > 2, `${status} ${heading.slice(0, 60)}`);
     await measureOverflow(page, route, 1440);
+    await page.waitForTimeout(1200); // let mount fetches finish: WebKit reports a fetch a navigation cancels as a console error
   }
 
   await crawlLinks(page);
+  await page.waitForTimeout(1200);
 
   // Real input first, in Chromium only.
   if (BROWSER === "chromium" && fixture) {
-    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await nav(page, "/");
     try {
       const run = await runTool(page, fixture.path, "real song", 8 * 60_000);
       const expected = 224;
       const plausible = run.outSeconds && run.outSeconds > expected * 0.85 && run.outSeconds < expected * 1.9;
       realInput.push({
-        tool: "slow-a-song",
+        tool: "slowed-and-reverb-processor",
         fixtures: [fixture.id],
         ok: Boolean(plausible),
         finished: true,
@@ -262,7 +293,7 @@ async function main() {
       await exportWav(page, "real song", run.outSeconds);
     } catch (error) {
       realInput.push({
-        tool: "slow-a-song",
+        tool: "slowed-and-reverb-processor",
         fixtures: [fixture.id],
         ok: false,
         finished: false,
@@ -291,14 +322,14 @@ async function main() {
     });
     const phone = await phoneContext.newPage();
     watch(phone);
-    await phone.goto(BASE + "/", { waitUntil: "networkidle" });
+    await nav(phone, "/");
     const startBox = await phone.locator("[data-tool-primary]").boundingBox();
     ok("phone start button in the first screen", startBox && startBox.y + startBox.height <= 844, startBox ? `bottom ${Math.round(startBox.y + startBox.height)}` : "missing");
     const cut = shortCut(fixture.path);
     try {
       const run = await runTool(phone, cut, "phone", 6 * 60_000);
       realInput.push({
-        tool: "slow-a-song",
+        tool: "slowed-and-reverb-processor",
         fixtures: [fixture.id],
         ok: true,
         finished: true,
@@ -311,7 +342,7 @@ async function main() {
       ok("phone result starts in view", resultBox && resultBox.y < 900, resultBox ? `top ${Math.round(resultBox.y)}` : "missing");
     } catch (error) {
       realInput.push({
-        tool: "slow-a-song",
+        tool: "slowed-and-reverb-processor",
         fixtures: [fixture.id],
         ok: false,
         finished: false,
@@ -321,9 +352,42 @@ async function main() {
       problems.push(`phone run failed: ${String(error.message).slice(0, 200)}`);
     }
     await phoneContext.close();
+    await page.waitForTimeout(1200);
+    // The second tool with a real fixture: preset-and-guide-loader on /nightcore-maker/.
+    const preset = readPresetFixture();
+    if (preset) {
+      await nav(page, "/nightcore-maker/");
+      try {
+        const run = await runTool(page, preset.path, "real song nightcore", 8 * 60_000);
+        const expected = 224;
+        const plausible = run.outSeconds && run.outSeconds > expected * 0.4 && run.outSeconds < expected * 2.5;
+        realInput.push({
+          tool: "preset-and-guide-loader",
+          fixtures: [preset.id],
+          ok: Boolean(plausible),
+          finished: true,
+          seconds: run.seconds,
+          detail: `nightcore of the real song in ${run.seconds}s, runtime ${run.runtimeText}`,
+        });
+        if (!plausible) problems.push(`nightcore runtime ${run.runtimeText} does not follow from a 3:44 song`);
+        await playPause(page, "nightcore");
+        await exportWav(page, "nightcore", run.outSeconds);
+      } catch (error) {
+        realInput.push({
+          tool: "preset-and-guide-loader",
+          fixtures: [preset.id],
+          ok: false,
+          finished: false,
+          seconds: 0,
+          detail: String(error.message).slice(0, 160),
+        });
+        problems.push(`nightcore run failed: ${String(error.message).slice(0, 200)}`);
+      }
+      await page.waitForTimeout(1200);
+    }
   } else if (fixture) {
     // WebKit: a short run proves the controls without the long render.
-    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await nav(page, "/");
     try {
       const run = await runTool(page, shortCut(fixture.path), "webkit", 5 * 60_000);
       await playPause(page, "webkit");
@@ -335,7 +399,8 @@ async function main() {
   }
 
   // The contact form reaches the site's own Worker.
-  await page.goto(BASE + "/contact/", { waitUntil: "networkidle" });
+  await page.waitForTimeout(1200);
+  await nav(page, "/contact/");
   try {
     await page.fill('[data-shipsite-contact] input[type="email"]', "qa-verify@example.com");
     await page.fill('[data-shipsite-contact] textarea[name="message"]', "Verify-live check: a slow export came out at the wrong length.");
@@ -343,7 +408,9 @@ async function main() {
     await page.waitForFunction(
       () => {
         const status = document.querySelector("[data-shipsite-status]");
-        return Boolean(status && status.textContent && status.textContent.trim().length > 3);
+        const text = status && status.textContent ? status.textContent.trim() : "";
+        // Wait past the transient "Sending…" state for the final verdict.
+        return /sent|stored|saved|received|thanks|on its way|written|fail|error|could not|try again/i.test(text);
       },
       { timeout: 30_000 },
     );
@@ -363,7 +430,8 @@ async function main() {
   const narrowPage = await narrow.newPage();
   watch(narrowPage);
   for (const route of ROUTES) {
-    const response = await narrowPage.goto(BASE + route, { waitUntil: "networkidle" });
+    await narrowPage.waitForTimeout(1200);
+    const response = await nav(narrowPage, route);
     if (response) noteRequest(BASE + route, response.status());
     await measureOverflow(narrowPage, route, 390);
   }
@@ -373,7 +441,8 @@ async function main() {
   const wide = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const widePage = await wide.newPage();
   watch(widePage);
-  await widePage.goto(BASE + "/", { waitUntil: "networkidle" });
+  await narrowPage.waitForTimeout(1200);
+  await nav(widePage, "/");
   const inputBox = await widePage.locator(".drop, .filerow").first().boundingBox();
   const startNow = await widePage.locator("[data-tool-primary]").boundingBox();
   ok(
