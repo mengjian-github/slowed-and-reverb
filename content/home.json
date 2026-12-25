@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "From upload to first listen",
-      "body": "The tool turns one audio file into a new version you can hear and download on the same page. Your original file remains untouched.",
+      "body": "The tool turns one audio file into a new version you can hear and download on the same page, and your original file remains untouched. For the full walkthrough with tested starting values, follow the [slowed and reverb guide](/how-to-make-slowed-and-reverb/).",
       "items": [
         {
           "title": "Duration follows speed",
@@ -33,38 +33,15 @@
       "steps": [
         {
           "title": "Load a song or open a preset",
-          "body": "Choose an audio file from your phone or computer. The browser decodes it into memory, then applies a starting balance of slower playback and room ambience. You can also arrive from a preset page or guide link that already supplies speed, pitch and reverb values, so a recipe you found elsewhere becomes an audible starting point without manual guesswork."
+          "body": "Choose an audio file from your phone or computer. The browser decodes it into memory and applies a starting balance of slower playback and room ambience; a preset page or guide link can supply those starting values for you."
         },
         {
           "title": "Shape the result while listening",
-          "body": "Change playback speed when the groove feels too urgent, shift pitch when you want a darker or brighter voice, and set the reverb amount for a small room or a washed-out tail. Each adjustment updates the processed version in place. For the underlying rendering model, [MDN's OfflineAudioContext reference](https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext) explains how a browser builds a non-realtime audio graph and returns the rendered buffer."
+          "body": "Change playback speed, shift pitch and set the reverb amount for a small room or a washed-out tail. Each adjustment updates the processed version in place."
         },
         {
-          "title": "Compare the demanding passages",
-          "body": "Play the opening, a vocal chorus and the final chord rather than judging only the first five seconds. Slowing stretches transients as well as sustained notes; a huge reverb setting can make a dry ballad feel cinematic while blurring fast hi-hats. Once the balance suits the track, export the full result as a separate audio file."
-        }
-      ]
-    },
-    {
-      "id": "sound-shape",
-      "title": "Speed, pitch and space",
-      "body": "A convincing slowed version depends on three musical decisions that listeners often confuse. Changing one does not automatically mean choosing the others well.",
-      "items": [
-        {
-          "title": "Playback speed changes time",
-          "body": "Speed governs tempo and duration together. Half speed, or 0.5×, gives a four-minute source an eight-minute running time and lowers every frequency in tape-style playback. Faster rates work in reverse, shortening the track while increasing its perceived urgency and rhythmic density."
-        },
-        {
-          "title": "Pitch changes musical height",
-          "body": "Pitch is measured here in semitones: twelve semitones equal one octave. A lower pitch setting darkens vocals and bass without forcing you to accept the exact drop that unmodified playback speed would produce. A smaller move such as −1 or −2 semitones keeps the original melody recognizable while adding weight."
-        },
-        {
-          "title": "Reverb changes perceived distance",
-          "body": "Reverb simulates reflections arriving after the direct sound. Low amounts add polish around dry vocals; higher amounts create a distant, dreamlike wash. Because decaying reflections fill the gaps between drum hits, a dense mix usually needs less reverb than an exposed solo vocal."
-        },
-        {
-          "title": "Speed and tuning interact",
-          "body": "When speed alone lowers pitch, the two changes compound. Keeping pitch separate lets you decide whether the goal is tape-like droop, a clean tempo reduction at familiar key, or an intentionally uneasy detuning. Listen to sustained sung notes first, since they expose harsh intervals sooner than drums do."
+          "title": "Compare, then export",
+          "body": "Play the opening, a vocal chorus and the final chord rather than judging only the first five seconds, then export the full result as a separate audio file."
         }
       ]
     },
@@ -96,29 +73,6 @@
       ]
     },
     {
-      "id": "worked-example",
-      "title": "A worked example you can check",
-      "body": "Take a three-minute song at 120 beats per minute. The numbers below show what to expect before you listen, so you can tell an intentional change from a rendering mistake.",
-      "steps": [
-        {
-          "title": "Start at 0.85× speed",
-          "body": "Divide 180 seconds by 0.85: the processed program runs about 211.8 seconds, or 3 minutes 32 seconds. At a tempo of 120 BPM, the slowed pulse lands near 102 BPM. That tempo change is arithmetic, so you can verify the result with any tempo counter without relying on how the bass merely feels."
-        },
-        {
-          "title": "Add −2 semitones deliberately",
-          "body": "Two semitones down moves the whole song one whole tone lower. A melody phrase ending on C now sits around B-flat. If the singer's chorus becomes uncomfortably gravelly, reduce the downward shift to −1 before cutting reverb; pitch and space solve different problems, and lowering the wet mix will not restore vocal brightness."
-        },
-        {
-          "title": "Set space after balance",
-          "body": "Begin around 35% reverb, then listen to a fast lyric line and the last drum hit before a pause. If consonants smear together, lower reverb first. If the ending stops too abruptly and feels dry compared with the chorus, raise it slightly while keeping the same speed and pitch so only one variable changes."
-        },
-        {
-          "title": "Check the exported file",
-          "body": "Confirm the download plays from beginning to end in your phone's player and that its duration matches the speed calculation within rounding. Listen to the loudest chorus for distortion and the fade-out for missing tail. Keep your source file; you can reopen it and try a gentler setting later."
-        }
-      ]
-    },
-    {
       "id": "files-and-exports",
       "title": "Files, formats and memory",
       "body": "Compressed downloads are convenient for transport, while uncompressed exports are predictable to render and edit. Browser decoding and available device memory set the practical boundaries.",
@@ -138,75 +92,6 @@
         {
           "title": "Move a clip between apps",
           "body": "For TikTok, Reels or YouTube Shorts, import the exported audio into your video editor rather than screen-recording playback. Direct file import avoids capturing room noise and preserves the timing you approved during listening."
-        }
-      ]
-    },
-    {
-      "id": "clean-sound",
-      "title": "Cleaner sound, fewer surprises",
-      "body": "Most disappointing results come from excessive settings or from judging an unrendered passage. A small checklist catches the common faults before you share a track.",
-      "items": [
-        {
-          "title": "Mud in the low mids",
-          "body": "Slowed bass and heavy room reflections compete for the same space. Reduce reverb before slowing further, and avoid stacking extreme downward pitch on an already bass-heavy master. Warmth is pleasant; indistinct kick and vocal fundamentals make the whole mix tiring."
-        },
-        {
-          "title": "Grain on vocals and cymbals",
-          "body": "Aggressive time stretching can create flanging or grainy textures on sustained sibilants. Compare the vocal with a milder speed change and judge through headphones. Tiny timing shifts between left and right channels become obvious with a wide reverb wash, so keep ambience moderate on bright pop."
-        },
-        {
-          "title": "Clipping at the loudest bar",
-          "body": "A dense chorus that sounded safe at low listening volume may distort once reverb energy adds up. Turn playback down for comparison rather than assuming louder equals fuller, and check the chorus peak before exporting. Never rely on your phone speaker to reveal sub-bass distortion."
-        },
-        {
-          "title": "Render stalls on mobile",
-          "body": "Rendering a long track asks the processor to calculate every output sample in one batch. Keep this browser tab active and the screen awake during export, close demanding background apps, and retry with a shorter source if your phone runs low on memory. The audio itself never needs a server queue."
-        }
-      ]
-    },
-    {
-      "id": "creative-uses",
-      "title": "Pick the sound for the moment",
-      "body": "Different listeners arrive with different destinations. Matching the preset family to the use case keeps you from over-processing material that only needed one small nudge.",
-      "items": [
-        {
-          "title": "Late-night listening",
-          "body": "Album deep cuts and melodic rap often tolerate wider ambience and a modest slowdown because their arrangements leave space between phrases. Build a small personal sequence by exporting two or three adjacent moods and listening to them in sequence, checking that vocal character stays consistent."
-        },
-        {
-          "title": "Short-form video hooks",
-          "body": "A chorus that arrives half a second sooner can fit a visual cut better, which is why creators often alternate between a bright speed lift and a moody slowdown. Export candidates with clear filenames showing speed and pitch so you know which version matched each cut."
-        },
-        {
-          "title": "Practice and transcription",
-          "body": "Reducing tempo makes fast runs easier to hear note by note. For instrument practice, keep pitch closer to the original key and reverb low so decaying chords do not hide the next attack; use ambience mainly when you are designing a mood rather than studying a part."
-        },
-        {
-          "title": "Playlist curation",
-          "body": "When preparing a themed upload, process tracks from the same album master or a consistent source quality. Mixing a heavily compressed stream rip with a clean studio WAV makes loudness differences sound like effect settings, even when both used identical values."
-        }
-      ]
-    },
-    {
-      "id": "privacy-and-rights",
-      "title": "Your file, your responsibility",
-      "body": "Slowed and Reverb is an independent site run by its owner, with no affiliation with TikTok, YouTube or the artists and labels whose recordings visitors choose. Its role is to change audio locally, not to clear rights.",
-      "items": [
-        {
-          "title": "What local handling means",
-          "body": "Browser audio processing decodes and renders sound on your device rather than sending the recording to a remote mixing farm. This also means performance depends on your browser and hardware: a recent desktop or well-maintained phone handles longer tracks with more headroom than an older device under memory pressure."
-        },
-        {
-          "title": "Remixes and copyright",
-          "body": "Changing speed and adding effects does not automatically grant permission to distribute a commercial recording. The U.S. Copyright Office explains that musical works carry rights to make copies and derivative works such as remixes in its [sound recordings guide](https://copyright.gov/music-modernization/sound-recordings-vs-musical-works.pdf). Use tracks you own or have permission for when publishing publicly."
-        },
-        {
-          "title": "Attribution is not permission",
-          "body": "Naming the original artist in a video caption gives credit, but it is not the same as a license. Before monetizing or reposting someone else's song, check the rights holder's terms and the rules of the platform where you plan to publish."
-        },
-        {
-          "title": "For step-by-step recipes",
-          "body": "If you want a structured walkthrough with tested starting combinations rather than experimentation, follow the [slowed and reverb guide](/how-to-make-slowed-and-reverb/) and load its settings directly into this page."
         }
       ]
     },
@@ -301,5 +186,6 @@
         ]
       }
     ]
-  }
+  },
+  "updated": "2026-12-12"
 }
