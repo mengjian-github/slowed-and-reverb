@@ -7,6 +7,7 @@ import { createRemoteJWKSet, jwtVerify } from "jose";
 // and /api/pay/webhook keep reaching this site's handlers.
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { settleTrialTask } from "./backend/trial-task.mjs";
 
 // The site's Worker: the exported pages, the /api routes the site's tool,
 // contact form, presets and billing use, and the transport rules (https,
@@ -783,7 +784,18 @@ async function handleApi(request, env, url) {
     const limits = tierLimits(tierId);
     const used = await usageFor(env, visitor.id);
     const withinLength = !Number.isFinite(seconds) || seconds <= limits.longestMinutes * 60;
+    const settle = async (outcome, hit) => {
+      if (/headlesschrome|playwright|probe/i.test(request.headers.get("user-agent") ?? "")) return;
+      await settleTrialTask(env, {
+        stableJobId: stableJobIdFor(body, visitor.id, todayKey(), used + 1),
+        access: tierId === "free" ? "free" : "paid",
+        outcome,
+        allowance: tierId === "free" ? limits.exportsPerDay * 30 : null,
+        hit,
+      });
+    };
     if (!withinLength) {
+      await settle("error", 0);
       return json(
         {
           allowed: false,
@@ -798,6 +810,7 @@ async function handleApi(request, env, url) {
       );
     }
     if (used >= limits.exportsPerDay) {
+      await settle("error", 0);
       return json(
         {
           allowed: false,
@@ -814,6 +827,7 @@ async function handleApi(request, env, url) {
     await env.DB.prepare(
       "INSERT INTO export_usage (visitor_id, day, count) VALUES (?1, ?2, 1) ON CONFLICT(visitor_id, day) DO UPDATE SET count = count + 1",
     ).bind(visitor.id, todayKey()).run();
+    await settle("ok", tierId === "free" && used + 1 === limits.exportsPerDay ? 1 : 0);
     return json(
       {
         allowed: true,
@@ -1457,7 +1471,7 @@ async function handleApi(request, env, url) {
     if (!name) return json({ error: "name_required" }, 400, cookie);
     // Payments are the Worker's own record: a browser can send anything, and a
     // payment the page reported is no payment (owner-accounts.md, "Events").
-    const RESERVED = ["purchase", "refund", "checkout_started", "checkout_completed"];
+    const RESERVED = ["purchase", "refund", "checkout_started", "checkout_completed", "trial_task"];
     if (RESERVED.includes(name)) return json({ error: "reserved_event" }, 400, cookie);
     const raw = body?.props && typeof body.props === "object" ? body.props : {};
     // First-party props only. The kit's entrance flag and probe marker are kept;
@@ -1546,6 +1560,12 @@ export function cacheControlFor(pathname, status) {
 // A page asked for without its trailing slash answers 308 to the slash form.
 // Files (a dot in the last segment) and API routes are left alone; a redirect
 // the site's own code sends keeps its own status.
+function stableJobIdFor(body, visitorId, dayKey, used) {
+  const raw = body?.jobId;
+  if (typeof raw === "string" && raw.length >= 1 && raw.length <= 80 && /^[A-Za-z0-9_.:-]+$/.test(raw)) return raw;
+  return `${visitorId}:${dayKey}:${used}`;
+}
+
 export function slashRedirectFor(pathname, search, method) {
   if (method !== "GET" && method !== "HEAD") return null;
   if (pathname === "/" || pathname.endsWith("/")) return null;

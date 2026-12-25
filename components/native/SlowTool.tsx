@@ -474,7 +474,7 @@ export function SlowTool({
       const response = await fetch("/api/export/claim", {
         method: "POST",
         headers: { "content-type": "application/json", accept: "application/json" },
-        body: JSON.stringify({ seconds: result.seconds }),
+        body: JSON.stringify({ seconds: result.seconds, jobId: crypto.randomUUID() }),
       });
       if (response.ok) {
         const payload = (await response.json()) as { allowed?: boolean; reason?: string };
