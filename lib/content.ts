@@ -157,7 +157,7 @@ const EVIDENCE_MARKER_GROUP = /\s*[（(\[【]\s*(?:ev_\d{1,4}[a-z]?\s*[,，、;�
 const EVIDENCE_MARKER = /\s*\bev_\d{1,4}[a-z]?\b/gi;
 
 function stripEvidenceMarkers(value: string): string {
-  return value.replace(EVIDENCE_MARKER_GROUP, "").replace(EVIDENCE_MARKER, "").replace(/\s+([,.;:!?，。；：！？])/g, "$1");
+  return value.replace(EVIDENCE_MARKER_GROUP, "").replace(EVIDENCE_MARKER, "").replace(/\s+([,.;:!?，。；：！？])(?![A-Za-z0-9])/g, "$1");
 }
 
 function sanitizeProse(value: string): string {
