@@ -39,7 +39,7 @@ export function WorkedExample() {
     <div className="worked-example" data-worked-example>
       <div className="we-inputs">
         <label>
-          Original length
+          <span className="we-label">Original length</span>
           <span className="we-pair">
             <input
               type="number"
@@ -64,7 +64,7 @@ export function WorkedExample() {
           </span>
         </label>
         <label>
-          Speed
+          <span className="we-label">Speed</span>
           <span className="we-pair">
             <input
               type="number"
@@ -79,7 +79,7 @@ export function WorkedExample() {
           </span>
         </label>
         <label>
-          Pitch
+          <span className="we-label">Pitch</span>
           <span className="we-pair">
             <input
               type="number"
@@ -94,7 +94,7 @@ export function WorkedExample() {
           </span>
         </label>
         <label>
-          Reverb
+          <span className="we-label">Reverb</span>
           <span className="we-pair">
             <input
               type="number"

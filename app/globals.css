@@ -3507,6 +3507,32 @@ html body header.site-header .site-header-inner {
 }
 
 /* ------------------------------------------------------------ data tables */
+.worked-example table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.worked-example th,
+.worked-example td {
+  overflow-wrap: anywhere;
+}
+
+.worked-example label .we-label {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.worked-example .we-inputs {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.worked-example .we-inputs label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 /* Every section table reads as a table on the site's look: a header row,
    aligned columns, row dividers, cell padding — and it scrolls in its own
    box (.ss-scroll) on a phone instead of squeezing the page. */
