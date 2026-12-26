@@ -68,6 +68,8 @@ const en = {
   errorDecode: "This browser could not decode that file. Try another copy of the song.",
   errorNoSong: "Pick a song first — the Slow it down button needs one.",
   errorRender: "The render stopped before the result. Try the song again, or a shorter file.",
+  errorExport:
+    "The WAV export stopped before the file was saved. Your result is still here — press Export WAV to try again.",
   limitReached:
     "You have used today's exports. The count resets tomorrow; your renders still play here. Pro raises the count to 200 a day.",
   limitTooLong:

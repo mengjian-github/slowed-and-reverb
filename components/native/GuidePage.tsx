@@ -3,17 +3,24 @@ import { Rich } from "@/components/site/Rich";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { formatUpdated } from "@/lib/format-updated";
 import type { NativeRouteProps } from "./registry";
-import { Closing, Faq, Sections } from "./Sections";
+import { Closing, Faq, SectionBody, Sections } from "./Sections";
+import { SlowTool } from "./SlowTool";
+import { WorkedExample } from "./WorkedExample";
 
 /**
- * The how-to guide: the same chrome, sections and closing as every content
- * page, rendering the words content/how-to-make-slowed-and-reverb.json
- * carries. No tool, no new look — this page only teaches the method the
- * site's one tool performs, and sends the reader to it.
+ * The how-to guide, tool first: the home page's own tool sits directly under
+ * the H1 with one short hint, the sections teach the method (the worked
+ * example section embeds the editable calculator), and the closing sends the
+ * reader back to the tool.
  */
 export function GuidePage({ content, config }: NativeRouteProps) {
   const strings = uiStringsFor(config.language);
   const primaryCta = content.ctas?.find((cta) => cta.primary) ?? content.ctas?.[0];
+  const exampleIndex = content.sections.findIndex((section) => section.id === "worked-example");
+  const before = exampleIndex === -1 ? content.sections : content.sections.slice(0, exampleIndex);
+  const example =
+    exampleIndex === -1 ? null : (content.sections[exampleIndex] as (typeof content.sections)[number]);
+  const after = exampleIndex === -1 ? [] : content.sections.slice(exampleIndex + 1);
 
   return (
     <>
@@ -32,11 +39,22 @@ export function GuidePage({ content, config }: NativeRouteProps) {
             ) : null}
           </div>
         </section>
-        <Sections sections={content.sections} />
+        <div className="tool-anchor">
+          <SlowTool strings={strings} />
+        </div>
+        <Sections sections={before} />
+        {example ? (
+          <section className="section" id={example.id}>
+            <h2>{example.title}</h2>
+            <SectionBody section={example} />
+            <WorkedExample />
+          </section>
+        ) : null}
+        <Sections sections={after} />
         <Faq entries={content.faq} />
         <Closing
           title="Make one now"
-          body="The panel is on the home page: pick a song and the values above are already set."
+          body="The tool above is already set to the slowed + reverb preset: pick a song and press the render button."
           actionLabel={primaryCta?.label ?? "Open the tool"}
           actionHref={primaryCta?.href ?? "/"}
         />

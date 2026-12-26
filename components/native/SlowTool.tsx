@@ -395,7 +395,8 @@ export function SlowTool({
       file_bytes: file.size,
       ...(retry ? { retry: true } : {}),
     });
-    setResult(null);
+    // The last result stays on screen until a new run succeeds: a failed
+    // render keeps the visitor's previous output instead of erasing it.
     setPosition(0);
     setExported(false);
     try {
@@ -503,24 +504,32 @@ export function SlowTool({
     setStatus(strings.statusExporting);
     await tick(30);
     const buffer = result.buffer;
-    const channels: Float32Array[] = [];
-    for (let channel = 0; channel < buffer.numberOfChannels; channel += 1) {
-      channels.push(buffer.getChannelData(channel));
+    try {
+      const channels: Float32Array[] = [];
+      for (let channel = 0; channel < buffer.numberOfChannels; channel += 1) {
+        channels.push(buffer.getChannelData(channel));
+      }
+      const blob = encodeWav16(channels, buffer.sampleRate);
+      const base = (file?.name ?? "song").replace(/\.[^.]+$/, "").replace(/[^a-z0-9-_]+/gi, "-").slice(0, 60);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${base || "song"}-${result.settings.speed > 1 ? "sped-up" : result.settings.speed === 1 ? "effects" : "slowed"}-${Math.round(result.settings.speed * 100)}pct.wav`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 20000);
+      if (!claimed) writeExportCount(used + 1);
+      setExported(true);
+      track("export", { tool: "slow-a-song", format: "wav", seconds: result.seconds });
+      setStatus(strings.statusExported);
+    } catch {
+      // Encoding or saving failed: the result, file and settings all stay in
+      // place, the error shows here, and pressing Export WAV retries in place.
+      track("task_error", { tool: "slow-a-song", reason: "export_failed", attempt_id: attemptIdForLoad() });
+      setError(strings.errorExport);
+      setStatus(strings.statusDone);
     }
-    const blob = encodeWav16(channels, buffer.sampleRate);
-    if (!claimed) writeExportCount(used + 1);
-    const base = (file?.name ?? "song").replace(/\.[^.]+$/, "").replace(/[^a-z0-9-_]+/gi, "-").slice(0, 60);
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${base || "song"}-${result.settings.speed > 1 ? "sped-up" : result.settings.speed === 1 ? "effects" : "slowed"}-${Math.round(result.settings.speed * 100)}pct.wav`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 20000);
-    setExported(true);
-    track("export", { tool: "slow-a-song", format: "wav", seconds: result.seconds });
-    setStatus(strings.statusExported);
   }, [file, result, strings]);
 
   const ready = Boolean(file);
@@ -774,7 +783,9 @@ return (
         <button
           type="button"
           className="start"
-          onClick={() => void run()}
+          onClick={() => {
+            run().catch(() => setError(strings.errorRender));
+          }}
           aria-disabled={ready ? "false" : "true"}
           aria-busy={phase === "working" ? "true" : "false"}
           data-tool-primary=""
