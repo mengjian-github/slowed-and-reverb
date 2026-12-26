@@ -53,6 +53,7 @@ export function GuidePage({ content, config }: NativeRouteProps) {
         <Sections sections={after} />
         <Faq entries={content.faq} />
         <Closing
+          id="closing"
           title="Make one now"
           body="The tool above is already set to the slowed + reverb preset: pick a song and press the render button."
           actionLabel={primaryCta?.label ?? "Open the tool"}
