@@ -4008,7 +4008,7 @@ header.site-header .site-header-inner [data-shipsite-account][data-shipsite-acco
  header.site-header .site-header-inner .menu-toggle {width:58px;font-size:14px;padding-inline:4px}
 }
 @media (min-width:861px) {
- header.site-header .site-header-inner {max-width:1260px;gap:clamp(10px,1.3vw,20px);padding-inline:clamp(12px,1.75vw,24px)}
+ header.site-header .site-header-inner {max-width:var(--content);gap:clamp(10px,1.3vw,20px);padding-inline:var(--gutter)}
  header.site-header .site-header-inner > .brand {gap:6px;white-space:nowrap;flex-shrink:0}
  /* One compact gap rhythm for the whole link set: the nav's gap, the header
     row's gap and the account group's gap stay equal at every desktop width,
