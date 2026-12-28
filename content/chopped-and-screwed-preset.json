@@ -1,143 +1,198 @@
 {
-  "title": "Chopped and Screwed Preset — Slowed Audio Effect Online",
-  "description": "Open a chopped and screwed preset at 0.75× speed, −4 semitones pitch and 45% reverb. Preview your track in the browser and export the slowed WAV free.",
-  "h1": "Chopped and Screwed Preset",
-  "heroText": "This chopped and screwed preset opens at 0.75× speed, −4 semitones of pitch and 45% reverb for a deep, heavy, wide sound. Upload a song to hear it in your browser and export the slowed result as a WAV — free, local and without an account.",
+  "title": "Chopped and Screwed Preset — Slow Audio Online | Slowed and Reverb",
+  "description": "Use this chopped and screwed preset as a starting point for slow, heavy tracks in your browser. Adjust speed, pitch and reverb, then export a WAV free.",
+  "h1": "Chopped and Screwed Preset Maker",
+  "heroText": "This chopped and screwed preset gives you a slow, low-slung starting point for turning a song into a heavy Houston-inspired take, all through local browser processing with no upload to a remote server. Pick a song on this page, listen to the slowed result, and keep the settings that feel right.",
   "ctas": [
     {
-      "label": "Try the preset on my song",
+      "label": "Make a slowed take",
       "href": "/chopped-and-screwed-preset/",
       "primary": true
     },
     {
-      "label": "Compare the main slowed and reverb tool",
-      "href": "/",
+      "label": "Read the step-by-step guide",
+      "href": "/how-to-make-slowed-and-reverb/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "preset-balance",
-      "title": "Why these three settings work",
-      "body": "The preset leans on three settings that pull in the same direction: slower tempo, lower pitch and a longer sense of space.",
-      "items": [
+      "id": "tool",
+      "title": "Dial in the slow take",
+      "body": "The working audio tool sits at the top of this page and handles the slowdown, pitch and space for one song at a time. You supply the track and decide how far down it goes.",
+      "steps": [
         {
-          "title": "0.75× speed",
-          "body": "Playback runs at three-quarters of the original tempo, stretching a song to roughly 133% of its source duration."
+          "title": "Choose a song from your device",
+          "body": "Pick one audio file from your phone or computer. The free workspace accepts files up to 40 MB, which covers a typical CD-quality song or a long compressed track with room to spare. Nothing is sent away for processing: decoding, speed change, reverb and rendering all happen on your own device, so a large file does not mean a long upload queue."
         },
         {
-          "title": "−4 semitones of pitch",
-          "body": "Four semitones below the original drops vocal and bass weight noticeably while staying above a muddy sub-bass register."
+          "title": "Set the speed and pitch relationship",
+          "body": "For a screwed feel, start near 75% to 85% of the original playback speed. When pitch moves together with playback speed, lower tempo also drops the key and thickens the voice naturally; if you prefer the original key, ask for a pitch adjustment instead. Treat those percentages as listening positions rather than fixed rules, because a slow R&B vocal and a fast trap beat sit differently at the same factor."
         },
         {
-          "title": "45% reverb",
-          "body": "Just under half wet signal surrounds drums and vocals with space so the slower tempo feels deliberate rather than empty."
+          "title": "Add just enough reverb to blur the edges",
+          "body": "A small amount of reverb softens hard consonants and gives snares a little air around them, while a heavy wash pushes the lead vocal into the background. Add space gradually and compare against the dry signal by ear. If you want an even wetter ambient wash without much tempo change, our [reverb tool for adding space to a song](/reverb-adder/) is built around that single job."
+        },
+        {
+          "title": "Listen through the transitions",
+          "body": "Play the chorus and the busiest drum passage before exporting. A slowdown that sounds pleasant on a quiet intro can make double-time hi-hats drag or make stacked backing vocals blur together. Check the loudest hook for distortion and the quietest bridge for whether the reverb tail swallows the next phrase."
+        },
+        {
+          "title": "Export the full take as a WAV",
+          "body": "The free export gives you the whole track as a WAV file, and its length equals the source length divided by the playback speed factor. If you make versions regularly and want larger uploads or more monthly exports without waiting, the paid plan raises those ceilings; the exact tiers and current terms live on the [plan and billing page](/pricing/)."
         }
       ]
     },
     {
-      "id": "houston-context",
-      "title": "Chopped, screwed and slowed",
-      "body": "Chopped and screwed grew out of Houston's mixtape culture and the turntable craft associated with DJ Screw. Knowing the tradition helps explain what this preset does and what it leaves to you.",
+      "id": "preset-character",
+      "title": "What this preset character sounds like",
+      "body": "A good chopped and screwed starting point is defined by weight and patience rather than maximum slowness. These are the four traits to listen for when judging your take.",
       "items": [
         {
-          "title": "The 'screwed' half",
-          "body": "Slowing the record and lowering its key creates the syrupy, low-end weight most listeners recognise first."
+          "title": "A pocket behind the beat",
+          "body": "Dropping tempo opens a gap between kick and snare. Around three quarters of original speed, syncopation starts to lope instead of march, giving ad-libs and basslines room to breathe."
         },
         {
-          "title": "The 'chopped' half",
-          "body": "Classic chopping skips and repeats short beat slices on a turntable. This browser preset applies slowdown, pitch and reverb — it does not cut beats into repeating slices automatically."
+          "title": "Natural pitch drop from tape-style slowing",
+          "body": "When pitch falls with playback speed, 0.75× lowers pitch by about 5 semitones and 0.80× by about 3.9 semitones. Formants in the voice shift down too, creating the familiar syrupy vocal colour."
         },
         {
-          "title": "Adjacent styles",
-          "body": "For a cleaner, less bass-heavy slow edit try our [daycore maker](/daycore-maker/), or add space alone with the [reverb adder](/reverb-adder/)."
+          "title": "Restrained reverb depth",
+          "body": "The classic Houston sound is heavy and close, not cathedral-like. Keep the wet share modest so consonants stay intelligible and the low end does not turn into a smeared wash of room reflections."
+        },
+        {
+          "title": "Bass weight without muddiness",
+          "body": "Slower transients make 808s and sustained bass notes linger longer. Clean source mixes with controlled sub-bass survive extreme slowdown better than dense, already-limiting masters."
+        },
+        {
+          "title": "Vocal texture over clarity tricks",
+          "body": "Part of the appeal is hearing a familiar singer sound unfamiliar. Preserving a little grain and edge in the slowed voice works better than polishing away every trace of the tempo change."
+        },
+        {
+          "title": "Space between phrases",
+          "body": "Because each bar lasts longer, pauses and breaths carry more drama. Leaving reverb tails shorter lets those gaps read as tension instead of empty dead air between phrases."
         }
       ]
     },
     {
-      "id": "duration-math",
-      "title": "How long the slowed file runs",
-      "body": "Because speed is 0.75×, the exported track lasts source length divided by 0.75.",
-      "table": {
-        "caption": "Source duration compared with the 0.75× export",
-        "columns": [
-          "Original length",
-          "Length at 0.75× speed"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "2:00",
-              "2:40"
-            ]
-          },
-          {
-            "cells": [
-              "3:00",
-              "4:00"
-            ]
-          },
-          {
-            "cells": [
-              "4:00",
-              "5:20"
-            ]
-          },
-          {
-            "cells": [
-              "5:00",
-              "6:40"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "tuning-by-ear",
-      "title": "Adjust it for your song",
-      "body": "Dense trap beats, airy pop vocals and guitar ballads react differently to deep pitch shifts.",
-      "items": [
+      "id": "style-distinction-and-export",
+      "title": "Screwed style, chopped technique and export",
+      "body": "The words in the style name describe two separate ideas, and confusing them leads to wrong expectations about what a tempo preset can produce. Here is where the sound came from and what leaves this page.",
+      "steps": [
         {
-          "title": "Vocals sound too low",
-          "body": "Move pitch up from −4 toward −2 semitones while keeping speed low so the voice regains natural weight."
+          "title": "Where screwing began",
+          "body": "Chopped and screwed grew out of the Houston hip-hop scene in the early 1990s through DJ Screw, born Robert Earl Davis Jr. According to the historical profile of [DJ Screw on BlackPast](https://blackpast.org/african-american-history/dj-screw-robert-earl-davis-1971-2000), he slowed tracks down to roughly 60 to 70 beats per minute and built mixtapes around that unmistakable pull. If your source song sits at 120 BPM, reaching that pocket means playing it near 50% to 58% speed, which is far more extreme than a casual slowed-and-reverb edit."
         },
         {
-          "title": "The low end turns muddy",
-          "body": "Pull reverb down from 45% toward 25–30% so bass notes decay before the next kick lands."
+          "title": "Screwing is tempo; chopping is editing",
+          "body": "Screwing refers to the turntable slowdown itself, which a continuous speed change reproduces well. Chopping refers to manually repeating, cutting and scratching short phrases and drum hits so lines stutter and echo in rhythm. This preset handles the slowed, pitched and reverberated side; it does not slice your track into beat-repeat edits. You can do those cuts afterwards in any audio editor using the exported file."
         },
         {
-          "title": "You want it heavier still",
-          "body": "Nudge speed down toward 0.7×. Our guide on [how to make slowed and reverb](/how-to-make-slowed-and-reverb/) covers balancing speed against vocal clarity."
+          "title": "How it differs from daycore and nightcore",
+          "body": "Daycore also slows music down, but usually aims for a dreamy, melancholic haze with softer vocals and more obvious reverb than a Southern hip-hop mix. You can compare that mood directly on our [daycore slowdown page](/daycore-maker/). Nightcore runs the opposite direction by speeding tracks up and lifting pitch, so it belongs to a different listening goal altogether and is not a variation of this preset."
+        },
+        {
+          "title": "Predict the exported duration",
+          "body": "Export length follows one clean rule: original duration divided by speed factor. A 3-minute 30-second song (210 seconds) exported at 0.80× runs 262.5 seconds, or 4 minutes 22.5 seconds. At 0.75× the same song runs 280 seconds, exactly 4 minutes 40 seconds, because every bar and every pause stretches by the reciprocal of the factor."
+        },
+        {
+          "title": "Bring the WAV into a chopping workflow",
+          "body": "WAV export matters here because uncompressed audio survives repeated cutting and rearranging better than an already compressed file. Import the rendered WAV into your editor, slice on bar or half-bar boundaries, duplicate vocal syllables across gaps, and automate scratches on the repeated fragments. Working on the slowed render first keeps every chop locked to the slowed groove."
         }
       ]
     },
     {
-      "id": "export-and-rights",
-      "title": "Local preview and WAV export",
-      "body": "Audio is processed in this browser tab and exported as a 16-bit WAV whose running time matches the slower speed. Only process recordings you own or have permission to modify; slowing a track does not transfer copyright."
+      "id": "worked-starting-points",
+      "title": "Starting points by genre and source tempo",
+      "body": "No single percentage flatters every genre. These starting positions pair a source tempo with a playback factor and a pitch choice so you can reach a musical target tempo instead of guessing.",
+      "items": [
+        {
+          "title": "140 BPM trap at 0.70×",
+          "body": "A 140 BPM trap instrumental drops to 98 BPM at 70% speed. Keep pitch linked to speed for a roughly 6.2-semitone drop, and use only light reverb so the sliding 808 stays defined."
+        },
+        {
+          "title": "140 BPM trap with pitch restored",
+          "body": "If you want 98 BPM energy without the deep vocal timbre, slow to 70% and compensate pitch upward toward the original key. The result feels closer to a half-time remix than a tape slowdown."
+        },
+        {
+          "title": "120 BPM R&B at 0.80×",
+          "body": "Slowing a 120 BPM slow jam to 96 BPM lands near 0.80× with about a 3.9-semitone pitch drop. That range keeps harmonies warm and recognisable while thickening lead ad-libs."
+        },
+        {
+          "title": "100 BPM boom bap at 0.75×",
+          "body": "Ninety beats per minute from a 100 BPM boom bap loop is already a natural head-nod tempo, and 0.75× gets you there with a five-semitone drop that suits gritty sample textures."
+        },
+        {
+          "title": "160 BPM electronic at 0.65×",
+          "body": "Bringing a 160 BPM track down to 104 BPM asks for 0.65× playback, roughly a 7.5-semitone drop. Expect drum transients to soften considerably and reduce reverb further to compensate."
+        },
+        {
+          "title": "160 BPM electronic at 0.80×",
+          "body": "For a milder 128 BPM lope from a 160 BPM source, 0.80× keeps the groove danceable rather than syrupy and drops pitch by about 3.9 semitones."
+        },
+        {
+          "title": "90 BPM soul sample at 0.85×",
+          "body": "A 90 BPM soul loop slowed to 76.5 BPM only needs a 0.85× factor and roughly a 2.8-semitone drop, which is often enough for a laid-back remix sketch."
+        },
+        {
+          "title": "120 BPM pop vocal at 0.72×",
+          "body": "Dropping 120 BPM pop to about 86.4 BPM uses 0.72×, which pushes vocals down around 5.7 semitones. Check high harmonies carefully, since stacked parts thicken quickly."
+        }
+      ]
     },
     {
-      "id": "make-slowed-preset",
-      "title": "Make a chopped and screwed version",
-      "body": "Load a track above to hear the 0.75× preset on your own song."
+      "id": "troubleshooting",
+      "title": "Fix common problems before exporting",
+      "body": "Most disappointing renders come from source mix density or an extreme speed choice rather than a fault in the render. Work through the symptom you actually hear.",
+      "steps": [
+        {
+          "title": "The low end sounds muddy or boomy",
+          "body": "Slowing stretches bass notes and room decay at the same time. Cut the reverb amount first, then try a slightly faster playback factor such as 0.80× instead of 0.70×. If the original track already has heavy sub-bass, avoid adding extra bass-heavy processing outside the browser before you render."
+        },
+        {
+          "title": "Vocals sound unnaturally gurgled",
+          "body": "Very low factors push formants and vibrato down until consonants lose their shape. Move back toward 0.80× or 0.85×, or apply a pitch offset that lifts the voice partway back without returning all the way to the original key. A partial lift often keeps some warmth without the cartoon effect."
+        },
+        {
+          "title": "The beat loses its swing",
+          "body": "Some drum patterns rely on crisp 32nd-note hats that turn into a blur below a certain tempo. If halving or steeply cutting tempo breaks the groove, choose a smaller slowdown and use chopping cuts in your editor to create the half-time illusion instead of forcing the whole track slower."
+        },
+        {
+          "title": "The exported file feels too long",
+          "body": "A long slowdown stretches intros, bridges and silence too. Check the calculated export length before rendering, or trim the quiet outro in your editor afterwards. For faster styles and different export expectations, our [guide to making slowed tracks](/how-to-make-slowed-and-reverb/) covers broader tempo planning."
+        },
+        {
+          "title": "The original file will not load or render",
+          "body": "Confirm the file is under the free 40 MB limit and that your browser tab has enough free memory to decode the whole song. Closing other heavy tabs and staying on the page while the render finishes prevents interruptions, especially on older phones where memory is tight."
+        }
+      ]
+    },
+    {
+      "id": "make-your-version",
+      "title": "Make your own slowed take now",
+      "body": "Pick a track above and press Make a chopped and screwed take to start from 0.80× playback."
     }
   ],
   "faq": [
     {
-      "question": "Can I use this chopped and screwed preset on my phone?",
-      "answer": "Yes, on a current mobile browser with enough free memory to decode the song. Shorter files process faster on phones, and closing other heavy tabs helps avoid stutters during rendering."
+      "question": "Should I keep pitch linked to playback speed or restore it?",
+      "answer": "Keep pitch linked when you want the classic syrupy vocal colour, because the voice drops along with the beat. Restore pitch toward the original key when you want a lower tempo for practice, remixing or sampling but still need the singer's natural register."
     },
     {
-      "question": "Is chopped and screwed the same as slowed and reverb?",
-      "answer": "They overlap on slow tempo, lowered pitch and added atmosphere. Chopped and screwed also refers to a specific Houston turntable tradition with beat slicing and repetition that a tempo-and-reverb preset alone does not recreate."
+      "question": "Can one preset make a track sound exactly like a DJ Screw tape?",
+      "answer": "A preset recreates the slowdown and part of the atmosphere, not the full DJ craft. Classic tapes also relied on turntable pitch fader response, scratching, microphone skits and hand-cut repetitions. Use this tool for the slowed base and perform the cuts and scratches yourself afterwards."
     },
     {
-      "question": "Will this preset work on a full album mix or a beat instrumental?",
-      "answer": "Instrumentals respond especially well because there is no vocal timbre to darken unnaturally. Full album masters work too, though exporting them as separate tracks makes it easier to judge each song's balance."
+      "question": "What songs work best for this kind of slowdown?",
+      "answer": "Hip-hop, trap, soul, R&B and slow electronic tracks with strong low-end grooves and clear lead vocals respond best. Songs recorded at 90 to 150 BPM give you plenty of room to reach a 60 to 80 BPM target zone without stretching drum hits beyond recognition."
     },
     {
-      "question": "Can I publish the exported version on streaming platforms?",
-      "answer": "Only if you hold the rights or have permission from the rights holders. Pitching or slowing a commercial recording does not make its copyright yours or clear it for release."
+      "question": "Can I publish or monetise a slowed version on streaming platforms?",
+      "answer": "Changing speed and adding reverb does not clear the rights to the underlying song or the master recording. Uploading a slowed version to Spotify, YouTube or TikTok still requires permission from the rights holders, and Content ID systems can detect pitch- and tempo-shifted copies."
+    },
+    {
+      "question": "Does the tool work on a phone?",
+      "answer": "Yes, it runs in a mobile browser on the same local device processing model as desktop. Keep the screen awake and the tab open during rendering, because switching apps mid-export can pause browser audio work on some mobile operating systems."
     }
   ],
   "schema": {
@@ -146,9 +201,10 @@
       {
         "@type": "SoftwareApplication",
         "name": "Slowed and Reverb",
+        "url": "https://slowed-and-reverb.com/chopped-and-screwed-preset/",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web browser",
-        "url": "https://slowed-and-reverb.com/chopped-and-screwed-preset/",
+        "description": "Browser tool that slows a song with adjustable pitch and reverb and exports the result as a WAV file.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -156,19 +212,47 @@
         }
       },
       {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
+        "@type": "FAQPage",
+        "mainEntity": [
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://slowed-and-reverb.com/"
+            "@type": "Question",
+            "name": "Should I keep pitch linked to playback speed or restore it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Keep pitch linked when you want the classic syrupy vocal colour, because the voice drops along with the beat. Restore pitch toward the original key when you want a lower tempo for practice, remixing or sampling but still need the singer's natural register."
+            }
           },
           {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Chopped and Screwed Preset",
-            "item": "https://slowed-and-reverb.com/chopped-and-screwed-preset/"
+            "@type": "Question",
+            "name": "Can one preset make a track sound exactly like a DJ Screw tape?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A preset recreates the slowdown and part of the atmosphere, not the full DJ craft. Classic tapes also relied on turntable pitch fader response, scratching, microphone skits and hand-cut repetitions. Use this tool for the slowed base and perform the cuts and scratches yourself afterwards."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What songs work best for this kind of slowdown?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hip-hop, trap, soul, R&B and slow electronic tracks with strong low-end grooves and clear lead vocals respond best. Songs recorded at 90 to 150 BPM give you plenty of room to reach a 60 to 80 BPM target zone without stretching drum hits beyond recognition."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I publish or monetise a slowed version on streaming platforms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Changing speed and adding reverb does not clear the rights to the underlying song or the master recording. Uploading a slowed version to Spotify, YouTube or TikTok still requires permission from the rights holders, and Content ID systems can detect pitch- and tempo-shifted copies."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the tool work on a phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, it runs in a mobile browser on the same local device processing model as desktop. Keep the screen awake and the tab open during rendering, because switching apps mid-export can pause browser audio work on some mobile operating systems."
+            }
           }
         ]
       }

@@ -1,46 +1,80 @@
 {
-  "title": "Privacy Policy — Slowed and Reverb",
-  "description": "How Slowed and Reverb handles your audio files, account sign-in, billing details and cookies, including why song processing stays inside your browser.",
+  "title": "Slowed and Reverb Privacy Policy — Local Audio and Data",
+  "description": "Read how Slowed and Reverb processes audio locally, handles Google sign-in and Stripe billing data, uses browser storage and handles deletion requests.",
   "h1": "Privacy Policy",
-  "heroText": "Slowed and Reverb is designed so your music stays on your device. This policy explains what never leaves your browser, what we keep when you create an account, and how to request deletion.",
-  "ctas": [
-    {
-      "label": "Contact us about privacy",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "heroText": "Slowed and Reverb processes your songs inside your browser rather than on a remote mixing server. This policy explains the small amount of account, payment and browser-storage information used to run the free tool and paid plans, and how to ask for access or deletion.",
+  "ctas": [],
   "sections": [
     {
-      "id": "audio-files",
-      "title": "Your audio files",
-      "body": "Songs you drop into the tool are decoded and processed locally in your browser tab. Audio is not uploaded to a processing server, and we do not keep copies of your source tracks or exported WAV files."
+      "id": "audio-data",
+      "title": "Your audio stays on your device",
+      "body": "When you choose an MP3, WAV, M4A or OGG file, the browser decodes and renders it in local memory. Your source song, edited waveform and exported WAV are not uploaded to a Slowed and Reverb audio-processing server.",
+      "items": [
+        {
+          "title": "No filenames in analytics",
+          "body": "Operational counts measure whether a job started or finished and its outcome, not the audio content or the name of your track."
+        },
+        {
+          "title": "Your exports are yours to keep",
+          "body": "Downloaded WAV files are written to the location your browser chooses. Deleting them is done on your own device, just like any other download."
+        }
+      ]
     },
     {
-      "id": "account-data",
-      "title": "Account and billing data",
-      "body": "When you sign in, we store the identifier and email address provided by Google sign-in so your plan and saved presets stay attached to you. For paid plans, we record your subscription status and monthly export usage; card payments are processed by our payment provider and we do not store full card numbers."
+      "id": "account-billing",
+      "title": "Account and payment information",
+      "body": "The free browser tool can be used without an account. If you sign in with Google to view a plan, Google provides your account identifier and email address so the site can attach subscription status to the right person.",
+      "items": [
+        {
+          "title": "What Stripe handles",
+          "body": "Paid checkout is run by Stripe. Stripe collects payment details on its checkout pages, and Slowed and Reverb receives the plan purchased, billing period, subscription status, receipts and refund records."
+        },
+        {
+          "title": "What we never receive",
+          "body": "Full card numbers and card security codes go to Stripe, not into Slowed and Reverb's account database."
+        }
+      ]
     },
     {
-      "id": "cookies-and-storage",
-      "title": "Cookies and browser storage",
-      "body": "We use browser storage to keep you signed in and remember basic preferences. Details of cookie types and how to control them are in our [cookie policy](/cookies/)."
+      "id": "browser-storage",
+      "title": "Cookies and local browser storage",
+      "body": "This site uses essential browser storage to remember a guest export count or a setting, and sign-in relies on session cookies so your account page stays signed in. Payment pages run by Stripe set Stripe's own payment and fraud-prevention cookies. You can read the detailed storage notes on the [cookie policy page](/cookies/), or clear site data in your browser settings; clearing storage does not stop local audio processing from working.",
+      "items": [
+        {
+          "title": "Clearing stored counts",
+          "body": "Removing this site's local storage from your browser erases the saved count on that device. It does not cancel a paid subscription."
+        },
+        {
+          "title": "Blocking cookies",
+          "body": "Blocking Stripe cookies can prevent hosted checkout from completing. The free browser tool does not depend on Stripe checkout cookies."
+        }
+      ]
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (start, finish and a short outcome code) so we can count how many jobs run and see where one breaks. That summary carries no audio, no file name and no account identifier unless you are signed in, and it is never used to rebuild your track."
+      "id": "summary-records",
+      "title": "Usage summaries and service records",
+      "body": "Like most web services, the site keeps limited operational and billing records needed to prevent abuse, reconcile payments and answer support messages. These records describe service events rather than the music itself.",
+      "items": [
+        {
+          "title": "Messages you send",
+          "body": "When you write through the contact form, we keep your message, reply address and the details you provide until the issue is resolved and records are no longer needed."
+        },
+        {
+          "title": "Support and billing history",
+          "body": "Receipts, plan changes, cancellation records and refund decisions may be retained where payment or accounting rules require a record of the transaction."
+        }
+      ]
     },
     {
       "id": "your-choices",
-      "title": "Your choices and requests",
-      "body": "You can use the tool without an account, clear saved site data in your browser settings, or ask for access to or deletion of your account data. Send deletion or privacy requests through our [contact page](/contact/) from the email linked to your account. Slowed and Reverb is an independent site run by its owner and is not affiliated with TikTok, YouTube or the artists and labels whose recordings you process."
+      "title": "Access, correction and deletion",
+      "body": "You can ask what personal account data we hold, ask to correct inaccurate account details, or request deletion of data we are not legally required to keep. Send the request through our [contact page](/contact/) using the email address connected to your account or purchase so we can verify it safely. You can also close a paid subscription without deleting your account by cancelling on the [account page](/account/). Refund handling is explained in the [refund policy](/refunds/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy — Slowed and Reverb",
+    "name": "Slowed and Reverb Privacy Policy",
     "url": "https://slowed-and-reverb.com/privacy/"
   }
 }

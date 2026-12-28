@@ -1,11 +1,11 @@
 {
   "name": "Slowed and Reverb",
   "short_name": "Slowed and Reverb",
-  "description": "Slow any song with reverb, pitch and speed controls in your browser, then export as WAV free. Includes nightcore, sped up and daycore presets.",
+  "description": "Slow any song with reverb in your browser. Nothing uploaded, no sign-up, full-song WAV export, with sped up, nightcore and daycore presets in one panel.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0e3a44",
-  "theme_color": "#0e3a44",
+  "background_color": "#10323b",
+  "theme_color": "#10323b",
   "icons": [
     {
       "src": "/favicon.svg",

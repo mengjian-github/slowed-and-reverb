@@ -1,241 +1,284 @@
 {
-  "title": "Slowed and Reverb — Slow Any Song Free in Your Browser",
-  "description": "Make slowed and reverb tracks free in your browser. Adjust speed, pitch and reverb, preview the full song, and export WAV with no account needed.",
-  "h1": "Slowed and Reverb, made your way",
-  "heroText": "Drop in a song and hear it slowed and reverb-treated in your browser, with nothing uploaded to a processing server and no sign-up needed for full-song preview. Start from a preset or fine-tune speed, pitch and reverb, then download up to 3 full-song 16-bit WAV exports each month from tracks up to 25 MB and 10 minutes long.",
+  "title": "Slowed and Reverb — Free Online Maker in Your Browser",
+  "description": "Make a slowed and reverb version of any song free in your browser. Hear it live, tune speed and pitch, and export the whole track as WAV with no upload.",
+  "h1": "Slowed and Reverb",
+  "heroText": "Use this slowed and reverb tool to turn one song into a slower, more spacious version you can hear right away and save as a complete WAV. Browser processing keeps the audio on your own device: nothing is uploaded to a processing server, and no account is needed to listen or use the free tier.",
   "ctas": [
     {
-      "label": "Choose a song to slow down",
+      "label": "Slow a song now",
       "href": "/",
       "primary": true
     },
     {
-      "label": "See exact starting settings",
+      "label": "Read the making guide",
       "href": "/how-to-make-slowed-and-reverb/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "From upload to first listen",
-      "body": "The tool turns one audio file into a new version you can hear and download on the same page. Your original file remains untouched.",
-      "items": [
+      "id": "tool",
+      "title": "Slow a song here",
+      "body": "Free: 3 whole-song exports a month, songs up to 40 MB and 10 minutes, exported as 16-bit WAV. Each export begins after a 3-second wait, with no sign-in required.",
+      "steps": [
         {
-          "title": "Duration follows speed",
-          "body": "Output length equals source length divided by speed. At 0.8× speed, a four-minute song becomes five minutes; the reverb tail inside the mix is shaped along with the program material rather than appended as silence."
+          "title": "Choose one audio file",
+          "body": "Pick a song from your phone or computer, or drop one file into the workspace. The accepted audio formats are MP3, WAV, M4A and OGG, so a downloaded track from a music library or a voice-free instrumental usually fits without conversion. Before you choose anything, the input stays visibly empty. If you only want to hear what the effect does first, use the explicit Try a sample action instead of committing one of your own tracks."
         },
         {
-          "title": "Empty inputs stay honest",
-          "body": "Before you choose a file, the workspace waits for your own song. Use the explicit sample action when you only want to hear what the effect does before committing one of your tracks."
+          "title": "Let the song decode locally",
+          "body": "Once a file is selected, your browser reads and decodes it into memory before playback can begin. A long song can take a few seconds to decode, so the loading state simply means your device is preparing the audio, not that a remote queue is involved. If the file is damaged, uses an encoding the browser cannot read, or breaks the free limits above, the tool reports an error rather than showing a pretend result."
+        },
+        {
+          "title": "Hear the preset and adjust",
+          "body": "The slowed and reverb starting balance is ready to play as soon as decoding finishes. Press play to hear the processed track, then change speed, pitch or reverb amount and listen again. Changes shape the processed version you hear in this tab. Your source recording is not modified by listening or by moving between settings, so you can try a restrained pass and a more washed-out pass without risking the file on your device."
+        },
+        {
+          "title": "Export only when it sounds right",
+          "body": "When the sound holds up, start the export. After the short free countdown, your browser renders the full track and hands you a WAV download as a separate file. A finished export is a real file you can find in your downloads list and play in another app; a progress bar alone is not completion. If rendering stops on an error, read the message and fix the file or setting issue before starting another pass."
+        }
+      ]
+    },
+    {
+      "id": "presets-and-export",
+      "title": "Presets and export choices",
+      "body": "Every preset is a starting point for one mood, not a locked sound. Pick the closest character below, then tune the balance by ear before you make a WAV export.",
+      "steps": [
+        {
+          "title": "Start with the mood you heard",
+          "body": "The nightcore preset pairs its raised vocal setting with 15% reverb, keeping the space light enough that fast drums stay crisp. If that brighter, quicker direction is what brought you here, the dedicated [nightcore maker](/nightcore-maker/) page is built around that sound and explains its verified starting values. Choosing a preset first saves you from guessing three settings at once, and you can still adjust the result afterward."
+        },
+        {
+          "title": "Choose brighter energy or heavier weight",
+          "body": "Not every fast edit needs a strong pitch lift. For a version that mainly moves faster while keeping the vocal character closer to the source, try the [sped up song maker](/sped-up-song-maker/) approach. When you want the opposite pull — weight, width and a voice sitting lower in the mix — a slower starting preset gives you a better first impression than pushing reverb up on a normal-speed track."
+        },
+        {
+          "title": "Compare daycore and chopped styles",
+          "body": "Daycore and chopped-and-screwed edits both live below normal tempo, but they do not carry the same feel. Daycore leans into a softer, floating slowdown, while chopped and screwed usually feels deeper and heavier. You can explore each starting point on the [daycore maker](/daycore-maker/) page or the [chopped and screwed preset](/chopped-and-screwed-preset/) page, then bring your favourite balance back to this panel by setting the numbers yourself."
+        },
+        {
+          "title": "Write down recipes you want to repeat",
+          "body": "You do not need an account to remember a sound you liked. Note the three numbers that define your pass — speed, pitch in semitones and reverb percentage — in a note on your phone alongside the song name. A recipe written in plain text is easy to send to a friend or type back in next month, and you can apply the same sound to the next song whenever you want."
         }
       ],
+      "table": {
+        "caption": "Starting speed and pitch for the built-in presets",
+        "columns": [
+          "Preset",
+          "Playback speed",
+          "Pitch shift"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Slowed and reverb",
+              "0.85×",
+              "−2 semitones"
+            ],
+            "status": "working",
+            "recordKey": "preset-slowed-reverb",
+            "evidenceRefs": [
+              "ev_203"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://slowed-and-reverb.com/"
+          },
+          {
+            "cells": [
+              "Daycore",
+              "0.7×",
+              "−3 semitones"
+            ],
+            "status": "working",
+            "recordKey": "preset-daycore",
+            "evidenceRefs": [
+              "ev_203"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://slowed-and-reverb.com/"
+          },
+          {
+            "cells": [
+              "Chopped and screwed",
+              "0.75×",
+              "−4 semitones"
+            ],
+            "status": "working",
+            "recordKey": "preset-chopped-screwed",
+            "evidenceRefs": [
+              "ev_203"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://slowed-and-reverb.com/"
+          },
+          {
+            "cells": [
+              "Nightcore",
+              "1×",
+              "+5 semitones"
+            ],
+            "status": "working",
+            "recordKey": "preset-nightcore",
+            "evidenceRefs": [
+              "ev_178"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://slowed-and-reverb.com/nightcore-maker/"
+          },
+          {
+            "cells": [
+              "Deep room",
+              "0.6×",
+              "−1 semitone"
+            ],
+            "status": "working",
+            "recordKey": "preset-deep-room",
+            "evidenceRefs": [
+              "ev_203"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://slowed-and-reverb.com/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-28"
+      }
+    },
+    {
+      "id": "speed-pitch-and-length",
+      "title": "Speed, pitch and export length",
+      "body": "Playback speed, pitch and reverb do different jobs, and confusing them leads to settings that sound wrong for a reason you cannot hear at first. Decide what should change before you move all three.",
       "steps": [
         {
-          "title": "Load a song or open a preset",
-          "body": "Choose an audio file from your phone or computer. The browser decodes it into memory, then applies a starting balance of slower playback and room ambience. You can also arrive from a preset page or guide link that already supplies speed, pitch and reverb values, so a recipe you found elsewhere becomes an audible starting point without manual guesswork."
+          "title": "Playback speed changes time and groove",
+          "body": "Playback speed sets how quickly the song moves from beginning to end. Slowing it changes drum spacing, phrase cadence and the pause between notes, while speeding it up compresses all of those together. Your export length follows a simple rule: take the source length and divide by the speed factor. The reverb tail belongs to the sound inside that program material rather than being glued on afterward as a long stretch of silent or ringing padding."
         },
         {
-          "title": "Shape the result while listening",
-          "body": "Change playback speed when the groove feels too urgent, shift pitch when you want a darker or brighter voice, and set the reverb amount for a small room or a washed-out tail. Each adjustment updates the processed version in place. For the underlying rendering model, [MDN's OfflineAudioContext reference](https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext) explains how a browser builds a non-realtime audio graph and returns the rendered buffer."
+          "title": "Pitch shift is measured in semitones",
+          "body": "Pitch shift changes the musical height of the result rather than its running time. A semitone is one half-step on a chromatic scale, and twelve semitones make an octave; negative values move down and positive values move up. Because this workspace treats speed and pitch as separate settings, you can lower the vocal register without making the track even slower, or test a modest tempo change with a smaller key change than tape-style slowing would suggest."
         },
         {
-          "title": "Compare the demanding passages",
-          "body": "Play the opening, a vocal chorus and the final chord rather than judging only the first five seconds. Slowing stretches transients as well as sustained notes; a huge reverb setting can make a dry ballad feel cinematic while blurring fast hi-hats. Once the balance suits the track, export the full result as a separate audio file."
+          "title": "Calculate duration before cutting video",
+          "body": "If you are editing to picture, calculate the finished length before you place the clip on a timeline. A slowed export is longer than the source, so bars and lyric lines land at later timestamps than they do in the original. Render first, check the real duration in your player, and then mark beats on the new file rather than assuming the original waveform still lines up underneath it."
+        },
+        {
+          "title": "Learn the craft in the full guide",
+          "body": "Small moves are easier to judge than dramatic ones. Changing tempo slightly and listening to a full chorus tells you more than swinging between extremes on a three-second intro. When you want a walkthrough that focuses on choosing speed and pitch together and fixing a version that already sounds muddy, follow the step-by-step guide on [how to make slowed and reverb](/how-to-make-slowed-and-reverb/) songs and return here with a starting recipe."
         }
       ]
     },
     {
-      "id": "sound-shape",
-      "title": "Speed, pitch and space",
-      "body": "A convincing slowed version depends on three musical decisions that listeners often confuse. Changing one does not automatically mean choosing the others well.",
-      "items": [
-        {
-          "title": "Playback speed changes time",
-          "body": "Speed governs tempo and duration together. Half speed, or 0.5×, gives a four-minute source an eight-minute running time and lowers every frequency in tape-style playback. Faster rates work in reverse, shortening the track while increasing its perceived urgency and rhythmic density."
-        },
-        {
-          "title": "Pitch changes musical height",
-          "body": "Pitch is measured here in semitones: twelve semitones equal one octave. A lower pitch setting darkens vocals and bass without forcing you to accept the exact drop that unmodified playback speed would produce. A smaller move such as −1 or −2 semitones keeps the original melody recognizable while adding weight."
-        },
-        {
-          "title": "Reverb changes perceived distance",
-          "body": "Reverb simulates reflections arriving after the direct sound. Low amounts add polish around dry vocals; higher amounts create a distant, dreamlike wash. Because decaying reflections fill the gaps between drum hits, a dense mix usually needs less reverb than an exposed solo vocal."
-        },
-        {
-          "title": "Speed and tuning interact",
-          "body": "When speed alone lowers pitch, the two changes compound. Keeping pitch separate lets you decide whether the goal is tape-like droop, a clean tempo reduction at familiar key, or an intentionally uneasy detuning. Listen to sustained sung notes first, since they expose harsh intervals sooner than drums do."
-        }
-      ]
-    },
-    {
-      "id": "presets",
-      "title": "Five starting sounds, not fixed rules",
-      "body": "Presets load a complete starting balance into the tool; every value can still be adjusted for the song in front of you. Pick by mood, then judge the chorus.",
-      "items": [
-        {
-          "title": "Slowed + Reverb",
-          "body": "A balanced starting point near 0.85× speed, −2 semitones of pitch and 35% reverb. It suits pop, R&B and melodic hip-hop where you want a heavier feel without pushing vocals into a muddy register."
-        },
-        {
-          "title": "Nightcore",
-          "body": "Nightcore runs around 1.25x speed with raised pitch and a lighter touch of space, giving vocals a bright, animated edge. If that sound is your main destination, the [nightcore maker](/nightcore-maker/) opens a page dedicated to it."
-        },
-        {
-          "title": "Sped Up",
-          "body": "A clean starting lift near 1.15× speed with neutral pitch adjustment and modest ambience. Use it when you want extra momentum for a short clip; visit the [sped up song maker](/sped-up-song-maker/) for a focused workflow."
-        },
-        {
-          "title": "Daycore",
-          "body": "Daycore leans much slower, around 0.7× speed with a lower pitch setting near −3 semitones and 35% reverb. It creates a hazy, worn-through-the-wall character. The [daycore maker](/daycore-maker/) centers on this mood."
-        },
-        {
-          "title": "Reverb",
-          "body": "Keep original speed and pitch while adding ambience alone. For deeper tails or instrumental decoration, the [reverb adder](/reverb-adder/) gives space its own page; for heavy, slowed Houston-inspired settings, try the [chopped and screwed preset](/chopped-and-screwed-preset/)."
-        }
-      ]
-    },
-    {
-      "id": "worked-example",
-      "title": "A worked example you can check",
-      "body": "Take a three-minute song at 120 beats per minute. The numbers below show what to expect before you listen, so you can tell an intentional change from a rendering mistake.",
+      "id": "reverb-and-listening",
+      "title": "Shape the space by ear",
+      "body": "Reverb is what makes a slowed edit feel like it is playing in a larger room instead of simply dragging. The trick is giving the vocal air without covering the words.",
       "steps": [
         {
-          "title": "Start at 0.85× speed",
-          "body": "Divide 180 seconds by 0.85: the processed program runs about 211.8 seconds, or 3 minutes 32 seconds. At a tempo of 120 BPM, the slowed pulse lands near 102 BPM. That tempo change is arithmetic, so you can verify the result with any tempo counter without relying on how the bass merely feels."
+          "title": "Understand the reverb tail",
+          "body": "A reverb tail is the persistence of sound after the note or drum hit that caused it has stopped. More reverb percentage brings more of that spacious wash into the mix against the dry signal. On a sparse ballad, a generous tail can feel cinematic; on a dense hip-hop or drum-and-bass pattern, the same amount can smear hi-hats and turn the next kick drum into a blur."
         },
         {
-          "title": "Add −2 semitones deliberately",
-          "body": "Two semitones down moves the whole song one whole tone lower. A melody phrase ending on C now sits around B-flat. If the singer's chorus becomes uncomfortably gravelly, reduce the downward shift to −1 before cutting reverb; pitch and space solve different problems, and lowering the wet mix will not restore vocal brightness."
+          "title": "Listen past the opening five seconds",
+          "body": "Judge three places before you export: the intro, the busiest chorus and the final sustained chord or note. Slowing stretches transients — the sharp front edge of drums and plucked strings — as well as sustained vocals. A setting that sounds dreamy on a held synth pad can sound sluggish on snare hits, and a tail that feels clean at bar one can build into a fog after four bars of singing."
         },
         {
-          "title": "Set space after balance",
-          "body": "Begin around 35% reverb, then listen to a fast lyric line and the last drum hit before a pause. If consonants smear together, lower reverb first. If the ending stops too abruptly and feels dry compared with the chorus, raise it slightly while keeping the same speed and pitch so only one variable changes."
+          "title": "Keep loudness from fooling your ear",
+          "body": "When you compare two versions, keep your headphone or speaker volume steady and listen to the same lyric line each time. Turn the reverb down a little if consonants disappear, and reduce the pitch drop if the singer's vowels start to sound unnatural to you. For sessions where you love the room sound but want normal tempo, the [reverb adder](/reverb-adder/) page focuses on adding space without changing song speed."
         },
         {
-          "title": "Check the exported file",
-          "body": "Confirm the download plays from beginning to end in your phone's player and that its duration matches the speed calculation within rounding. Listen to the loudest chorus for distortion and the fade-out for missing tail. Keep your source file; you can reopen it and try a gentler setting later."
+          "title": "Know the sound you are borrowing from",
+          "body": "Slowed, space-heavy edits became an internet listening culture on YouTube and later short-video feeds, valued for a melancholy, late-night mood that changes how familiar vocals land; [Pitchfork's history of the style](https://pitchfork.com/thepitch/how-slowed-reverb-remixes-became-the-melancholy-heart-of-music-youtube/) traces that rise. You do not have to copy a popular recipe. R&B, game soundtracks and trap instrumentals each reveal a different balance of drums, bass and voice."
         }
       ]
     },
     {
-      "id": "files-and-exports",
-      "title": "Files, formats and memory",
-      "body": "Compressed downloads are convenient for transport, while uncompressed exports are predictable to render and edit. Browser decoding and available device memory set the practical boundaries.",
-      "items": [
+      "id": "limits-and-privacy",
+      "title": "Limits, privacy and rights",
+      "body": "Everything musical happens on your hardware, which is good for privacy but means your device's memory and browser do the work. Know what stays local and what rights never change.",
+      "steps": [
         {
-          "title": "Common input formats",
-          "body": "MP3, WAV, M4A, AAC, OGG, Opus, FLAC and WebM audio can be read where your browser supplies a working decoder. Codec support varies between browsers. If one download fails to decode, try another export of the same recording or a WAV copy rather than assuming the song itself is damaged."
+          "title": "Browser processing keeps audio local",
+          "body": "Decoding, live playback and the rendered file all run through your browser's built-in audio engine. For the technical model behind rendering a complete result without playing it in real time, see [MDN's reference on offline audio rendering](https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext). Your song is not sent to a processing server to be converted, and this site does not build a stored library of visitor audio. Only the finished download leaves the tab, directly onto your device."
         },
         {
-          "title": "Why WAV files grow",
-          "body": "A 16-bit WAV stores uncompressed sample data, so it is much larger than an MP3 of the same performance. Slower playback also produces more samples because the track lasts longer. Leave spare storage space on a phone before a long WAV export, especially when saving into a cloud folder."
+          "title": "Give mobile rendering enough memory",
+          "body": "Phones have less working memory than desktop computers, and decoding a long track plus holding its processed audio uses RAM. Keep this browser tab open and the screen awake while a render is running; switching away to stream another app can interrupt heavy work. Closing other memory-hungry tabs helps on older devices. A song within the stated limits can still struggle on a very constrained phone, and the honest result in that case is an error, not a truncated download."
         },
         {
-          "title": "When you need more",
-          "body": "Paid plans add higher-resolution 24-bit WAV, 320 kbps MP3 export and finer tone shaping alongside larger monthly allowances. Current plan prices and limits live on the [plans and account page](/pricing/), so you can check them only when a free export no longer fits the job."
+          "title": "Account data stays separate from songs",
+          "body": "The site keeps anonymous aggregate usage counts — for example, that an export event happened — rather than attaching your audio or an advertising profile to it. There are no advertising or tracking cookies here. If you later choose a paid plan, hosted checkout and plan records are handled for billing, and details of retention and your data choices are set out in the [privacy policy](/privacy/). None of that requires your music to leave the browser."
         },
         {
-          "title": "Move a clip between apps",
-          "body": "For TikTok, Reels or YouTube Shorts, import the exported audio into your video editor rather than screen-recording playback. Direct file import avoids capturing room noise and preserves the timing you approved during listening."
+          "title": "Editing a song does not clear its copyright",
+          "body": "Slowed and Reverb is an independent site run by its owner and is not affiliated with TikTok, YouTube, Spotify or any record label or rights holder. Slowing and adding reverb do not transfer ownership of the composition or the recording. Platforms run their own copyright matching, and an uploaded edit of a protected song can still be identified, muted or monetised by the rights holder even though you made the file yourself."
         }
       ]
     },
     {
-      "id": "clean-sound",
-      "title": "Cleaner sound, fewer surprises",
-      "body": "Most disappointing results come from excessive settings or from judging an unrendered passage. A small checklist catches the common faults before you share a track.",
-      "items": [
+      "id": "free-and-pro",
+      "title": "When you need more from Pro",
+      "body": "Free covers occasional personal edits of the whole song. Pro is for repeat makers finishing batches, longer tracks or uploads that need heavier delivery formats.",
+      "steps": [
         {
-          "title": "Mud in the low mids",
-          "body": "Slowed bass and heavy room reflections compete for the same space. Reduce reverb before slowing further, and avoid stacking extreme downward pitch on an already bass-heavy master. Warmth is pleasant; indistinct kick and vocal fundamentals make the whole mix tiring."
+          "title": "Monthly Pro for steady batches",
+          "body": "Pro costs $6.49 a month and raises the monthly allowance to 100 whole-song exports with no export countdown. New customers can take up the intro offer: $2.99 for your first month, then $6.49 a month — new customers only, once per customer. You can review the full plan terms on the [pricing page](/pricing/) before deciding whether your export habit justifies paying."
         },
         {
-          "title": "Grain on vocals and cymbals",
-          "body": "Aggressive time stretching can create flanging or grainy textures on sustained sibilants. Compare the vocal with a milder speed change and judge through headphones. Tiny timing shifts between left and right channels become obvious with a wide reverb wash, so keep ambience moderate on bright pop."
+          "title": "Longer files and delivery formats",
+          "body": "On Pro, a single song can be up to 30 minutes long and 150 MB in size, which suits extended mixes or longer soundtracks that exceed free limits. Pro also renders 24-bit WAV and a 320 kbps MP3 alongside the WAV option, giving you a smaller file for quick sharing. Like the free render, this heavier export is produced on your own device rather than sent away to a remote server."
         },
         {
-          "title": "Clipping at the loudest bar",
-          "body": "A dense chorus that sounded safe at low listening volume may distort once reverb energy adds up. Turn playback down for comparison rather than assuming louder equals fuller, and check the chorus peak before exporting. Never rely on your phone speaker to reveal sub-bass distortion."
-        },
-        {
-          "title": "Render stalls on mobile",
-          "body": "Rendering a long track asks the processor to calculate every output sample in one batch. Keep this browser tab active and the screen awake during export, close demanding background apps, and retry with a shorter source if your phone runs low on memory. The audio itself never needs a server queue."
+          "title": "Versions, presets and licence scope",
+          "body": "One Pro export pass can produce four preset versions together — slowed, sped up, nightcore and daycore — and the plan saves up to 50 presets for recall later. Pro includes a commercial-use licence covering your exports for videos you post, but the underlying song keeps its own copyright and rights. Billing can be cancelled from the billing portal, and the published terms include a 7-day money-back window for eligible purchases."
         }
       ]
     },
     {
-      "id": "creative-uses",
-      "title": "Pick the sound for the moment",
-      "body": "Different listeners arrive with different destinations. Matching the preset family to the use case keeps you from over-processing material that only needed one small nudge.",
-      "items": [
+      "id": "troubleshooting",
+      "title": "Fix common export problems",
+      "body": "Most failures come from file encoding, phone memory or mistaking the countdown for the render itself. Work through these checks in order.",
+      "steps": [
         {
-          "title": "Late-night listening",
-          "body": "Album deep cuts and melodic rap often tolerate wider ambience and a modest slowdown because their arrangements leave space between phrases. Build a small personal sequence by exporting two or three adjacent moods and listening to them in sequence, checking that vocal character stays consistent."
+          "title": "The file will not open",
+          "body": "A file name ending in M4A or OGG tells you the container, not every detail of the audio codec inside it, so one file can decode while another from the same app fails. Try a clean export in a widely supported format such as WAV or MP3 using software you trust, then pick that new file. Make sure the download has finished completely on your device before choosing it."
         },
         {
-          "title": "Short-form video hooks",
-          "body": "A chorus that arrives half a second sooner can fit a visual cut better, which is why creators often alternate between a bright speed lift and a moody slowdown. Export candidates with clear filenames showing speed and pitch so you know which version matched each cut."
+          "title": "The wait seems longer than 3 seconds",
+          "body": "The 3-second free countdown only gates when rendering may begin; it is not a promise that the whole song renders in 3 seconds. Rendering a full track is real computation on your device, and length and device speed affect how long that pass takes. Watch for the finished download state, keep the tab active, and avoid tapping export repeatedly while the first render is still working."
         },
         {
-          "title": "Practice and transcription",
-          "body": "Reducing tempo makes fast runs easier to hear note by note. For instrument practice, keep pitch closer to the original key and reverb low so decaying chords do not hide the next attack; use ambience mainly when you are designing a mood rather than studying a part."
+          "title": "The vocal sounds distorted or too dark",
+          "body": "If you pushed pitch down several semitones on top of a large slowdown, formants in the singer's voice can sound heavy or unfamiliar. Bring pitch back partway first, listen to a chorus again, and only then add more reverb. Too much reverb is also a common culprit when consonants blur together: lowering space often clarifies the lyric without changing the tempo feel you liked."
         },
         {
-          "title": "Playlist curation",
-          "body": "When preparing a themed upload, process tracks from the same album master or a consistent source quality. Mixing a heavily compressed stream rip with a clean studio WAV makes loudness differences sound like effect settings, even when both used identical values."
+          "title": "You cannot find the downloaded WAV",
+          "body": "A completed render still depends on your browser allowing the download. Check the browser's downloads list or, on iPhone and iPad, the Downloads folder in the Files app rather than looking in your music streaming library. WAV files do not automatically appear inside Spotify or Apple Music when downloaded. Confirm the file plays locally before starting another export so you do not spend allowance on a duplicate by accident."
         }
       ]
-    },
-    {
-      "id": "privacy-and-rights",
-      "title": "Your file, your responsibility",
-      "body": "Slowed and Reverb is an independent site run by its owner, with no affiliation with TikTok, YouTube or the artists and labels whose recordings visitors choose. Its role is to change audio locally, not to clear rights.",
-      "items": [
-        {
-          "title": "What local handling means",
-          "body": "Browser audio processing decodes and renders sound on your device rather than sending the recording to a remote mixing farm. This also means performance depends on your browser and hardware: a recent desktop or well-maintained phone handles longer tracks with more headroom than an older device under memory pressure."
-        },
-        {
-          "title": "Remixes and copyright",
-          "body": "Changing speed and adding effects does not automatically grant permission to distribute a commercial recording. The U.S. Copyright Office explains that musical works carry rights to make copies and derivative works such as remixes in its [sound recordings guide](https://copyright.gov/music-modernization/sound-recordings-vs-musical-works.pdf). Use tracks you own or have permission for when publishing publicly."
-        },
-        {
-          "title": "Attribution is not permission",
-          "body": "Naming the original artist in a video caption gives credit, but it is not the same as a license. Before monetizing or reposting someone else's song, check the rights holder's terms and the rules of the platform where you plan to publish."
-        },
-        {
-          "title": "For step-by-step recipes",
-          "body": "If you want a structured walkthrough with tested starting combinations rather than experimentation, follow the [slowed and reverb guide](/how-to-make-slowed-and-reverb/) and load its settings directly into this page."
-        }
-      ]
-    },
-    {
-      "id": "faq-teaser",
-      "title": "Questions before you export",
-      "body": "Short answers here; the [full walkthrough](/how-to-make-slowed-and-reverb/) covers tested starting values step by step."
     }
   ],
   "faq": [
     {
-      "question": "Can I export only the chorus instead of the whole song?",
-      "answer": "This workspace exports the complete uploaded track. Adjust, download the full result, then cut the section you need inside your video editor — the guide's [exporting steps](/how-to-make-slowed-and-reverb/) cover the rest."
+      "question": "Can I export only a 15-second hook instead of the whole song?",
+      "answer": "No. This tool processes and exports the entire track from beginning to end rather than trimming a segment. If your video only needs a short section, export the full version and cut the passage you need in your video editor or audio editor afterward."
     },
     {
-      "question": "Is reverb the same thing as delay or echo?",
-      "answer": "No. Delay repeats a sound as distinct copies you can often count, while reverb blends many reflections into a continuous tail that suggests room size. This page shapes that blended ambience."
+      "question": "Can I paste a Spotify or YouTube link into the tool?",
+      "answer": "No. The workspace reads audio files stored on your own device; it does not stream tracks from music services or download videos. Supply a file you are legally allowed to use, since converting or remixing a recording does not change its copyright."
     },
     {
-      "question": "Should I judge reverb on a phone speaker or headphones?",
-      "answer": "Headphones reveal the tail's width, while a phone speaker shows whether the vocal still cuts through. Judge the decay on headphones first, then confirm at normal phone volume."
+      "question": "Why is my exported WAV much larger than an MP3?",
+      "answer": "WAV stores uncompressed audio samples, so its file size grows with running time, sample rate and bit depth. MP3 discards audio data to make a much smaller file. Use WAV for editing or clean keeping, and a compressed format when easy sharing matters more."
     },
     {
-      "question": "How do I choose speed when matching a known tempo?",
-      "answer": "Divide your target beats per minute by the original tempo to get the playback speed. For example, taking a 100 BPM track to 120 BPM uses a 1.2 speed factor. Measure the unaltered recording's tempo first, because a song labelled live or remastered can sit slightly off its original grid."
+      "question": "Will exporting overwrite the original song on my phone?",
+      "answer": "No. Export creates a new, separate WAV file in your browser's download location. The source audio file you picked remains where it was and keeps its original length, speed and pitch, so you can always start again from the untouched recording."
     },
     {
-      "question": "What happens if I refresh before downloading my result?",
-      "answer": "Refreshing or closing the page clears this browser session's unsaved working audio, so keep the downloaded WAV somewhere you can find it. If you close too early, load your original recording again and re-enter your speed, pitch and reverb values from your notes before rendering once more."
+      "question": "Do unused free exports carry over to next month?",
+      "answer": "No. The free counter resets each calendar month, and unused exports do not roll over. That counter is kept in this browser's local storage on this device, so clearing site data or switching browsers changes what the local counter can show."
+    },
+    {
+      "question": "Does saving a compressed MP3 as WAV restore studio detail?",
+      "answer": "No. Saving the processed result as WAV avoids adding another round of MP3 compression to the finished export, but it cannot recreate musical detail or top-end sparkle that the original compressed file already discarded before you opened it."
     }
   ],
   "schema": {
@@ -245,62 +288,70 @@
         "@type": "SoftwareApplication",
         "@id": "https://slowed-and-reverb.com/#app",
         "name": "Slowed and Reverb",
-        "url": "https://slowed-and-reverb.com/",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any device with a modern web browser",
-        "description": "Browser-based song slowdown, pitch and reverb processor with live full-song preview and WAV export.",
+        "operatingSystem": "Web browser",
+        "url": "https://slowed-and-reverb.com/",
         "offers": {
           "@type": "Offer",
           "price": "0",
-          "priceCurrency": "USD"
+          "priceCurrency": "USD",
+          "description": "Free tier with 3 whole-song exports a month; optional Pro subscription available."
         }
       },
       {
         "@type": "FAQPage",
+        "@id": "https://slowed-and-reverb.com/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Can I export only the chorus instead of the whole song?",
+            "name": "Can I export only a 15-second hook instead of the whole song?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "This workspace exports the complete uploaded track. Adjust, download the full result, then cut the section you need inside your video editor."
+              "text": "No. This tool processes and exports the entire track from beginning to end rather than trimming a segment. If your video only needs a short section, export the full version and cut the passage you need in your video editor or audio editor afterward."
             }
           },
           {
             "@type": "Question",
-            "name": "Is reverb the same thing as delay or echo?",
+            "name": "Can I paste a Spotify or YouTube link into the tool?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Delay repeats a sound as distinct copies you can often count, while reverb blends many reflections into a continuous tail that suggests room size. This page shapes that blended ambience."
+              "text": "No. The workspace reads audio files stored on your own device; it does not stream tracks from music services or download videos. Supply a file you are legally allowed to use, since converting or remixing a recording does not change its copyright."
             }
           },
           {
             "@type": "Question",
-            "name": "Should I judge reverb on a phone speaker or headphones?",
+            "name": "Why is my exported WAV much larger than an MP3?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Headphones reveal the tail's width, while a phone speaker shows whether the vocal still cuts through. Judge the decay on headphones first, then confirm at normal phone volume."
+              "text": "WAV stores uncompressed audio samples, so its file size grows with running time, sample rate and bit depth. MP3 discards audio data to make a much smaller file. Use WAV for editing or clean keeping, and a compressed format when easy sharing matters more."
             }
           },
           {
             "@type": "Question",
-            "name": "How do I choose speed when matching a known tempo?",
+            "name": "Will exporting overwrite the original song on my phone?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Divide your target beats per minute by the original tempo to get the playback speed. For example, taking a 100 BPM track to 120 BPM uses a 1.2 speed factor. Measure the unaltered recording's tempo first, because a song labelled live or remastered can sit slightly off its original grid."
+              "text": "No. Export creates a new, separate WAV file in your browser's download location. The source audio file you picked remains where it was and keeps its original length, speed and pitch, so you can always start again from the untouched recording."
             }
           },
           {
             "@type": "Question",
-            "name": "What happens if I refresh before downloading my result?",
+            "name": "Do unused free exports carry over to next month?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Refreshing or closing the page clears this browser session's unsaved working audio, so keep the downloaded WAV somewhere you can find it. If you close too early, load your original recording again and re-enter your speed, pitch and reverb values from your notes before rendering once more."
+              "text": "No. The free counter resets each calendar month, and unused exports do not roll over. That counter is kept in this browser's local storage on this device, so clearing site data or switching browsers changes what the local counter can show."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does saving a compressed MP3 as WAV restore studio detail?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Saving the processed result as WAV avoids adding another round of MP3 compression to the finished export, but it cannot recreate musical detail or top-end sparkle that the original compressed file already discarded before you opened it."
             }
           }
         ]
       }
     ]
-  },
-  "updated": "2026-12-12"
+  }
 }

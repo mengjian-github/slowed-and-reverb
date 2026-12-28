@@ -1,0 +1,122 @@
+{
+  "title": "Slowed and Reverb Pricing — Pro Monthly and Yearly Plans",
+  "description": "Compare Slowed and Reverb Free and Pro plans, with $2.99 first-month pricing, $6.49 monthly billing or $64.90 yearly billing and clear export limits.",
+  "h1": "Slowed and Reverb Pricing and Account Plans",
+  "heroText": "Slowed and Reverb plans are for people who want to try the browser tool free, then unlock higher limits and faster exports if they make slowed, sped-up or reverberated tracks often.",
+  "ctas": [
+    {
+      "label": "Get Pro monthly",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Try the free tool",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Choose Free to run songs in your browser, or Pro for larger monthly batches and longer sources. The billing toggle switches the Pro view between monthly and yearly billing.",
+      "items": [
+        {
+          "title": "Free — $0",
+          "body": "$0 forever, no account and no card. Slow a full song and export it in WAV format before deciding whether you need paid limits."
+        },
+        {
+          "title": "Pro — $2.99 first month",
+          "body": "Regular $6.49/mo, shown struck through beside the first-month offer. Then $6.49/mo, new customers only, once per customer. Includes 100 exports per month, uploads up to 150 MB, tracks up to 30 minutes and 0 seconds of export wait."
+        },
+        {
+          "title": "Pro yearly — $5.41/mo",
+          "body": "Save 17% against twelve monthly payments and billed $64.90 yearly. The yearly plan carries the same Pro limits: 100 exports per month, 150 MB uploads, 30-minute tracks and 0 seconds of export wait."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare billing options",
+      "body": "Pro monthly and Pro yearly unlock the same production limits, so the choice comes down to how you want to pay.",
+      "table": {
+        "caption": "Billing comparison",
+        "columns": [
+          "Option",
+          "Billing period",
+          "First payment",
+          "Renewal price"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free",
+              "No renewal",
+              "$0",
+              "$0"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Pro monthly",
+              "1 month",
+              "$2.99 for eligible new customers, then $6.49",
+              "$6.49 every month"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Pro yearly",
+              "12 months",
+              "$64.90",
+              "$64.90 every 12 months"
+            ],
+            "status": "working"
+          }
+        ],
+        "lastCheckedAt": "2026-12-28"
+      }
+    },
+    {
+      "id": "trust-line",
+      "title": "Secure payment",
+      "body": "Card · Apple Pay · Google Pay · Link — payment handled securely by Stripe."
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Cancellation, refunds and payment handling follow one policy across both billing periods."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I cancel Pro before my next renewal?",
+      "answer": "Sign in on the [account page](/account/) with the Google account used for billing and open your subscription details. Cancelling stops the next renewal while paid limits continue through the period you already paid for."
+    },
+    {
+      "question": "What is the refund window on monthly and yearly charges?",
+      "answer": "Each charge, whether the first payment or a renewal, carries a 7-day request window from its charge date. Eligibility details and exclusions are set out in the [refund policy](/refunds/)."
+    },
+    {
+      "question": "What happens to WAV files I downloaded before cancelling?",
+      "answer": "Files you already exported stay on your own storage and keep playing after a subscription ends. Cancelling changes future account access and renewal billing, not copies already saved on your phone or computer."
+    },
+    {
+      "question": "Does Slowed and Reverb store my full card number?",
+      "answer": "No. Checkout runs on Stripe, and Slowed and Reverb receives payment status, receipts and subscription information rather than your full card number. Apple Pay, Google Pay and Link are processed through the same checkout."
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
-  "title": "Slowed and Reverb Account — Plan, Billing and Refunds",
-  "description": "Sign in to your Slowed and Reverb account to check your current plan, cancel a subscription or submit a refund request within 7 days of a charge.",
+  "title": "Slowed and Reverb Account — Plan, Cancellation and Refunds",
+  "description": "Sign in to your Slowed and Reverb account to check your current plan and export usage, cancel a subscription or start a refund request.",
   "h1": "Your Account — Plan, Billing and Refunds",
-  "heroText": "Sign in with Google below to see which plan is active on your Slowed and Reverb account, manage your subscription or send a refund request. Until you sign in, the account area shows the sign-in prompt only.",
+  "heroText": "Sign in with Google on your Slowed and Reverb account to see the plan attached to your checkout, review subscription status and manage cancellation or a refund request. Before sign-in, this page shows only the sign-in prompt.",
   "ctas": [
     {
       "label": "Sign in with Google",
@@ -15,74 +15,57 @@
     {
       "id": "current-plan",
       "title": "View your current plan",
-      "body": "Once you are signed in, your account shows whether you are on the free allowance, Pro or Studio and how much of your monthly track exports you have used.",
+      "body": "Your signed-in view shows whether the plan tied to your checkout is active and which billing period applies. It is also the place to check subscription details before the next renewal date.",
       "items": [
         {
-          "title": "Usage and presets",
-          "body": "Check remaining monthly exports and manage the presets saved to your account before you render a batch."
+          "title": "Use the same login",
+          "body": "Sign in with the Google address you used when paying. A different Google login will not show that purchase."
         },
         {
-          "title": "Changing tiers",
-          "body": "Upgrades and billing period choices are handled from your signed-in account rather than a public checkout link."
+          "title": "Check exports and settings",
+          "body": "Signed-in views bring together plan status and the account controls available to your subscription."
         }
       ]
     },
     {
-      "id": "cancel-subscription",
+      "id": "cancel-steps",
       "title": "Cancel a subscription",
-      "body": "Cancelling stops the next renewal while keeping paid access running through the period you already paid for.",
+      "body": "Cancellation stops future renewals rather than cutting off time you have already paid for. You can keep using paid limits until the current billing period finishes.",
       "steps": [
         {
-          "title": "Sign in",
-          "body": "Open this page and complete Google sign-in on the account you used at checkout."
+          "title": "Open your account",
+          "body": "Sign in above on the Google account connected to your subscription."
         },
         {
-          "title": "Open billing and cancel",
-          "body": "In your subscription details, choose cancel and confirm. Your paid limits stay active until the current billing period ends."
+          "title": "Open subscription details",
+          "body": "Choose the manage-subscription option to open the secure billing area."
+        },
+        {
+          "title": "Confirm cancellation",
+          "body": "Select cancel and confirm. Note the end date shown for your paid access."
         }
       ]
     },
     {
-      "id": "refund-requests",
-      "title": "Request a 7-day refund",
-      "body": "If a charge was not right for you, submit a refund request from your signed-in account within 7 days of that charge.",
+      "id": "refund-help",
+      "title": "Need a refund or cannot sign in?",
+      "body": "A refund request is easiest to trace from inside the signed-in account where the charge is listed. If you cannot reach that Google account, write through the [contact form](/contact/) instead.",
       "items": [
         {
-          "title": "Full policy terms",
-          "body": "Timing, eligibility and how repayments are returned are set out in our [refund policy](/refunds/)."
+          "title": "Include purchase details",
+          "body": "Give the plan name, purchase date and the email used at checkout so the charge can be matched without asking you to send card numbers."
         },
         {
-          "title": "Trouble signing in?",
-          "body": "If the Google account you paid with is unavailable, write through our [contact page](/contact/) with the purchase date and plan name so we can check it."
+          "title": "Read the full terms",
+          "body": "Timing and eligibility are explained in the [refund policy](/refunds/), and plan options live on [pricing](/pricing/)."
         }
       ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "Slowed and Reverb Account — Plan, Billing and Refunds",
-        "url": "https://slowed-and-reverb.com/account/"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://slowed-and-reverb.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Account",
-            "item": "https://slowed-and-reverb.com/account/"
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Slowed and Reverb Account",
+    "url": "https://slowed-and-reverb.com/account/"
   }
 }

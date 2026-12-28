@@ -1,279 +1,406 @@
 {
-  "title": "Nightcore Maker — Make Nightcore Songs Free | Slowed and Reverb",
-  "description": "Use this free nightcore maker to speed up and pitch up any song in your browser. Preview the bright, fast sound and save a WAV file, all on your own device.",
-  "h1": "Nightcore Maker for Fast, Bright Songs",
-  "heroText": "Nightcore is a fast, bright remix style that speeds a song up and lifts its pitch, with just a touch of space around the sound. This nightcore maker opens ready at about 1.25x speed with the pitch raised, so you hear the effect before adjusting anything. Your song is processed in your browser on this device rather than uploaded to a server, and you can listen right away and save the result as a WAV file.",
+  "title": "Slowed and Reverb — Nightcore Maker Free Online",
+  "description": "Use this free nightcore maker in your browser to raise pitch, tune speed and space, hear the result live and save the full song as a WAV file.",
+  "h1": "Nightcore Maker",
+  "heroText": "Turn a song into a brighter, higher-pitched nightcore edit right here. Choose a track, listen to the change as it plays and save the version you like as a WAV file, with no audio editing software to install.",
   "ctas": [
     {
-      "label": "Upload a song to make nightcore",
-      "href": "/nightcore-maker/",
+      "label": "Make a nightcore song",
+      "href": "/nightcore-maker/#tool",
       "primary": true
+    },
+    {
+      "label": "Try the sped up maker",
+      "href": "/sped-up-song-maker/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How the nightcore maker works",
-      "body": "Drop in a song above and the nightcore maker prepares the faster, higher-pitched version in this tab. You shape the feel by listening, then save a finished audio file to your device.",
+      "id": "tool",
+      "title": "Your nightcore workspace",
+      "body": "This nightcore maker runs inside the browser tab on your own device. Pick a song to hear the preset immediately, then shape the sound and keep the finished audio on your phone, tablet or computer.",
+      "items": [
+        {
+          "title": "Start with your own file",
+          "body": "Choose a track from your device or drop it into the workspace. Nothing is sent to a remote audio server, so a private demo or unreleased recording stays on the device you are using."
+        },
+        {
+          "title": "Hear the change in context",
+          "body": "Playback uses the song you supplied rather than a canned demo. Listen past the opening bars so you can judge how the effect treats a sung verse, a drum break and the chorus melody."
+        },
+        {
+          "title": "Shape three qualities",
+          "body": "Speed governs how quickly the music moves, pitch governs the key height of the result, and reverb adds or removes surrounding space. Adjusting one does not require abandoning the other two."
+        },
+        {
+          "title": "Keep the original safe",
+          "body": "The uploaded source file is left untouched. Each new version you make is rendered separately from that source, so experimenting with a bold setting never overwrites the recording in your music folder."
+        },
+        {
+          "title": "Free WAV result",
+          "body": "You can export the whole processed track as a WAV without paying for the download. That gives you a real file to test in a video editor, a chat thread or your music player before considering any upgrade."
+        },
+        {
+          "title": "Different goal, different page",
+          "body": "If you want a faster tempo without treating the raised vocal as the main event, use the [sped up song maker](/sped-up-song-maker/). This page is tuned around the bright, lifted nightcore character."
+        },
+        {
+          "title": "Bring a clean starting point",
+          "body": "An uncluttered chorus, a clear lead vocal and a steady beat make the first playback easiest to judge. You can still experiment with busier productions once you know how the preset behaves."
+        },
+        {
+          "title": "Work on mobile or desktop",
+          "body": "The job is the same on a phone or a laptop: supply the audio, listen to the processed result and download the finished file. A stable connection is not needed to send your song away because the audio never leaves for processing."
+        }
+      ],
+      "table": {
+        "caption": "What happens from source file to saved edit",
+        "columns": [
+          "Stage",
+          "What the tool does",
+          "What you get"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Load",
+              "Reads the chosen song locally in the browser tab",
+              "A playable source inside the workspace"
+            ],
+            "status": "working",
+            "recordKey": "nightcore-flow-load",
+            "evidenceRefs": [
+              "ev_294"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://slowed-and-reverb.com/nightcore-maker/"
+          },
+          {
+            "cells": [
+              "Shape",
+              "Applies the nightcore starting point and your later adjustments",
+              "Playback you can evaluate by ear"
+            ],
+            "status": "working",
+            "recordKey": "nightcore-flow-shape",
+            "evidenceRefs": [
+              "ev_294"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://slowed-and-reverb.com/nightcore-maker/"
+          },
+          {
+            "cells": [
+              "Save",
+              "Renders the processed track into a downloadable file",
+              "A WAV audio file saved on your device"
+            ],
+            "status": "working",
+            "recordKey": "nightcore-flow-save",
+            "evidenceRefs": [
+              "ev_294"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://slowed-and-reverb.com/nightcore-maker/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-28"
+      }
+    },
+    {
+      "id": "verified-preset",
+      "title": "The verified nightcore preset",
+      "body": "The table records the preset this page actually opens with. It is a pitch-and-space starting point at normal playback speed, so raise the speed yourself when you want the classic rushing nightcore tempo.",
       "steps": [
         {
-          "title": "Load a track from your device",
-          "body": "Choose a music file from your phone, tablet or computer, or drop it straight into the tool. Decoding happens locally in the browser, so the song never travels to a remote processor. Give the first decode a few seconds on a long track before pressing play."
+          "title": "Understand why the tempo stays put",
+          "body": "Many nightcore tutorials describe a speed around 1.2×, but this preset's verified speed setting is unity playback. That means the first thing you hear is the higher key and added space on the original rhythm. For a dance-pace edit, increase speed after loading the song and judge the two changes together."
         },
         {
-          "title": "Preview and tune by ear",
-          "body": "Press play to hear the preset sound over the intro and chorus. Small changes to speed, pitch or reverb update the playback so you can compare by ear. Loop the chorus while you judge whether the vocals still feel natural at the new height."
+          "title": "Hear what five semitones do",
+          "body": "A semitone is one key on a piano, and twelve of them make an octave. Moving up five semitones takes C to F, or A to D. It is a noticeable key jump: a relaxed mid-range voice becomes markedly lighter, while a singer who already lives high may start to sound strained on the top chorus note."
         },
         {
-          "title": "Export the whole song as WAV",
-          "body": "When the chorus and bridge both sound right, export the full track as a WAV. The exported length equals the original length divided by the speed factor: a four-minute song at 1.2x speed comes out at 3 minutes 20 seconds, which matters when cutting video."
+          "title": "Treat the space as seasoning",
+          "body": "The modest ambience setting is there to round off the edges of a pitch change rather than recreate a vast hall. Fast syllables and hi-hats need clear gaps around them. When a mix starts sounding blurry, reducing the room effect usually restores definition faster than changing the key."
+        },
+        {
+          "title": "Move speed and key separately",
+          "body": "On a tape machine or turntable, playing a record faster also raises its pitch. A dedicated pitch shift lets you separate those jobs inside the available processor range. If the tempo feels exciting but the vocal sounds too cartoonish, pull the pitch adjustment down while leaving the quicker playback alone."
+        },
+        {
+          "title": "Use the available ranges as boundaries, not targets",
+          "body": "The live panel exposes speed from half speed to one-and-a-half times original, pitch from six semitones below to six above, and reverb across its full percentage span. Those endpoints describe what the processor accepts, not where a musical nightcore edit has to sit. Most listening decisions happen well inside them."
+        },
+        {
+          "title": "Separate tape speed from key control",
+          "body": "On tape or vinyl, raising speed also climbs the key because every waveform cycle arrives sooner. Here the key adjustment is separate from the tempo choice, so a quicker beat does not force an equally extreme vocal jump. Decide the pace you want, then set the brightness your singer can carry."
+        },
+        {
+          "title": "Try a gentle lift on ballads",
+          "body": "Acoustic pop and singer-songwriter tracks often benefit from a smaller tempo increase than electronic dance music. A modest push keeps strummed guitars sounding natural, and a lighter key change preserves the singer's warmth. You can compare that softer approach with the faster nightcore direction before deciding which mood fits your clip."
+        },
+        {
+          "title": "Know where the opposite mood lives",
+          "body": "This preset is built around lift and brightness. If the chorus feels frantic instead of buoyant, you do not have to force it into nightcore territory. The [daycore maker](/daycore-maker/) explores slower playback and a heavier low end, while the [chopped and screwed preset](/chopped-and-screwed-preset/) serves a deliberately dragged, deep feel."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Verified starting settings on this page",
+        "columns": [
+          "Parameter",
+          "Starting value",
+          "What it means for the sound"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Speed",
+              "1.00×",
+              "Plays at the source song's original tempo until you change it"
+            ],
+            "status": "working",
+            "recordKey": "nightcore-preset-speed",
+            "evidenceRefs": [
+              "ev_294"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://slowed-and-reverb.com/nightcore-maker/"
+          },
+          {
+            "cells": [
+              "Pitch",
+              "+5 semitones",
+              "Raises the musical pitch by five steps on the twelve-step chromatic scale"
+            ],
+            "status": "working",
+            "recordKey": "nightcore-preset-pitch",
+            "evidenceRefs": [
+              "ev_294"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://slowed-and-reverb.com/nightcore-maker/"
+          },
+          {
+            "cells": [
+              "Reverb",
+              "15%",
+              "Adds a modest amount of space around the raised sound without a long cavernous wash"
+            ],
+            "status": "working",
+            "recordKey": "nightcore-preset-reverb",
+            "evidenceRefs": [
+              "ev_294"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://slowed-and-reverb.com/nightcore-maker/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-28"
+      }
     },
     {
-      "id": "what-is-nightcore",
-      "title": "What nightcore sounds like",
-      "body": "Nightcore grew out of fan-made remixes of dance and trance tracks in the mid-2000s, named after a Norwegian group that posted sped-up, pitch-lifted edits with anime artwork.",
+      "id": "tune-by-ear",
+      "title": "Tune nightcore by ear",
+      "body": "A preset gets you to a recognizable colour in seconds; listening decides whether that colour suits this particular recording. Use short, repeatable checks on the same musical phrase instead of changing several things while the whole song plays through.",
       "items": [
         {
-          "title": "Bright, youthful vocals",
-          "body": "Raising the pitch lifts a singer's voice into a lighter, sweeter register. The effect is strongest when the original vocal sits in a comfortable mid-range rather than at the top of the singer's range."
+          "title": "Melodic pop direction",
+          "body": "Try 1.18× speed, +3 semitones and 12% reverb on soft rock or acoustic pop. Check the bridge, where sparse instrumentation exposes any artificial edge in the voice."
         },
         {
-          "title": "Restless forward motion",
-          "body": "Faster tempo turns a steady mid-tempo groove into something hurried and buoyant. Drum patterns that plod at normal tempo suddenly feel urgent, which is why nightcore fits montage and study-beat edits."
+          "title": "Dance-floor direction",
+          "body": "For house, trance or synth-pop, start near 1.28× speed, +4 semitones and 10% reverb. Driving synth figures suit the push while the modest room keeps fast arpeggios separate."
         },
         {
-          "title": "Airy, not cavernous",
-          "body": "Where slowed edits lean on big, dark reverb tails, classic nightcore keeps space short and clean. Too much ambience smears fast hi-hats and makes the higher vocals sound distant instead of sparkling."
-        },
-        {
-          "title": "Rooted in dance music",
-          "body": "Trance, eurodance and J-pop flourished in the early scene because their synth lines and four-on-the-floor drums already suit acceleration. Today the label covers sped-up pop, rock and hip-hop flips with a lifted vocal."
+          "title": "Hyper-bright direction",
+          "body": "For minimal hooks, game music or fast-cut clips, test 1.35× speed, +5 semitones and 8% reverb. Listen to the highest sung note immediately and pull pace back if consonants blur."
         }
-      ]
-    },
-    {
-      "id": "speed-and-pitch",
-      "title": "Speed and pitch, explained plainly",
-      "body": "On a turntable, speeding a record raises its key at the same time. Software can move those two together for the classic tape-like effect, or separate them when you only want one.",
+      ],
       "steps": [
         {
-          "title": "How speed changes tempo and key together",
-          "body": "Playing audio at 1.2 times normal speed shortens every beat and squeezes every waveform cycle into less time, so pitch rises by the same ratio. This uniform shift is often called varispeed, and it produces the familiar, coherent chipmunk-adjacent colour of nightcore."
+          "title": "Judge the chorus before the intro",
+          "body": "Intros are often sparse or instrumental, so they can sound impressive at almost any setting. Jump to a chorus where the lead vocal and drums arrive together. If the words still sound intelligible and the beat makes you want to move, the foundation is working; if either one tires you, adjust before adding complexity."
         },
         {
-          "title": "What a semitone number tells you",
-          "body": "Pitch is measured in semitones, the twelve steps of a musical octave. Shifting up 12 semitones doubles the pitch frequency and raises the key a full octave; shifting up 4 semitones moves a C up to an E, which suits many bright pop flips."
+          "title": "Check the lowest verse for strain",
+          "body": "The quietest or lowest verse reveals changes that a loud chorus hides. Background harmonies can turn into a dense choir of high voices, and room noise in the recording becomes easier to notice. Play that section once before exporting and reduce the lift if supporting vocals smear into the lead."
         },
         {
-          "title": "Working inside the tool's ranges",
-          "body": "The processor handles speed from 0.5 to 1.5 times original, pitch from minus 6 to plus 6 semitones, and reverb from 0 to 100 percent. Nightcore recipes live near the upper half of that speed span, leaving headroom to nudge either way."
+          "title": "Listen for sharp sibilance",
+          "body": "S, sh and t sounds move into harsher frequency regions when a voice is raised. On earbuds or a bright phone speaker, excessive sibilance shows up as a sting on every syllable. A small reduction in key height often cures that problem more cleanly than slowing the song down and losing its momentum."
         },
         {
-          "title": "When to unlink pitch from speed",
-          "body": "If a vocal reaches a shrill note you dislike but the tempo feels perfect, nudge pitch down a semitone or two while holding speed steady. That independence is the main advantage of a dedicated pitch control over a simple playback-rate button."
+          "title": "Keep hi-hats from turning to hiss",
+          "body": "Speeding up a drum recording compresses every cymbal decay into a shorter burst, so busy sixteenth-note hi-hat patterns can merge into a continuous hiss. Bright masters with aggressive top-end equalization are especially prone to this. A gentler speed increase preserves crisp attacks better than piling more ambience on top."
+        },
+        {
+          "title": "Match the source to the effect",
+          "body": "Solo or lightly layered lead vocals usually shift more convincingly than dense gang-vocal stacks. Deep, smoky singers often gain an appealing lightness under a moderate lift, whereas an already high soprano can become piercing. Clean album masters also tend to survive acceleration better than low-bitrate rips or heavily clipped files."
+        },
+        {
+          "title": "Calculate tempo from beats per minute",
+          "body": "Tempo scales with the speed factor: a track at 100 beats per minute plays at 125 beats per minute when the factor is 1.25. That simple multiplication helps when you are cutting a video to a target pace or trying to land near a dance tempo without guessing from the display alone."
+        },
+        {
+          "title": "Give reverb tails room to finish",
+          "body": "As playback gets faster, musical phrases arrive sooner while the reverb tail keeps its own decay time. A wash that sounds luxurious on a slow ballad can spill into the next word at a higher tempo. Bring the ambience down until consonants and snare hits read cleanly on the very first pass."
+        },
+        {
+          "title": "Compare bass and kick weight",
+          "body": "Bass-heavy productions can accumulate thick low-mid energy after processing, particularly when spacious effects are turned up. Listen specifically to whether the kick drum still feels punchy or has become a soft thump. Keeping the atmosphere restrained leaves space for the rhythm section to carry the energy."
+        },
+        {
+          "title": "Test loudness without fooling yourself",
+          "body": "A brighter, more exciting version can seem better simply because it grabs your attention in the first three seconds. Pause, return to the exact same lyric line and listen again at a comfortable volume. Judge whether you would still choose it after the novelty of the higher key has worn off."
+        },
+        {
+          "title": "Use recipes as hypotheses",
+          "body": "The combinations below are starting points for three different moods, not fixed rules for every genre. Load your original file once, try one recipe, then adjust the element that is actually bothering you. Changing everything at once makes it hard to tell whether tempo, key or space caused the improvement."
         }
       ]
     },
     {
-      "id": "nightcore-vs-sped-up",
-      "title": "Nightcore, sped up, daycore and slowed compared",
-      "body": "These four labels get mixed together in search, but they describe different combinations of tempo, key and room sound. Pick the page that matches the result you actually want.",
-      "items": [
-        {
-          "title": "Nightcore versus plain sped up",
-          "body": "A pure sped-up edit increases tempo and lets pitch follow naturally without treating key as a separate choice. Nightcore treats the bright, higher vocal character as the goal. If you only want faster tempo, use the [sped up song maker](/sped-up-song-maker/)."
-        },
-        {
-          "title": "Nightcore versus daycore",
-          "body": "Daycore sits at the opposite pole: slower playback, a lower, heavier vocal and often a dreamy wash of space. It suits rainy-evening listening rather than fast cuts. Try the [daycore maker](/daycore-maker/) when a track feels too frantic."
-        },
-        {
-          "title": "Nightcore versus slowed and reverb",
-          "body": "Slowed edits stretch time and lean into deep ambience, whereas nightcore compresses time and keeps ambience modest. Our step-by-step guide to [making slowed and reverb tracks](/how-to-make-slowed-and-reverb/) shows the slower workflow from the same starting file."
-        },
-        {
-          "title": "Choosing by the source singer",
-          "body": "Deep, smoky voices often turn pleasantly bright with a modest lift, while very high sopranos or already-sped vocals can become piercing. Listen to the lowest verse first, because that is where the shift is easiest to judge without fatigue."
-        }
-      ]
-    },
-    {
-      "id": "choosing-a-song",
-      "title": "Choosing a song that survives acceleration",
-      "body": "Not every recording improves when pushed faster. Songs with clean vocals, a clear backbeat and uncluttered arrangements give the most convincing nightcore result.",
-      "items": [
-        {
-          "title": "Check the starting tempo",
-          "body": "Tempo multiplies directly by your speed factor. A song sitting at 100 BPM becomes 125 BPM at 1.25 times speed, so a steady pop groove can land in club-tempo territory. Know the original pulse so the exported tempo fits your video cut."
-        },
-        {
-          "title": "Favour clean lead vocals",
-          "body": "A dry or lightly produced vocal stack separates cleanly when shifted up, while dense choir layers or heavy gang vocals can turn into a busy wash. Solo verses and stripped acoustic choruses are forgiving test material."
-        },
-        {
-          "title": "Watch out for busy cymbals and hats",
-          "body": "Accelerating playback also speeds up hi-hat patterns and cymbal decays, which can turn crisp percussion into a continuous hiss. If the original master already has sharp top-end energy, plan on gentler speed changes."
-        },
-        {
-          "title": "Avoid heavily compressed or distorted masters",
-          "body": "Aggressive limiting squashes transients, and speeding that up makes kick drums sound like flat clicks. Clean indie releases, album masters and lossless files generally survive pitch lifting far better than low-bitrate rips."
-        }
-      ]
-    },
-    {
-      "id": "reverb-settings",
-      "title": "Reverb and space at higher speeds",
-      "body": "Reverb behaves differently once a song runs faster, because every rhythmic gap shrinks while the reverb tail stays just as long.",
-      "items": [
-        {
-          "title": "Keep the tail shorter than the phrase",
-          "body": "On a slow ballad a long tail fills silence beautifully; at 1.3 times speed the same tail spills into the next syllable. Dial reverb back until consonants and drum hits read crisply on the first listen."
-        },
-        {
-          "title": "Use reverb to soften, not to hide",
-          "body": "A touch of ambience around 8 to 15 percent rounds off digital harshness from pitch shifting and helps the raised voice sit inside the instrumental instead of floating thinly on top of it."
-        },
-        {
-          "title": "Check low-end buildup on bass drops",
-          "body": "Bass-heavy tracks accumulate low-mid energy quickly when sped up and drenched in effects. A nightcore preset should leave the kick and sub-bass tight; space belongs mostly on the vocal and upper synths."
-        },
-        {
-          "title": "Compare dry versus wet in short bursts",
-          "body": "Toggle between low and moderate reverb while listening to a single verse rather than the whole song. Short A/B comparisons reveal mud that your ear learns to ignore after three minutes of continuous playback."
-        }
-      ]
-    },
-    {
-      "id": "starting-recipes",
-      "title": "Three starting recipes to try",
-      "body": "Use these combinations as starting points and adjust them against the song in front of you. Each one aims at a different corner of the nightcore palette.",
+      "id": "export-and-format",
+      "title": "Export formats and fixes",
+      "body": "When the chorus and bridge both sound right, save the complete result as a WAV. This section covers accepted source files, the upload ceiling, exact output timing and the errors that stop a render.",
       "steps": [
         {
-          "title": "Melodic pop lift: 1.18x, +3 semitones, 12% reverb",
-          "body": "Start here for singer-songwriter, acoustic-pop or soft rock tracks that only need a lighter mood. A modest 18 percent tempo increase adds bounce without frantic drums, and three semitones lift a mid-range voice cleanly without turning it cartoonish."
+          "title": "Use a supported input format",
+          "body": "The accepted audio formats are MP3, WAV, M4A and OGG. MP3 and M4A are convenient for music-library tracks, while WAV is a clean source for studio exports and OGG covers many game-audio or open-source files. Convert an unusual recording to one of these four types before loading it rather than renaming its extension by hand."
         },
         {
-          "title": "Dance-floor classic: 1.28x, +4 semitones, 10% reverb",
-          "body": "Built for four-on-the-floor house, eurodance and synth-pop. The tempo jump adds club energy while the four-semitone rise pushes the vocal into bright pop territory. Keep reverb restrained so sixteenth-note synth arpeggios stay distinct."
+          "title": "Stay within the file-size ceiling",
+          "body": "Individual uploads can be up to 40 MB. Size depends on encoding and duration, not just how long the song feels, so a large lossless master can hit the ceiling well before a long compressed MP3 does. If you see a size error, export a smaller MP3 or WAV copy of your source and load that copy."
         },
         {
-          "title": "Hyper-bright cut: 1.35x, +5 semitones, 8% reverb",
-          "body": "Reserve this for fast-cut edits, anime montages and already minimal instrumental hooks. Five semitones is a bold key jump, so check the chorus high notes for strain. If consonants blur, pull speed back toward 1.3 times before touching anything else."
+          "title": "Save a real WAV on your device",
+          "body": "Export writes the whole processed track as a WAV rather than handing you a compressed MP3 or a short demo clip. WAV avoids another round of MP3-style lossy encoding when you drop the result into a video project. After the download completes, open the file from your device's normal storage location."
+        },
+        {
+          "title": "Check length against your timeline",
+          "body": "The exported duration equals the original duration divided by the speed factor. At faster settings the song genuinely ends sooner, which matters when syncing a nightcore edit to a fixed video cut. Use the examples in the table for quick planning, or divide your source length in seconds by the speed you chose."
+        },
+        {
+          "title": "Handle a format error calmly",
+          "body": "A format error means the browser could not accept or decode the file you supplied as one of the supported types. Confirm the file plays normally in another player and that it truly ends in .mp3, .wav, .m4a or .ogg. Re-exporting from a trusted audio player usually produces a clean file the decoder accepts."
+        },
+        {
+          "title": "Handle a render error cleanly",
+          "body": "A render error means processing or encoding the output did not finish. Do not keep tapping export repeatedly. Return to a simpler setting, close memory-hungry tabs and run the export once more from the original source file with the browser window kept in the foreground."
+        },
+        {
+          "title": "Help a phone finish the job",
+          "body": "Decoding and rendering use your own device's processor. On a phone, keep the screen awake and stay in the browser until the download is confirmed rather than switching to messaging or social apps mid-render. On a slower computer, giving the first decode a few extra seconds helps prevent confusion when playback has not started yet."
+        },
+        {
+          "title": "Plan larger jobs realistically",
+          "body": "A big lossless source and a long track ask more of both the size ceiling and your device during rendering. Keep your original recording in an easy-to-find folder so you can reload a clean starting point if needed. For paid options around heavier export needs, review the [plans and account page](/pricing/) separately from this free tool."
+        },
+        {
+          "title": "Keep credits and rights straight",
+          "body": "Changing tempo and pitch does not make you the owner of someone else's song. Name the original artist and title when you share an edit, and treat your file as a transformed version of the recording rather than a brand-new composition. That honesty matters whether the track stays in a private folder or goes into a public video."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Output length examples for common song durations",
+        "columns": [
+          "Original length",
+          "Speed factor",
+          "Exported WAV length"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "4 minutes 00 seconds",
+              "1.20×",
+              "3 minutes 20 seconds"
+            ],
+            "status": "working",
+            "recordKey": "nightcore-length-4m-120",
+            "evidenceRefs": [
+              "ev_294"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://slowed-and-reverb.com/nightcore-maker/"
+          },
+          {
+            "cells": [
+              "3 minutes 30 seconds",
+              "1.25×",
+              "2 minutes 48 seconds"
+            ],
+            "status": "working",
+            "recordKey": "nightcore-length-330-125",
+            "evidenceRefs": [
+              "ev_294"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://slowed-and-reverb.com/nightcore-maker/"
+          },
+          {
+            "cells": [
+              "5 minutes 00 seconds",
+              "1.50×",
+              "3 minutes 20 seconds"
+            ],
+            "status": "working",
+            "recordKey": "nightcore-length-5m-150",
+            "evidenceRefs": [
+              "ev_294"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://slowed-and-reverb.com/nightcore-maker/"
+          },
+          {
+            "cells": [
+              "2 minutes 00 seconds",
+              "0.80×",
+              "2 minutes 30 seconds"
+            ],
+            "status": "working",
+            "recordKey": "nightcore-length-2m-080",
+            "evidenceRefs": [
+              "ev_294"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://slowed-and-reverb.com/nightcore-maker/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-28"
+      }
     },
     {
-      "id": "listening-checks",
-      "title": "Checks before you keep the file",
-      "body": "A preset that sounds exciting for ten seconds can tire you over a full song. Run these four quick checks on headphones or plain speakers before exporting.",
-      "items": [
-        {
-          "title": "Listen to the quietest verse",
-          "body": "Compression and reverb are most obvious when the arrangement strips back. If background vocals smear or quiet room noise becomes noticeable in the verse, reduce the wet level or lower pitch slightly."
-        },
-        {
-          "title": "Hunt for sharp sibilance",
-          "body": "S, sh and t sounds climb into harsher frequency bands when pitch rises. If 's' syllables feel piercing on a phone speaker, a small pitch reduction often helps more than changing the speed."
-        },
-        {
-          "title": "Check the ending tail",
-          "body": "Play the final ten seconds through to silence. Because faster playback shortens the song, confirm the last chord or vocal note resolves naturally and the exported file includes the decay you expect."
-        },
-        {
-          "title": "Compare at matched loudness",
-          "body": "Your ear tends to prefer whichever version sounds louder or more familiar. Pause and restart from the same chorus line on original and processed versions so you judge tone and tempo rather than sheer impact."
-        }
-      ]
-    },
-    {
-      "id": "fixing-common-problems",
-      "title": "Fixing common nightcore problems",
-      "body": "Most disappointing nightcore edits trace back to three causes: too much pitch, a crowded source recording, or too much ambience. Here is how to isolate each one.",
-      "items": [
-        {
-          "title": "Vocals sound cartoonish or chipmunk-like",
-          "body": "This means the key lift overshoots the singer's natural timbre. Bring pitch down by one or two semitones while keeping the faster tempo, rather than slowing the whole track back to normal."
-        },
-        {
-          "title": "Metallic or grainy artefacts on cymbals",
-          "body": "Extreme speed factors stress time-domain processing on complex percussion. Reduce speed by 0.05 increments, or try a cleaner master file. Heavy, distorted sources reveal processing rough edges sooner than sparse mixes."
-        },
-        {
-          "title": "The mix feels muddy or crowded",
-          "body": "Lower reverb first, then check whether two loud synth layers are competing in the upper mids after the pitch rise. A small reduction in pitch sometimes restores separation without changing the energetic pace."
-        },
-        {
-          "title": "Playback stutters or export seems slow",
-          "body": "Audio processing and file encoding run on your own device's processor inside the browser tab. Close other heavy tabs, keep the screen awake until the export finishes, and avoid switching apps mid-render on a phone."
-        }
-      ]
-    },
-    {
-      "id": "sharing-and-rights",
-      "title": "Sharing nightcore edits and respecting rights",
-      "body": "Changing speed and pitch does not transfer ownership of the underlying song or recording. Treat your export as a derivative edit of someone else's work unless you own the rights.",
-      "items": [
-        {
-          "title": "Credit the original release clearly",
-          "body": "Name the original artist and song title in your video caption or post description rather than presenting the higher-pitched version as a new composition. Clear credit helps listeners find the original and reduces confusion."
-        },
-        {
-          "title": "Expect automated copyright matching",
-          "body": "Platforms such as YouTube and TikTok use audio recognition that can still identify sped-up or pitch-shifted recordings. A claim on a personal upload is a rights decision by the rights holder, not an error in the audio."
-        },
-        {
-          "title": "Independent tool, no platform affiliation",
-          "body": "Slowed and Reverb is an independent site run by its owner, with no affiliation with TikTok, YouTube or the artists and labels whose recordings you process. For heavier export needs and larger file allowances, check the [plans and account page](/pricing/)."
-        }
-      ]
-    },
-    {
-      "id": "related-tools",
-      "title": "Where to go from this result",
-      "body": "Once you have a nightcore version you like, a neighbouring tool can either strip the effect back or push the space in a new direction.",
-      "items": [
-        {
-          "title": "Add more atmosphere on its own",
-          "body": "If you like the tempo but want a bigger room around the drums or synths, the [reverb adder](/reverb-adder/) focuses on spatial character so you can hear ambience changes without chasing key shifts."
-        },
-        {
-          "title": "Flip the mood in the other direction",
-          "body": "Curious what the same song sounds like on a late-night drive instead of a morning rush? Run the source through the [daycore maker](/daycore-maker/) for a slow, low-pitched counterpart to your bright edit."
-        },
-        {
-          "title": "Start from the full multi-style processor",
-          "body": "The [Slowed and Reverb home tool](/) keeps every preset family in one workspace, which is handy when you want to compare a fast lift against a slow, spacious version of the same chorus."
-        }
-      ]
-    },
-    {
-      "id": "make-nightcore-now",
-      "title": "Make a nightcore remix now",
-      "body": "Drop a song into the tool above and [start shaping your nightcore version](/nightcore-maker/) right in your browser."
+      "id": "make-a-nightcore-edit",
+      "title": "Make a nightcore edit now",
+      "body": "[Put your song through the Nightcore Maker](/nightcore-maker/#tool) above and save the WAV once the chorus sounds right to you."
     }
   ],
   "faq": [
     {
-      "question": "Does nightcore work well on instrumental tracks with no vocals?",
-      "answer": "Yes, and instrumental music is often easier to judge because there are no vowel formants to turn harsh. Synthwave, chiptune, video game themes and piano pieces respond cleanly to faster playback and a lifted key. Without a singer's voice setting the ceiling, you can experiment with wider pitch moves, though very fast arpeggios may blur if you push tempo too far beyond 1.35 times."
+      "question": "Does nightcore work on instrumental tracks with no vocals?",
+      "answer": "Yes. Instrumentals avoid vocal formant harshness, so synthwave, chiptune, game themes and piano pieces can take a clear lift. The main limit is fast detail: dense arpeggios and rapid percussion can blur when pushed too far, so judge a busy passage rather than the quiet opening alone."
     },
     {
-      "question": "Can I use a voice memo or live phone recording as the source?",
-      "answer": "You can, but expect the room itself to speed up and rise in pitch along with the music. Background chatter becomes squeaky, claps turn into sharp clicks, and any room echo gets compressed into a shorter, denser blur. Choose recordings made close to the source with minimal crowd noise, and keep reverb near the low end so you are not stacking new ambience on top of old room sound."
+      "question": "Can I make nightcore from a voice memo or live phone recording?",
+      "answer": "You can load one if it uses a supported format and fits the size limit, but the whole recording changes together. Audience chatter turns squeaky, claps become sharp clicks and existing room echo gets compressed. Close, clean recordings with minimal background noise give far better results, and extra ambience should stay modest."
     },
     {
-      "question": "Is a nightcore version the same thing as an official remix?",
-      "answer": "No. An official remix is usually made from the artist's or label's original studio stems under permission, often with new drums, bass or arrangement. A nightcore edit is a pitch-and-tempo transformation of the finished stereo recording. When you post one publicly, describe it honestly as a nightcore or sped-up edit of the original track rather than labelling it an official remix by the artist."
+      "question": "Is a nightcore version the same as an official remix?",
+      "answer": "No. An official remix is normally produced with permission, often using the artist's or label's original studio stems and a new arrangement. A nightcore edit transforms the finished stereo recording's speed and pitch. Describe a public upload as a nightcore or sped-up fan edit rather than labelling it an official artist remix."
     },
     {
-      "question": "Should I export a nightcore version and then speed that file up again?",
-      "answer": "Set your final speed and pitch in one pass instead of stacking exports. Each exported WAV is a fresh render of the processed signal, and re-importing an already accelerated file forces you to do mental math on top of mental math to recover a clean ratio. Return to the original source song in the nightcore maker and multiply once toward the tempo and key you actually want."
+      "question": "Should I export a nightcore file and then speed it up again?",
+      "answer": "Set your final speed and pitch from the original song in one pass instead. Importing an already accelerated export and processing it again stacks rendering passes and makes the final ratio harder to calculate cleanly. Reload the untouched source when you want a different tempo or key."
     },
     {
-      "question": "What happens to my work if I close the browser tab before exporting?",
-      "answer": "Because the song is processed in memory inside that browser tab, closing or refreshing the page discards the current session and its settings. Always export your WAV while the tab is still open and confirm the downloaded file plays from start to finish before clearing downloads or switching devices. Keeping the original source file in its own folder also makes reloading your starting point straightforward."
+      "question": "Will my work still be there if I close or refresh the tab?",
+      "answer": "Closing or refreshing the browser tab clears the current in-memory session and its settings, so export before leaving the page. Keep the original audio file in its normal folder, download your WAV and play the saved copy from beginning to end to confirm the render completed cleanly."
+    },
+    {
+      "question": "Can YouTube or TikTok identify a nightcore edit?",
+      "answer": "Often, yes. Platform audio-recognition systems can match sped-up and pitch-changed recordings to the original release, and any resulting claim reflects the rights holder's policy rather than a fault in your WAV. Slowed and Reverb is an independent site run by its owner and is not affiliated with TikTok, YouTube, Spotify or any record label or rights holder."
     }
   ]
 }

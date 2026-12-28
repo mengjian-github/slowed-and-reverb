@@ -1,261 +1,128 @@
 {
-  "title": "Sped Up Song Maker — Speed Up Songs | Slowed and Reverb",
-  "description": "Use this free sped up song maker in your browser to raise tempo, tune pitch and reverb, preview the result and export the full track as a WAV.",
+  "title": "Sped Up Song Maker — Free Online Tool | Slowed and Reverb",
+  "description": "Speed up a song online with adjustable reverb and pitch, listen back in your browser, and export the full result. Free to try with this sped up song maker.",
   "h1": "Sped Up Song Maker",
-  "heroText": "Start from a bright, brisk preset at 1.15x speed, the original key and 15% reverb, then shape it to suit your track. This free sped up song maker runs on your own device and exports a WAV you can drop straight into a video edit or playlist.",
+  "heroText": "This sped up song maker turns an uploaded track into a faster version with the tempo, pitch and reverb balance you choose. Speed up a song here and hear the result in your browser before saving anything; processing happens on your device through browser processing, so the audio itself is not sent to a server.",
   "ctas": [
     {
-      "label": "Speed up a song",
+      "label": "Speed up my song",
       "href": "/sped-up-song-maker/",
       "primary": true
     },
     {
-      "label": "Read the step-by-step guide",
-      "href": "/how-to-make-slowed-and-reverb/",
+      "label": "Compare the nightcore style",
+      "href": "/nightcore-maker/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "Bring a song you want to hear at a brisker pace and leave with a finished audio file. Slowed and Reverb handles the change on your device, so you can listen and adjust until the energy feels right.",
+      "id": "tool",
+      "title": "Make the faster version",
+      "body": "The tool above works on one complete song at a time, from the opening beat to the final bar. Start with an ordinary playback increase, then adjust only the parts you can clearly hear changing.",
       "steps": [
         {
-          "title": "Load your track",
-          "body": "Pick an audio file from your phone, tablet or computer. The player prepares the sound inside this browser tab, with no account required before you hear anything. Starting from the sped-up preset gives you a lively tempo straight away, which is useful when you already know the mood you want but do not yet have exact numbers in mind."
+          "title": "Choose a clean source file",
+          "body": "Pick the clearest master or export you own rather than a recording already captured from a phone speaker. The upload area accepts common audio formats and checks files against a 40 MB cap; if a file exceeds that limit or uses an unsupported encoding, the size or format error tells you which check failed before rendering begins. Use a lossless or high-bitrate source when you have one, because a low-bitrate file that has already lost cymbal detail will make those rough edges more obvious once everything moves faster. You do not need to rename or trim the file first, and choosing a song leaves the original untouched on your device."
         },
         {
-          "title": "Tune speed, pitch and space",
-          "body": "Raise or lower the playback pace to match the energy you want, then decide whether the vocals should stay close to their original key or climb higher with the tempo. A touch of room ambience can soften dry studio vocals, while too much of it blurs fast drum hits. Change one thing at a time and press play after each adjustment."
+          "title": "Set the tempo direction first",
+          "body": "Raise the speed factor above 1.0× and play the chorus or the busiest drum passage, not only a quiet intro. A modest increase keeps lyrics intelligible and gives drums a brighter push, while a large jump shortens pauses between phrases and can make rapid vocals harder to follow. Decide the tempo by listening to the full phrase structure rather than watching a number alone. If the track has a half-time breakdown, test that section too: a speed that feels exciting over the main beat can make a sparse bridge feel rushed. Change one variable at a time, replay the same passage, and only then move on to space or tuning."
         },
         {
-          "title": "Listen through and export",
-          "body": "Play past the loudest chorus as well as a quiet verse before you commit. Once the balance holds up, render the audio and save the WAV file to your device. Because the export covers the complete song rather than a short clip, you can trim it later inside whichever video or audio editor you prefer."
+          "title": "Balance pitch and room sound",
+          "body": "Pitch can follow the speed change for the brighter record-like character associated with many sped up edits, or be shifted separately when you want a different key relationship. Add reverb sparingly: faster material gives each sound less space before the next note arrives, so a wash that felt gentle on the original can blur consonants here. Listen for the decay after a snare hit and the end of a sung vowel. Stop adding space as soon as the vocal stops sitting clearly above the rhythm, then use a short replay of the loudest section to check that percussion and vocals remain distinct."
+        },
+        {
+          "title": "Render and check the complete WAV export",
+          "body": "When the preview sounds right, export the full track as a WAV; free export covers the whole song rather than a short clip. The export length equals the source duration divided by the speed factor, so a three-minute track at 1.5× produces a 120-second file, not a version padded back to three minutes. Play the last ten seconds in the downloaded file to confirm the ending rendered cleanly. A render error points to a browser processing failure rather than a music-style mistake: close other heavy tabs, retry the render, and keep the original file open until the saved WAV has been checked."
         }
       ]
     },
     {
-      "id": "speed-and-pitch",
-      "title": "Speed and pitch explained",
-      "body": "Tempo and pitch describe two different things, and treating them separately gives you far cleaner results. A higher tempo shortens the song, while a semitone shift moves the notes up or down without changing the beat count.",
+      "id": "preset-settings",
+      "title": "Find useful preset settings",
+      "body": "There is no single correct speed for every genre. Treat a starting point as a listening test, and judge it against drums, syllables and the length of the reverb tail together.",
       "steps": [
         {
-          "title": "Calculate the new tempo",
-          "body": "Multiply the original beats per minute by your speed factor. A 120 BPM track played at 1.25x speed becomes 150 BPM, which suits an upbeat dance edit without feeling frantic. Push the same song to 1.5x and it reaches 180 BPM, where half-time drum patterns start to feel like double-time rhythms and lyrics arrive much faster."
+          "title": "Start near 1.25× for a light lift",
+          "body": "At 1.25×, a song becomes one quarter faster in playback rate while keeping most of its familiar timing shape. This is a practical starting region for pop hooks, vocals with lots of syllables and edits where the viewer still needs to recognise the original melody immediately. Check how long a listener takes to hear the first chorus phrase; the faster entrance is often the useful difference, not an extreme chipmunk colour. If the singer’s voice becomes noticeably brighter than you want, correct the pitch setting separately rather than lowering playback speed back toward the original."
         },
         {
-          "title": "Check the shorter runtime",
-          "body": "Dividing the original length by the speed factor tells you the exported duration before you render. A four-minute song at 1.25x becomes 3 minutes 12 seconds, and at 1.5x it runs for 2 minutes 40 seconds. That predictability helps when you are matching music to a fixed video length or a choreography routine."
+          "title": "Test 1.5× or higher for a sharper jump",
+          "body": "Around 1.5×, a three-minute source becomes two minutes long, and syncopated rhythms leave much less breathing room. This kind of setting suits short transitions, dance clips and hooks built around one repeating phrase. Listen specifically for cymbal wash and consonants such as s and t, which can stack up when hits arrive closer together. Raising speed further is useful only when the groove remains readable. If the beat turns into a continuous blur, back the speed down and keep the energy through a small pitch lift instead of pushing both settings harder."
         },
         {
-          "title": "Decide on pitch compensation",
-          "body": "Changing playback speed naturally raises or lowers the musical notes along with the tempo, much like turning a vinyl record faster. Applying a negative pitch shift in semitones pulls the key back toward the original notes while keeping the quicker pace. Keeping the shift at zero instead preserves that bright, lifted character many short-form edits aim for."
+          "title": "Translate pitch in semitones",
+          "body": "Pitch shift measured in semitones lets you describe a key change precisely: 12 semitones is one octave higher, and a negative value moves lower. A positive pitch shift on its own makes notes higher without necessarily shortening every silence the way playback speed does. That distinction helps when you like the original tempo but want a brighter vocal, or when a sped up version feels right rhythmically but too high melodically. Make changes in small steps and sing or hum the chorus over the preview; if your voice no longer sits comfortably with the melody, the chosen interval is probably too far from the original for your edit."
+        },
+        {
+          "title": "Keep the reverb tail behind the beat",
+          "body": "Reverb adds reflections after each sound, and the reverb tail is the part that continues after the source note stops. In faster audio, the next kick or syllable arrives sooner, so a long tail overlaps more of the groove. Lower the reverb amount until you hear definition return between snare hits, then bring it up slightly only if the track sounds dry or brittle. A modest tail can also help hide tiny gaps created by faster phrasing. Judge this on headphones as well as a phone speaker: small speakers hide low-level wash that can still muddy a listener’s headphones."
         }
       ]
     },
     {
-      "id": "worked-example",
-      "title": "A worked example",
-      "body": "Take a 120 BPM pop song that runs four minutes, with a clear lead vocal and punchy snare. Here are three starting recipes you can reproduce on that track, depending on where the result will play.",
+      "id": "editing-use-cases",
+      "title": "Where a faster cut fits",
+      "body": "Sped up audio earns its place when a shorter phrase or higher energy helps the edit. These starting approaches keep the musical change tied to something visible on screen.",
       "steps": [
         {
-          "title": "Subtle lift for a car playlist",
-          "body": "Set the pace to 1.10x and pull the pitch down by one semitone if the singer's voice sounds noticeably tighter than the original recording. Keep ambience low, around 10%, so the bass line stays defined. The tempo rises to 132 BPM, a change most listeners feel as extra drive rather than an obvious effect."
+          "title": "TikTok and Reels hook edits",
+          "body": "Build the cut around the moment a hook becomes recognisable, then check whether the faster version reaches its first strong vocal line before the viewer scrolls. A light increase often preserves lyric recognition while trimming dead air at the start. Write down the speed factor that fits the visual cut so later clips use the same version. Before posting, confirm that you have the right to use both the original recording and the edited composition on that platform; changing speed does not remove copyright protection or turn someone else’s master into a royalty-free asset. Keep an unedited reference copy for your own comparison."
         },
         {
-          "title": "Social clip at 1.25x",
-          "body": "Use 1.2x with zero semitone compensation for the classic bright short-form sound, and leave the room setting near 15%. The track moves to 144 BPM and lasts 3 minutes 20 seconds. Listen to the singer's loudest notes in the chorus, because high harmonies are where a slight pitch lift becomes most obvious."
+          "title": "Transitions and dance loops",
+          "body": "For choreography, count bars rather than trusting the sound of speed alone. A transition that crosses eight counts at the original tempo takes fewer seconds at a higher playback speed, so dancers may run out of movement before the phrase ends. Cut your video to the exported audio’s phrase boundaries and rehearse one count-in with the final WAV, since an editing app’s timeline rounding can shift a beat by a fraction of a frame. When looping a four- or eight-bar section, check the join between the last beat and the first: added ambience can smear across that seam even when dry drums line up neatly."
         },
         {
-          "title": "Maximum urgency at 1.35x",
-          "body": "Try 1.35x when the song needs to match fast cuts or quick footwork, and add minus two semitones if the vocals start to sound squeaky. Keep the space around 10% to 20% rather than washing the mix out. At 162 BPM, rapid hi-hat rolls need a clean, dry attack to stay readable on small speakers."
+          "title": "Vocal sketches and creative samples",
+          "body": "Producers testing a vocal idea can use a moderate tempo increase to hear whether a melody gains urgency or simply loses its phrasing. Save one conservative version and one more adventurous version instead of overwriting the original session bounce, and label files with their speed factor. A pitch shift in semitones is useful for testing harmony against chords you already have, but verify the result by ear if you later add bass: faster or higher harmonics can make low notes sound out of place. Use recordings you made or licensed, especially when the sample will appear in a public release."
+        },
+        {
+          "title": "Matching an edit without overprocessing",
+          "body": "If a reference edit sounds exciting, resist copying its brightest impression by piling on pitch, speed and reverb at once. First match the approximate tempo of its hook, then compare one instrument or vocal line and decide whether its pitch is genuinely higher. Only after that compare room ambience. This order prevents a common mistake where excessive brightness gets mistaken for a faster tempo. If you want a darker, slower counterpart for another scene, use the [daycore maker for slower versions](/daycore-maker/) rather than forcing the same preset to travel in two directions; keeping separate renders makes revision much simpler."
         }
       ]
     },
     {
-      "id": "preset-ideas",
-      "title": "Related style presets",
-      "body": "The same engine serves neighbouring styles by shifting three simple values together. If you came here for a different mood than a quick tempo boost, these starting points show where each style sits.",
+      "id": "comparing-styles",
+      "title": "Sped up, nightcore or daycore",
+      "body": "These styles can overlap in playback speed, so the label depends on the whole treatment rather than one number. Pick the family by the feeling you want the listener to notice first.",
       "steps": [
         {
-          "title": "Nightcore leans on pitch",
-          "body": "The nightcore preset uses 1.0x speed, plus 5 semitones and 15% reverb: it raises the key strongly while leaving the underlying tempo untouched. Choose it when you want that higher, sparkling vocal character, or open the [nightcore song maker](/nightcore-maker/) if pitch is the main change you want to explore."
+          "title": "When sped up is the clearer choice",
+          "body": "Choose a straight speed-focused treatment when you want the song to feel quicker without presenting it as a specific anime-inspired remix format. You can leave the pitch close to natural or apply a modest lift, and you can keep ambience restrained so the original mix still reads clearly. It is also the practical label for short social clips described simply as a sped up version. If the main change you want is a large hall around the original song rather than extra speed, the [reverb adder for space-heavy mixes](/reverb-adder/) gives that goal its own starting point."
         },
         {
-          "title": "Daycore slows the room down",
-          "body": "Daycore starts at 0.7x speed, minus 3 semitones and 35% reverb, creating a heavy, unhurried feel that is the opposite of a tempo boost. Try it when a chorus deserves more space to breathe, and continue in the [daycore maker](/daycore-maker/) with that mood already in place."
-        },
-        {
-          "title": "Chopped and screwed feel",
-          "body": "The chopped preset combines 0.75x speed, minus 4 semitones and 45% reverb, giving deep vocals and a hazy tail. That pairs well with chopped and screwed experiments, though classic chopped mixes also rely on skip cuts and vocal repeats that a single tempo change does not create. Explore the [chopped and screwed preset](/chopped-and-screwed-preset/) for that slower direction."
-        },
-        {
-          "title": "More room without extra speed",
-          "body": "Sometimes a song already moves at the right tempo and only sounds too dry. In that case, load the [online reverb adder](/reverb-adder/) instead of forcing a faster playback rate, and blend ambience until the vocal sits comfortably in the space you hear."
+          "title": "How the nightcore preset differs",
+          "body": "The site’s nightcore preset combines 1.0× playback with a pitch increase of 5 semitones and 15% reverb, so its character comes from raised pitch and ambience rather than a faster clock. A sped up render instead places playback speed above 1.0×, with pitch and reverb adjusted to taste. Try the [nightcore maker with raised pitch](/nightcore-maker/) when you specifically want that brighter, spacious profile. For the opposite direction, daycore lowers tempo and pitch; neither label changes the copyright status of the underlying recording."
         }
       ]
     },
     {
-      "id": "listening-checks",
-      "title": "Listening checks before export",
-      "body": "Numbers on a screen cannot tell you whether a snare drum crackles or an 's' sound turns harsh. A short listening routine catches problems that only show up after you post the clip.",
+      "id": "workflow-and-troubleshooting",
+      "title": "Fix problems by listening order",
+      "body": "When a render disappoints, diagnose timing first, pitch second and effects last. Changing everything together makes it difficult to tell which adjustment solved the problem.",
       "steps": [
         {
-          "title": "Test the busiest ten seconds",
-          "body": "Skip straight to the section with the most drums and the highest vocal notes, then listen twice: once for rhythm and once for tone. Fast drum hits expose distortion sooner than a slow intro, and backing vocals reveal pitch artefacts that the lead melody might hide."
+          "title": "Vocals sound sharp or unnatural",
+          "body": "Do not immediately assume the playback speed is wrong. Bypass extra pitch movement mentally by returning pitch toward its neutral position while leaving speed unchanged, then replay one verse. If the rhythm feels right and only the voice sounds strained, keep the tempo and reduce the pitch offset. If both feel wrong, choose a smaller speed increase and accept a less dramatic effect. Extreme shifts also expose details in the source mix, such as breaths and cymbal harshness, that were easy to ignore at normal speed."
         },
         {
-          "title": "Compare headphones and phone speakers",
-          "body": "Phone speakers thin out low frequencies and exaggerate upper-mid harshness, so a mix that sounds exciting on headphones can sound piercing in a handheld video. Check your result on both before exporting, and trust the harshness warning from either one rather than turning the room level up to hide it."
+          "title": "The groove feels crowded",
+          "body": "Crowding usually means too many events are arriving inside each beat or too much ambience is lingering over them. Reduce reverb before touching tempo, because added reflections can create an illusion of slower or messier timing. Next check percussion-heavy passages at low listening volume, where the kick and bass pattern should still be easy to follow. If they remain indistinct at a gentler speed, the original arrangement may be dense enough that a faster master needs a simple arrangement edit in audio software outside this tool."
         },
         {
-          "title": "Listen to the fade and ending",
-          "body": "When playback speeds up, reverb tails and cymbal rings finish sooner in clock time than they did on the original recording. Make sure the last chord does not cut off abruptly or leave an empty silence at the end of your video. Checking the tail now saves you from re-rendering a track you already edited."
+          "title": "The ending or duration surprises you",
+          "body": "Confirm the expected duration with the formula before assuming audio went missing: divide the original running time by the playback speed. A player displaying rounded minutes can make a result such as 2 minutes 24 seconds look slightly inconsistent with rough mental arithmetic. Listen through the final phrase to distinguish an expected shorter timeline from an incomplete render. For a wider guide to making and checking these edits from start to finish, see the [step-by-step slowed and reverb tutorial](/how-to-make-slowed-and-reverb/)."
         }
       ]
     },
     {
-      "id": "files-and-limits",
-      "title": "Files, formats and limits",
-      "body": "This sped up song maker accepts common audio formats and renders an uncompressed WAV on export. Free use covers everyday song files, with clear ceilings once your tracks or batch sizes grow.",
-      "steps": [
-        {
-          "title": "Supported input types",
-          "body": "You can load MP3, WAV, M4A, AAC, OGG, OGA, OPUS, FLAC or WebM audio, including WebM files that carry an audio track. Keep each source file under 40 MB. If a phone recording refuses to open, re-save it from your recorder app in M4A or WAV first, then choose it again."
-        },
-        {
-          "title": "Free daily and length ceilings",
-          "body": "The free tier allows 10 exports per day on tracks up to 10 minutes long, which is plenty for testing several versions of a pop song. If you regularly export long mixes or need a higher monthly volume and larger upload allowance, check the options on the [plans and account page](/pricing/)."
-        },
-        {
-          "title": "Why the download is a WAV",
-          "body": "A WAV file is uncompressed, so it preserves every detail of the processed signal and imports cleanly into video editors without another lossy encoding pass. The trade-off is a larger file than MP3, roughly tens of megabytes for a full song. Close heavy tabs on an older phone if rendering a long file feels slow."
-        }
-      ]
-    },
-    {
-      "id": "copyright-and-sharing",
-      "title": "Sharing sped up music",
-      "body": "Changing the tempo of a recording changes its sound, not who owns it. Treat copyright and platform rules separately from how good the faster version sounds.",
-      "steps": [
-        {
-          "title": "Pace does not clear rights",
-          "body": "Uploading a faster version of a commercial label track to a monetised video can still trigger content matching or a copyright claim. Automated systems are built to recognise melodies and recordings even when the pitch and duration have shifted, so a higher tempo should never be treated as a way around ownership."
-        },
-        {
-          "title": "Safer material to experiment with",
-          "body": "Your own recordings, tracks from artists who granted permission, and music released under a suitable creative licence give you the most freedom to post and monetise. Keep a note of where each file came from and what the licence allows, especially before using a sped up edit in a client project or paid advertisement."
-        }
-      ]
-    },
-    {
-      "id": "troubleshooting",
-      "title": "Troubleshooting odd results",
-      "body": "Most disappointing exports come from one setting pulling too hard rather than from a broken file. Work through these fixes in order before starting over.",
-      "steps": [
-        {
-          "title": "Vocals sound cartoonish",
-          "body": "When voices sound squeaky, you have combined a large tempo increase with upward pitch or with no downward compensation on an already high singer. Add a negative semitone shift of one or two steps while keeping your chosen speed, and replay the chorus. Small corrections beat jumping straight to an extreme value."
-        },
-        {
-          "title": "Drums smear or clip",
-          "body": "If fast hi-hats blur together or the loud parts crackle, reduce the room ambience first and check whether your source recording was already heavily compressed. A dense pop master has little headroom left once you add a reverb tail. Dropping ambience toward 10% usually restores the snap of the snare."
-        },
-        {
-          "title": "The beat feels exhausting",
-          "body": "Some arrangements are written around space between notes, and above 1.35x their phrasing turns breathless. Back the speed down toward 1.10x or 1.15x and listen to a full verse rather than a four-bar loop. If you prefer slower, moodier experiments, the [slowed and reverb tutorial](/how-to-make-slowed-and-reverb/) covers the opposite direction."
-        }
-      ]
-    },
-    {
-      "id": "make-a-sped-up-track",
-      "title": "Make a sped up track now",
-      "body": "Speed up your song above and take home the WAV."
+      "id": "closing-cta",
+      "title": "Make your sped up version",
+      "body": "Upload your track above, find the speed that serves the edit, and export the version that passes your listen-through check."
     }
-  ],
-  "faq": [
-    {
-      "question": "Can I download the result as an MP3 instead?",
-      "answer": "The tool renders and downloads WAV files directly. To get an MP3, open the downloaded WAV in your video editor, audio editor or a local converter and choose MP3 export there. Keeping the first export in WAV means only one lossy compression happens at the very end."
-    },
-    {
-      "question": "How do I fit the sped up track into a 15-second video?",
-      "answer": "Export the full song here, place it on the timeline of your video editor and trim the exact 15 seconds you want, such as a chorus hook. Because this tool processes complete songs rather than cutting clips, you keep full freedom over the start and end points of your edit."
-    },
-    {
-      "question": "How can I check a song's BPM before speeding it up?",
-      "answer": "Use a tempo counter such as BPM Finder at bpmfinderonline.com and tap or let it detect the beat before you load the track. Once you know the original BPM, multiplying by your speed factor gives the new tempo, which makes matching dance or workout routines much easier."
-    },
-    {
-      "question": "Can I speed up several songs in one batch?",
-      "answer": "Processing runs one song at a time in your browser tab, so export your first track and then load the next file. Keeping one song in memory at a time also reduces the chance of running out of memory on a mobile phone during the full-length render."
-    },
-    {
-      "question": "Why can heavy reverb make a fast song feel less energetic?",
-      "answer": "A long reverb tail fills the silence between beats and softens the attack of drums and consonants, even when the tempo itself is quick. If a 1.25x version feels muddy rather than lively, lower the ambience and let the faster rhythm provide the excitement on its own."
-    }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Slowed and Reverb",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any",
-        "url": "https://slowed-and-reverb.com/sped-up-song-maker/",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Can I download the result as an MP3 instead?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The tool renders and downloads WAV files directly. To get an MP3, open the downloaded WAV in your video editor, audio editor or a local converter and choose MP3 export there. Keeping the first export in WAV means only one lossy compression happens at the very end."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I fit the sped up track into a 15-second video?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Export the full song here, place it on the timeline of your video editor and trim the exact 15 seconds you want, such as a chorus hook. Because this tool processes complete songs rather than cutting clips, you keep full freedom over the start and end points of your edit."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How can I check a song's BPM before speeding it up?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Use a tempo counter such as BPM Finder at bpmfinderonline.com and tap or let it detect the beat before you load the track. Once you know the original BPM, multiplying by your speed factor gives the new tempo, which makes matching dance or workout routines much easier."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I speed up several songs in one batch?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Processing runs one song at a time in your browser tab, so export your first track and then load the next file. Keeping one song in memory at a time also reduces the chance of running out of memory on a mobile phone during the full-length render."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why can heavy reverb make a fast song feel less energetic?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A long reverb tail fills the silence between beats and softens the attack of drums and consonants, even when the tempo itself is quick. If a 1.25x version feels muddy rather than lively, lower the ambience and let the faster rhythm provide the excitement on its own."
-            }
-          }
-        ]
-      }
-    ]
-  }
+  ]
 }

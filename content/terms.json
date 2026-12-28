@@ -1,41 +1,70 @@
 {
-  "title": "Terms of Service — Slowed and Reverb",
-  "description": "Terms for using Slowed and Reverb: your rights to uploaded audio, what the browser tool does, independent status, and how subscriptions and refunds work.",
+  "title": "Slowed and Reverb Terms of Service — Use and Rights",
+  "description": "Read the Slowed and Reverb terms for browser audio use, copyright responsibility, Pro subscriptions, cancellation and independent operation.",
   "h1": "Terms of Service",
-  "heroText": "By using Slowed and Reverb you agree to these terms. In short: only process audio you have the right to use, and remember that an independent browser tool does not grant music licences.",
-  "ctas": [
-    {
-      "label": "Read the refund policy",
-      "href": "/refunds/",
-      "primary": false
-    }
-  ],
+  "heroText": "These terms govern your use of Slowed and Reverb. By using the browser tool or buying a paid plan, you agree to process audio responsibly, respect recording rights and pay the subscription terms shown at checkout.",
+  "ctas": [],
   "sections": [
     {
-      "id": "independent-service",
-      "title": "An independent tool",
-      "body": "Slowed and Reverb is an independent site run by its owner. It has no affiliation with TikTok, YouTube or the artists and labels whose recordings you choose to process, and it does not provide official artist edits."
+      "id": "independent-status",
+      "title": "An independent browser service",
+      "body": "Slowed and Reverb is an independent site run by its owner and is not affiliated with TikTok, YouTube, Spotify or any record label or rights holders. It provides audio-processing software in your browser, not a music catalogue, distribution service or licensing agency. You must be legally able to agree to these terms in your jurisdiction to buy a paid plan."
     },
     {
-      "id": "your-content-rights",
-      "title": "Your recordings and rights",
-      "body": "You keep whatever rights you already hold in your audio files. You agree to upload only recordings you own, created yourself, or have permission to modify. Changing tempo, pitch or reverb does not clear copyright or grant commercial distribution rights, and responsibility for how you publish or share an export rests with you."
+      "id": "copyright-responsibility",
+      "title": "Your audio and copyright responsibility",
+      "body": "You keep any rights you already hold in the audio you process, and this service does not claim ownership of your exported WAV files. What you may legally do with a modified song depends on the rights in the original recording and composition.",
+      "items": [
+        {
+          "title": "Use material you may process",
+          "body": "Only upload songs you own, have permission to modify, or may otherwise lawfully process under applicable copyright rules and licences."
+        },
+        {
+          "title": "Exporting is not clearance",
+          "body": "A successful download does not grant permission to distribute a remix commercially, upload it to streaming services or use it in monetised video. Rights clearance is between you and the rights holders."
+        }
+      ]
     },
     {
-      "id": "service-scope",
-      "title": "What the service provides",
-      "body": "The tool processes audio locally in a compatible browser and exports WAV files according to the speed, pitch and reverb settings applied. We provide the service on an as-is basis and do not guarantee uninterrupted availability on every device or acceptance of edited tracks by third-party platforms."
+      "id": "acceptable-use",
+      "title": "Acceptable use of the tool and site",
+      "body": "Use the service for lawful audio processing and do not interfere with its operation. Because rendering happens on your device, most technical limits come from your browser and hardware rather than remote compute quotas.",
+      "items": [
+        {
+          "title": "Do not disrupt the service",
+          "body": "Do not attempt to overload checkout or account endpoints, scrape the service abusively, probe non-public systems or bypass plan and payment checks."
+        },
+        {
+          "title": "Accounts stay personal",
+          "body": "Provide accurate checkout details and keep control of the Google account used to manage a subscription. You are responsible for activity on your signed-in account."
+        }
+      ]
     },
     {
-      "id": "paid-plans-terms",
-      "title": "Paid plans and refunds",
-      "body": "Paid subscriptions renew for the monthly or yearly period you select until cancelled. You can view your plan, cancel renewal or request a refund within 7 days of a charge in [your account](/account/), subject to our [refund policy](/refunds/). Questions about these terms can be sent through our [contact page](/contact/)."
+      "id": "paid-plans",
+      "title": "Paid plans, renewals and cancellation",
+      "body": "Pro subscriptions renew at the billing period and renewal price stated at checkout unless you cancel first. Current prices and allowances are published on the [pricing page](/pricing/), and cancellation is self-service from your [account page](/account/).",
+      "items": [
+        {
+          "title": "First-month offers",
+          "body": "An introductory first-month price applies only to eligible new customers, once per customer, and converts to the regular monthly renewal price afterwards."
+        },
+        {
+          "title": "Service availability",
+          "body": "The browser tool is provided as available; device memory, browser codec support and maintenance can affect whether a particular file renders on a given day."
+        }
+      ]
+    },
+    {
+      "id": "liability-and-changes",
+      "title": "Disclaimers and changes to these terms",
+      "body": "The tool is provided on an as-is basis to the extent permitted by law, and we do not guarantee that a processed track will fit every commercial, broadcast or distribution specification. Always listen to an exported file before publishing it. We may update these terms when features or legal requirements change; continued use after an updated version is posted means you accept the revised terms for later use. Questions about these terms can be sent through the [contact page](/contact/), and refund rules are stated in the [refund policy](/refunds/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Service — Slowed and Reverb",
+    "name": "Slowed and Reverb Terms of Service",
     "url": "https://slowed-and-reverb.com/terms/"
   }
 }

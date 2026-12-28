@@ -1,62 +1,73 @@
 {
-  "title": "Contact Slowed and Reverb — Help, Billing and Privacy",
-  "description": "Contact Slowed and Reverb through the message form on this page for help with wrong audio results, subscriptions, refunds or privacy requests.",
+  "title": "Slowed and Reverb Contact — Help, Billing and Privacy",
+  "description": "Contact Slowed and Reverb through the message form for wrong audio results, missing features, Pro billing, refund or privacy and deletion requests.",
   "h1": "Contact Slowed and Reverb",
-  "heroText": "Send a message through the form on this page to reach the person who runs Slowed and Reverb. Messages are stored for the site owner, and telling us the details below helps us give you a useful reply the first time.",
+  "heroText": "Use the message form on this page to reach Slowed and Reverb. Tell us which tool page you used and what happened, and we can trace audio questions, plan billing or data requests without you sending your password or card number.",
   "ctas": [
     {
-      "label": "Manage billing in your account",
-      "href": "/account/",
-      "primary": false
+      "label": "Back to the audio tool",
+      "href": "/",
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-to-include",
+      "id": "what-to-write",
       "title": "What to write about",
-      "body": "A specific description is the fastest way to get a fix or a straight answer.",
+      "body": "A clear first message saves a round trip. Pick the category that matches your question and include the details below alongside your message.",
       "items": [
         {
-          "title": "A result that sounds wrong",
-          "body": "Include the audio format, track length, speed, pitch and reverb values you used, what you heard, and what you expected. Mention your browser name and whether export or playback failed."
+          "title": "A result that looks or sounds wrong",
+          "body": "Name the source file format and size, the speed, pitch and reverb values you chose, the file length you expected and the length or sound you actually got. A screenshot of an error message helps too."
         },
         {
-          "title": "Billing, cancelling or refunds",
-          "body": "Give the plan name (Pro or Studio), the charge date and the email you sign in with. Never include full card numbers or passwords in your message."
+          "title": "A missing feature or format idea",
+          "body": "Describe the job you were trying to finish, the input you had and the output you wanted to take into your editor or video project. We read concrete use cases when planning improvements."
         },
         {
-          "title": "Privacy or deletion requests",
-          "body": "Tell us the account email and whether you want specific saved data or the whole account removed."
+          "title": "A paid plan or billing question",
+          "body": "Include the plan name, whether it is monthly or yearly billing, the purchase or renewal date, and the Google sign-in email or checkout email on the receipt. Never include full card numbers or security codes."
         },
         {
-          "title": "A feature that would help",
-          "body": "Describe the workflow you are trying to finish — for example exporting stems or a specific file format — and what blocks you today."
+          "title": "A refund, privacy or deletion request",
+          "body": "For a refund, give the charge date and plan and say which charge you mean. For a privacy or deletion request, state which record you want access to or removed and the email tied to it."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help-with",
-      "title": "What we cannot help with",
-      "body": "Slowed and Reverb is an independent audio tool, so a few requests sit outside what the site can do.",
+      "id": "how-messages-work",
+      "title": "How your message reaches us",
+      "body": "The form on this page sends your message directly to storage kept for the site owner. Write through the form and include a reply address you check, so we can respond to your question without asking you to post personal details anywhere public. Messages are reviewed by the site owner rather than a ticket call centre, which makes a precise example with real numbers far more useful than a long backstory.",
       "items": [
         {
-          "title": "Copyright clearance",
-          "body": "We cannot license commercial recordings or grant permission to release slowed versions of other artists' songs on streaming services."
+          "title": "What a useful reply needs",
+          "body": "A reachable email address for the reply, plus the browser name and device model when the issue involves rendering or playback on a phone."
         },
         {
-          "title": "Third-party platform actions",
-          "body": "We cannot remove strikes, content ID claims or takedowns issued by YouTube, TikTok or other platforms."
-        },
-        {
-          "title": "Other accounts or files on your device",
-          "body": "We cannot recover passwords for external services, and audio processed in your browser tab is never stored on our servers for retrieval later."
+          "title": "Keep your originals",
+          "body": "Do not delete your source audio while we investigate an export issue. We may ask what happens when you try the same file again in a second browser."
         }
       ]
     },
     {
-      "id": "what-happens-next",
-      "title": "After you send",
-      "body": "Your message goes into the site's message store for the owner to read, along with any reply address you enter in the form. For questions already covered by our policies, check the [terms of service](/terms/) or [privacy policy](/privacy/) while you wait."
+      "id": "limits-of-support",
+      "title": "What this site cannot help with",
+      "body": "Slowed and Reverb is an independent browser audio tool, not a record label, streaming platform or rights administrator. There are some requests we cannot act on even when they involve a song you processed here.",
+      "items": [
+        {
+          "title": "Rights clearance and takedowns",
+          "body": "We cannot grant permission to release a slowed version commercially, clear samples or remove a video from TikTok, YouTube or Spotify. Those requests belong to the platform or the rights holder."
+        },
+        {
+          "title": "Music subscriptions or third-party apps",
+          "body": "We cannot access or cancel subscriptions billed by Spotify, YouTube, TikTok or another website, and we cannot recover files you deleted from your own device."
+        }
+      ]
+    },
+    {
+      "id": "useful-policy-links",
+      "title": "Check a policy first if you need the terms",
+      "body": "Some answers are already written down and link back here when you still need a person. You can read how audio and account records are handled in the [privacy policy](/privacy/), check cancellation and renewal rules in the [terms of service](/terms/), or review the 7-day return window in the [refund policy](/refunds/). For plan entitlements before you buy, see the [pricing page](/pricing/)."
     }
   ],
   "schema": {

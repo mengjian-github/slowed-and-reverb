@@ -1,76 +1,50 @@
 {
-  "title": "Slowed and Reverb Cookie Policy & Browser Storage",
-  "description": "What Slowed and Reverb stores in your browser: the daily export count, Stripe checkout cookies, and how to clear or block site data without losing the tool.",
-  "h1": "Cookie Policy",
-  "heroText": "Slowed and Reverb keeps a small export-count record in your browser's local storage and uses Stripe for paid checkout, where Stripe sets its own payment and fraud-prevention cookies. Your song files are never kept in cookies.",
-  "ctas": [],
+  "title": "Slowed and Reverb Cookie Policy and Browser Storage",
+  "description": "How Slowed and Reverb uses browser storage for playback preferences, account access and checkout, plus how to clear or block it.",
+  "h1": "Cookie Policy and Browser Storage",
+  "heroText": "Slowed and Reverb uses browser storage sparingly so the site can remember useful settings and keep account sessions working. Your uploaded music is processed in your browser rather than saved in a cookie.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "browser-storage",
-      "title": "What this browser stores",
-      "body": "Local storage is a small space inside your browser rather than a tracking cookie, and this site uses it for one specific job.",
+      "id": "what-is-stored",
+      "title": "What is stored",
+      "body": "Cookies and related browser storage hold small pieces of information on your device. On this site, their job is to support access and remember settings, not to store your songs.",
       "items": [
         {
-          "title": "Daily export count",
-          "body": "The browser keeps a number and a date recording how many exports you have made today, so the daily limit applies without an account."
+          "title": "Session and security data",
+          "body": "When you sign in, session storage can keep you logged in and help protect your account during normal site requests."
         },
         {
-          "title": "No audio or filenames",
-          "body": "The record holds neither your song nor its name. Clearing the site's stored data erases the number and the date."
+          "title": "Playback preferences",
+          "body": "Browser storage may remember listening choices, such as settings used for a slowed or sped up playback session, so returning to the page is more convenient."
+        },
+        {
+          "title": "Audio stays separate",
+          "body": "Audio files and rendered WAV exports are handled as browser data for processing and download; they are not written into cookies."
         }
       ]
     },
     {
-      "id": "stripe-cookies",
-      "title": "Stripe checkout cookies",
-      "body": "When you choose a paid plan, payment takes place on Stripe's checkout page.",
-      "items": [
-        {
-          "title": "Payment and fraud checks",
-          "body": "Stripe sets the cookies its checkout needs to take a payment and block fraud. Those cookies belong to Stripe and are governed by Stripe's own policies."
-        },
-        {
-          "title": "What reaches this site",
-          "body": "Slowed and Reverb receives the receipt and the plan bought, never your card number; our [privacy policy](/privacy/) explains what else reaches the site from a purchase."
-        }
-      ]
+      "id": "managing-storage",
+      "title": "Managing browser storage",
+      "body": "You can inspect, clear or block cookies in your browser's site-data settings for slowed-and-reverb.com. Clearing storage removes saved preferences and usually signs you out."
     },
     {
-      "id": "clearing-site-data",
-      "title": "Clearing or blocking site data",
-      "body": "Your browser's privacy settings let you view, clear or block cookies and site storage for this domain.",
-      "items": [
-        {
-          "title": "After clearing storage",
-          "body": "Clearing site data removes the saved export count, and the [Slowed and Reverb tool](/) continues to run in your browser afterwards."
-        },
-        {
-          "title": "Blocking Stripe cookies",
-          "body": "Blocking Stripe's cookies can stop checkout from completing, because its payment page relies on them. The free browser tool does not depend on Stripe's checkout cookies."
-        }
-      ]
-    },
-    {
-      "id": "data-questions",
-      "title": "If you see something unexpected",
-      "body": "Tell us if a cookie or stored record appears that this policy does not describe.",
-      "items": [
-        {
-          "title": "What to include",
-          "body": "Send your browser name, the cookie or storage key you saw, and the page where it appeared through the [contact form](/contact/). We can also handle a data access or deletion request sent there."
-        }
-      ]
+      "id": "third-party-storage",
+      "title": "Checkout and outside services",
+      "body": "Following a checkout or sign-in flow can involve storage set by the payment or authentication provider for that service. Those cookies are governed by the provider's own policy. Read the [privacy policy](/privacy/) for how personal information is handled, or use [the contact form](/contact/) for a question about data stored on your device."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "@id": "https://slowed-and-reverb.com/cookies/#webpage",
-    "url": "https://slowed-and-reverb.com/cookies/",
-    "name": "Cookie Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Slowed and Reverb"
-    }
+    "name": "Cookie Policy and Browser Storage",
+    "url": "https://slowed-and-reverb.com/cookies/"
   }
 }

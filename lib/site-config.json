@@ -1,2547 +1,2619 @@
 {
-  "title": "Slowed and Reverb — Slow Any Song in Your Browser",
-  "description": "Slow any song with reverb, pitch and speed controls in your browser, then export as WAV free. Includes nightcore, sped up and daycore presets.",
+  "title": "Slowed and Reverb — Slow Any Song Free in Your Browser",
+  "description": "Slow any song with reverb in your browser. Nothing uploaded, no sign-up, full-song WAV export, with sped up, nightcore and daycore presets in one panel.",
   "brandName": "Slowed and Reverb",
   "domain": "slowed-and-reverb.com",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Slowed and Reverb — Slow Any Song Free in Your Browser",
-      "description": "Make slowed and reverb tracks free in your browser. Adjust speed, pitch and reverb, preview the full song, and export WAV with no account needed.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Slowed and Reverb",
-      "role": "home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "8558230a30329a7de71d9cc945cf9641c34f6f5d9fab5a39b62992cef595c811",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:c60c999a04b6fe065df6bc65a9ce29dc4420638f447c6032d0c944ef44dbcdaf",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/nightcore-maker/",
-      "contentKey": "nightcore-maker",
-      "title": "Nightcore Maker — Make Nightcore Songs Free | Slowed and Reverb",
-      "description": "Use this free nightcore maker to speed up and pitch up any song in your browser. Preview the bright, fast sound and save a WAV file, all on your own device.",
-      "index": true,
-      "canonical": "/nightcore-maker/",
-      "navLabel": "Nightcore Maker",
-      "role": "tool_variant",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/nightcore-maker/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "c8fea779a18fa9bcfdf2e9d04d87cb9af7a1e475853402c01ab1bac01f521695",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:77c6e5447393162a99552edb1592c1874b7252a61c4a78ad3eed20e7c3d527af",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/sped-up-song-maker/",
-      "contentKey": "sped-up-song-maker",
-      "title": "Sped Up Song Maker — Speed Up Songs | Slowed and Reverb",
-      "description": "Use this free sped up song maker in your browser to raise tempo, tune pitch and reverb, preview the result and export the full track as a WAV.",
-      "index": true,
-      "canonical": "/sped-up-song-maker/",
-      "navLabel": "Sped Up Song Maker",
-      "role": "tool_variant",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/sped-up-song-maker/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "b105bb85c225d2a62c3cc9c66315f378b24a704b62f4ca2a0c9e21893669b8cd",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:7c831cd7dbe785920279bb5dfa9b486b9f8004ad7377474fae79cdb12be4b6ad",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/daycore-maker/",
-      "contentKey": "daycore-maker",
-      "title": "Daycore Maker — Slow Down Any Song for Daycore Online",
-      "description": "Use this daycore maker to slow a song to 0.7x, lower pitch by 3 semitones and add 35% reverb, then preview and export a WAV locally in your browser.",
-      "index": true,
-      "canonical": "/daycore-maker/",
-      "navLabel": "Daycore Maker",
-      "role": "tool_variant",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/daycore-maker/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "f807abf738b39a5b732ee587c8d7cbe23d8afff0507b1cb7305439bfe2699348",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:b4d6ee1601099abc40c386fa7dedfa0c4f25bb7290a20ec275cd52b4a0bde996",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/reverb-adder/",
-      "contentKey": "reverb-adder",
-      "title": "Reverb Adder — Add Space to Songs | Slowed and Reverb",
-      "description": "Use this reverb adder at original speed and pitch. Shape a small room or a wide hall, preview locally in your browser, and export your song as a WAV.",
-      "index": true,
-      "canonical": "/reverb-adder/",
-      "navLabel": "Reverb Adder",
-      "role": "tool_variant",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/reverb-adder/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "8b660e6b674b908f84ff55e872cb58f2fbeffa7e6a5d46a0eea0795f5928ca46",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:2aa9b71b30a2104b5c03ef8e628640e9b4abe2d7d93b6b38a751ebe474c26c8d",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/how-to-make-slowed-and-reverb/",
-      "contentKey": "how-to-make-slowed-and-reverb",
-      "title": "How to Make Slowed and Reverb — Slowed and Reverb Guide",
-      "description": "Learn how to make slowed and reverb in your browser: starting settings, speed and pitch pairings, reverb balance, WAV export checks and fixes for common problems.",
-      "index": true,
-      "canonical": "/how-to-make-slowed-and-reverb/",
-      "navLabel": "How to Make Slowed and Reverb",
-      "role": "guide",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/how-to-make-slowed-and-reverb/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "4fba14c6a6468d15ec1aa5a04e156dd91d4fed146c392d1a2848064d4d8b6ec9",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:7c0e45322fadee85a4de917732db04ed7e7e82c83a5dbd187971ef63a448669b",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/slowed-and-reverb-studio/",
-      "contentKey": "slowed-and-reverb-studio",
-      "title": "Slowed and Reverb Studio — Free Browser Audio Processor",
-      "description": "Use a free slowed and reverb studio in your browser: slow or speed up a song, shape pitch and reverb, preview instantly and export WAV without uploading files.",
-      "index": true,
-      "canonical": "/slowed-and-reverb-studio/",
-      "navLabel": "Slowed and Reverb Studio",
-      "role": "landing_variant",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/slowed-and-reverb-studio/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "30b9a6ce7ba23b1a78dc49b2f99c837bd19108a18fdeb52aad947e6e4bb18f45",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:c33f2833bc12554ccbb58efd0963c8475b6b15947da457430605735e9260e291",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/chopped-and-screwed-preset/",
-      "contentKey": "chopped-and-screwed-preset",
-      "title": "Chopped and Screwed Preset — Slowed Audio Effect Online",
-      "description": "Open a chopped and screwed preset at 0.75× speed, −4 semitones pitch and 45% reverb. Preview your track in the browser and export the slowed WAV free.",
-      "index": true,
-      "canonical": "/chopped-and-screwed-preset/",
-      "navLabel": "Chopped and Screwed Preset",
-      "role": "tool_variant",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/chopped-and-screwed-preset/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "5b8a0781dce29fa710a39e9dface39fa03190a9fa5fc31e81cba41b70d857274",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:7adff53eb921c00b42fc7ef40ecb2e295dffc04c10a74e8d60a74bb541a153d4",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/account/",
-      "contentKey": "account",
-      "title": "Slowed and Reverb Account — Plan, Billing and Refunds",
-      "description": "Sign in to your Slowed and Reverb account to check your current plan, cancel a subscription or submit a refund request within 7 days of a charge.",
-      "index": false,
-      "canonical": "/account/",
-      "navLabel": "Account",
-      "role": "account",
-      "routeArchetype": "account",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/account/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "016583173fe73814b17c24ee1b9ce5dbad5ff913b9f6064e865a24c22d7a5260",
-      "requiredStates": [
-        "unauthenticated_redirect",
-        "loading",
-        "ready",
-        "error",
-        "session_expired"
-      ],
-      "requiredActions": [
-        "load_session_identity",
-        "navigate_account_sections",
-        "logout"
-      ],
-      "copyContractRef": "copy:06a33ef66e356755a9e4968f17406354e5b81e5f756be219549b720f8ac8b679",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "account-plans-info",
-      "title": "Slowed and Reverb Pro — Plans and Account Info",
-      "description": "Compare Slowed and Reverb Pro and Studio plans, monthly and yearly billing, export limits, cancellation and the 7-day refund window in one place.",
-      "index": false,
-      "canonical": "/pricing/",
-      "navLabel": "Plans and Account Info",
-      "role": "detail",
-      "routeArchetype": "pricing",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "0e7b608e241576c22e46df03bc18e1793af404d7b34c2f437f1c78674a32c4e2",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:0e4e0e5b238d461fad79f08c068cfc0d7ca5204f9afa88c9b7dcec052d41d248",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact Slowed and Reverb — Help, Billing and Privacy",
-      "description": "Contact Slowed and Reverb through the message form on this page for help with wrong audio results, subscriptions, refunds or privacy requests.",
-      "index": true,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "6ed4e232d6b760fbeb90d30f228b2f16ac320ed1ae94b0fc2a22f98562ab6324",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:3d1ced4a572c0b09bbf8e425a33f99d10146a3db5a581d699b3a62dd8b6d4be4",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy — Slowed and Reverb",
-      "description": "How Slowed and Reverb handles your audio files, account sign-in, billing details and cookies, including why song processing stays inside your browser.",
-      "index": true,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy Policy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "3a72fb695036e7042e1d01572c0e38fa3cee2f17c5309175c181a19b6a2c6ae1",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:3e335f267e39af645bfa167943b0d873a18ccff852e1eafe18c3881446bf2b0a",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Service — Slowed and Reverb",
-      "description": "Terms for using Slowed and Reverb: your rights to uploaded audio, what the browser tool does, independent status, and how subscriptions and refunds work.",
-      "index": true,
-      "canonical": "/terms/",
-      "navLabel": "Terms of Service",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "0ebe32bb7e1ded3e12e3301677284964c0078cf0ee81a5448b1f6bd1890c8e58",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:eb4971b217b9eb98029c55c2dce74464aec0987be7cf160f03638bb54a9d10d3",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/refunds/",
-      "contentKey": "refunds",
-      "title": "Slowed and Reverb Refund Policy & Cancellations",
-      "description": "Read the Slowed and Reverb refund policy: the 7-day refund window, how to request money back, and how cancelling a monthly or yearly plan works.",
-      "index": true,
-      "canonical": "/refunds/",
-      "navLabel": "Refund Policy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/refunds/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "adc63333bb91d14f1212ee706ce2fe67c98381cf6ba07c2e386bca0804aacbd5",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:7500daccb0c8116f1052c680fa1b1c9be170f2e528754c0faceac736dd27605e",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/cookies/",
-      "contentKey": "cookies",
-      "title": "Slowed and Reverb Cookie Policy & Browser Storage",
-      "description": "What Slowed and Reverb stores in your browser: the daily export count, Stripe checkout cookies, and how to clear or block site data without losing the tool.",
-      "index": false,
-      "canonical": "/cookies/",
-      "navLabel": "Cookie Policy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/cookies/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "b115fd5fb032db183710b79c21d481ce7b076ec1de61d6b286bc5ed8dda9ff6c",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:77228409b32e2a40cfff9a56398e6f0a552aec7d462fe8284cc6c737e9a98f68",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/refund/",
-      "contentKey": "refund",
-      "title": "Slowed and Reverb — Request a Refund",
-      "description": "Request a refund from Slowed and Reverb: find the details on your Stripe receipt and send your request from your account page or the contact form.",
-      "index": false,
-      "canonical": "/https://slowed-and-reverb.com/refunds/",
-      "navLabel": "Slowed and Reverb — Request a Refund",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/refund/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "d70e3885508398a71736117ebec89eb17f9b0aa7c599a4403b6df1c540e5b5c7",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:71dae0336013738b3e4560798697e046510dc2e16ff8583acd23c57f3ea68c99",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Slowed and Reverb — Free Online Maker in Your Browser",
+    "description": "Make a slowed and reverb version of any song free in your browser. Hear it live, tune speed and pitch, and export the whole track as WAV with no upload.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Slowed and Reverb",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "33af5d17e6d10d1389f46de2776ad70c8570b48c00b5865419c29454e03242e0",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:3dd9da9bdafebb472c57fedb55408f7d65f127bfc18914fae5f7c302a91b92a1",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/nightcore-maker/",
+    "contentKey": "nightcore-maker",
+    "title": "Slowed and Reverb — Nightcore Maker Free Online",
+    "description": "Use this free nightcore maker in your browser to raise pitch, tune speed and space, hear the result live and save the full song as a WAV file.",
+    "index": true,
+    "canonical": "/nightcore-maker/",
+    "navLabel": "Nightcore Maker",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/nightcore-maker/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "15c164268c106faf602d11abb7f1e0defdd3f3bb2587f0368191e3594b56c699",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:36586055f281a11e77b4d5cc6a0089a79a81a0b887c803a3b7c0cbb0208e8056",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/sped-up-song-maker/",
+    "contentKey": "sped-up-song-maker",
+    "title": "Sped Up Song Maker — Free Online Tool | Slowed and Reverb",
+    "description": "Speed up a song online with adjustable reverb and pitch, listen back in your browser, and export the full result. Free to try with this sped up song maker.",
+    "index": true,
+    "canonical": "/sped-up-song-maker/",
+    "navLabel": "Sped Up Song Maker",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/sped-up-song-maker/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "4c16caf0e5abd0c74246c0a17065af7f6195cb37e67f9a9e0a804434f24fc085",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:b810ca90b44e5360f4f5eda3cd50704793bfad08d714dfdd6ab665747238dc5a",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/daycore-maker/",
+    "contentKey": "daycore-maker",
+    "title": "Daycore Maker — Slow Down Any Song for Daycore Online",
+    "description": "Use this free daycore maker to slow a song, lower its pitch and add spacious reverb in your browser. Preview locally and export the whole track as WAV.",
+    "index": true,
+    "canonical": "/daycore-maker/",
+    "navLabel": "Daycore Maker",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/daycore-maker/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "0f981212d3800c0500e2143c8e58535a3e897be5f2b8a82aef6b6cca93d6c707",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:d77739c4d6f87b1c65de89dfa4a1e16b76cd5f42b27b14794de9818f3f0639eb",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/reverb-adder/",
+    "contentKey": "reverb-adder",
+    "title": "Reverb Adder — Add Reverb to a Song Free | Slowed and Reverb",
+    "description": "Add reverb to a song online at its original speed and key. Preview space on your device for free, then export a 16-bit WAV without uploading your track.",
+    "index": true,
+    "canonical": "/reverb-adder/",
+    "navLabel": "Reverb Adder",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/reverb-adder/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "a2c7d4291677cd5219e8dc36e60c0960fa75a31f677884c7569a5018127db745",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:817132fa0f255db376cbea1c17bc9a85fe9d9720ea621ca58b8c642f432676b8",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/how-to-make-slowed-and-reverb/",
+    "contentKey": "how-to-make-slowed-and-reverb",
+    "title": "How to Make Slowed and Reverb Songs | Slowed and Reverb",
+    "description": "Learn how to make slowed and reverb songs in your browser: choose speed and pitch, add reverb, check the WAV length and fix muddy vocals.",
+    "index": true,
+    "canonical": "/how-to-make-slowed-and-reverb/",
+    "navLabel": "How to Make Slowed and Reverb",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/how-to-make-slowed-and-reverb/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "17fe01147e27e8608b552de40e0d1c31a5a912fc8298a4e9d1e0cd76f25ed2d6",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:e1c1ba5a18a9def33b73ae8a0c88c9a08771c718b8f2e4a4fc6aea2aa385e3dd",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/chopped-and-screwed-preset/",
+    "contentKey": "chopped-and-screwed-preset",
+    "title": "Chopped and Screwed Preset — Slow Audio Online | Slowed and Reverb",
+    "description": "Use this chopped and screwed preset as a starting point for slow, heavy tracks in your browser. Adjust speed, pitch and reverb, then export a WAV free.",
+    "index": true,
+    "canonical": "/chopped-and-screwed-preset/",
+    "navLabel": "Chopped and Screwed",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/chopped-and-screwed-preset/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "64d3af3faa93a44b9c53f5f55df878dea96b95fc0d2b768a2e28bdd9ad6f55b4",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:c2b02b45c27408cb1686c50fc3624b8018dfc415e35570572b283b3bb3577931",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/slowed-and-reverb-studio/",
+    "contentKey": "slowed-and-reverb-studio",
+    "title": "Slowed and Reverb Studio — Free Browser Audio Workspace",
+    "description": "Use Slowed and Reverb Studio in your browser to slow a song, shape reverb and pitch, listen in real time and export a full WAV without uploading your audio.",
+    "index": false,
+    "canonical": "/slowed-and-reverb-studio/",
+    "navLabel": "Studio",
+    "role": "landing_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/slowed-and-reverb-studio/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "2c6a3a386bdc89ff36c028d621461fc4cede32d812cf71fc7e60123d8a9f1aa8",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:c70b7f3a68a972154ee58e7fd2a422f382d00227dd0ebbf432f35bad06e37bc4",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/account/",
+    "contentKey": "account",
+    "title": "Slowed and Reverb Account — Plan, Cancellation and Refunds",
+    "description": "Sign in to your Slowed and Reverb account to check your current plan and export usage, cancel a subscription or start a refund request.",
+    "index": false,
+    "canonical": "/account/",
+    "navLabel": "Account",
+    "role": "account",
+    "routeArchetype": "account",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/account/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "752e95c3fdffe8e40971d31638df4706073e6423738a882b72caf402116304ca",
+    "requiredStates": [
+      "unauthenticated_redirect",
+      "loading",
+      "ready",
+      "error",
+      "session_expired"
+    ],
+    "requiredActions": [
+      "load_session_identity",
+      "navigate_account_sections",
+      "logout"
+    ],
+    "copyContractRef": "copy:2a420d06e67cdb11d2dd50214ac5e89479fbcd53ec75e16ec4cb2c68ab497497",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Slowed and Reverb Pricing — Pro Monthly and Yearly Plans",
+    "description": "Compare Slowed and Reverb Free and Pro plans, with $2.99 first-month pricing, $6.49 monthly billing or $64.90 yearly billing and clear export limits.",
+    "index": false,
+    "canonical": "/account/",
+    "navLabel": "Account",
+    "role": "account",
+    "routeArchetype": "pricing",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "405dc326759821ffb9167076cf3b1dcd64d4fff4a33d50bf277c496fc9b330ce",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:7ac17a0c01452c09fd937887844615b36fb23d82e631560a854f5527b2c28dd5",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Slowed and Reverb Contact — Help, Billing and Privacy",
+    "description": "Contact Slowed and Reverb through the message form for wrong audio results, missing features, Pro billing, refund or privacy and deletion requests.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "903480243d133ad4c447a884528609844782122f6cc34330b81a3ee6a428fe38",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:50f0668ed86a59ba1d7f4611d280eab57dc163729a05e8b742c25ada2c9c4af7",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Slowed and Reverb Privacy Policy — Local Audio and Data",
+    "description": "Read how Slowed and Reverb processes audio locally, handles Google sign-in and Stripe billing data, uses browser storage and handles deletion requests.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "60ce5bf703ffe2ae1b4a7b16acead714136484a211bae34216076a5815f1d5a6",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:baa5b80f4246da8955279435d7bb654d3c481b5fa1af3b7f151b642ccd2bf608",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Slowed and Reverb Terms of Service — Use and Rights",
+    "description": "Read the Slowed and Reverb terms for browser audio use, copyright responsibility, Pro subscriptions, cancellation and independent operation.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "3c85cf3c1caf257d7dc7fbf9d1427fb7074b00f7e02ebb59b059b368df81bfbb",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:b0b393b17bd165e9e2d2ee1645397296ac5eaaf771a0a1af0983ba51699234ca",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/refunds/",
+    "contentKey": "refunds",
+    "title": "Slowed and Reverb Refund Policy — Returns and Cancelling",
+    "description": "Read Slowed and Reverb's 7-day refund policy for first charges and renewals, how to request a refund and what cancelling a subscription changes.",
+    "index": true,
+    "canonical": "/refunds/",
+    "navLabel": "Refund Policy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refunds/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "862d9edece13c861b28c3bddae56da0a6353ab5199aeeef853938a52c8e7594a",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:55d48199abce5c5297f2ec9fd20a6f9d0080680b366efbb3554c6f17410de055",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Slowed and Reverb Cookie Policy and Browser Storage",
+    "description": "How Slowed and Reverb uses browser storage for playback preferences, account access and checkout, plus how to clear or block it.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "8963dcc1df082b20b5f93815e3edd1db79acf0f2930dd7753299ec984cfb4078",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:eaf1daccdae50751bebc362ad601f8f12fb64eecf475553bd2269c2ee487dd23",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Slowed and Reverb: Request a Refund",
+    "description": "Request a refund for Slowed and Reverb Pro with the details needed to locate your payment, and see how cancellation and statutory rights apply.",
+    "index": false,
+    "canonical": "/https://slowed-and-reverb.com/refunds/",
+    "navLabel": "Request a Refund",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "7dc8a8d67f3d902b8efe04b15b4b9b3303f96eace494780129308a36a65c46a2",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:e0c038b061047b514489d438e7bd704cf2cc35c9354c304da65e6fa0e27200c4",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  }
+],
   "nav": [
-    {
-      "label": "Account",
-      "href": "/account/"
-    }
-  ],
+  {
+    "label": "Slowed and Reverb",
+    "href": "/"
+  },
+  {
+    "label": "Account",
+    "href": "/pricing/"
+  },
+  {
+    "label": "Chopped and Screwed",
+    "href": "/chopped-and-screwed-preset/"
+  },
+  {
+    "label": "Contact",
+    "href": "/contact/"
+  },
+  {
+    "label": "Daycore Maker",
+    "href": "/daycore-maker/"
+  }
+],
   "navGroups": [
-    {
-      "label": "Guides",
-      "items": [
-        {
-          "label": "Nightcore Maker",
-          "href": "/nightcore-maker/"
-        },
-        {
-          "label": "Sped Up Song Maker",
-          "href": "/sped-up-song-maker/"
-        },
-        {
-          "label": "Guide",
-          "href": "/how-to-make-slowed-and-reverb/"
-        }
-      ]
-    }
-  ],
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "Nightcore Maker",
+        "href": "/nightcore-maker/"
+      },
+      {
+        "label": "Sped Up",
+        "href": "/sped-up-song-maker/"
+      },
+      {
+        "label": "Daycore",
+        "href": "/daycore-maker/"
+      },
+      {
+        "label": "How to Make",
+        "href": "/how-to-make-slowed-and-reverb/"
+      },
+      {
+        "label": "Reverb Adder",
+        "href": "/reverb-adder/"
+      }
+    ]
+  }
+],
   "navMore": [],
   "design": {
-    "background": "#0e3a44",
-    "surface": "#0a2a32",
-    "text": "#f4f0e6",
-    "accent": "#e8a34a",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#10323b",
+  "surface": "#0a2229",
+  "text": "#f1ece2",
+  "accent": "#e8a34a",
+  "font": "system-ui, sans-serif"
+},
   "visual": {
-    "layoutArchetype": "",
-    "navigationModel": "",
-    "heroComposition": "",
-    "radiusFamily": "",
-    "buttonGeometry": "",
-    "surfaceTreatment": "",
-    "backgroundTexture": "",
-    "dataDisplay": "",
-    "iconLanguage": "",
-    "sectionSequence": [
-      "header-and-stage-band",
-      "compact-tool-title",
-      "bounded-audio-workbench",
-      "workbench-live-status-line",
-      "direct-short-answer",
-      "numbered-how-it-works",
-      "sound-shape-and-presets-asymmetric-row",
-      "worked-example-duration-math",
-      "files-exports-and-clean-sound-row",
-      "creative-uses-and-privacy",
-      "single-column-faq",
-      "closing-tool-verb-band"
-    ],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "",
-      "",
-      ""
-    ],
-    "typeScale": 1.45,
-    "headingWeight": 400,
-    "headingCase": "none",
-    "contentMeasure": 74,
-    "maxWidth": 1200,
-    "colors": {
-      "background": "#0e3a44",
-      "surface": "#0a2a32",
-      "text": "#f4f0e6",
-      "accent": "#e8a34a",
-      "secondary": "#b9cfd3",
-      "gradient": {
-        "angle": 180,
-        "from": "#284745",
-        "to": "#4f5a46"
-      },
-      "font": "'Karla', 'Helvetica Neue', Arial, sans-serif",
-      "headingFont": "'Instrument Serif', Georgia, 'Times New Roman', serif"
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [
+    "pro"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.45,
+  "headingWeight": 400,
+  "headingCase": "none",
+  "contentMeasure": 76,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#10323b",
+    "surface": "#0a2229",
+    "text": "#f1ece2",
+    "accent": "#e8a34a",
+    "secondary": "#8fb7bd",
+    "gradient": {
+      "angle": 180,
+      "from": "#2a403d",
+      "to": "#515440"
     },
-    "variantDefaults": {
-      "hero": "",
-      "tool": "",
-      "statusStrip": "One flush role=status line along the bottom edge of the work",
-      "cards": "",
-      "table": "",
-      "faq": "",
-      "actions": "",
-      "upload": "",
-      "input": "",
-      "select": "",
-      "slider": "",
-      "primary": ""
-    },
-    "aestheticDirection": "deep teal tape stage",
-    "customDialect": {
-      "space": {
-        "related": 0.9,
-        "group": 1.15,
-        "section": 1.25
-      },
-      "displayFloorBoost": 1.1,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 0.85,
-        "distance": 0.8,
-        "ease": "cubic-bezier(0.2, 0, 0.2, 1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "Slowed and Reverb, made your way",
-      "lede": "Drop in a song and hear it slowed and reverb-treated in your browser, then export full-song WAV files."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "'Karla', 'Helvetica Neue', Arial, sans-serif",
+    "headingFont": "'Rozha One', Georgia, 'Times New Roman', serif"
   },
+  "variantDefaults": {
+    "hero": "",
+    "tool": "",
+    "statusStrip": "",
+    "cards": "",
+    "steps": "",
+    "table": "",
+    "actions": "",
+    "faq": "",
+    "form": "",
+    "input": "",
+    "select": "",
+    "slider": ""
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.1,
+      "section": 1.15
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 1,
+      "distance": 1,
+      "ease": "cubic-bezier(0.2,0,0,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Every song has a slower version.",
+    "lede": "Drop a song, hear it slowed and drenched in reverb in your browser, and export the whole track as a WAV."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "stack",
+        "variant": "首屏舞台：深青色场自页眉连续铺下，题名一行、横贯内容宽的工作台与贴台底的活状态行同处一屏；题名与工具之间不放任何字、徽章",
+        "children": [
+          {
+            "type": "hero",
+            "variant": "一行紧凑的 Rozha One 题名『Slowed and Reverb』贴内容左缘；开场导语与两条链接渲染为工具正下方",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "一块有边界的深青工作台（#0A2229，2px 线，14px 圆角）：空态是全宽投放井（『Drop a song her",
+            "source": "tool",
+            "capability": "slowed-reverb-engine"
+          },
+          {
+            "type": "statusStrip",
+            "variant": "贴工作台底边的一行 role=status 活文本：空闲『Drop a song to begin』、『Decoding",
+            "motion": "状态变化时整行淡入替换，prefers-reduced-motion 下直接显示"
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "variant": "预设行：五个方向各一行，标题在上、速度与音高两个数字等宽在右成数据列；导出与格式说明作无框定义行接在其后",
+        "source": "presets-and-export"
+      },
+      {
+        "type": "steps",
+        "variant": "编号节拍：普通数字与正文同字号琥珀色，标题在上、一句在下；时长公式由代码画成『3:30 ÷ 0.85× = 4:07』的",
+        "source": "speed-pitch-and-length"
+      },
+      {
+        "type": "cards",
+        "variant": "按耳朵调的三条无框定义行；旁边栏宽放通勤戴耳机的实拍图，图注小字在图下",
+        "source": "reverb-and-listening"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 6,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "诚实边界行：40 MB、10 分钟、3 次/月、本地处理各一行，『不上传』在此说一次",
+                "source": "limits-and-privacy"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 6,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "免费与 Pro 的对照行：免费一行、Pro 一行，$6.49/月与首月 $2.99 在本页只在此处出现一次",
+                "source": "free-and-pro"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "variant": "症状与修法行：标题点名症状，一句给修法；普通数字，不零填充",
+        "source": "troubleshooting"
+      },
+      {
+        "type": "actions",
+        "variant": "收尾：深青带上唯一一条带下划线的琥珀工具动词『Slow a song now』，链到本页 #tool；可点区 ≥44px",
+        "label": "Slow a song now"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/nightcore-maker/": {
     "root": {
       "type": "shell",
       "children": [
         {
-          "type": "nav",
-          "variant": "compact-left-brand-grouped-links-right-account"
+          "type": "nav"
         },
         {
           "type": "stack",
-          "variant": "deep-teal-first-screen-stage-flowing-from-header",
+          "variant": "首屏舞台同首页：题名一行，其下工作台按本页预设打开",
           "children": [
             {
               "type": "hero",
-              "variant": "single-compact-serif-h1-left-aligned-no-lede-no-image",
+              "variant": "一行紧凑题名『Nightcore Maker』贴内容左缘；开场导语作工具正下方的短答",
               "emphasis": "lead"
             },
             {
               "type": "tool",
-              "variant": "bounded-dark-teal-audio-workbench-with-drop-well-result-wave",
-              "capability": "slowed-and-reverb-processor"
+              "variant": "同一工作台按 nightcore 预设打开：方向芯片选中 Nightcore，滑轨落在 1.00× / +5 st /",
+              "source": "tool",
+              "capability": "slowed-reverb-engine"
             },
             {
               "type": "statusStrip",
-              "variant": "flush-live-status-and-render-progress-line-at-workbench-bott"
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "variant": "concise-answer-directly-below-workbench",
-          "source": "how-it-works"
-        },
-        {
-          "type": "timeline",
-          "variant": "three-numbered-listening-beats-with-tabular-timing",
-          "source": "how-it-works"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "table",
-              "variant": "preset-character-table-amber-header-rule",
-              "source": "presets",
-              "span": 7,
-              "mobilePresentation": "cards"
-            },
-            {
-              "type": "media",
-              "variant": "cassette-photo-figure-anchoring-sound-shape",
-              "source": "sound-shape",
-              "span": 5
+              "variant": "贴台底的一行 role=status 活文本，报阶段与错误"
             }
           ]
         },
         {
           "type": "steps",
-          "variant": "four-step-worked-duration-check-with-code-drawn-scale",
-          "source": "worked-example"
+          "variant": "已核实的预设：阶段表作无框定义行，数字等宽",
+          "source": "verified-preset"
+        },
+        {
+          "type": "cards",
+          "variant": "按耳朵调的无框定义行，每条一个方向",
+          "source": "tune-by-ear"
+        },
+        {
+          "type": "cards",
+          "variant": "导出与格式的无框定义行",
+          "source": "export-and-format"
+        },
+        {
+          "type": "actions",
+          "variant": "收尾：深青带上唯一一条带下划线的琥珀动词，链到本页 #tool",
+          "source": "make-a-nightcore-edit",
+          "label": "Make a nightcore song"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/sped-up-song-maker/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "variant": "首屏舞台同首页",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "一行紧凑题名『Sped Up Song Maker』；导语作工具下的短答",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "同一工作台按 sped up 预设打开：芯片选中 Sped up，滑轨落在 1.15× / 0 st / 15%",
+              "source": "tool",
+              "capability": "slowed-reverb-engine"
+            },
+            {
+              "type": "statusStrip",
+              "variant": "贴台底的一行 role=status 活文本"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "variant": "预设设置的编号节拍",
+          "source": "preset-settings"
+        },
+        {
+          "type": "cards",
+          "variant": "剪辑用例的无框定义行",
+          "source": "editing-use-cases"
+        },
+        {
+          "type": "table",
+          "variant": "对照表：表头下一条 2px 琥珀线，数字等宽右对齐；手机重排为带标签行卡",
+          "source": "comparing-styles"
+        },
+        {
+          "type": "steps",
+          "variant": "按听感顺序排错的编号节拍",
+          "source": "workflow-and-troubleshooting"
+        },
+        {
+          "type": "actions",
+          "variant": "收尾：深青带上唯一一条带下划线的琥珀动词，链到本页 #tool",
+          "source": "closing-cta",
+          "label": "Speed up a song"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/daycore-maker/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "variant": "首屏舞台同首页",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "一行紧凑题名『Daycore Maker』；导语作工具下的短答",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "同一工作台按 daycore 预设打开：芯片选中 Daycore，滑轨落在 0.70× / −3 st / 35%",
+              "source": "tool",
+              "capability": "slowed-reverb-engine"
+            },
+            {
+              "type": "statusStrip",
+              "variant": "贴台底的一行 role=status 活文本"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "variant": "预设设置的编号节拍",
+          "source": "preset-settings"
         },
         {
           "type": "row",
           "children": [
             {
-              "type": "media",
-              "variant": "late-night-laptop-figure-anchoring-creative-uses",
-              "source": "creative-uses",
-              "span": 5
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "低频与混响的无框定义行",
+                  "source": "low-end-and-reverb-balance"
+                }
+              ]
             },
             {
-              "type": "cards",
-              "variant": "frameless-definition-rows-for-files-clean-sound-and-rights",
-              "source": "files-and-exports",
-              "span": 7
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "适合的歌的无框定义行",
+                  "source": "genre-fit"
+                }
+              ]
             }
           ]
         },
         {
-          "type": "faq",
-          "variant": "single-column-unboxed-disclosure-list",
-          "source": "faq"
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "音高与速度的无框定义行",
+                  "source": "pitch-tempo-relationship"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "table",
+                  "variant": "时长预测表：表头下一条 2px 琥珀线；手机重排为带标签行卡",
+                  "source": "worked-example"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "真实扬声器检查的无框定义行",
+                  "source": "room-tone-and-playback"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "把 WAV 带走的无框定义行",
+                  "source": "making-it-your-own"
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "actions",
-          "variant": "closing-deep-teal-band-with-single-underlined-tool-verb-to-h",
-          "source": "privacy-and-rights"
+          "variant": "收尾：深青带上唯一一条带下划线的琥珀动词，链到本页 #tool",
+          "source": "make-a-daycore-edit",
+          "label": "Make a daycore edit"
         },
         {
-          "type": "footer",
-          "variant": "grouped-site-directory-with-independent-notice"
+          "type": "footer"
         }
       ]
     }
   },
-  "routeCompositions": {
-    "/nightcore-maker/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "stack",
-            "variant": "deep-teal-variant-stage",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "single-compact-serif-h1-left-aligned",
-                "emphasis": "lead"
-              },
-              {
-                "type": "tool",
-                "variant": "bounded-workbench-preset-to-nightcore-1-25x-plus-5st-15pct",
-                "capability": "preset-and-guide-loader"
-              },
-              {
-                "type": "statusStrip",
-                "variant": "flush-live-status-line"
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "variant": "short-answer-below-tool",
-            "source": "how-it-works"
-          },
-          {
-            "type": "steps",
-            "variant": "plain-numbered-tempo-and-pitch-beats",
-            "source": "speed-and-pitch"
-          },
-          {
-            "type": "cards",
-            "variant": "frameless-definition-rows",
-            "source": "what-is-nightcore"
-          },
-          {
-            "type": "table",
-            "variant": "recipe-comparison-table",
-            "source": "starting-recipes",
-            "mobilePresentation": "cards"
-          },
-          {
-            "type": "cards",
-            "variant": "frameless-troubleshooting-rows",
-            "source": "fixing-common-problems"
-          },
-          {
-            "type": "faq",
-            "variant": "single-column-unboxed-disclosure-list",
-            "source": "faq"
-          },
-          {
-            "type": "actions",
-            "variant": "closing-band-single-tool-verb",
-            "source": "make-nightcore-now"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/sped-up-song-maker/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "stack",
-            "variant": "deep-teal-variant-stage",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "single-compact-serif-h1-left-aligned",
-                "emphasis": "lead"
-              },
-              {
-                "type": "tool",
-                "variant": "bounded-workbench-preset-to-sped-up-1-15x-0st-15pct",
-                "capability": "preset-and-guide-loader"
-              },
-              {
-                "type": "statusStrip",
-                "variant": "flush-live-status-line"
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "variant": "short-answer-below-tool",
-            "source": "how-it-works"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "cards",
-                "variant": "frameless-definition-rows",
-                "source": "speed-and-pitch",
-                "span": 7
-              },
-              {
-                "type": "media",
-                "variant": "phone-filming-at-night-figure",
-                "source": "preset-ideas",
-                "span": 5
-              }
-            ]
-          },
-          {
-            "type": "steps",
-            "variant": "numbered-duration-arithmetic-example",
-            "source": "worked-example"
-          },
-          {
-            "type": "cards",
-            "variant": "frameless-troubleshooting-rows",
-            "source": "troubleshooting"
-          },
-          {
-            "type": "actions",
-            "variant": "closing-band-single-tool-verb",
-            "source": "make-a-sped-up-track"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/daycore-maker/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "stack",
-            "variant": "deep-teal-variant-stage",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "single-compact-serif-h1-left-aligned",
-                "emphasis": "lead"
-              },
-              {
-                "type": "tool",
-                "variant": "bounded-workbench-preset-to-daycore-0-7x-minus-3st-35pct",
-                "capability": "preset-and-guide-loader"
-              },
-              {
-                "type": "statusStrip",
-                "variant": "flush-live-status-line"
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "variant": "short-answer-below-tool",
-            "source": "how-it-works"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "cards",
-                "variant": "frameless-definition-rows",
-                "source": "starting-points",
-                "span": 7
-              },
-              {
-                "type": "media",
-                "variant": "earbuds-commute-figure",
-                "source": "starting-points",
-                "span": 5
-              }
-            ]
-          },
-          {
-            "type": "steps",
-            "variant": "numbered-worked-example",
-            "source": "worked-example"
-          },
-          {
-            "type": "cards",
-            "variant": "frameless-troubleshooting-rows",
-            "source": "troubleshooting"
-          },
-          {
-            "type": "actions",
-            "variant": "closing-band-single-tool-verb",
-            "source": "make-your-daycore"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/reverb-adder/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "stack",
-            "variant": "deep-teal-variant-stage",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "single-compact-serif-h1-left-aligned",
-                "emphasis": "lead"
-              },
-              {
-                "type": "tool",
-                "variant": "bounded-workbench-locked-1x-0st-reverb-focus",
-                "capability": "preset-and-guide-loader"
-              },
-              {
-                "type": "statusStrip",
-                "variant": "flush-live-status-line"
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "variant": "short-answer-below-tool",
-            "source": "how-it-works"
-          },
-          {
-            "type": "steps",
-            "variant": "numbered-reverb-listening-steps",
-            "source": "starting-points"
-          },
-          {
-            "type": "cards",
-            "variant": "frameless-definition-rows",
-            "source": "clean-mix"
-          },
-          {
-            "type": "steps",
-            "variant": "numbered-worked-example",
-            "source": "worked-example"
-          },
-          {
-            "type": "cards",
-            "variant": "frameless-troubleshooting-rows",
-            "source": "troubleshooting"
-          },
-          {
-            "type": "actions",
-            "variant": "closing-band-single-tool-verb",
-            "source": "closing-use"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/slowed-and-reverb-studio/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "stack",
-            "variant": "deep-teal-variant-stage",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "single-compact-serif-h1-left-aligned",
-                "emphasis": "lead"
-              },
-              {
-                "type": "tool",
-                "variant": "bounded-full-studio-workbench",
-                "capability": "slowed-and-reverb-processor"
-              },
-              {
-                "type": "statusStrip",
-                "variant": "flush-live-status-line"
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "variant": "short-answer-below-tool",
-            "source": "sound-workspace"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "cards",
-                "variant": "frameless-honest-limits-rows",
-                "source": "files-and-limits",
-                "span": 7
-              },
-              {
-                "type": "media",
-                "variant": "room-at-night-studio-figure",
-                "source": "studio-steps",
-                "span": 5
-              }
-            ]
-          },
-          {
-            "type": "table",
-            "variant": "preset-overview-table",
-            "source": "presets-and-styles",
-            "mobilePresentation": "cards"
-          },
-          {
-            "type": "steps",
-            "variant": "numbered-studio-steps",
-            "source": "studio-steps"
-          },
-          {
-            "type": "actions",
-            "variant": "closing-band-single-tool-verb",
-            "source": "start-slowed-and-reverb"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/chopped-and-screwed-preset/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "stack",
-            "variant": "deep-teal-variant-stage",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "single-compact-serif-h1-left-aligned",
-                "emphasis": "lead"
-              },
-              {
-                "type": "tool",
-                "variant": "bounded-workbench-preset-to-chopped-0-75x-minus-4st-45pct",
-                "capability": "preset-and-guide-loader"
-              },
-              {
-                "type": "statusStrip",
-                "variant": "flush-live-status-line"
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "variant": "short-answer-below-tool",
-            "source": "preset-balance"
-          },
-          {
-            "type": "cards",
-            "variant": "frameless-definition-rows",
-            "source": "houston-context"
-          },
-          {
-            "type": "steps",
-            "variant": "numbered-duration-math-beats",
-            "source": "duration-math"
-          },
-          {
-            "type": "cards",
-            "variant": "frameless-definition-rows",
-            "source": "tuning-by-ear"
-          },
-          {
-            "type": "actions",
-            "variant": "closing-band-single-tool-verb",
-            "source": "make-slowed-preset"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/how-to-make-slowed-and-reverb/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "editorial-serif-heading-with-opening-answer-and-link-to-home",
-            "emphasis": "lead"
-          },
-          {
-            "type": "steps",
-            "variant": "six-clear-editorial-steps",
-            "source": "steps"
-          },
-          {
-            "type": "table",
-            "variant": "presets-and-recipes-table",
-            "source": "parameters",
-            "mobilePresentation": "cards"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "steps",
-                "variant": "worked-duration-verification-steps",
-                "source": "worked-example",
-                "span": 7
-              },
-              {
-                "type": "media",
-                "variant": "desk-with-a-notebook-figure",
-                "source": "worked-example",
-                "span": 5
-              }
-            ]
-          },
-          {
-            "type": "cards",
-            "variant": "frameless-troubleshooting-rows",
-            "source": "troubleshooting"
-          },
-          {
-            "type": "faq",
-            "variant": "single-column-unboxed-disclosure-list",
-            "source": "closing"
-          },
-          {
-            "type": "actions",
-            "variant": "closing-band-link-to-home-tool",
-            "source": "closing"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/account/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "editorial-account-heading-and-intro",
-            "emphasis": "lead"
-          },
-          {
-            "type": "cards",
-            "variant": "clear-plan-status-and-sign-in-panel",
-            "source": "current-plan"
-          },
-          {
-            "type": "cards",
-            "variant": "frameless-cancellation-steps",
-            "source": "cancel-subscription"
-          },
-          {
-            "type": "cards",
-            "variant": "frameless-refund-request-guide",
-            "source": "refund-requests"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "compact-plans-and-account-redirect-heading",
-            "emphasis": "lead"
-          },
-          {
-            "type": "cards",
-            "variant": "structured-plan-summary-rows-with-account-cta",
-            "source": "plans"
-          },
-          {
-            "type": "table",
-            "variant": "plan-limits-comparison-table",
-            "source": "comparison",
-            "mobilePresentation": "cards"
-          },
-          {
-            "type": "faq",
-            "variant": "single-column-unboxed-disclosure-list",
-            "source": "faq"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "compact-contact-heading-and-lead",
-            "emphasis": "lead"
-          },
-          {
-            "type": "cards",
-            "variant": "frameless-guidance-rows",
-            "source": "what-to-include"
-          },
-          {
-            "type": "cards",
-            "variant": "frameless-guidance-rows",
-            "source": "what-we-cannot-help-with"
-          },
-          {
-            "type": "prose",
-            "variant": "reply-expectation-note",
-            "source": "what-happens-next"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "compact-legal-heading-and-summary",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "audio-files"
-          },
-          {
-            "type": "prose",
-            "source": "account-data"
-          },
-          {
-            "type": "prose",
-            "source": "cookies-and-storage"
-          },
-          {
-            "type": "prose",
-            "source": "your-choices"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "compact-legal-heading-and-summary",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "independent-service"
-          },
-          {
-            "type": "prose",
-            "source": "your-content-rights"
-          },
-          {
-            "type": "prose",
-            "source": "service-scope"
-          },
-          {
-            "type": "prose",
-            "source": "paid-plans-terms"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/refunds/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "compact-legal-heading-and-summary",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "refund-window"
-          },
-          {
-            "type": "prose",
-            "source": "how-to-request"
-          },
-          {
-            "type": "prose",
-            "source": "cancelling"
-          },
-          {
-            "type": "prose",
-            "source": "billing-records"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/cookies/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "compact-legal-heading-and-summary",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "browser-storage"
-          },
-          {
-            "type": "prose",
-            "source": "stripe-cookies"
-          },
-          {
-            "type": "prose",
-            "source": "clearing-site-data"
-          },
-          {
-            "type": "prose",
-            "source": "data-questions"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/refund/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "compact-legal-heading-and-summary",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "details-to-copy"
-          },
-          {
-            "type": "prose",
-            "source": "sending-and-tracking"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav",
-            "variant": "compact-left-brand-grouped-links-right-account"
-          },
-          {
-            "type": "stack",
-            "variant": "deep-teal-first-screen-stage-flowing-from-header",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "single-compact-serif-h1-left-aligned-no-lede-no-image",
-                "emphasis": "lead"
-              },
-              {
-                "type": "tool",
-                "variant": "bounded-dark-teal-audio-workbench-with-drop-well-result-wave",
-                "capability": "slowed-and-reverb-processor"
-              },
-              {
-                "type": "statusStrip",
-                "variant": "flush-live-status-and-render-progress-line-at-workbench-bott"
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "variant": "concise-answer-directly-below-workbench",
-            "source": "how-it-works"
-          },
-          {
-            "type": "timeline",
-            "variant": "three-numbered-listening-beats-with-tabular-timing",
-            "source": "how-it-works"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "table",
-                "variant": "preset-character-table-amber-header-rule",
-                "source": "presets",
-                "span": 7,
-                "mobilePresentation": "cards"
-              },
-              {
-                "type": "media",
-                "variant": "cassette-photo-figure-anchoring-sound-shape",
-                "source": "sound-shape",
-                "span": 5
-              }
-            ]
-          },
-          {
-            "type": "steps",
-            "variant": "four-step-worked-duration-check-with-code-drawn-scale",
-            "source": "worked-example"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "media",
-                "variant": "late-night-laptop-figure-anchoring-creative-uses",
-                "source": "creative-uses",
-                "span": 5
-              },
-              {
-                "type": "cards",
-                "variant": "frameless-definition-rows-for-files-clean-sound-and-rights",
-                "source": "files-and-exports",
-                "span": 7
-              }
-            ]
-          },
-          {
-            "type": "faq",
-            "variant": "single-column-unboxed-disclosure-list",
-            "source": "faq"
-          },
-          {
-            "type": "actions",
-            "variant": "closing-deep-teal-band-with-single-underlined-tool-verb-to-h",
-            "source": "privacy-and-rights"
-          },
-          {
-            "type": "footer",
-            "variant": "grouped-site-directory-with-independent-notice"
-          }
-        ]
-      }
-    }
-  },
-  "capabilities": [],
-  "toolSpecs": [
-    {
-      "id": "slowed-and-reverb-processor",
-      "title": "In-browser Slowed and Reverb Audio Processor",
-      "jtbd": "Slow or speed one uploaded song with chosen reverb and pitch, play the processed version back in the browser, and export the whole track as a WAV whose length equals the source length divided by the speed factor.",
-      "inputs": [
+  "/reverb-adder/": {
+    "root": {
+      "type": "shell",
+      "children": [
         {
-          "id": "source",
-          "kind": "file",
-          "label": "Audio file",
-          "required": true,
-          "typical": {
-            "kind": "song",
-            "profile": "a complete 3-5 min MP3 or WAV song with vocals, 4-12 MB"
-          }
+          "type": "nav"
         },
         {
-          "id": "speed",
-          "kind": "number",
-          "label": "Speed",
-          "placeholder": "0.85",
-          "required": true
-        },
-        {
-          "id": "pitch",
-          "kind": "number",
-          "label": "Pitch (semitones)",
-          "placeholder": "-2",
-          "required": true
-        },
-        {
-          "id": "reverb",
-          "kind": "number",
-          "label": "Reverb (%)",
-          "placeholder": "35",
-          "required": true
-        }
-      ],
-      "output": {
-        "label": "Processed audio preview and WAV download",
-        "description": "In-browser processed audio preview showing the new computed duration (source length divided by speed factor), waveform visualization, Play/Pause toggle, and a downloadable 16-bit WAV file whose durati"
-      },
-      "acceptance": [
-        {
-          "id": "slowed-playback-and-wav",
-          "given": {
-            "pitch": "-2",
-            "reverb": "35",
-            "speed": "0.85"
-          },
-          "expect": [],
-          "actions": [
+          "type": "stack",
+          "variant": "首屏舞台同首页",
+          "children": [
             {
-              "do": "upload",
-              "target": "source",
-              "fixture": "music-wav"
+              "type": "hero",
+              "variant": "一行紧凑题名『Reverb Adder』；导语作工具下的短答",
+              "emphasis": "lead"
             },
             {
-              "do": "click",
-              "target": "@primary"
+              "type": "tool",
+              "variant": "同一工作台按 reverb adder 预设打开：芯片选中 Reverb adder（速度 1.00×、音高 0、混响",
+              "source": "tool",
+              "capability": "slowed-reverb-engine"
             },
             {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "0.85×"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "35%"
-            },
-            {
-              "do": "click",
-              "target": "[data-play-toggle]"
-            },
-            {
-              "do": "expect-audio"
-            },
-            {
-              "do": "download",
-              "target": "Export WAV",
-              "type": "wav",
-              "minSeconds": 1
-            }
-          ],
-          "files": {
-            "source": {
-              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=",
-              "mimeType": "audio/wav",
-              "name": "shipsite-test-music.wav"
-            }
-          }
-        },
-        {
-          "id": "sped-up-whole-track",
-          "given": {
-            "pitch": "0",
-            "reverb": "15",
-            "speed": "1.25"
-          },
-          "expect": [],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "source",
-              "fixture": "music-wav"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "1.25×"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "0:03"
-            },
-            {
-              "do": "download",
-              "target": "Export WAV",
-              "type": "wav",
-              "minSeconds": 1
-            }
-          ],
-          "files": {
-            "source": {
-              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=",
-              "mimeType": "audio/wav",
-              "name": "shipsite-test-music.wav"
-            }
-          }
-        },
-        {
-          "id": "invalid-audio-rejected",
-          "given": {
-            "pitch": "-2",
-            "reverb": "35",
-            "speed": "0.85"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "audio"
-            },
-            {
-              "kind": "not-contains",
-              "value": "Export WAV"
-            }
-          ],
-          "actions": [
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-status]",
-              "contains": "audio"
-            }
-          ],
-          "files": {
-            "source": {
-              "base64": "bm90IGF1ZGlv",
-              "mimeType": "text/plain",
-              "name": "notes.txt"
-            }
-          },
-          "expectedState": "error"
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Audio decoding, speed and pitch processing, reverb rendering, playback and 16-bit WAV export run locally inside this browser tab; your song files are never uploaded to a server."
-    },
-    {
-      "id": "preset-and-guide-loader",
-      "title": "Preset and Guide Parameter Loader for In-Browser Song Tool",
-      "jtbd": "Load custom speed, pitch, and reverb parameters into the in-browser song tool from preset controls or guide links, update the processed preview in place, and export the resulting audio as a WAV.",
-      "inputs": [
-        {
-          "id": "preset",
-          "kind": "select",
-          "label": "Starting preset",
-          "options": [
-            {
-              "value": "slowed",
-              "label": "Slowed and Reverb (0.85×, −2 st, 35%)"
-            },
-            {
-              "value": "daycore",
-              "label": "Daycore (0.7×, −3 st, 35%)"
-            },
-            {
-              "value": "chopped",
-              "label": "Chopped and Screwed (0.75×, −4 st, 45%)"
-            },
-            {
-              "value": "nightcore",
-              "label": "Nightcore (1.25×, +5 st, 15%)"
-            },
-            {
-              "value": "sped",
-              "label": "Sped Up (1.15×, 0 st, 15%)"
+              "type": "statusStrip",
+              "variant": "贴台底的一行 role=status 活文本"
             }
           ]
         },
         {
-          "id": "source",
-          "kind": "file",
-          "label": "Audio file",
-          "required": true,
-          "typical": {
-            "kind": "song",
-            "profile": "a complete 3-5 min MP3 or WAV song with vocals, 4-12 MB"
-          }
+          "type": "table",
+          "variant": "混响与延迟的差别表；手机重排为带标签行卡",
+          "source": "reverb-vs-delay"
         },
         {
-          "id": "speed",
-          "kind": "number",
-          "label": "Speed",
-          "placeholder": "0.85",
-          "required": true
+          "type": "cards",
+          "variant": "速度不变的空间：无框定义行",
+          "source": "space-without-speed-change"
         },
         {
-          "id": "pitch",
-          "kind": "number",
-          "label": "Pitch (semitones)",
-          "placeholder": "-2",
-          "required": true
+          "type": "table",
+          "variant": "按房间的起始电平表，百分数等宽右对齐；手机重排为带标签行卡",
+          "source": "starting-levels"
         },
         {
-          "id": "reverb",
-          "kind": "number",
-          "label": "Reverb (%)",
-          "placeholder": "35",
-          "required": true
-        }
-      ],
-      "output": {
-        "label": "Updated processed preview and WAV download",
-        "description": "Updated in-place processed preview reflecting the loaded preset or guide-supplied speed, pitch and reverb parameters, with updated runtime readout, playback controls and downloadable 16-bit WAV export"
-      },
-      "acceptance": [
-        {
-          "id": "load-daycore-preset",
-          "given": {
-            "pitch": "-3",
-            "preset": "daycore",
-            "reverb": "35",
-            "speed": "0.7"
-          },
-          "expect": [],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "source",
-              "fixture": "music-wav"
-            },
-            {
-              "do": "select",
-              "target": "preset",
-              "value": "daycore"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "0.7×"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "−3 st"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "35%"
-            },
-            {
-              "do": "expect-audio"
-            }
-          ],
-          "files": {
-            "source": {
-              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=",
-              "mimeType": "audio/wav",
-              "name": "shipsite-test-music.wav"
-            }
-          }
+          "type": "cards",
+          "variant": "保持人声与低频清晰的无框定义行",
+          "source": "vocal-clarity"
         },
         {
-          "id": "load-nightcore-preset-and-export",
-          "given": {
-            "pitch": "5",
-            "preset": "nightcore",
-            "reverb": "15",
-            "speed": "1.25"
-          },
-          "expect": [],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "source",
-              "fixture": "music-wav"
-            },
-            {
-              "do": "select",
-              "target": "preset",
-              "value": "nightcore"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "1.25×"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "+5 st"
-            },
-            {
-              "do": "download",
-              "target": "Export WAV",
-              "type": "wav",
-              "minSeconds": 1
-            }
-          ],
-          "files": {
-            "source": {
-              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=",
-              "mimeType": "audio/wav",
-              "name": "shipsite-test-music.wav"
-            }
-          }
+          "type": "steps",
+          "variant": "文件与排错的编号节拍",
+          "source": "files-and-troubleshooting"
         },
         {
-          "id": "load-guide-recipe-custom-values",
-          "given": {
-            "pitch": "-1",
-            "reverb": "45",
-            "speed": "0.80"
-          },
-          "expect": [],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "source",
-              "fixture": "music-wav"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "0.80×"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "45%"
-            }
-          ],
-          "files": {
-            "source": {
-              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=",
-              "mimeType": "audio/wav",
-              "name": "shipsite-test-music.wav"
-            }
-          }
+          "type": "actions",
+          "variant": "收尾：深青带上唯一一条带下划线的琥珀动词，链到本页 #tool",
+          "source": "try-it-now",
+          "label": "Hear your song in a new room"
         },
         {
-          "id": "reject-out-of-range-speed",
-          "given": {
-            "pitch": "0",
-            "reverb": "15",
-            "speed": "2.0"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "0.5"
-            }
-          ],
-          "actions": [
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-status]",
-              "contains": "0.5"
-            }
-          ],
-          "files": {
-            "source": {
-              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=",
-              "mimeType": "audio/wav",
-              "name": "shipsite-test-music.wav"
-            }
-          },
-          "expectedState": "error"
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Preset selection, guide parameter loading, audio rendering and WAV export run locally in the visitor's browser without sending audio files to any server."
-    }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [],
-    "toolPromises": [
-      "Slow or speed one uploaded song with chosen reverb and pitch, play the processed version back in the browser, and export the whole track as a WAV whose length equals the source length divided by the speed factor.",
-      "Load custom speed, pitch, and reverb parameters into the in-browser song tool from preset controls or guide links, update the processed preview in place, and export the resulting audio as a WAV."
-    ],
-    "requiresAuth": true,
-    "requiresBilling": true
-  },
-  "publicSalesAllowed": true,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
-  "demandSelectionHash": "cf0ec0ec3b975574784fceac84910e068fdf6d74bff1d6a6966c4470372434f4",
-  "assetPlan": [
-    {
-      "path": "/images/cassette-j-card.png",
-      "subject": "Two cassette tapes resting on a wooden surface, one clear with a handwritten label and one dark shell",
-      "purpose": "",
-      "alt": "Two cassette tapes resting on a dark wooden table, one clear with a handwritten label and one dark shell",
-      "source": "https://images.pexels.com/photos/2749585/pexels-photo-2749585.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/close-up-photo-of-two-cassette-tapes-2749585/",
-      "license": "pexels-license",
-      "attribution": "Wallace Chuck via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "sound-shape",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Set inside the 5-column right cell beside the preset table on the deep teal ground, framed with a 12px radius and warm dark tones that blend naturally with the",
-      "shape": "wide 3:2 crop with 12px rounded corners",
-      "caption": "Slowing and adding reverb changes the weight and space of a recording without altering the original master."
-    },
-    {
-      "path": "/images/late-night-export.png",
-      "subject": "An open laptop on a dark wooden desk at night, its screen glowing softly",
-      "purpose": "",
-      "alt": "An open laptop on a dark wooden desk at night with soft light from its screen",
-      "source": "https://images.pexels.com/photos/7739824/pexels-photo-7739824.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-a-laptop-on-a-wooden-table-7739824/",
-      "license": "pexels-license",
-      "attribution": "Sami Abdullah via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "creative-uses",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Set in the 5-column left cell beside the files, clean-sound and rights rows on the home page, cropped neatly to a 4:3 frame with 12px corners so its dark wood a",
-      "shape": "4:3 frame with 12px rounded corners",
-      "caption": "Processing and WAV export happen right inside the browser tab on your own device."
-    },
-    {
-      "path": "/images/earbuds-on-the-commute.png",
-      "subject": "A man sitting beside a transit window wearing an earbud and listening to music on his phone",
-      "purpose": "",
-      "alt": "A man sitting by a bus or train window wearing an earbud and holding a smartphone",
-      "source": "https://images.pexels.com/photos/7217311/pexels-photo-7217311.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/bearded-man-sitting-inside-a-bus-listening-to-music-7217311/",
-      "license": "pexels-license",
-      "attribution": "Uprising production via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/daycore-maker/",
-      "sectionId": "starting-points",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Set in a 5-column right aside next to the daycore starting points list, framed with 12px corners so its cool blue-slate tones harmonise with the deep teal page",
-      "shape": "4:3 frame with 12px rounded corners",
-      "caption": "Daycore's slower 0.7× pace suits unhurried listening on the move."
-    },
-    {
-      "path": "/images/phone-filming-at-night.png",
-      "subject": "Two hands holding a smartphone horizontally to film a brightly lit stage at night",
-      "purpose": "",
-      "alt": "Hands holding a smartphone horizontally at night, capturing a lit stage on screen",
-      "source": "https://images.pexels.com/photos/106400/pexels-photo-106400.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/black-smartphone-turned-on-106400/",
-      "license": "pexels-license",
-      "attribution": "vee terzy via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/sped-up-song-maker/",
-      "sectionId": "preset-ideas",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Placed in the 5-column aside beside the sped-up preset ideas, cropped tightly to the hands and glowing phone screen with 12px corners to echo the amber-on-teal",
-      "shape": "4:3 frame with 12px rounded corners",
-      "caption": "Brisk sped-up exports fit directly into short-form video cuts."
-    },
-    {
-      "path": "/images/room-at-night.png",
-      "subject": "A person sitting at a computer desk in a dim room with warm light spilling through an open doorway",
-      "purpose": "",
-      "alt": "A person seated at a desk in a dim room facing a monitor, with warm lamp light through a doorway behind",
-      "source": "https://images.pexels.com/photos/7098113/pexels-photo-7098113.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/man-in-white-longsleeve-shirt-sitting-on-chair-in-front-of-computer-7098113/",
-      "license": "pexels-license",
-      "attribution": "cottonbro studio via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/slowed-and-reverb-studio/",
-      "sectionId": "studio-steps",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Set in the 5-column aside beside the studio steps on the deep teal surface, using a 12px rounded frame where the dim room tones blend into the dark teal ground.",
-      "shape": "4:3 frame with 12px rounded corners",
-      "caption": "The browser studio runs on your own machine without sending audio to a remote queue."
-    },
-    {
-      "path": "/images/desk-with-a-notebook.png",
-      "subject": "An open silver laptop next to a spiral notebook on a clean desk",
-      "purpose": "",
-      "alt": "A silver laptop open on a desk beside a spiral notebook",
-      "source": "https://images.pexels.com/photos/6893340/pexels-photo-6893340.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/silver-and-black-laptop-on-the-table-6893340/",
-      "license": "pexels-license",
-      "attribution": "Mikhail Nilov via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/how-to-make-slowed-and-reverb/",
-      "sectionId": "worked-example",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Set in the 5-column aside next to the worked duration verification steps, framed with 12px corners and a calm caption in secondary ink so it balances the editor",
-      "shape": "4:3 frame with 12px rounded corners",
-      "caption": "Jotting down speed, pitch and reverb numbers keeps candidate renders easy to compare."
-    },
-    {
-      "path": "/images/entities/daycore.svg",
-      "subject": "Daycore",
-      "purpose": "",
-      "alt": "Daycore",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Daycore",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/slowed-and-reverb.svg",
-      "subject": "Slowed and reverb",
-      "purpose": "",
-      "alt": "Slowed and reverb",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Slowed and reverb",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/chopped.svg",
-      "subject": "Chopped",
-      "purpose": "",
-      "alt": "Chopped",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Chopped",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/sped-up.svg",
-      "subject": "Sped up",
-      "purpose": "",
-      "alt": "Sped up",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Sped up",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/preset-daycore.svg",
-      "subject": "Daycore",
-      "purpose": "",
-      "alt": "Daycore",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "preset-daycore",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/preset-chopped.svg",
-      "subject": "Chopped",
-      "purpose": "",
-      "alt": "Chopped",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "preset-chopped",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/preset-nightcore.svg",
-      "subject": "Nightcore",
-      "purpose": "",
-      "alt": "Nightcore",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "preset-nightcore",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/preset-deep.svg",
-      "subject": "Deep",
-      "purpose": "",
-      "alt": "Deep",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "preset-deep",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/preset-sped.svg",
-      "subject": "Sped",
-      "purpose": "",
-      "alt": "Sped",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "preset-sped",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/2-00.svg",
-      "subject": "2:00",
-      "purpose": "",
-      "alt": "2:00",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "2:00",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/3-00.svg",
-      "subject": "3:00",
-      "purpose": "",
-      "alt": "3:00",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "3:00",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/4-00.svg",
-      "subject": "4:00",
-      "purpose": "",
-      "alt": "4:00",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "4:00",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/5-00.svg",
-      "subject": "5:00",
-      "purpose": "",
-      "alt": "5:00",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "5:00",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/monthly-price.svg",
-      "subject": "Monthly price",
-      "purpose": "",
-      "alt": "Monthly price",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Monthly price",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/yearly-price.svg",
-      "subject": "Yearly price",
-      "purpose": "",
-      "alt": "Yearly price",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Yearly price",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/first-month-intro-offer.svg",
-      "subject": "First-month intro offer",
-      "purpose": "",
-      "alt": "First-month intro offer",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "First-month intro offer",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/track-exports-per-month.svg",
-      "subject": "Track exports per month",
-      "purpose": "",
-      "alt": "Track exports per month",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Track exports per month",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/maximum-upload-size.svg",
-      "subject": "Maximum upload size",
-      "purpose": "",
-      "alt": "Maximum upload size",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Maximum upload size",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/maximum-track-length.svg",
-      "subject": "Maximum track length",
-      "purpose": "",
-      "alt": "Maximum track length",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Maximum track length",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/saved-presets.svg",
-      "subject": "Saved presets",
-      "purpose": "",
-      "alt": "Saved presets",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Saved presets",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--background:#0e3a44;--field:#144e5c;--surface:#0a2a32;--surface-alt:#123b45;--text:#f4f0e6;--secondary:#b9cfd3;--accent:#e8a34a;--accent-hover:#f3b662;--accent-active:#cf8f34;--on-accent:#0a2a32;--not-ready:#594a32;--signal:#7ec4cf;--error:#f28b74;--line:#5aa1ad;--line-quiet:#2e6773;--radius:14px;--radius-control:9px;--radius-well:12px;--radius-chip:8px}\nhtml{background:var(--background);color:var(--text);-webkit-text-size-adjust:100%}\nbody{font-family:'Karla','Helvetica Neue',Arial,sans-serif;color:var(--text);background:var(--background);text-wrap:pretty}\nh1,h2,h3{font-family:'Instrument Serif',Georgia,'Times New Roman',serif;font-weight:400;color:var(--text);letter-spacing:-.012em;text-wrap:balance}\na{color:inherit;text-underline-offset:.22em;transition:color .15s ease}\na:hover{color:var(--accent)}\n:focus-visible{outline:3px solid var(--text);outline-offset:3px;border-radius:4px}\n::selection{background:var(--accent);color:var(--on-accent)}\n.ss-header{background:var(--background);color:var(--text)}\n.ss-brand{display:inline-flex;align-items:center;gap:.65rem;font-weight:700;text-decoration:none;color:var(--text);min-height:44px}\n.ss-brand svg{width:30px;height:30px;display:block}\n.ss-header a{color:var(--text);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}\n.ss-header a:hover{color:var(--accent);text-decoration:underline}\n.ss-header a[aria-current=\"page\"]{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:6px}\n.ss-account-link{padding:0 .95rem;border:1.5px solid var(--line);border-radius:var(--radius-control);color:var(--text)}\n.ss-account-link:hover{border-color:var(--text);background:rgba(244,240,230,.09);color:var(--text);text-decoration:none}\n.ss-hero{background:var(--field);color:var(--text)}\n.ss-hero h1{color:var(--text)}\n.ss-tool{background:var(--surface);color:var(--text);border-radius:var(--radius)}\n.ss-drop{background:var(--surface-alt);border:2px dashed var(--line);border-radius:var(--radius-well);color:var(--text);transition:border-color .15s ease,background .15s ease}\n.ss-drop:hover,.ss-drop.is-over{border-color:var(--accent);background:#164550}\n.ss-drop:focus-visible,.ss-drop:focus-within{outline:3px solid var(--accent);outline-offset:2px}\n.ss-drop input[type=file]{outline:2px solid transparent;cursor:pointer}\n.ss-drop input[type=file]:hover{outline-color:var(--accent)}\n.ss-drop input[type=file]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.ss-drop svg{color:var(--accent);width:26px;height:26px}\n.ss-drop-hint,.ss-hint{color:var(--secondary);font-size:.9375rem}\n.ss-primary{min-height:52px;padding:0 1.4rem;border-radius:var(--radius-control);background:var(--accent);color:var(--on-accent);font-family:'Karla','Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:1rem;border:2px solid var(--accent);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;transition:background .15s ease,border-color .15s ease,transform .12s ease}\n.ss-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}\n.ss-primary:active{background:var(--accent-active);border-color:var(--accent-active);transform:translateY(1px)}\n.ss-primary[aria-disabled=\"true\"],.ss-primary:disabled{background:var(--not-ready);border-color:var(--not-ready);color:var(--text);cursor:not-allowed}\n.ss-secondary,.ss-play-btn{min-height:52px;padding:0 1.15rem;border-radius:var(--radius-control);background:transparent;border:2px solid var(--line);color:var(--text);font-family:'Karla','Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:.9375rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;transition:background .15s ease,border-color .15s ease}\n.ss-secondary:hover,.ss-play-btn:hover{background:rgba(244,240,230,.12);border-color:var(--accent);color:var(--text)}\n.ss-secondary:active,.ss-play-btn:active{background:rgba(244,240,230,.22)}\n.ss-secondary:focus-visible,.ss-play-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.ss-play-btn.is-playing{background:rgba(232,163,74,.16);border-color:var(--accent);color:var(--text)}\n.ss-secondary:disabled,.ss-play-btn:disabled{border-color:var(--line-quiet);color:var(--secondary);cursor:not-allowed}\n.ss-play-btn svg{width:17px;height:17px;fill:currentColor;display:block}\n.ss-quiet-link{background:transparent;border:0;color:var(--text);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.22em;cursor:pointer;min-height:44px;padding:0 .35rem}\n.ss-quiet-link:hover{color:var(--accent)}\n.ss-quiet-link:active{color:var(--accent-active)}\n.ss-quiet-link:disabled{color:var(--secondary);cursor:not-allowed}\n.ss-file-row{display:none;align-items:center;justify-content:space-between;gap:.75rem;padding:.85rem 1rem;background:var(--surface-alt);border-radius:var(--radius-well);color:var(--text)}\n.ss-file-name{font-weight:700;color:var(--text);overflow-wrap:anywhere}\n.ss-file-meta{color:var(--secondary);font-size:.9375rem;font-variant-numeric:tabular-nums}\n.ss-chip{min-height:44px;padding:0 .95rem;border:2px solid var(--line);border-radius:var(--radius-chip);background:transparent;color:var(--text);font-family:'Karla','Helvetica Neue',Arial,sans-serif;font-size:.9375rem;cursor:pointer;transition:background .15s ease,border-color .15s ease}\n.ss-chip:hover{border-color:var(--text);background:rgba(244,240,230,.1)}\n.ss-chip:active{background:rgba(244,240,230,.18)}\n.ss-chip[aria-pressed=\"true\"]{background:var(--text);color:var(--surface);border-color:var(--text);font-weight:700}\n.ss-chip:disabled{border-color:var(--line-quiet);color:var(--secondary);cursor:not-allowed}\n.ss-field-label{color:var(--secondary);font-size:.9375rem}\n.ss-field-value,.ss-field output{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}\n.ss-field input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:28px;background:transparent;accent-color:var(--accent);cursor:pointer}\n.ss-field input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line-quiet)}\n.ss-field input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}\n.ss-field input[type=range]:hover::-webkit-slider-thumb{background:var(--accent-hover)}\n.ss-field input[type=range]:focus-visible::-webkit-slider-thumb{outline:3px solid var(--text);outline-offset:2px}\n.ss-field input[type=range]:disabled::-webkit-slider-thumb{background:#4a6268;border-color:var(--line-quiet);cursor:not-allowed}\n.ss-result{display:none;background:var(--surface-alt);border-radius:var(--radius-well);color:var(--text)}\n.ss-runtime-label{color:var(--secondary);font-size:.9375rem}\n.ss-runtime-num{font-family:'Instrument Serif',Georgia,serif;font-size:2.85rem;line-height:1;font-variant-numeric:tabular-nums;color:var(--text)}\n.ss-result-specs{color:var(--text);font-size:.9375rem;font-variant-numeric:tabular-nums}\n.ss-wave{display:flex;align-items:center;gap:2px;height:56px;padding:.25rem 0}\n.ss-wave span{flex:1;background:var(--accent);border-radius:1px;opacity:.88;transform-origin:center}\n.ss-wave span:nth-child(3n){background:var(--signal)}\n.ss-wave span:nth-child(5n+1){height:34%}.ss-wave span:nth-child(5n+2){height:64%}.ss-wave span:nth-child(5n+3){height:88%}.ss-wave span:nth-child(5n+4){height:52%}.ss-wave span:nth-child(5n){height:74%}\n.ss-progress{display:none;height:6px;border-radius:3px;background:var(--line-quiet);overflow:hidden}\n.ss-progress i{display:block;height:100%;width:64%;background:var(--accent);transition:width .28s ease}\n.ss-status{color:var(--secondary);font-size:.9375rem;min-height:1.5em}\n.ss-status.is-error{color:var(--error)}\n.ss-tool-more{color:var(--text)}\n.ss-tool-more summary{cursor:pointer;color:var(--text);font-weight:700;min-height:44px;display:flex;align-items:center}\n.ss-section{color:var(--text)}\n.ss-table{width:100%;border-collapse:collapse;color:var(--text)}\n.ss-table th{border-bottom:2px solid var(--accent);color:var(--text);text-align:left;padding:.65rem .5rem;font-weight:700}\n.ss-table td{padding:.65rem .5rem;color:var(--text);font-variant-numeric:tabular-nums}\n.ss-table tbody tr:nth-child(even){background:rgba(18,59,69,.6)}\n.ss-figure{border-radius:var(--radius-well);overflow:hidden;background:var(--surface)}\n.ss-figure img{display:block;width:100%;height:180px;object-fit:cover;object-position:center 42%}\n.ss-figure figcaption{padding:.75rem 1rem;color:var(--secondary);font-size:.9375rem}\n.ss-closing{background:#082229;color:var(--text)}\n.ss-closing a{display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-weight:700;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.28em}\n.ss-closing a:hover{color:var(--accent)}\n.ss-footer{background:#082229;color:var(--secondary)}\n.ss-footer a{color:var(--text);display:inline-flex;align-items:center;min-height:44px}\n.ss-footer a:hover{color:var(--accent)}\n@keyframes tape-pulse{0%,100%{transform:scaleY(.72);opacity:.72}50%{transform:scaleY(1.08);opacity:1}}\nhtml[data-state=\"ready\"] .state-empty-only,html[data-state=\"working\"] .state-empty-only,html[data-state=\"result-playing\"] .state-empty-only,html[data-state=\"result-paused\"] .state-empty-only{display:none}\nhtml[data-state=\"ready\"] .ss-drop,html[data-state=\"working\"] .ss-drop,html[data-state=\"result-playing\"] .ss-drop,html[data-state=\"result-paused\"] .ss-drop,html[data-state=\"error\"] .ss-drop{display:none}\nhtml:not([data-state=\"ready\"]) .state-ready-only,html:not([data-state=\"working\"]) .state-working-only,html:not([data-state=\"result-playing\"]):not([data-state=\"result-paused\"]) .state-result-only{display:none}\nhtml[data-state=\"ready\"] .ss-file-row,html[data-state=\"working\"] .ss-file-row,html[data-state=\"result-playing\"] .ss-file-row,html[data-state=\"result-paused\"] .ss-file-row{display:flex}\nhtml[data-state=\"working\"] .ss-progress{display:block}\nhtml[data-state=\"result-playing\"] .ss-result,html[data-state=\"result-paused\"] .ss-result{display:grid;gap:1rem;padding:1.15rem;background:var(--surface-alt);border-radius:var(--radius-well)}\nhtml[data-state=\"result-playing\"] .when-paused{display:none}\nhtml[data-state=\"result-playing\"] .when-playing{display:inline-flex;align-items:center;gap:.45rem}\nhtml[data-state=\"result-playing\"] .ss-play-btn{background:rgba(232,163,74,.16);border-color:var(--accent)}\nhtml[data-state=\"result-playing\"] .ss-wave span{animation:tape-pulse 1.1s ease-in-out infinite}\nhtml:not([data-state=\"ready\"]) .ss-st-ready,html:not([data-state=\"working\"]) .ss-st-work,html:not([data-state=\"result-playing\"]) .ss-st-play,html:not([data-state=\"result-paused\"]) .ss-st-pause,html:not([data-state=\"error\"]) .ss-st-error,html[data-state=\"ready\"] .ss-st-empty,html[data-state=\"working\"] .ss-st-empty,html[data-state=\"result-playing\"] .ss-st-empty,html[data-state=\"result-paused\"] .ss-st-empty,html[data-state=\"error\"] .ss-st-empty{display:none}\nhtml[data-state=\"error\"] .ss-status{color:var(--error)}\n@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}",
-  "qualityContractVersion": "site-factory-v2.1@2.1.0",
-  "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "slowed-and-reverb-processor",
-      "preset-and-guide-loader"
-    ],
-    "authE2E": true,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap"
-  ],
-  "ogImage": "/images/late-night-export.png",
-  "brandLogo": "/brand/logo.svg",
-  "footerGroups": [
-    {
-      "title": "Tools",
-      "links": [
-        {
-          "label": "Slowed and Reverb",
-          "href": "/"
-        },
-        {
-          "label": "Nightcore Maker",
-          "href": "/nightcore-maker/"
-        },
-        {
-          "label": "Sped Up Song Maker",
-          "href": "/sped-up-song-maker/"
-        },
-        {
-          "label": "Daycore Maker",
-          "href": "/daycore-maker/"
-        },
-        {
-          "label": "Reverb Adder",
-          "href": "/reverb-adder/"
-        },
-        {
-          "label": "Slowed and Reverb Studio",
-          "href": "/slowed-and-reverb-studio/"
-        },
-        {
-          "label": "Chopped and Screwed Preset",
-          "href": "/chopped-and-screwed-preset/"
-        }
-      ]
-    },
-    {
-      "title": "Guides",
-      "links": [
-        {
-          "label": "How to Make Slowed and Reverb",
-          "href": "/how-to-make-slowed-and-reverb/"
-        }
-      ]
-    },
-    {
-      "title": "Account & Support",
-      "links": [
-        {
-          "label": "Account",
-          "href": "/account/"
-        },
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        },
-        {
-          "label": "Request a Refund",
-          "href": "/refund/"
-        }
-      ]
-    },
-    {
-      "title": "Legal",
-      "links": [
-        {
-          "label": "Privacy Policy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms of Service",
-          "href": "/terms/"
-        },
-        {
-          "label": "Refund Policy",
-          "href": "/refunds/"
-        },
-        {
-          "label": "Cookie Policy",
-          "href": "/cookies/"
+          "type": "footer"
         }
       ]
     }
-  ],
-  "footerNote": "Slowed and Reverb is an independent site run by its owner, with no affiliation with TikTok, YouTube or the artists and labels whose recordings you process. Your audio is processed locally in your browser and never uploaded.",
-  "analyticsTags": {
-    "ga4": "G-R3NNXJN6KF",
-    "clarity": "zqejy4tpob",
-    "cloudflare": "a2837ee5971246e29d330417d53a6802",
-    "gtm": "GTM-T47LF3K5",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "slowed-and-reverb.com"
+  },
+  "/chopped-and-screwed-preset/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "variant": "首屏舞台同首页",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "一行紧凑题名『Chopped and Screwed Preset Maker』；导语作工具下的短答",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "同一工作台按 chopped and screwed 预设打开：芯片选中 Chopped and screwed，滑轨落",
+              "source": "tool",
+              "capability": "slowed-reverb-engine"
+            },
+            {
+              "type": "statusStrip",
+              "variant": "贴台底的一行 role=status 活文本"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "variant": "预设听感的编号节拍；旁边栏宽放手写标签磁带的实拍图，图注在图下",
+          "source": "preset-character"
+        },
+        {
+          "type": "cards",
+          "variant": "screwed 风格、chopped 技法与导出的无框定义行",
+          "source": "style-distinction-and-export"
+        },
+        {
+          "type": "table",
+          "variant": "按曲风与源速度的起点表；手机重排为带标签行卡",
+          "source": "worked-starting-points"
+        },
+        {
+          "type": "cards",
+          "variant": "症状与修法行",
+          "source": "troubleshooting"
+        },
+        {
+          "type": "actions",
+          "variant": "收尾：深青带上唯一一条带下划线的琥珀动词，链到本页 #tool",
+          "source": "make-your-version",
+          "label": "Make your own slowed take"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/slowed-and-reverb-studio/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "variant": "首屏舞台同首页：落地页用工作台证明承诺",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "一行紧凑题名『Slowed and Reverb Studio』；导语作工具下的短答",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "同一工作台按 Slowed and reverb 预设（0.85× / −2 st / 35%）置于页面开头，作为本页的",
+              "capability": "slowed-reverb-engine"
+            },
+            {
+              "type": "statusStrip",
+              "variant": "贴台底的一行 role=status 活文本"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "variant": "一首歌随意塑形：无框定义行",
+          "source": "workspace-job"
+        },
+        {
+          "type": "table",
+          "variant": "起始预设表（含混响列）与文件上限；手机重排为带标签行卡",
+          "source": "files-and-presets"
+        },
+        {
+          "type": "cards",
+          "variant": "在设备上渲染的无框定义行",
+          "source": "local-processing"
+        },
+        {
+          "type": "cards",
+          "variant": "免费包含什么、Pro 在哪一步接上：一行带过，不挡免费使用",
+          "source": "studio-boundaries"
+        },
+        {
+          "type": "actions",
+          "variant": "收尾：深青带上唯一一条带下划线的琥珀动词，链到本页 #tool",
+          "source": "make-a-version",
+          "label": "Make a version"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/how-to-make-slowed-and-reverb/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "指南题名『How to Make Slowed and Reverb』加开场导语；本页不嵌工具",
+          "emphasis": "lead"
+        },
+        {
+          "type": "steps",
+          "variant": "最快做法的编号节拍",
+          "source": "quick-method"
+        },
+        {
+          "type": "steps",
+          "variant": "选速度与音高的编号节拍，附时长换算条",
+          "source": "choosing-speed-and-pitch"
+        },
+        {
+          "type": "steps",
+          "variant": "混响与房间平衡的编号节拍",
+          "source": "reverb-and-room-balance"
+        },
+        {
+          "type": "cards",
+          "variant": "相邻声音的预设对照行",
+          "source": "presets-for-adjacent-sounds"
+        },
+        {
+          "type": "cards",
+          "variant": "为发布平台调整的无框定义行；旁边栏宽放夜里用手机拍竖屏视频的实拍图，图注在图下",
+          "source": "shaping-for-the-destination"
+        },
+        {
+          "type": "steps",
+          "variant": "导出与排错的编号节拍",
+          "source": "export-and-troubleshooting"
+        },
+        {
+          "type": "actions",
+          "variant": "收尾：深青带上唯一一条带下划线的琥珀动词，链到首页工具 /#tool",
+          "source": "make-your-slowed-edit",
+          "label": "Make a slowed edit"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/account/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行紧凑题名『Slowed and Reverb Account』加一句导语",
+          "emphasis": "lead"
+        },
+        {
+          "type": "actions",
+          "variant": "登录区：未登录时是『Sign in with Google』描边按钮与两行说明；登录后同一位置显示方案名与本月剩余导出（"
+        },
+        {
+          "type": "cards",
+          "variant": "当前方案的对照行",
+          "source": "current-plan"
+        },
+        {
+          "type": "steps",
+          "variant": "取消步骤的编号节拍",
+          "source": "cancel-steps"
+        },
+        {
+          "type": "cards",
+          "variant": "退款帮助的无框定义行，链到退款政策",
+          "source": "refund-help"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行紧凑题名；导语一句",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "variant": "两张并排方案卡：Free 与 Pro，Pro 卡琥珀顶带与唯一实心按钮；大字价格是今天要付的数，首月 $2.99 旁划线",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "variant": "对比表：表头下一条 2px 琥珀线，推荐列淡琥珀底；手机重排为带标签行卡",
+          "source": "comparison"
+        },
+        {
+          "type": "prose",
+          "variant": "一行信任说明",
+          "source": "trust-line"
+        },
+        {
+          "type": "faq",
+          "variant": "单列问上答下折叠，无框无底色，点击区 ≥44px",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行紧凑题名『Contact』加一句导语",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "variant": "写什么：无框定义行",
+          "source": "what-to-write"
+        },
+        {
+          "type": "cards",
+          "variant": "消息怎么送达：无框定义行",
+          "source": "how-messages-work"
+        },
+        {
+          "type": "cards",
+          "variant": "站点帮不了什么：无框定义行",
+          "source": "limits-of-support"
+        },
+        {
+          "type": "prose",
+          "variant": "政策链接段落",
+          "source": "useful-policy-links"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行紧凑题名加一句导语",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "variant": "无框定义行",
+          "source": "audio-data"
+        },
+        {
+          "type": "cards",
+          "variant": "无框定义行",
+          "source": "account-billing"
+        },
+        {
+          "type": "cards",
+          "variant": "无框定义行",
+          "source": "browser-storage"
+        },
+        {
+          "type": "cards",
+          "variant": "无框定义行",
+          "source": "summary-records"
+        },
+        {
+          "type": "prose",
+          "variant": "正文列，行宽受控",
+          "source": "your-choices"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行紧凑题名加一句导语",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "variant": "无框定义行",
+          "source": "independent-status"
+        },
+        {
+          "type": "cards",
+          "variant": "无框定义行",
+          "source": "copyright-responsibility"
+        },
+        {
+          "type": "cards",
+          "variant": "无框定义行",
+          "source": "acceptable-use"
+        },
+        {
+          "type": "cards",
+          "variant": "无框定义行",
+          "source": "paid-plans"
+        },
+        {
+          "type": "prose",
+          "variant": "正文列，行宽受控",
+          "source": "liability-and-changes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refunds/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行紧凑题名加一句导语",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "variant": "无框定义行",
+          "source": "eligibility"
+        },
+        {
+          "type": "steps",
+          "variant": "申请步骤的编号节拍",
+          "source": "request-steps"
+        },
+        {
+          "type": "cards",
+          "variant": "无框定义行",
+          "source": "processing-and-access"
+        },
+        {
+          "type": "cards",
+          "variant": "取消与退款的对照行",
+          "source": "cancelling-vs-refund"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行紧凑题名加一句导语",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "variant": "无框定义行",
+          "source": "what-is-stored"
+        },
+        {
+          "type": "prose",
+          "variant": "正文列，行宽受控",
+          "source": "managing-storage"
+        },
+        {
+          "type": "prose",
+          "variant": "正文列，行宽受控",
+          "source": "third-party-storage"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行紧凑题名加一句导语",
+          "emphasis": "lead"
+        },
+        {
+          "type": "steps",
+          "variant": "申请步骤的编号节拍",
+          "source": "how-to-request"
+        },
+        {
+          "type": "cards",
+          "variant": "无框定义行",
+          "source": "refund-and-cancellation"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "variant": "首屏舞台：深青色场自页眉连续铺下，题名一行、横贯内容宽的工作台与贴台底的活状态行同处一屏；题名与工具之间不放任何字、徽章",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "一行紧凑的 Rozha One 题名『Slowed and Reverb』贴内容左缘；开场导语与两条链接渲染为工具正下方",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "一块有边界的深青工作台（#0A2229，2px 线，14px 圆角）：空态是全宽投放井（『Drop a song her",
+              "source": "tool",
+              "capability": "slowed-reverb-engine"
+            },
+            {
+              "type": "statusStrip",
+              "variant": "贴工作台底边的一行 role=status 活文本：空闲『Drop a song to begin』、『Decoding",
+              "motion": "状态变化时整行淡入替换，prefers-reduced-motion 下直接显示"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "variant": "预设行：五个方向各一行，标题在上、速度与音高两个数字等宽在右成数据列；导出与格式说明作无框定义行接在其后",
+          "source": "presets-and-export"
+        },
+        {
+          "type": "steps",
+          "variant": "编号节拍：普通数字与正文同字号琥珀色，标题在上、一句在下；时长公式由代码画成『3:30 ÷ 0.85× = 4:07』的",
+          "source": "speed-pitch-and-length"
+        },
+        {
+          "type": "cards",
+          "variant": "按耳朵调的三条无框定义行；旁边栏宽放通勤戴耳机的实拍图，图注小字在图下",
+          "source": "reverb-and-listening"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "诚实边界行：40 MB、10 分钟、3 次/月、本地处理各一行，『不上传』在此说一次",
+                  "source": "limits-and-privacy"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "免费与 Pro 的对照行：免费一行、Pro 一行，$6.49/月与首月 $2.99 在本页只在此处出现一次",
+                  "source": "free-and-pro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "variant": "症状与修法行：标题点名症状，一句给修法；普通数字，不零填充",
+          "source": "troubleshooting"
+        },
+        {
+          "type": "actions",
+          "variant": "收尾：深青带上唯一一条带下划线的琥珀工具动词『Slow a song now』，链到本页 #tool；可点区 ≥44px",
+          "label": "Slow a song now"
+        },
+        {
+          "type": "footer"
+        }
+      ]
     }
   }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "slowed-reverb-engine",
+    "title": "Slowed and Reverb workbench",
+    "jtbd": "Slow or speed one uploaded song with chosen reverb and pitch, play the processed version back in the browser, and export the whole track as a WAV whose length equals the source length divided by the speed factor.",
+    "inputs": [
+      {
+        "id": "song",
+        "kind": "file",
+        "label": "Choose one audio file",
+        "required": true,
+        "typical": {
+          "kind": "song",
+          "profile": "a complete 2-5 minute MP3, WAV, M4A or OGG with vocals, 3-10 MB; the free tier accepts up to 40 MB and 10 minutes"
+        }
+      },
+      {
+        "id": "preset",
+        "kind": "select",
+        "label": "Starting point",
+        "required": true,
+        "options": [
+          {
+            "value": "slowed-and-reverb",
+            "label": "Slowed and reverb"
+          },
+          {
+            "value": "sped-up",
+            "label": "Sped up"
+          },
+          {
+            "value": "nightcore",
+            "label": "Nightcore"
+          },
+          {
+            "value": "daycore",
+            "label": "Daycore"
+          },
+          {
+            "value": "chopped-and-screwed",
+            "label": "Chopped and screwed"
+          }
+        ]
+      },
+      {
+        "id": "speed",
+        "kind": "number",
+        "label": "Speed",
+        "required": true
+      },
+      {
+        "id": "pitch",
+        "kind": "number",
+        "label": "Pitch (semitones)",
+        "required": true
+      },
+      {
+        "id": "reverb",
+        "kind": "number",
+        "label": "Reverb (%)",
+        "required": true
+      }
+    ],
+    "output": {
+      "label": "Processed song",
+      "description": "The processed track plays in the page (Play/Pause, Stop). The three values show as 0.85×, −2 st and 35% (Unicode minus, two-decimal speed). The new run time shows as m:ss rounded to the nearest second"
+    },
+    "acceptance": [
+      {
+        "id": "slowed-default",
+        "given": {
+          "preset": "slowed-and-reverb",
+          "speed": "0.85",
+          "pitch": "-2",
+          "reverb": "35"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "0.85×"
+          },
+          {
+            "kind": "contains",
+            "value": "−2"
+          },
+          {
+            "kind": "contains",
+            "value": "35%"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ],
+        "files": {
+          "song": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          }
+        }
+      },
+      {
+        "id": "half-speed",
+        "given": {
+          "preset": "slowed-and-reverb",
+          "speed": "0.5",
+          "pitch": "0",
+          "reverb": "0"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "0.50×"
+          },
+          {
+            "kind": "contains",
+            "value": "0 st"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ],
+        "files": {
+          "song": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          }
+        }
+      },
+      {
+        "id": "nightcore-preset",
+        "given": {
+          "preset": "nightcore",
+          "speed": "1.00",
+          "pitch": "5",
+          "reverb": "15"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "1.00×"
+          },
+          {
+            "kind": "contains",
+            "value": "+5"
+          },
+          {
+            "kind": "contains",
+            "value": "15%"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ],
+        "files": {
+          "song": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          }
+        }
+      },
+      {
+        "id": "bad-format-error",
+        "given": {
+          "preset": "slowed-and-reverb",
+          "speed": "0.85",
+          "pitch": "-2",
+          "reverb": "35"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "MP3, WAV, M4A or OGG"
+          }
+        ],
+        "files": {
+          "song": {
+            "name": "notes.txt",
+            "mimeType": "text/plain",
+            "base64": "aGVsbG8="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Decoding, playback and rendering run in the visitor's browser (Web Audio: decodeAudioData, an OfflineAudioContext render, a WAV encoder written in the page). No audio is uploaded; only anonymous aggre"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Slow or speed one uploaded song with chosen reverb and pitch, play the processed version back in the browser, and export the whole track as a WAV whose length equals the source length divided by the speed factor."],"requiresAuth":true,"requiresBilling":true},
+  "publicSalesAllowed": true,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "11eb7eba2263f8c4deea5f87989ee0a342a4ddca931dbe023a87aa6c0920f7a5",
+  "assetPlan": [
+  {
+    "path": "/images/earbuds-on-the-commute.png",
+    "subject": "A man by a train window with one earbud in and a phone in his hand, daylight across his face",
+    "purpose": "",
+    "alt": "A listener by a train window with one earbud in, holding a phone in the daylight",
+    "source": "https://images.pexels.com/photos/7217311/pexels-photo-7217311.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/bearded-man-sitting-inside-a-bus-listening-to-music-7217311/",
+    "license": "pexels-license",
+    "attribution": "Uprising production via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "reverb-and-listening",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "",
+    "caption": "Most slowed edits are first heard on earbuds outside, not on studio monitors."
+  },
+  {
+    "path": "/images/phone-filming-at-night.png",
+    "subject": "Two hands holding a phone horizontally at night, filming a lit stage",
+    "purpose": "",
+    "alt": "Two hands holding a phone up at night to film a lit stage",
+    "source": "https://images.pexels.com/photos/106400/pexels-photo-106400.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/black-smartphone-turned-on-106400/",
+    "license": "pexels-license",
+    "attribution": "vee terzy via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/how-to-make-slowed-and-reverb/",
+    "sectionId": "shaping-for-the-destination",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "",
+    "caption": "A slowed edit made for a clip is heard through a phone speaker, in a room that is not quiet."
+  },
+  {
+    "path": "/images/cassette-j-card.png",
+    "subject": "Two cassette tapes on a wooden surface, one clear with a handwritten label",
+    "purpose": "",
+    "alt": "Two cassette tapes on wood, one with a handwritten label",
+    "source": "https://images.pexels.com/photos/2749585/pexels-photo-2749585.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/close-up-photo-of-two-cassette-tapes-2749585/",
+    "license": "pexels-license",
+    "attribution": "Wallace Chuck via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/chopped-and-screwed-preset/",
+    "sectionId": "preset-character",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "",
+    "caption": "Chopped and screwed began on hand-labelled mixtapes; this preset starts from that tape."
+  },
+  {
+    "path": "/images/entities/preset-slowed-reverb.svg",
+    "subject": "Slowed and reverb",
+    "purpose": "",
+    "alt": "Slowed and reverb",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "preset-slowed-reverb",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/preset-daycore.svg",
+    "subject": "Daycore",
+    "purpose": "",
+    "alt": "Daycore",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "preset-daycore",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/preset-chopped-screwed.svg",
+    "subject": "Chopped and screwed",
+    "purpose": "",
+    "alt": "Chopped and screwed",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "preset-chopped-screwed",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/preset-nightcore.svg",
+    "subject": "Nightcore",
+    "purpose": "",
+    "alt": "Nightcore",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "preset-nightcore",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/preset-deep-room.svg",
+    "subject": "Deep room",
+    "purpose": "",
+    "alt": "Deep room",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "preset-deep-room",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/nightcore-flow-load.svg",
+    "subject": "Load",
+    "purpose": "",
+    "alt": "Load",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "nightcore-flow-load",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/nightcore-flow-shape.svg",
+    "subject": "Shape",
+    "purpose": "",
+    "alt": "Shape",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "nightcore-flow-shape",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/nightcore-flow-save.svg",
+    "subject": "Save",
+    "purpose": "",
+    "alt": "Save",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "nightcore-flow-save",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/nightcore-preset-speed.svg",
+    "subject": "Speed",
+    "purpose": "",
+    "alt": "Speed",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "nightcore-preset-speed",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/nightcore-preset-pitch.svg",
+    "subject": "Pitch",
+    "purpose": "",
+    "alt": "Pitch",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "nightcore-preset-pitch",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/nightcore-preset-reverb.svg",
+    "subject": "Reverb",
+    "purpose": "",
+    "alt": "Reverb",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "nightcore-preset-reverb",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/nightcore-length-4m-120.svg",
+    "subject": "4 minutes 00 seconds",
+    "purpose": "",
+    "alt": "4 minutes 00 seconds",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "nightcore-length-4m-120",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/nightcore-length-330-125.svg",
+    "subject": "3 minutes 30 seconds",
+    "purpose": "",
+    "alt": "3 minutes 30 seconds",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "nightcore-length-330-125",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/nightcore-length-5m-150.svg",
+    "subject": "5 minutes 00 seconds",
+    "purpose": "",
+    "alt": "5 minutes 00 seconds",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "nightcore-length-5m-150",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/nightcore-length-2m-080.svg",
+    "subject": "2 minutes 00 seconds",
+    "purpose": "",
+    "alt": "2 minutes 00 seconds",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "nightcore-length-2m-080",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/preset-slowed-and-reverb.svg",
+    "subject": "Slowed and reverb",
+    "purpose": "",
+    "alt": "Slowed and reverb",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "preset-slowed-and-reverb",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/preset-chopped-and-screwed.svg",
+    "subject": "Chopped and screwed",
+    "purpose": "",
+    "alt": "Chopped and screwed",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "preset-chopped-and-screwed",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/preset-sped-up.svg",
+    "subject": "Sped up",
+    "purpose": "",
+    "alt": "Sped up",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "preset-sped-up",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/reverb-space-effect.svg",
+    "subject": "Reverb",
+    "purpose": "",
+    "alt": "Reverb",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "reverb-space-effect",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/delay-space-effect.svg",
+    "subject": "Delay",
+    "purpose": "",
+    "alt": "Delay",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "delay-space-effect",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/chorus-space-effect.svg",
+    "subject": "Chorus",
+    "purpose": "",
+    "alt": "Chorus",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "chorus-space-effect",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/length-180-speed-080.svg",
+    "subject": "3:00",
+    "purpose": "",
+    "alt": "3:00",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "length-180-speed-080",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/length-180-speed-085.svg",
+    "subject": "3:00",
+    "purpose": "",
+    "alt": "3:00",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "length-180-speed-085",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/length-252-speed-080.svg",
+    "subject": "4:12",
+    "purpose": "",
+    "alt": "4:12",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "length-252-speed-080",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/length-252-speed-085.svg",
+    "subject": "4:12",
+    "purpose": "",
+    "alt": "4:12",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "length-252-speed-085",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/preset-daycore-live.svg",
+    "subject": "Daycore",
+    "purpose": "",
+    "alt": "Daycore",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "preset-daycore-live",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/preset-chopped-live.svg",
+    "subject": "Chopped and screwed",
+    "purpose": "",
+    "alt": "Chopped and screwed",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "preset-chopped-live",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/preset-deep-room-live.svg",
+    "subject": "Deep room",
+    "purpose": "",
+    "alt": "Deep room",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "preset-deep-room-live",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/preset-nightcore-live.svg",
+    "subject": "Nightcore",
+    "purpose": "",
+    "alt": "Nightcore",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "preset-nightcore-live",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/trouble-decode-wav.svg",
+    "subject": "Browser cannot decode the audio",
+    "purpose": "",
+    "alt": "Browser cannot decode the audio",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "trouble-decode-wav",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/trouble-size-40mb.svg",
+    "subject": "File is rejected for size",
+    "purpose": "",
+    "alt": "File is rejected for size",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "trouble-size-40mb",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/trouble-mobile-render.svg",
+    "subject": "Rendering stalls on a phone",
+    "purpose": "",
+    "alt": "Rendering stalls on a phone",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "trouble-mobile-render",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/slowed-and-reverb.svg",
+    "subject": "Slowed and Reverb",
+    "purpose": "",
+    "alt": "Slowed and Reverb",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Slowed and Reverb",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/daycore.svg",
+    "subject": "Daycore",
+    "purpose": "",
+    "alt": "Daycore",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Daycore",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/chopped-and-screwed.svg",
+    "subject": "Chopped and screwed",
+    "purpose": "",
+    "alt": "Chopped and screwed",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Chopped and screwed",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/nightcore.svg",
+    "subject": "Nightcore",
+    "purpose": "",
+    "alt": "Nightcore",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Nightcore",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/free.svg",
+    "subject": "Free",
+    "purpose": "",
+    "alt": "Free",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Free",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pro-monthly.svg",
+    "subject": "Pro monthly",
+    "purpose": "",
+    "alt": "Pro monthly",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Pro monthly",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pro-yearly.svg",
+    "subject": "Pro yearly",
+    "purpose": "",
+    "alt": "Pro yearly",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Pro yearly",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#10323B;--surface:#0A2229;--surface-alt:#123640;--text:#F1ECE2;--secondary:#8FB7BD;--accent:#E8A34A;--on-accent:#0A2229;--line:#4B97A3;--accent-dim:#6E5530;--error:#EF6F6F;--radius:14px;--font-display:'Rozha One',Georgia,'Times New Roman',serif;--font-body:'Karla','Helvetica Neue',Arial,sans-serif}\nhtml{background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.6;-webkit-text-size-adjust:100%;scroll-behavior:smooth}\nbody{margin:0;background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.6;text-wrap:pretty}\nh1,h2{font-family:var(--font-display);font-weight:400;letter-spacing:-0.01em;line-height:1.12;color:var(--text);text-wrap:balance;margin:0}\nh3{font-family:var(--font-body);font-weight:700;letter-spacing:0;line-height:1.3;color:var(--text);margin:0}\np{margin:0}\na{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.18em}\na:hover{color:#F3BE6E;text-decoration-thickness:2px}\n:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}\n::selection{background:var(--accent);color:var(--on-accent)}\n.ss-header{background:var(--background);border-bottom:1px solid var(--line)}\n.ss-hero{background:var(--background)}\n.ss-tool{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);color:var(--text)}\n.ss-tool-part{border-color:var(--line)}\n.ss-drop{background:var(--surface-alt);border:2px dashed var(--line);border-radius:12px;color:var(--text)}\n.ss-drop:hover{border-color:var(--text)}\n.ss-drop.is-over{border-color:var(--accent);background:#164651}\n.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:9px;font-family:var(--font-body);font-weight:700;box-shadow:none;min-height:52px}\n.ss-primary:hover{background:#F0B05A;color:var(--on-accent)}\n.ss-primary:active{background:#D18F33;color:var(--on-accent);transform:translateY(1px)}\n.ss-primary[aria-disabled=true],.ss-primary:disabled{background:var(--accent-dim);color:var(--text);cursor:not-allowed;transform:none}\n.ss-secondary{background:transparent;color:var(--text);border:2px solid var(--line);border-radius:9px;font-family:var(--font-body);font-weight:700;min-height:48px}\n.ss-secondary:hover{border-color:var(--text);background:var(--surface-alt);color:var(--text)}\n.ss-secondary:active{background:var(--surface)}\n.ss-secondary:disabled,.ss-secondary[aria-disabled=true]{border-color:var(--line);color:var(--secondary);opacity:.6}\ninput[type=text],input[type=email],input[type=search],input[type=number],textarea,select{background:var(--surface-alt);color:var(--text);border:2px solid var(--line);border-radius:9px;font-family:var(--font-body);min-height:48px}\ninput:hover,textarea:hover,select:hover{border-color:var(--text)}\ninput:focus-visible,textarea:focus-visible,select:focus-visible{border-color:var(--accent)}\ninput[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--error)}\ninput[type=range]{accent-color:var(--accent);background:transparent;border:0;min-height:44px}\ninput[type=range]:focus-visible{outline-offset:6px}\noutput,.ss-field-value{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:700}\ntable{border-color:var(--line)}\nth{color:var(--secondary);font-weight:700}\ntd,th{border-color:var(--line)}\ncaption{color:var(--secondary)}\ncode{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--surface-alt);padding:.1em .35em;border-radius:4px}\n@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}",
+  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "slowed-reverb-engine"
+  ],
+  "authE2E": true,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Rozha+One:wght@400;700&display=swap"],
+  "ogImage": "/images/earbuds-on-the-commute.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Make it",
+    "links": [
+      {
+        "label": "Slowed and Reverb",
+        "href": "/"
+      },
+      {
+        "label": "Nightcore Maker",
+        "href": "/nightcore-maker/"
+      },
+      {
+        "label": "Sped Up Song Maker",
+        "href": "/sped-up-song-maker/"
+      },
+      {
+        "label": "Daycore Maker",
+        "href": "/daycore-maker/"
+      },
+      {
+        "label": "Reverb Adder",
+        "href": "/reverb-adder/"
+      },
+      {
+        "label": "Chopped and Screwed",
+        "href": "/chopped-and-screwed-preset/"
+      },
+      {
+        "label": "Studio",
+        "href": "/slowed-and-reverb-studio/"
+      }
+    ]
+  },
+  {
+    "title": "Learn",
+    "links": [
+      {
+        "label": "How to Make Slowed and Reverb",
+        "href": "/how-to-make-slowed-and-reverb/"
+      }
+    ]
+  },
+  {
+    "title": "Your account",
+    "links": [
+      {
+        "label": "Account",
+        "href": "/account/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Refund Policy",
+        "href": "/refunds/"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Request a Refund",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "Slowed and Reverb is an independent site run by its owner and is not affiliated with TikTok, YouTube, Spotify or any record label or rights holder. Your song is processed in your browser and never uploaded; export only audio you have the right to use."
 }
