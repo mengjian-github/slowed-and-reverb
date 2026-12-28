@@ -50,6 +50,7 @@ type Phase = "arrive" | "working" | "result" | "error";
 
 type Preset = {
   id: string;
+  value: string;
   label: string;
   settings: SlowSettings;
 };
@@ -178,16 +179,22 @@ export function SlowTool({
 
   const presets = useMemo<Preset[]>(
     () => [
+      // `value` is the option value the tool spec's acceptance samples set
+      // ("slowed-and-reverb", "sped-up", "chopped-and-screwed"); the internal
+      // id stays as the panel's own open-on key.
       ...(openedOnSped
-        ? [{ id: "sped", label: "Sped up", settings: { speed: 1.15, pitch: 0, reverb: 15 } }]
+        ? [{ id: "sped", value: "sped-up", label: "Sped up", settings: { speed: 1.15, pitch: 0, reverb: 15 } }]
         : []),
-      { id: "slowed", label: strings.presetSlowed, settings: { speed: 0.85, pitch: -2, reverb: 35 } },
-      { id: "daycore", label: strings.presetDaycore, settings: { speed: 0.7, pitch: -3, reverb: 35 } },
-      { id: "chopped", label: strings.presetChopped, settings: { speed: 0.75, pitch: -4, reverb: 45 } },
-      { id: "nightcore", label: strings.presetNightcore, settings: { speed: 1, pitch: 5, reverb: 15 } },
-      { id: "deep", label: strings.presetDeep, settings: { speed: 0.6, pitch: -1, reverb: 80 } },
+      { id: "slowed", value: "slowed-and-reverb", label: strings.presetSlowed, settings: { speed: 0.85, pitch: -2, reverb: 35 } },
+      { id: "daycore", value: "daycore", label: strings.presetDaycore, settings: { speed: 0.7, pitch: -3, reverb: 35 } },
+      { id: "chopped", value: "chopped-and-screwed", label: strings.presetChopped, settings: { speed: 0.75, pitch: -4, reverb: 45 } },
+      { id: "nightcore", value: "nightcore", label: strings.presetNightcore, settings: { speed: 1, pitch: 5, reverb: 15 } },
+      { id: "deep", value: "deep", label: strings.presetDeep, settings: { speed: 0.6, pitch: -1, reverb: 80 } },
+      ...(spaceOnly
+        ? [{ id: "space", value: "space", label: strings.presetSpace ?? "Reverb only", settings: { speed: 1, pitch: 0, reverb: 30 } }]
+        : []),
     ],
-    [openedOnSped, strings],
+    [openedOnSped, spaceOnly, strings],
   );
 
   useEffect(() => {
@@ -669,7 +676,6 @@ return (
         </summary>
         <div className="settings-body">
           <p className="tool-flow">Drop a song → press {prompt} → export WAV</p>
-          {!spaceOnly && (
           <div className="presets" role="radiogroup" aria-label={strings.presets} data-tool-input="preset">
             {presets.map((preset) => (
               <label
@@ -679,11 +685,17 @@ return (
                 <input
                   type="radio"
                   name="preset"
-                  value={preset.id}
+                  value={preset.value}
                   className="chip-radio"
                   checked={presetId === preset.id}
                   onChange={() => {
-                    const speed = touchedRef.current ? settings.speed : preset.settings.speed;
+                    // The reverb-adder variant pins speed at 1×: a preset
+                    // there only brings pitch and reverb.
+                    const speed = spaceOnly
+                      ? 1
+                      : touchedRef.current
+                        ? settings.speed
+                        : preset.settings.speed;
                     setSettings({ ...preset.settings, speed });
                     setPresetId(preset.id);
                     if (result) setStatus(strings.statusAgain);
@@ -696,7 +708,6 @@ return (
               </label>
             ))}
           </div>
-          )}
           <div className="sliders">
             <div className="slider">
               <label htmlFor="speed">

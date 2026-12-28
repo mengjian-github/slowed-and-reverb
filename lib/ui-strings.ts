@@ -25,6 +25,7 @@ const en = {
   filePrivacy: "Runs in this tab. Nothing is uploaded.",
   presets: "Sound",
   presetSlowed: "Slowed and reverb",
+  presetSpace: "Reverb only",
   presetDaycore: "Daycore",
   presetChopped: "Chopped and screwed",
   presetNightcore: "Nightcore",

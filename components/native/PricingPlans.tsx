@@ -166,8 +166,6 @@ export function PlanEntryOffer() {
               `Free gives ${byId("free")!.exportsPerDay} exports a day, ${byId("free")!.longestMinutes}-minute tracks, ${byId("free")!.versionsPerExport} version and a ${byId("free")!.bitDepth}-bit WAV`,
             byId("pro") &&
               `Pro gives ${byId("pro")!.exportsPerDay} exports a day, ${byId("pro")!.longestMinutes}-minute tracks, ${byId("pro")!.versionsPerExport} versions, a ${byId("pro")!.bitDepth}-bit WAV and ${byId("pro")!.savedPresets} saved presets`,
-            byId("studio") &&
-              `Studio, $${byId("studio")!.price} a month, gives ${byId("studio")!.exportsPerDay} exports a day, ${byId("studio")!.longestMinutes}-minute tracks and ${byId("studio")!.savedPresets} saved presets`,
           ]
             .filter(Boolean)
             .join("; ")

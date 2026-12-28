@@ -1756,7 +1756,6 @@
     "requiresBilling": true
   },
   "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -2629,5 +2628,15 @@
       ]
     }
   ],
-  "footerNote": "Slowed and Reverb is an independent site run by its owner and is not affiliated with TikTok, YouTube, Spotify or any record label or rights holder. Your song is processed in your browser and never uploaded; export only audio you have the right to use."
+  "footerNote": "Slowed and Reverb is an independent site run by its owner and is not affiliated with TikTok, YouTube, Spotify or any record label or rights holder. Your song is processed in your browser and never uploaded; export only audio you have the right to use.",
+  "analyticsTags": {
+    "ga4": "G-R3NNXJN6KF",
+    "clarity": "zqejy4tpob",
+    "cloudflare": "a2837ee5971246e29d330417d53a6802",
+    "gtm": "GTM-T47LF3K5",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "slowed-and-reverb.com"
+    }
+  }
 }

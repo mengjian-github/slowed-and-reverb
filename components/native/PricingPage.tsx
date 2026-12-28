@@ -42,21 +42,6 @@ const MONTHLY: PlanCard[] = [
     ctaHref: "/api/pay/checkout?plan=pro",
     recommended: true,
   },
-  {
-    id: "studio",
-    name: "Studio",
-    price: "$11.99",
-    period: "a month",
-    note: "Cancel before the next renewal date.",
-    summary: "For long mixes and full DJ sets.",
-    points: [
-      "Several videos in one evening, without hitting a ceiling",
-      "Presets for every project, so a client's look comes back in one click",
-      "The commercial licence that covers a client upload",
-    ],
-    ctaLabel: "Get Studio — $11.99 a month",
-    ctaHref: "/api/pay/checkout?plan=studio",
-  },
 ];
 
 const ANNUAL: PlanCard[] = [
@@ -68,30 +53,19 @@ const ANNUAL: PlanCard[] = [
     period: "a year",
     note: "$5.41 a month, billed once — $12.98 less than twelve months at the regular $6.49 monthly price; against the intro year ($2.99 first month, then $6.49 a month), it is $9.48 less.",
     summary: "The Pro limits, paid once for the year.",
-    points: MONTHLY[1].points,
+    points: MONTHLY.find((card) => card.id === "pro")!.points,
     ctaLabel: "Get Pro yearly — $64.90 a year",
     ctaHref: "/api/pay/checkout?plan=pro-annual",
     recommended: true,
   },
-  {
-    id: "studio-annual",
-    name: "Studio yearly",
-    price: "$119.90",
-    period: "a year",
-    note: "$9.99 a month, billed once — $23.98 less than twelve months at the regular $11.99 monthly price.",
-    summary: "A year of long exports and full sets.",
-    points: MONTHLY[2].points,
-    ctaLabel: "Get Studio yearly — $119.90 a year",
-    ctaHref: "/api/pay/checkout?plan=studio-annual",
-  },
 ];
 
-const COMPARE: { label: string; free: string; pro: string; studio: string }[] = [
-  { label: "Exports a day", free: "10", pro: "200", studio: "600" },
-  { label: "Longest track", free: "10 minutes", pro: "30 minutes", studio: "60 minutes" },
-  { label: "Versions per export", free: "1", pro: "4", studio: "4" },
-  { label: "Saved presets", free: "—", pro: "20", studio: "100" },
-  { label: "Download", free: "16-bit WAV", pro: "24-bit WAV", studio: "24-bit WAV" },
+const COMPARE: { label: string; free: string; pro: string }[] = [
+  { label: "Exports a day", free: "10", pro: "200" },
+  { label: "Longest track", free: "10 minutes", pro: "30 minutes" },
+  { label: "Versions per export", free: "1", pro: "4" },
+  { label: "Saved presets", free: "—", pro: "20" },
+  { label: "Download", free: "16-bit WAV", pro: "24-bit WAV" },
 ];
 
 export function PricingPage({ content, config }: NativeRouteProps) {
@@ -157,7 +131,6 @@ export function PricingPage({ content, config }: NativeRouteProps) {
                     <th scope="col">Limit</th>
                     <th scope="col">Free</th>
                     <th scope="col">Pro</th>
-                    <th scope="col">Studio</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -166,7 +139,6 @@ export function PricingPage({ content, config }: NativeRouteProps) {
                       <th scope="row">{row.label}</th>
                       <td>{row.free}</td>
                       <td>{row.pro}</td>
-                      <td>{row.studio}</td>
                     </tr>
                   ))}
                 </tbody>

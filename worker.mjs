@@ -608,7 +608,7 @@ async function productsFor(env) {
   return out;
 }
 
-// A first-time-buyer intro price: $1 for the first month of Pro. Stripe's
+// A first-time-buyer intro price: $2.99 for the first month of Pro ($6.49 - $3.50). Stripe's
 // promotion code carries the first_time_transaction restriction, so a buyer
 // who cancels does not get it again. Stored once per mode in D1.
 async function introPromo(env) {
@@ -617,10 +617,10 @@ async function introPromo(env) {
   const row = await env.DB.prepare("SELECT value FROM settings WHERE key = ?1").bind(key).first();
   if (row?.value) return row.value;
   const coupon = await stripe(env, "coupons", {
-    amount_off: 500,
+    amount_off: 350,
     currency: "usd",
     duration: "once",
-    name: "Pro: $1 first month",
+    name: "Pro: $2.99 first month",
     "metadata[shipsite_project_id]": String(env.SHIPSITE_PROJECT_ID ?? ""),
     "metadata[shipsite_tier_id]": "pro",
   });
