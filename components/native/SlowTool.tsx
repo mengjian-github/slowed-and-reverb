@@ -35,6 +35,7 @@ import {
   REVERB,
   SPEED,
   encodeWav16,
+  encodeWav24,
   formatBytes,
   formatClock,
   pitchShiftChannel,
@@ -54,10 +55,15 @@ type Preset = {
 };
 
 const LIMIT_BYTES = 40 * 1024 * 1024;
-const DAILY_EXPORTS = 10;
+const MONTHLY_EXPORTS = 3;
 /** The free plan's longest track, in minutes — the number the Worker enforces (worker.mjs free plan). */
 const FREE_MINUTES = 10;
 const EXPORT_KEY = "slowed-and-reverb-exports";
+
+/** The calendar month, YYYY-MM: the free counter resets on the 1st, like the Worker's counter. */
+function monthKey(): string {
+  return new Date().toISOString().slice(0, 7);
+}
 
 function today(): string {
   return new Date().toISOString().slice(0, 10);
@@ -68,7 +74,7 @@ function readExportCount(): number {
     const raw = window.localStorage.getItem(EXPORT_KEY);
     if (!raw) return 0;
     const parsed = JSON.parse(raw) as { date?: string; count?: number };
-    if (parsed.date !== today()) return 0;
+    if (parsed.date !== monthKey()) return 0;
     return typeof parsed.count === "number" ? parsed.count : 0;
   } catch {
     return 0;
@@ -77,7 +83,7 @@ function readExportCount(): number {
 
 function writeExportCount(count: number): void {
   try {
-    window.localStorage.setItem(EXPORT_KEY, JSON.stringify({ date: today(), count }));
+    window.localStorage.setItem(EXPORT_KEY, JSON.stringify({ date: monthKey(), count }));
   } catch {
     /* a browser with storage off still renders; the count simply is not kept */
   }
@@ -157,7 +163,8 @@ export function SlowTool({
   const [exported, setExported] = useState(false);
   // Which free limit was just met ("daily_export" | "length_limit"): its LimitCard
   // (the funnel's limit-moment paywall) renders under the error line.
-  const [limitHit, setLimitHit] = useState<"daily_export" | "length_limit" | null>(null);
+  const [limitHit, setLimitHit] = useState<"monthly_limit" | "length_limit" | null>(null);
+  const [countdown, setCountdown] = useState<number | null>(null);
 
   const contextRef = useRef<AudioContext | null>(null);
   const sourceRef = useRef<AudioBufferSourceNode | null>(null);
@@ -471,6 +478,7 @@ export function SlowTool({
     // unlocks the tool without a sign-in. When the Worker cannot answer (a
     // static copy of the site) the local counter keeps the free allowance.
     let claimed = false;
+    let paid = false;
     try {
       const response = await fetch("/api/export/claim", {
         method: "POST",
@@ -478,15 +486,16 @@ export function SlowTool({
         body: JSON.stringify({ seconds: result.seconds, jobId: crypto.randomUUID() }),
       });
       if (response.ok) {
-        const payload = (await response.json()) as { allowed?: boolean; reason?: string };
+        const payload = (await response.json()) as { allowed?: boolean; reason?: string; plan?: string };
         if (payload.allowed === false) {
-          const reason = payload.reason === "length_limit" ? "length_limit" : "daily_export";
+          const reason = payload.reason === "length_limit" ? "length_limit" : "monthly_limit";
           track("limit_reached", { tool: "slow-a-song", limit: reason });
           setLimitHit(reason);
           setError(reason === "length_limit" ? strings.limitTooLong : strings.limitReached);
           return;
         }
         claimed = payload.allowed === true;
+        paid = payload.plan === "pro" || payload.plan === "studio";
       }
     } catch {
       claimed = false;
@@ -494,12 +503,22 @@ export function SlowTool({
     let used = 0;
     if (!claimed) {
       used = readExportCount();
-      if (used >= DAILY_EXPORTS) {
-        track("limit_reached", { tool: "slow-a-song", limit: "daily_export" });
-        setLimitHit("daily_export");
+      if (used >= MONTHLY_EXPORTS) {
+        track("limit_reached", { tool: "slow-a-song", limit: "monthly_limit" });
+        setLimitHit("monthly_limit");
         setError(strings.limitReached);
         return;
       }
+    }
+    // The free plan waits out a short countdown before its export starts
+    // (the pricing contract's countdownSeconds: 3); a paid plan starts at once
+    // and exports at 24 bits instead of 16.
+    if (!paid) {
+      for (let n = 3; n >= 1; n -= 1) {
+        setCountdown(n);
+        await new Promise((r) => setTimeout(r, 1000));
+      }
+      setCountdown(null);
     }
     setStatus(strings.statusExporting);
     await tick(30);
@@ -509,7 +528,7 @@ export function SlowTool({
       for (let channel = 0; channel < buffer.numberOfChannels; channel += 1) {
         channels.push(buffer.getChannelData(channel));
       }
-      const blob = encodeWav16(channels, buffer.sampleRate);
+      const blob = paid ? encodeWav24(channels, buffer.sampleRate) : encodeWav16(channels, buffer.sampleRate);
       const base = (file?.name ?? "song").replace(/\.[^.]+$/, "").replace(/[^a-z0-9-_]+/gi, "-").slice(0, 60);
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
@@ -538,7 +557,9 @@ export function SlowTool({
   const settingsText = (speed: number) => `${speed.toFixed(2)}×`;
 const describeSettings = (settings: SlowSettings) => `${settingsText(settings.speed)} · ${signedSt(settings.pitch)} st · ${settings.reverb}%`;
   const settingsSummary = describeSettings(settings);
-  const actionLabel = settings.speed > 1 ? "Speed it up" : settings.speed === 1 ? "Apply effects" : strings.startReady;
+  const actionLabel = ready
+    ? settings.speed > 1 ? "Speed it up" : settings.speed === 1 ? "Apply effects" : strings.startReady
+    : strings.startNotReady;
   const workingLabel = settings.speed > 1 ? "Speeding it up" : settings.speed === 1 ? "Applying effects" : strings.startWorking;
   const againLabel = settings.speed > 1 ? "Speed up again" : settings.speed === 1 ? "Apply again" : strings.startAgain;
   const prompt = result ? againLabel : actionLabel;
@@ -813,6 +834,12 @@ return (
         </p>
       ) : null}
 
+      {countdown !== null ? (
+        <p className="status" role="status">
+          Exporting in {countdown}…
+        </p>
+      ) : null}
+
       {limitHit ? (
         <LimitCard
           variant={VARIANT}
@@ -821,12 +848,12 @@ return (
           limit={
             limitHit === "length_limit"
               ? { free: FREE_MINUTES, paid: 30, unit: "minute" }
-              : { free: DAILY_EXPORTS, paid: null, unit: "" }
+              : { free: MONTHLY_EXPORTS, paid: 100, unit: "export" }
           }
           freeLabel="Free"
           paidLabel="Pro"
           unlimitedLabel="Unlimited"
-          formatValue={(value) => (limitHit === "length_limit" ? `${value} min` : `${value}/day`)}
+          formatValue={(value) => (limitHit === "length_limit" ? `${value} min` : `${value}/month`)}
           workaround={strings.limitReached}
         />
       ) : null}
@@ -902,7 +929,7 @@ return (
             </button>
           </div>
           <p id="export-duration-note" className="file-meta result-file">
-            Export limits apply to the finished track. Free allows up to {FREE_MINUTES} minutes, Pro 30 minutes and Studio 60 minutes.
+            Export limits apply to the finished track. Free allows up to {FREE_MINUTES} minutes, Pro 30 minutes.
           </p>
           <p className="file-meta result-file">
             {strings.resultFile} · {formatBytes(wavBytes)} · {formatClock(result.seconds)}
@@ -918,8 +945,8 @@ return (
           moment="result"
           variant={VARIANT}
           offer={PRO_OFFER}
-          title="Your track is ready. Pro gives you more of these, every day."
-          bullets={["30 exports a day", "30-minute tracks", "More saved presets"]}
+          title="Your track is ready. Pro gives you 100 of these a month."
+          bullets={["3 exports a month on Free — 100 on Pro", "30-minute tracks (Free stops at 10)", "24-bit WAV plus MP3, and 50 saved presets"]}
         />
       ) : null}
 
@@ -928,8 +955,8 @@ return (
           moment="export"
           variant={VARIANT}
           offer={PRO_OFFER}
-          title="Your WAV is saved. Pro gives you more of these."
-          bullets={["30 exports a day", "30-minute tracks", "More saved presets"]}
+          title="Your WAV is saved. Pro gives you 100 of these a month."
+          bullets={["3 exports a month on Free — 100 on Pro", "30-minute tracks (Free stops at 10)", "24-bit WAV plus MP3, and 50 saved presets"]}
         />
       ) : null}
     </div>

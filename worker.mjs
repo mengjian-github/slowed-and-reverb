@@ -57,53 +57,71 @@ const TIERS = {
     name: "Free",
     price: 0,
     period: "month",
-    exportsPerDay: 10,
+    exportsPerMonth: 3,
     longestMinutes: 10,
+    maxSizeMB: 40,
     versionsPerExport: 1,
     bitDepth: 16,
     formats: ["wav"],
     savedPresets: 0,
     commercialLicence: false,
     bothFormats: false,
+    countdownSeconds: 3,
   },
   pro: {
     id: "pro",
     name: "Pro",
-    price: 6,
+    price: 6.49,
     period: "month",
-    introPrice: 1,
-    annualPrice: 60,
-    exportsPerDay: 200,
+    introPrice: 2.99,
+    annualPrice: 64.9,
+    exportsPerMonth: 100,
     longestMinutes: 30,
+    maxSizeMB: 150,
     versionsPerExport: 4,
     bitDepth: 24,
-    formats: ["wav"],
-    savedPresets: 20,
+    formats: ["wav", "mp3"],
+    savedPresets: 50,
     commercialLicence: true,
-    bothFormats: false,
+    bothFormats: true,
+    countdownSeconds: 0,
   },
+  // Studio stopped selling on 2026-12-28 (the pricing contract): no new
+  // checkout, no new Stripe price. The rows and numbers stay so existing
+  // subscribers keep what they bought while they keep paying.
   studio: {
     id: "studio",
     name: "Studio",
-    price: 12,
+    price: 11.99,
     period: "month",
-    annualPrice: 120,
-    exportsPerDay: 600,
-    longestMinutes: 60,
+    annualPrice: 119.9,
+    discontinued: true,
+    exportsPerMonth: 18000,
+    longestMinutes: 120,
+    maxSizeMB: 500,
     versionsPerExport: 4,
     bitDepth: 24,
-    formats: ["wav"],
+    formats: ["wav", "mp3"],
     savedPresets: 100,
     commercialLicence: true,
     bothFormats: true,
+    countdownSeconds: 0,
   },
 };
 
+// Legacy Pro subscribers (bought before the 2026-12-28 contract change) keep
+// what they bought — 200 exports a day, 24-bit WAV — for as long as they keep
+// paying. A plan granted before this date reads the legacy limits.
+const LEGACY_CUTOFF = "2026-12-28";
+const LEGACY_PRO_LIMITS = { exportsPerMonth: 6000, longestMinutes: 30, maxSizeMB: 150, versionsPerExport: 4, bitDepth: 24, formats: ["wav"], savedPresets: 20 };
+
 const PLAN_ROWS = {
-  "pro-month": { tierId: "pro", period: "month", amount: 600, interval: "month" },
-  "pro-year": { tierId: "pro", period: "year", amount: 6000, interval: "year" },
-  "studio-month": { tierId: "studio", period: "month", amount: 1200, interval: "month" },
-  "studio-year": { tierId: "studio", period: "year", amount: 12000, interval: "year" },
+  "pro-month": { tierId: "pro", period: "month", amount: 649, interval: "month" },
+  "pro-year": { tierId: "pro", period: "year", amount: 6490, interval: "year" },
+  // Studio's rows match the live renewal prices only: legacy subscribers keep
+  // renewing, but new studio checkout is refused in /api/pay/checkout.
+  "studio-month": { tierId: "studio", period: "month", amount: 1199, interval: "month" },
+  "studio-year": { tierId: "studio", period: "year", amount: 11990, interval: "year" },
 };
 
 function planRowFor(planId, period) {
@@ -125,18 +143,30 @@ function planRowFor(planId, period) {
   return null;
 }
 
-function tierLimits(tierId) {
+// The limits a tier allows under the 2026-12-28 pricing contract. A Pro plan
+// bought before that date (planStartedAt before LEGACY_CUTOFF) keeps what it
+// bought: the legacy Pro limits, for as long as the subscription stays active.
+function tierLimits(tierId, planStartedAt) {
   const plan = TIERS[tierId] ?? TIERS.free;
+  const legacy =
+    tierId === "pro" &&
+    typeof planStartedAt === "string" &&
+    planStartedAt !== "" &&
+    planStartedAt < LEGACY_CUTOFF;
+  const source = legacy ? { ...plan, ...LEGACY_PRO_LIMITS } : plan;
   return {
-    tier: plan.id,
-    exportsPerDay: plan.exportsPerDay,
-    longestMinutes: plan.longestMinutes,
-    versionsPerExport: plan.versionsPerExport,
-    bitDepth: plan.bitDepth,
-    formats: plan.formats,
-    savedPresets: plan.savedPresets,
-    commercial_licence: plan.commercialLicence === true,
-    both_formats_in_one_export: plan.bothFormats === true,
+    tier: source.id,
+    exportsPerMonth: source.exportsPerMonth,
+    monthly_limit: source.exportsPerMonth,
+    longestMinutes: source.longestMinutes,
+    maxSizeMB: source.maxSizeMB,
+    versionsPerExport: source.versionsPerExport,
+    bitDepth: source.bitDepth,
+    formats: source.formats,
+    savedPresets: source.savedPresets,
+    commercial_licence: source.commercialLicence === true,
+    both_formats_in_one_export: source.bothFormats === true,
+    countdownSeconds: source.countdownSeconds ?? 0,
   };
 }
 
@@ -156,24 +186,27 @@ function plansPayload(env) {
       {
         id: "pro",
         name: "Pro",
-        price: 6,
+        price: 6.49,
         period: "month",
-        annualPrice: 60,
-        introPrice: 1,
+        annualPrice: 64.9,
+        introPrice: 2.99,
         introPeriod: "month",
         ...tierLimits("pro"),
         checkout: "/api/pay/checkout?plan=pro",
         checkoutAnnual: "/api/pay/checkout?plan=pro&period=year",
       },
       {
+        // Studio keeps its name and limits for the subscribers it still renews;
+        // new checkout is refused (checkout: null), so no new visitor buys it.
         id: "studio",
         name: "Studio",
-        price: 12,
+        price: 11.99,
         period: "month",
-        annualPrice: 120,
+        annualPrice: 119.9,
+        discontinued: true,
         ...tierLimits("studio"),
-        checkout: "/api/pay/checkout?plan=studio",
-        checkoutAnnual: "/api/pay/checkout?plan=studio&period=year",
+        checkout: null,
+        checkoutAnnual: null,
       },
     ],
   };
@@ -187,6 +220,19 @@ function nowIso() {
 
 function todayKey() {
   return new Date().toISOString().slice(0, 10);
+}
+
+// Export allowance counts per calendar month (YYYY-MM), per the 2026-12-28
+// pricing contract: 3 whole-song exports a month on Free, 100 on Pro.
+function monthKey() {
+  return new Date().toISOString().slice(0, 7);
+}
+
+function nextMonthReset() {
+  const next = new Date();
+  next.setUTCFullYear(next.getUTCFullYear() + (next.getUTCMonth() === 11 ? 1 : 0), (next.getUTCMonth() + 1) % 12, 1);
+  next.setUTCHours(0, 0, 0, 0);
+  return next.toISOString();
 }
 
 function resetsAt() {
@@ -339,7 +385,7 @@ async function planDetailsFor(env, ids) {
   let best = null;
   for (const id of [...new Set((ids ?? []).filter(Boolean))]) {
     const row = await env.DB.prepare(
-      "SELECT id, tier, status, plan_id, period, stripe_customer_id, stripe_subscription_id, current_period_end, cancel_at_period_end FROM visitors WHERE id = ?1",
+      "SELECT id, tier, status, plan_id, period, stripe_customer_id, stripe_subscription_id, current_period_end, cancel_at_period_end, (SELECT MIN(created_at) FROM payment_orders WHERE payment_orders.visitor_id = visitors.id AND payment_orders.status = 'paid') AS plan_started_at FROM visitors WHERE id = ?1",
     )
       .bind(id)
       .first();
@@ -368,8 +414,10 @@ async function tierForRequest(env, request, visitorId) {
 
 function planAmount(tierId, period) {
   const interval = period === "year" ? "year" : "month";
-  const row = PLAN_ROWS.find((item) => item.tierId === tierId && item.interval === interval);
-  return row ? row.amount / 100 : null;
+  for (const row of Object.values(PLAN_ROWS)) {
+    if (row.tierId === tierId && row.interval === interval) return row.amount / 100;
+  }
+  return null;
 }
 
 // The tables this Worker reads, as the migration creates them: a database
@@ -466,8 +514,18 @@ async function ensureVisitor(env, id) {
   return { id, tier: "free", plan_id: null, period: null, status: "free" };
 }
 
+// When this visitor's paid plan started (earliest paid checkout), so a Pro
+// plan bought before LEGACY_CUTOFF keeps its legacy limits.
+async function planStartedAtFor(env, tierId, visitorId) {
+  if (tierId === "free") return null;
+  const row = await env.DB.prepare(
+    "SELECT MIN(created_at) AS started FROM payment_orders WHERE visitor_id = ?1 AND status = 'paid'",
+  ).bind(visitorId).first();
+  return row?.started ?? null;
+}
+
 async function usageFor(env, id) {
-  const row = await env.DB.prepare("SELECT count FROM export_usage WHERE visitor_id = ?1 AND day = ?2").bind(id, todayKey()).first();
+  const row = await env.DB.prepare("SELECT count FROM export_usage WHERE visitor_id = ?1 AND day = ?2").bind(id, monthKey()).first();
   return row?.count ?? 0;
 }
 
@@ -510,10 +568,15 @@ async function findPrice(env, tierId, interval, amount) {
   const products = await stripeList(env, "products?active=true&limit=100");
   // An annual tier is its own product in the pricing contract (pro-annual), so
   // a yearly row looks there as well as at the monthly product.
+  const project = String(env.SHIPSITE_PROJECT_ID ?? "").trim();
   const wanted = interval === "year" ? [tierId, `${tierId}-annual`] : [tierId];
-  const candidates = (products.data ?? []).filter(
-    (item) => wanted.includes(item?.metadata?.shipsite_tier_id) || wanted.includes(item?.metadata?.tier),
-  );
+  // Only this project's own catalog: another site's identical tier is never
+  // charged, however well it matches on tier, price and interval.
+  const candidates = (products.data ?? []).filter((item) => {
+    const meta = item?.metadata ?? {};
+    if (project && String(meta.shipsite_project_id ?? "").trim() !== project) return false;
+    return wanted.includes(meta.shipsite_tier_id) || wanted.includes(meta.tier);
+  });
   for (const product of candidates) {
     const prices = await stripeList(env, `prices?active=true&limit=100&product=${encodeURIComponent(product.id)}`);
     const match = (prices.data ?? []).find(
@@ -779,46 +842,47 @@ async function handleApi(request, env, url) {
 
   if (path === "/api/export/claim" && method === "POST") {
     const body = await request.json().catch(() => ({}));
-    const seconds = Number(body?.seconds ?? 0);
-    const tierId = await tierForRequest(env, request, visitor.id);
-    const limits = tierLimits(tierId);
+    const limits = tierLimits(tierId, await planStartedAtFor(env, tierId, visitor.id));
     const used = await usageFor(env, visitor.id);
+    const seconds = Number(body?.seconds ?? 0);
+    const sizeMB = Number(body?.sizeMB ?? 0);
     const withinLength = !Number.isFinite(seconds) || seconds <= limits.longestMinutes * 60;
+    const withinSize = !Number.isFinite(sizeMB) || sizeMB <= limits.maxSizeMB;
     const settle = async (outcome, hit) => {
       if (/headlesschrome|playwright|probe/i.test(request.headers.get("user-agent") ?? "")) return;
       await settleTrialTask(env, {
-        stableJobId: stableJobIdFor(body, visitor.id, todayKey(), used + 1),
+        stableJobId: stableJobIdFor(body, visitor.id, monthKey(), used + 1),
         access: tierId === "free" ? "free" : "paid",
         outcome,
-        allowance: tierId === "free" ? limits.exportsPerDay * 30 : null,
+        allowance: tierId === "free" ? limits.exportsPerMonth : null,
         hit,
       });
     };
-    if (!withinLength) {
+    if (!withinLength || !withinSize) {
       await settle("error", 0);
       return json(
         {
           allowed: false,
-          reason: "length_limit",
+          reason: withinLength ? "size_limit" : "length_limit",
           ...limits,
-          remaining: Math.max(0, limits.exportsPerDay - used),
-          daily_limit: limits.exportsPerDay,
-          resets_at: resetsAt(),
+          remaining: Math.max(0, limits.exportsPerMonth - used),
+          monthly_limit: limits.exportsPerMonth,
+          resets_at: nextMonthReset(),
         },
         200,
         cookie,
       );
     }
-    if (used >= limits.exportsPerDay) {
+    if (used >= limits.exportsPerMonth) {
       await settle("error", 0);
       return json(
         {
           allowed: false,
-          reason: "daily_limit",
+          reason: "monthly_limit",
           ...limits,
           remaining: 0,
-          daily_limit: limits.exportsPerDay,
-          resets_at: resetsAt(),
+          monthly_limit: limits.exportsPerMonth,
+          resets_at: nextMonthReset(),
         },
         200,
         cookie,
@@ -826,15 +890,16 @@ async function handleApi(request, env, url) {
     }
     await env.DB.prepare(
       "INSERT INTO export_usage (visitor_id, day, count) VALUES (?1, ?2, 1) ON CONFLICT(visitor_id, day) DO UPDATE SET count = count + 1",
-    ).bind(visitor.id, todayKey()).run();
-    await settle("ok", tierId === "free" && used + 1 === limits.exportsPerDay ? 1 : 0);
+    ).bind(visitor.id, monthKey()).run();
+    await settle("ok", tierId === "free" && used + 1 === limits.exportsPerMonth ? 1 : 0);
     return json(
       {
         allowed: true,
+        plan: tierId,
         ...limits,
-        remaining: Math.max(0, limits.exportsPerDay - (used + 1)),
-        daily_limit: limits.exportsPerDay,
-        resets_at: resetsAt(),
+        remaining: Math.max(0, limits.exportsPerMonth - (used + 1)),
+        monthly_limit: limits.exportsPerMonth,
+        resets_at: nextMonthReset(),
       },
       200,
       cookie,
@@ -843,15 +908,15 @@ async function handleApi(request, env, url) {
 
   if (path === "/api/export/usage" && method === "GET") {
     const tierId = await tierForRequest(env, request, visitor.id);
-    const limits = tierLimits(tierId);
+    const limits = tierLimits(tierId, await planStartedAtFor(env, tierId, visitor.id));
     const used = await usageFor(env, visitor.id);
     return json(
       {
         ...limits,
         used,
-        remaining: Math.max(0, limits.exportsPerDay - used),
-        daily_limit: limits.exportsPerDay,
-        resets_at: resetsAt(),
+        remaining: Math.max(0, limits.exportsPerMonth - used),
+        monthly_limit: limits.exportsPerMonth,
+        resets_at: nextMonthReset(),
       },
       200,
       cookie,
@@ -870,7 +935,7 @@ async function handleApi(request, env, url) {
       const name = String(body?.name ?? "").trim().slice(0, 80);
       if (!name) return json({ error: "name_required" }, 400, cookie);
       const record = await ensureVisitor(env, visitor.id);
-      const limit = record.tier === "studio" ? 100 : record.tier === "pro" ? 20 : 0;
+      const limit = tierLimits(record.tier).savedPresets;
       if (limit === 0) return json({ error: "presets_not_in_plan", limit: 0 }, 403, cookie);
       const count = await env.DB.prepare("SELECT COUNT(*) AS n FROM presets WHERE visitor_id = ?1").bind(visitor.id).first();
       if ((count?.n ?? 0) >= limit) return json({ error: "preset_limit", limit }, 403, cookie);
@@ -898,8 +963,9 @@ async function handleApi(request, env, url) {
     if (account) {
       const details = await planDetailsFor(env, [visitor.id, account.visitor_id]);
       if (TIERS[details?.tier]) tierId = details.tier;
+      var startedAt = details?.plan_started_at ?? null;
     }
-    return json({ ...plansPayload(env), visitor: { plan: tierId, limits: tierLimits(tierId) } }, 200, cookie);
+    return json({ ...plansPayload(env), visitor: { plan: tierId, limits: tierLimits(tierId, startedAt ?? null) } }, 200, cookie);
   }
 
   // What /account/ shows: the signed-in visitor (or the guest browser that paid)
@@ -923,7 +989,7 @@ async function handleApi(request, env, url) {
         currentPeriodEnd: details?.current_period_end ?? null,
         cancelAtPeriodEnd: Boolean(details?.cancel_at_period_end),
         canCancel: Boolean(details?.stripe_subscription_id) && Boolean(stripeKey(env)),
-        limits: tierLimits(tierId),
+        limits: tierLimits(tierId, details?.plan_started_at ?? null),
       },
       200,
       cookie,
@@ -1018,6 +1084,12 @@ async function handleApi(request, env, url) {
       await recordSiteEvent(env, "checkout_error", "/api/pay/checkout", { reason: "invalid_plan" });
       return redirect(`${siteOrigin(env, request)}/pricing/?checkout=invalid`);
     }
+    // Studio stopped selling on 2026-12-28 (the pricing contract): no new
+    // checkout, even though legacy subscribers keep renewing.
+    if (TIERS[row.tierId]?.discontinued) {
+      await recordSiteEvent(env, "checkout_error", "/api/pay/checkout", { reason: "plan_not_sold", plan: row.tierId });
+      return redirect(`${siteOrigin(env, request)}/pricing/?checkout=discontinued`);
+    }
     // Every buy click is the open event, before anything can fail: recovery
     // shows the plan this visitor asked for even when the session errors.
     await recordSiteEvent(env, "checkout_opened", "/pricing/", { plan: row.tierId, period: row.interval });
@@ -1077,12 +1149,20 @@ async function handleApi(request, env, url) {
       if (account?.user_email) params.customer_email = account.user_email;
       let checkoutAmount = row.amount;
       if (row.key === "pro-month") {
+        // The approved first-month price is the offer this checkout sells.
+        // If it cannot be applied, stop before checkout rather than charging
+        // the buyer the regular price they were not shown.
         try {
           params["discounts[0][promotion_code]"] = await introPromo(env);
           delete params.allow_promotion_codes;
           checkoutAmount = Math.max(0, row.amount - 500);
         } catch (error) {
           console.warn(`intro-promo-unavailable: ${error?.message ?? error}`);
+          await recordSiteEvent(env, "checkout_error", "/api/pay/checkout", {
+            reason: "intro_pricing_failed",
+            plan: row.tierId,
+          });
+          return redirect(`${siteOrigin(env, request)}/pricing/?checkout=unavailable`);
         }
       }
       const now = nowIso();
@@ -1121,15 +1201,61 @@ async function handleApi(request, env, url) {
     const sessionId = String(url.searchParams.get("session_id") ?? "").trim();
     if (status === "success" && /^cs_[A-Za-z0-9_]{10,}$/.test(sessionId) && stripeKey(env)) {
       try {
-        const session = await stripeList(env, `checkout/sessions/${sessionId}?expand[]=subscription`);
-        if (session?.status === "complete") {
-          const tierId = String(session?.metadata?.shipsite_tier_id ?? "pro");
+        const session = await stripeList(env, `checkout/sessions/${sessionId}?expand[]=subscription&expand[]=line_items`);
+        // Same settlement gate as the webhook: complete AND paid, tagged with
+        // this project, matched to this site's own pending order row, at the
+        // price and currency that order recorded. Anything else stays ungranted.
+        const project = String(env.SHIPSITE_PROJECT_ID ?? "").trim();
+        const meta = session?.metadata ?? {};
+        const order =
+          typeof session === "object" && typeof meta.shipsite_order_id === "string"
+            ? await env.DB.prepare("SELECT * FROM payment_orders WHERE provider_session_id = ?1").bind(session.id).first()
+            : null;
+        const settled =
+          session?.status === "complete" &&
+          session?.payment_status === "paid" &&
+          !!project &&
+          String(meta.shipsite_project_id ?? "") === project &&
+          !!order &&
+          order.project_id === project &&
+          order.status === "pending" &&
+          String(meta.shipsite_order_id) === order.id &&
+          String(meta.shipsite_tier_id ?? "") === String(order.tier_id) &&
+          String(meta.shipsite_period ?? "") === String(order.period) &&
+          Number(session?.amount_total ?? -1) === Number(order.checkout_amount_cents) &&
+          String(session?.currency ?? "").toLowerCase() === "usd";
+        const price = session?.line_items?.data?.[0]?.price;
+        const priceOk =
+          !price ||
+          (price.id === order.price_id &&
+            Number(price.unit_amount) === Number(order.amount_cents) &&
+            String(price.currency ?? "").toLowerCase() === "usd");
+        if (settled && priceOk) {
+          // One grant per order: claim the row atomically before writing any
+          // plan, so a replayed return cannot grant twice beside the webhook.
+          const claim = await env.DB.prepare(
+            "UPDATE payment_orders SET status = 'paid', buyer_email = ?2, provider_customer_id = ?3, provider_subscription_id = ?4, current_period_end = ?5, paid_amount_cents = ?6, updated_at = ?7 WHERE id = ?1 AND status = 'pending'",
+          )
+            .bind(
+              order.id,
+              buyerEmail || null,
+              customer,
+              subscriptionId,
+              periodEnd,
+              Number(session?.amount_total ?? 0),
+              nowIso(),
+            )
+            .run();
+          if (!claim.meta.changes) {
+            // Already granted (or claimed by the webhook). Redirect, grant nothing.
+          } else {
+          const tierId = String(meta.shipsite_tier_id ?? order.tier_id);
           const period = String(session?.metadata?.shipsite_period ?? "month");
           const customer = typeof session.customer === "string" ? session.customer : session?.customer?.id ?? null;
           const subscription =
             typeof session.subscription === "string" ? session.subscription : session?.subscription ?? null;
           const subscriptionId = typeof subscription === "string" ? subscription : subscription?.id ?? null;
-          const buyerId = String(session?.client_reference_id ?? session?.metadata?.visitor_id ?? visitor.id);
+          const buyerId = visitor.id;
           const buyerEmail = String(session?.customer_details?.email ?? session?.customer_email ?? "")
             .trim()
             .toLowerCase();
@@ -1163,6 +1289,7 @@ async function handleApi(request, env, url) {
               .run();
           } catch (err) {
             console.warn(`abandoned-resolve-failed: ${err?.message ?? err}`);
+          }
           }
         }
       } catch (error) {

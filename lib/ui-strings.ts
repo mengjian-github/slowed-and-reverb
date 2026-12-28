@@ -33,7 +33,7 @@ const en = {
   pitchLabel: "Pitch",
   reverbLabel: "Reverb",
   settings: "Settings",
-  startNotReady: "Slow it down",
+  startNotReady: "Choose a song",
   startReady: "Slow it down",
   startWorking: "Slowing it down",
   startAgain: "Slow again",
@@ -71,9 +71,9 @@ const en = {
   errorExport:
     "The WAV export stopped before the file was saved. Your result is still here — press Export WAV to try again.",
   limitReached:
-    "You have used today's exports. The count resets tomorrow; your renders still play here. Pro raises the count to 200 a day.",
+    "You have used this month's 3 free exports. The count resets on the 1st; your renders still play here. Pro raises it to 100 a month.",
   limitTooLong:
-    "That track is longer than your plan allows — the free plan stops at 10 minutes, Pro takes 30 and Studio 60.",
+    "That track is longer than your plan allows — the free plan stops at 10 minutes, Pro at 30.",
 
   contactEmailLabel: "Your email",
   contactEmailHint: "The reply comes here. No newsletter, no account.",

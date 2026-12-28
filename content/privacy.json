@@ -69,6 +69,11 @@
       "id": "your-choices",
       "title": "Access, correction and deletion",
       "body": "You can ask what personal account data we hold, ask to correct inaccurate account details, or request deletion of data we are not legally required to keep. Send the request through our [contact page](/contact/) using the email address connected to your account or purchase so we can verify it safely. You can also close a paid subscription without deleting your account by cancelling on the [account page](/account/). Refund handling is explained in the [refund policy](/refunds/)."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {

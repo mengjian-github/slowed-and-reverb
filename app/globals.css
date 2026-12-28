@@ -3776,9 +3776,9 @@ li {
 }
 #tool.console details[open] .settings-summary::after { transform: rotate(225deg); margin-block: 0.25rem 0; }
 #tool.console .start[aria-disabled="true"] {
-  background: var(--surface);
-  border-color: var(--line);
-  color: var(--ink-soft);
+  background: #6d5a35;
+  border-color: #6d5a35;
+  color: #ece6d6;
 }
 #tool.console > .status.result-empty { text-align: center; padding: 0; }
 #tool.console:not(:has(> .result)) > * { order: 0; }
@@ -3876,8 +3876,8 @@ header.site-header .site-menu { display: none; }
   html body header.site-header .site-header-inner { flex-wrap: nowrap; }
 }
 @media (min-width: 861px) {
-  header.site-header .menu-toggle { display: inline-flex; }
-  header.site-header .site-nav { display: none; }
+  header.site-header .menu-toggle { display: none; }
+  header.site-header .site-nav { display: flex; }
 }
 @media (max-width: 430px) {
   html body header.site-header .site-header-inner { padding-inline: .75rem; }

@@ -27,11 +27,12 @@ function writeAscii(view: DataView, offset: number, text: string): void {
   for (let i = 0; i < text.length; i += 1) view.setUint8(offset + i, text.charCodeAt(i));
 }
 
-/** 16-bit PCM WAV, the format the free plan exports. */
-export function encodeWav16(channels: Float32Array[], sampleRate: number): Blob {
+/** PCM WAV at 16 or 24 bits: the free plan exports 16-bit, Pro exports 24-bit. */
+function encodeWav(channels: Float32Array[], sampleRate: number, bits: 16 | 24): Blob {
   const channelCount = Math.max(1, Math.min(2, channels.length));
   const frames = channels[0]?.length ?? 0;
-  const dataBytes = frames * channelCount * 2;
+  const bytesPerSample = bits / 8;
+  const dataBytes = frames * channelCount * bytesPerSample;
   const buffer = new ArrayBuffer(44 + dataBytes);
   const view = new DataView(buffer);
   writeAscii(view, 0, "RIFF");
@@ -42,9 +43,9 @@ export function encodeWav16(channels: Float32Array[], sampleRate: number): Blob 
   view.setUint16(20, 1, true);
   view.setUint16(22, channelCount, true);
   view.setUint32(24, sampleRate, true);
-  view.setUint32(28, sampleRate * channelCount * 2, true);
-  view.setUint16(32, channelCount * 2, true);
-  view.setUint16(34, 16, true);
+  view.setUint32(28, sampleRate * channelCount * bytesPerSample, true);
+  view.setUint16(32, channelCount * bytesPerSample, true);
+  view.setUint16(34, bits, true);
   writeAscii(view, 36, "data");
   view.setUint32(40, dataBytes, true);
   let offset = 44;
@@ -53,11 +54,26 @@ export function encodeWav16(channels: Float32Array[], sampleRate: number): Blob 
       let sample = channels[c][i] ?? 0;
       if (!Number.isFinite(sample)) sample = 0;
       sample = Math.max(-1, Math.min(1, sample));
-      view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
-      offset += 2;
+      if (bits === 16) {
+        view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+        offset += 2;
+      } else {
+        view.setInt32(offset, Math.round(sample < 0 ? sample * 0x800000 : sample * 0x7fffff), true);
+        offset += 3;
+      }
     }
   }
   return new Blob([buffer], { type: "audio/wav" });
+}
+
+/** 16-bit PCM WAV, the format the free plan exports. */
+export function encodeWav16(channels: Float32Array[], sampleRate: number): Blob {
+  return encodeWav(channels, sampleRate, 16);
+}
+
+/** 24-bit PCM WAV, the depth a paid plan exports. */
+export function encodeWav24(channels: Float32Array[], sampleRate: number): Blob {
+  return encodeWav(channels, sampleRate, 24);
 }
 
 function hann(length: number): Float32Array {
