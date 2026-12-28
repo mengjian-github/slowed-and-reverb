@@ -109,7 +109,7 @@ export function SlowTool({
   initialPreset = "slowed",
   // The tool-spec id QA's real-use script finds the tool surface by: the
   // preset-and-guide pages load the same panel under that loader's id.
-  capability = "slowed-and-reverb-processor",
+  capability = "slowed-reverb-engine",
 }: {
   strings: UiStrings;
   initialPreset?: "slowed" | "daycore" | "nightcore" | "space" | "sped" | "chopped";

@@ -40,7 +40,7 @@ export function GuidePage({ content, config }: NativeRouteProps) {
           </div>
         </section>
         <div className="tool-anchor">
-          <SlowTool strings={strings} />
+          <SlowTool strings={strings} capability="slowed-reverb-engine" />
         </div>
         <Sections sections={before} />
         {example ? (

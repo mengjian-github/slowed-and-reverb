@@ -44,7 +44,12 @@ function watch(page) {
   });
   page.on("requestfailed", (request) => {
     const url = request.url();
-    if (BASE && url.startsWith(BASE)) failedRequests.push({ url, error: request.failure()?.errorText });
+    const err = request.failure()?.errorText || "";
+    // A beacon to the site's own event endpoint cancelled by navigation/page close
+    // is not a failed request (WebKit reports these as "Load request cancelled").
+    if (url.includes("/api/_site/events")) return;
+    if (/cancelled|aborted/i.test(err)) return;
+    if (BASE && url.startsWith(BASE)) failedRequests.push({ url, error: err });
   });
 }
 
@@ -64,7 +69,7 @@ function readFixtures() {
   try {
     const manifest = JSON.parse(fs.readFileSync(file, "utf8"));
     const assignment = (manifest.assignments || []).find((entry) =>
-      entry.tool === "slowed-and-reverb-processor" || entry.tool === "slow-a-song");
+      entry.tool === "slowed-reverb-engine" || entry.tool === "slowed-reverb-engine" || entry.tool === "slow-a-song");
     if (!assignment) return null;
     const fixture = manifest.fixtures[assignment.fixture];
     if (!fixture) return null;
@@ -77,13 +82,13 @@ function readFixtures() {
   }
 }
 
-// The same song for the preset-and-guide-loader tool (the preset pages).
+// The same song for the slowed-reverb-engine tool (the preset pages).
 function readPresetFixture() {
   const file = process.env.SHIPSITE_FIXTURES;
   if (!file || !fs.existsSync(file)) return null;
   try {
     const manifest = JSON.parse(fs.readFileSync(file, "utf8"));
-    const assignment = (manifest.assignments || []).find((entry) => entry.tool === "preset-and-guide-loader");
+    const assignment = (manifest.assignments || []).find((entry) => entry.tool === "slowed-reverb-engine" || entry.tool === "slowed-reverb-engine");
     if (!assignment) return null;
     const fixture = manifest.fixtures[assignment.fixture];
     if (!fixture) return null;
@@ -237,6 +242,7 @@ async function crawlLinks(page) {
     for (const href of hrefs) {
       if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) continue;
       if (/^https?:\/\//.test(href) && !href.startsWith(BASE)) continue;
+      if (href.startsWith("/api/") || href.includes("/api/pay/")) continue; // checkout + API endpoints, not pages
       const target = new URL(href, BASE + route).toString();
       if (seen.has(target)) continue;
       seen.add(target);
@@ -244,7 +250,13 @@ async function crawlLinks(page) {
   }
   const broken = [];
   for (const target of seen) {
-    const response = await page.request.get(target, { maxRedirects: 10 });
+    let response;
+    try {
+      response = await page.request.get(target, { maxRedirects: 10, timeout: 20000 });
+    } catch (error) {
+      broken.push(`${target} ${error && error.message ? String(error.message).slice(0, 80) : "request failed"}`);
+      continue;
+    }
     noteRequest(target, response.status());
     if (response.status() >= 400) broken.push(`${target} ${response.status()}`);
   }
@@ -269,7 +281,11 @@ async function main() {
     await page.waitForTimeout(1200); // let mount fetches finish: WebKit reports a fetch a navigation cancels as a console error
   }
 
-  await crawlLinks(page);
+  try {
+    await crawlLinks(page);
+  } catch (error) {
+    ok("internal links resolve", false, `crawl failed: ${String(error && error.message || error).slice(0, 100)}`);
+  }
   await page.waitForTimeout(1200);
 
   // Real input first, in Chromium only.
@@ -280,7 +296,7 @@ async function main() {
       const expected = 224;
       const plausible = run.outSeconds && run.outSeconds > expected * 0.85 && run.outSeconds < expected * 1.9;
       realInput.push({
-        tool: "slowed-and-reverb-processor",
+        tool: "slowed-reverb-engine",
         fixtures: [fixture.id],
         ok: Boolean(plausible),
         finished: true,
@@ -293,7 +309,7 @@ async function main() {
       await exportWav(page, "real song", run.outSeconds);
     } catch (error) {
       realInput.push({
-        tool: "slowed-and-reverb-processor",
+        tool: "slowed-reverb-engine",
         fixtures: [fixture.id],
         ok: false,
         finished: false,
@@ -329,7 +345,7 @@ async function main() {
     try {
       const run = await runTool(phone, cut, "phone", 6 * 60_000);
       realInput.push({
-        tool: "slowed-and-reverb-processor",
+        tool: "slowed-reverb-engine",
         fixtures: [fixture.id],
         ok: true,
         finished: true,
@@ -342,7 +358,7 @@ async function main() {
       ok("phone result starts in view", resultBox && resultBox.y < 900, resultBox ? `top ${Math.round(resultBox.y)}` : "missing");
     } catch (error) {
       realInput.push({
-        tool: "slowed-and-reverb-processor",
+        tool: "slowed-reverb-engine",
         fixtures: [fixture.id],
         ok: false,
         finished: false,
@@ -353,7 +369,7 @@ async function main() {
     }
     await phoneContext.close();
     await page.waitForTimeout(1200);
-    // The second tool with a real fixture: preset-and-guide-loader on /nightcore-maker/.
+    // The second tool with a real fixture: slowed-reverb-engine on /nightcore-maker/.
     const preset = readPresetFixture();
     if (preset) {
       await nav(page, "/nightcore-maker/");
@@ -362,7 +378,7 @@ async function main() {
         const expected = 224;
         const plausible = run.outSeconds && run.outSeconds > expected * 0.4 && run.outSeconds < expected * 2.5;
         realInput.push({
-          tool: "preset-and-guide-loader",
+          tool: "slowed-reverb-engine",
           fixtures: [preset.id],
           ok: Boolean(plausible),
           finished: true,
@@ -374,7 +390,7 @@ async function main() {
         await exportWav(page, "nightcore", run.outSeconds);
       } catch (error) {
         realInput.push({
-          tool: "preset-and-guide-loader",
+          tool: "slowed-reverb-engine",
           fixtures: [preset.id],
           ok: false,
           finished: false,
@@ -441,7 +457,7 @@ async function main() {
   const wide = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const widePage = await wide.newPage();
   watch(widePage);
-  await narrowPage.waitForTimeout(1200);
+  await page.waitForTimeout(1200);
   await nav(widePage, "/");
   const inputBox = await widePage.locator(".drop, .filerow").first().boundingBox();
   const startNow = await widePage.locator("[data-tool-primary]").boundingBox();

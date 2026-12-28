@@ -842,6 +842,7 @@ async function handleApi(request, env, url) {
 
   if (path === "/api/export/claim" && method === "POST") {
     const body = await request.json().catch(() => ({}));
+    const tierId = await tierForRequest(env, request, visitor.id);
     const limits = tierLimits(tierId, await planStartedAtFor(env, tierId, visitor.id));
     const used = await usageFor(env, visitor.id);
     const seconds = Number(body?.seconds ?? 0);

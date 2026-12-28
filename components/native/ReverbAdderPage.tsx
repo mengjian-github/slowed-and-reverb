@@ -23,7 +23,7 @@ export function ReverbAdderPage({ content, config }: NativeRouteProps) {
         <section className="hero">
           <div className="hero-inner">
             <h1>{content.h1}</h1>
-            <SlowTool strings={strings} capability="preset-and-guide-loader" initialPreset="space" />
+            <SlowTool strings={strings} capability="slowed-reverb-engine" initialPreset="space" />
             {content.updated ? (
               <p className="page-updated hero-updated">
                 Last updated <time dateTime={content.updated}>{formatUpdated(content.updated)}</time>

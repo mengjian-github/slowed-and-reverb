@@ -35,7 +35,7 @@ export function ChoppedAndScrewedPresetPage({ content, config }: NativeRouteProp
         </section>
         <section className="tool">
           <div className="tool-inner">
-            <SlowTool strings={strings} capability="preset-and-guide-loader" initialPreset="chopped" />
+            <SlowTool strings={strings} capability="slowed-reverb-engine" initialPreset="chopped" />
           </div>
         </section>
         <Sections sections={content.sections} />
