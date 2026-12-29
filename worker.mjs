@@ -510,10 +510,18 @@ async function findPrice(env, tierId, interval, amount) {
   const products = await stripeList(env, "products?active=true&limit=100");
   // An annual tier is its own product in the pricing contract (pro-annual), so
   // a yearly row looks there as well as at the monthly product.
+  const project = String(env.SHIPSITE_PROJECT_ID ?? "").trim();
   const wanted = interval === "year" ? [tierId, `${tierId}-annual`] : [tierId];
+  // Only this project's own catalog may be charged: a product tagged with
+  // another site's project id (or with no project tag at all) is never a
+  // candidate, even when it carries the same tier tag and amount. Two live
+  // candidates for one tier/interval are ambiguous and stop the checkout.
   const candidates = (products.data ?? []).filter(
-    (item) => wanted.includes(item?.metadata?.shipsite_tier_id) || wanted.includes(item?.metadata?.tier),
+    (item) =>
+      String(item?.metadata?.shipsite_project_id ?? "").trim() === project &&
+      (wanted.includes(item?.metadata?.shipsite_tier_id) || wanted.includes(item?.metadata?.tier)),
   );
+  if (candidates.length > 1) return null;
   for (const product of candidates) {
     const prices = await stripeList(env, `prices?active=true&limit=100&product=${encodeURIComponent(product.id)}`);
     const match = (prices.data ?? []).find(
@@ -1082,7 +1090,16 @@ async function handleApi(request, env, url) {
           delete params.allow_promotion_codes;
           checkoutAmount = Math.max(0, row.amount - 500);
         } catch (error) {
+          // The $1 first month is the plan's approved intro price: charging the
+          // full amount because the promotion could not be created would sell
+          // terms the pricing contract does not approve. Stop before checkout.
           console.warn(`intro-promo-unavailable: ${error?.message ?? error}`);
+          await recordSiteEvent(env, "checkout_error", "/api/pay/checkout", {
+            reason: `intro_pricing:${String(error?.message ?? error).slice(0, 160)}`,
+            plan: row.tierId,
+            period: row.interval,
+          });
+          return redirect(`${siteOrigin(env, request)}/pricing/?checkout=unavailable`);
         }
       }
       const now = nowIso();
@@ -1122,14 +1139,42 @@ async function handleApi(request, env, url) {
     if (status === "success" && /^cs_[A-Za-z0-9_]{10,}$/.test(sessionId) && stripeKey(env)) {
       try {
         const session = await stripeList(env, `checkout/sessions/${sessionId}?expand[]=subscription`);
-        if (session?.status === "complete") {
-          const tierId = String(session?.metadata?.shipsite_tier_id ?? "pro");
-          const period = String(session?.metadata?.shipsite_period ?? "month");
+        // Same cross-checks as the signed webhook's checkout.session.completed
+        // branch: settled payment, this project's metadata, and a binding to the
+        // local order persisted before the redirect. Nothing grants on a status
+        // alone; pending, refunded or mismatched orders stay ungranted.
+        const project = String(env.SHIPSITE_PROJECT_ID ?? "").trim();
+        const meta = session?.metadata ?? {};
+        const orderId = String(meta.shipsite_order_id ?? "");
+        const order = /^ord_[a-f0-9]{32}$/.test(orderId)
+          ? await env.DB.prepare("SELECT * FROM payment_orders WHERE id = ?1").bind(orderId).first()
+          : null;
+        const amount = Number(session?.amount_total ?? 0);
+        const currency = String(session?.currency ?? "").toLowerCase();
+        const settled =
+          session?.status === "complete" &&
+          session?.payment_status === "paid" &&
+          !!project &&
+          String(meta.shipsite_project_id ?? "") === project &&
+          !!order &&
+          order.project_id === project &&
+          order.provider_session_id === session.id &&
+          order.status !== "active" &&
+          order.status !== "refunded" &&
+          String(meta.shipsite_tier_id ?? "") === order.tier_id &&
+          String(meta.shipsite_period ?? "") === order.period &&
+          String(meta.shipsite_price_id ?? "") === order.price_id &&
+          String(meta.visitor_id ?? "") === order.visitor_id &&
+          amount === order.checkout_amount_cents &&
+          currency === "usd";
+        if (settled) {
+          const tierId = order.tier_id;
+          const period = order.period;
           const customer = typeof session.customer === "string" ? session.customer : session?.customer?.id ?? null;
           const subscription =
             typeof session.subscription === "string" ? session.subscription : session?.subscription ?? null;
           const subscriptionId = typeof subscription === "string" ? subscription : subscription?.id ?? null;
-          const buyerId = String(session?.client_reference_id ?? session?.metadata?.visitor_id ?? visitor.id);
+          const buyerId = order.visitor_id;
           const buyerEmail = String(session?.customer_details?.email ?? session?.customer_email ?? "")
             .trim()
             .toLowerCase();
@@ -1142,6 +1187,11 @@ async function handleApi(request, env, url) {
             "UPDATE visitors SET tier = ?2, plan_id = ?2, period = ?3, status = 'active', stripe_customer_id = ?4, stripe_subscription_id = ?5, current_period_end = COALESCE(?6, current_period_end), updated_at = ?7 WHERE id = ?1",
           )
             .bind(buyerId, tierId, period, customer, subscriptionId, periodEnd, nowIso())
+            .run();
+          await env.DB.prepare(
+            "UPDATE payment_orders SET status = 'active', provider_customer_id = COALESCE(?2, provider_customer_id), provider_subscription_id = COALESCE(?3, provider_subscription_id), paid_amount_cents = ?4, current_period_end = COALESCE(?5, current_period_end), updated_at = ?6 WHERE id = ?1",
+          )
+            .bind(orderId, customer, subscriptionId, amount, periodEnd, nowIso())
             .run();
           if (buyerEmail) {
             await env.DB.prepare(
