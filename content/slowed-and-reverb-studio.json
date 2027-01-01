@@ -3,6 +3,7 @@
   "description": "Use a free slowed and reverb studio in your browser: slow or speed up a song, shape pitch and reverb, preview instantly and export WAV without uploading files.",
   "h1": "Slowed and Reverb Studio",
   "heroText": "This slowed and reverb studio processes your song directly inside your browser tab: pick a speed, shape pitch and reverb, listen back immediately and export a WAV of the whole track. It is free to start, needs no sign-up, and keeps your audio on your own device.",
+  "updated": "2026-12-26",
   "ctas": [
     {
       "label": "Slow my song now",

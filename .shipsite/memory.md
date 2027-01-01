@@ -35,7 +35,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-12-07 · 首页首屏是整幅石油青（#1a5a6a）色场 + 一块更暗的控制台卡片（#0b2a32），卡片底边压住一条暗房间照片带 44px；卡片下方是「抬升的室内声」方向，标题 Instrument Serif、正文 Karla。 — why: 竞品 Guitar Tool Hub / Slowed Studio 都是白底极简（截图 8、12），SongUp 是深色+广告侧栏；暗场里一台被打亮的工具是本站在品类里唯一不撞的外观，且照片融进版面而不是孤零零放在旁边（站长原则 P28）。 (from run_a38010e0-213-design)
 
 ## Open issues
-- 2026-12-28 · QA keeps finding: commerce:site-payment-redirect: the site's checkout went to chromewebdata (chrome-error://chromewebdata/), which is not a payment provider's hosted checkout: GET /api/pay/checkout must send the buyer to — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_5e914f13-7df-infra-qa)
+- 2027-01-01 · QA keeps finding: commerce:site-payment-redirect: the site's checkout went to chromewebdata (chrome-error://chromewebdata/), which is not a payment provider's hosted checkout: GET /api/pay/checkout must send the buyer to — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_eb78f39a-bca-infra-qa)
 
 ## Lessons
 - 2026-12-25 · Slowed and Reverb 保留站长既有品牌视觉（深青绿底 #0e3a44、琥珀强调 #e8a34a、Instrument Serif 窄衬线标题与 Karla 正文），/pricing/ 承接旧链接但站内导航与页脚不链向它，手机端已读入状态固定为「文件行 → 结果卡 → 折叠 Settings」。 — why: 站长 2026-12-11 与 2026-12-07 明确决策及本轮 PRD 路由职责要求；且 owner_browser_unavailable:cloud_browser_held 导致本阶段 render_draft 无法出图，前端构建须严格按本设计系统与已通过 self_check_draft 的首页布局套件草稿实现。 (from run_11148927-7dc-design)

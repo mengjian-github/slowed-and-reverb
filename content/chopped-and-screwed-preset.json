@@ -2,7 +2,8 @@
   "title": "Chopped and Screwed Preset — Slowed Audio Effect Online",
   "description": "Open a chopped and screwed preset at 0.75× speed, −4 semitones pitch and 45% reverb. Preview your track in the browser and export the slowed WAV free.",
   "h1": "Chopped and Screwed Preset",
-  "heroText": "This chopped and screwed preset opens at 0.75× speed, −4 semitones of pitch and 45% reverb for a deep, heavy, wide sound. Upload a song to hear it in your browser and export the slowed result as a WAV — free, local and without an account.",
+  "heroText": "This chopped and screwed preset opens at 0.75× speed and −4 semitones of pitch with a long reverb tail. Upload a song to hear it and export the WAV.",
+  "updated": "2026-12-26",
   "ctas": [
     {
       "label": "Try the preset on my song",
@@ -103,7 +104,7 @@
         },
         {
           "title": "The low end turns muddy",
-          "body": "Pull reverb down from 45% toward 25–30% so bass notes decay before the next kick lands."
+          "body": "Pull reverb down toward 25–30% so bass notes decay before the next kick lands."
         },
         {
           "title": "You want it heavier still",

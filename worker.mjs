@@ -32,8 +32,13 @@ function isProduction(env) {
 }
 
 function siteOrigin(env, request) {
-  const configured = String(env.NEXT_PUBLIC_SITE_URL ?? "").trim();
-  if (configured) return configured.replace(/\/+$/, "");
+  // Only production trusts the configured canonical origin. A preview runs on
+  // its own deployment host: redirecting back to a configured placeholder host
+  // (or the production domain) sends the browser to an origin it cannot reach.
+  if (isProduction(env)) {
+    const configured = String(env.NEXT_PUBLIC_SITE_URL ?? "").trim();
+    if (configured) return configured.replace(/\/+$/, "");
+  }
   return new URL(request.url).origin;
 }
 
@@ -1366,7 +1371,7 @@ async function handleApi(request, env, url) {
   }
 
   if (path === "/api/auth/config" && method === "GET") {
-    return json({ sign_in_ready: Boolean(googleClient(env)), provider: "google" }, 200, cookie);
+    return json({ sign_in_ready: Boolean(googleClient(env)) }, 200, cookie);
   }
 
   if (path === "/api/auth/google/start" && method === "GET") {

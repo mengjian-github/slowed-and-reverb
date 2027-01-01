@@ -3,6 +3,7 @@
   "description": "Use this free nightcore maker to speed up and pitch up any song in your browser. Preview the bright, fast sound and save a WAV file, all on your own device.",
   "h1": "Nightcore Maker for Fast, Bright Songs",
   "heroText": "Nightcore is a fast, bright remix style that speeds a song up and lifts its pitch, with just a touch of space around the sound. This nightcore maker opens ready at about 1.25x speed with the pitch raised, so you hear the effect before adjusting anything. Your song is processed in your browser on this device rather than uploaded to a server, and you can listen right away and save the result as a WAV file.",
+  "updated": "2026-12-26",
   "ctas": [
     {
       "label": "Upload a song to make nightcore",

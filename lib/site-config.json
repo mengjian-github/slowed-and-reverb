@@ -448,7 +448,7 @@
       "title": "Slowed and Reverb — Request a Refund",
       "description": "Request a refund from Slowed and Reverb: find the details on your Stripe receipt and send your request from your account page or the contact form.",
       "index": false,
-      "canonical": "/https://slowed-and-reverb.com/refunds/",
+      "canonical": "/refunds/",
       "navLabel": "Slowed and Reverb — Request a Refund",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",

@@ -55,7 +55,7 @@ export function GuidePage({ content, config }: NativeRouteProps) {
         <Closing
           id="closing"
           title="Make one now"
-          body="The tool above is already set to the slowed + reverb preset: pick a song and press the render button."
+          body="Set the three controls on the tool above, listen against the original, and export the WAV when the balance is right."
           actionLabel={primaryCta?.label ?? "Open the tool"}
           actionHref={primaryCta?.href ?? "/"}
         />

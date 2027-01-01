@@ -606,6 +606,10 @@ return (
           <div
             className="drop"
             data-drag={dragOver ? "true" : "false"}
+            onClick={(event) => {
+              if ((event.target as HTMLElement).closest("label")) return;
+              fileInputRef.current?.click();
+            }}
             onDragOver={(event) => {
               event.preventDefault();
               setDragOver(true);

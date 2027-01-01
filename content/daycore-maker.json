@@ -3,6 +3,7 @@
   "description": "Use this daycore maker to slow a song to 0.7x, lower pitch by 3 semitones and add 35% reverb, then preview and export a WAV locally in your browser.",
   "h1": "Daycore Maker for slower songs",
   "heroText": "This daycore maker opens on the classic slow, low and spacious starting point: 0.7× speed, 3 semitones down and 35% reverb. Drop in a song to hear the change in your browser, adjust the balance until the vocal sits right, and export the whole result as a WAV. Your file is processed on your own device rather than sent to a remote studio queue.",
+  "updated": "2026-12-26",
   "ctas": [
     {
       "label": "Make a daycore version",
