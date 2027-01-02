@@ -60,7 +60,7 @@
         },
         {
           "title": "Reverb changes perceived distance",
-          "body": "Reverb simulates reflections arriving after the direct sound. Low amounts add polish around dry vocals; higher amounts create a distant, dreamlike wash. Because decaying reflections fill the gaps between drum hits, a dense mix usually needs less reverb than an exposed solo vocal, and when you want that space without touching tempo or key, you can [add reverb to a song](/reverb-adder/) on its own page."
+          "body": "Reverb simulates reflections arriving after the direct sound. Low amounts add polish around dry vocals; higher amounts create a distant, dreamlike wash. Because decaying reflections fill the gaps between drum hits, a dense mix usually needs less reverb than an exposed solo vocal, and when you want that space without touching tempo or key, you can [add reverb to audio](/reverb-adder/) on a page dedicated to space alone."
         },
         {
           "title": "Speed and tuning interact",
