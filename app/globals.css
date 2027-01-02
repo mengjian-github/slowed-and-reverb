@@ -963,8 +963,17 @@ li {
   align-items: start;
 }
 
+/* A split figure leads its own section: set full width above the copy so a
+   short figure never leaves an empty column beside a much longer copy block
+   (post-launch finding, 2026-12-28). The caption keeps the reading measure. */
 .split .figure {
+  grid-column: 1 / -1;
+  order: -1;
   margin: 0;
+  max-width: none;
+}
+.split .figure figcaption {
+  max-width: var(--measure);
 }
 
 /* A split figure is evidence beside the copy, not depth of its own: a portrait
@@ -2475,6 +2484,18 @@ li {
   border-color: var(--amber-deep);
 }
 
+/* Before a song is chosen the pick is the available step, so it carries the
+   primary fill; once a file sits in the filerow the start button takes the
+   emphasis back (post-launch finding, 2026-12-28). */
+.console .drop .file-pick {
+  background: var(--amber);
+  border-color: transparent;
+  color: var(--on-amber);
+}
+.console .drop .file-pick:hover {
+  background: var(--amber-hi);
+}
+
 .console .native-file:focus-visible ~ .drop .file-pick,
 .console .native-file:focus-visible ~ .filerow .file-pick {
   outline: 3px solid var(--amber);
@@ -3399,13 +3420,14 @@ li {
   background: var(--surface-3);
   border-color: var(--ink);
 }
-/* A start waiting for a song is still the solid primary: a disabled look
-   that loses the fill loses the contrast too (2.27:1 before). */
+/* A start waiting for a song steps back so the file picker leads: it keeps
+   readable contrast on the surface (the amber fill was 2.27:1 for text) but
+   no longer out-shouts the action that is actually available (2026-12-28). */
 .console .start[aria-disabled="true"],
 .console .start[aria-disabled="true"]:hover {
-  background: var(--amber);
-  border: 1.5px solid var(--amber);
-  color: var(--on-amber);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  color: var(--ink-soft);
   cursor: not-allowed;
 }
 

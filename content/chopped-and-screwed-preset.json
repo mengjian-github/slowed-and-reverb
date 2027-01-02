@@ -120,7 +120,7 @@
     {
       "id": "worked-example",
       "title": "A full chorus preset run from upload to export",
-      "body": "Imagine a 3:30 recording of your own with a chorus that begins at 1:05. You can use this chopped and screwed preset to predict where the chorus will land. The preset stays at its opening settings the whole way — 0.75× speed, −4 semitones and 45% reverb — so every number below is arithmetic you can repeat on your own file, not a measured result from this particular song.\n\nThe single most useful calculation is the export length. A 3:30 track is 210 seconds, and at 0.75× speed the file runs 210 ÷ 0.75 = 280 seconds, which is 4:40. So plan for roughly a third more runtime than your source, and remember the preview you hear before export already plays at the slowed rate, so the playhead numbers you see in the result are export numbers, not source numbers.",
+      "body": "Imagine a 3:30 recording of your own with a chorus that begins at 1:05. You can use this chopped and screwed preset to predict where the chorus will land. The preset stays at its opening settings the whole way — the three numbers detailed under Why these three settings work — so every number below is arithmetic you can repeat on your own file, not a measured result from this particular song.\n\nThe single most useful calculation is the export length. A 3:30 track is 210 seconds, and at 0.75× speed the file runs 210 ÷ 0.75 = 280 seconds, which is 4:40. So plan for roughly a third more runtime than your source, and remember the preview you hear before export already plays at the slowed rate, so the playhead numbers you see in the result are export numbers, not source numbers.",
       "steps": [
         {
           "title": "Load the file.",
@@ -128,7 +128,7 @@
         },
         {
           "title": "Confirm the preset numbers.",
-          "body": "The page opens with the chopped and screwed preset already selected: speed 0.75×, pitch −4 st, reverb 45%. Read the three sliders once before pressing anything, so you know you are judging the preset and not an earlier edit you left in another tab."
+          "body": "The page opens with the chopped and screwed preset already selected. Read the three sliders once before pressing anything, so you know you are judging the preset and not an earlier edit you left in another tab."
         },
         {
           "title": "Press Slow it down and listen for the chorus.",
@@ -142,15 +142,15 @@
       "items": [
         {
           "title": "How it differs from the dry original",
-          "body": "Against the untouched mix you should hear three things: the tempo lands a beat-and-a-half slower, so drum hits spread out; voices and basslines sit roughly four semitones lower, darker and heavier; and reverb at 45% puts a noticeable room around snare hits and vocal phrases that the dry original does not have."
+          "body": "Against the untouched mix you should hear three things: the tempo lands a beat-and-a-half slower, so drum hits spread out; voices and basslines sit roughly four semitones lower, darker and heavier; and the preset's reverb puts a noticeable room around snare hits and vocal phrases that the dry original does not have."
         },
         {
           "title": "Limitations to expect",
-          "body": "The pitch shift can slightly soften consonants on fast rap flows, and 45% reverb can blur closely mic'd vocals. A long sustained note can also pump the reverb audibly. These are inherent to time-stretch, pitch-shift and wet-mix processing, not signs of a broken render."
+          "body": "The pitch shift can slightly soften consonants on fast rap flows, and a reverb mix this wet can blur closely mic'd vocals. A long sustained note can also pump the reverb audibly. These are inherent to time-stretch, pitch-shift and wet-mix processing, not signs of a broken render."
         },
         {
           "title": "How to verify the run",
-          "body": "Two checks cost ten seconds: the exported file's duration should read 4:40 in any player (the 280-second arithmetic), and A/B the first ten seconds against the source — if the export sounds identical to the original, the sliders were not at 0.75× / −4 st / 45% when you rendered."
+          "body": "Two checks cost ten seconds: the exported file's duration should read 4:40 in any player (the 280-second arithmetic), and A/B the first ten seconds against the source — if the export sounds identical to the original, the sliders were not at the preset's opening settings when you rendered."
         }
       ]
     },
@@ -173,7 +173,7 @@
         },
         {
           "title": "2:10–2:20 — reverb tail",
-          "body": "After a snare hit or the last word of a line, the room should decay within roughly a second at 45%. A tail that still sounds when the next kick lands means the mix is dense; that is the case for pulling reverb down, covered in the next section."
+          "body": "After a snare hit or the last word of a line, the room should decay within roughly a second at this reverb level. A tail that still sounds when the next kick lands means the mix is dense; that is the case for pulling reverb down, covered in the next section."
         },
         {
           "title": "4:30–4:40 — the ending",
@@ -188,7 +188,7 @@
       "items": [
         {
           "title": "What the preset does apply",
-          "body": "Three whole-track changes: playback speed at 0.75×, pitch four semitones down, and 45% reverb. Applied together they give the screwed character — the slow, low, roomy sound listeners recognise first."
+          "body": "Three whole-track changes: playback speed at 0.75×, pitch four semitones down, and the preset's wide reverb. Applied together they give the screwed character — the slow, low, roomy sound listeners recognise first."
         },
         {
           "title": "What it deliberately does not do",
@@ -207,7 +207,7 @@
       "items": [
         {
           "title": "Stay here for the deep, heavy sound",
-          "body": "This chopped and screwed preset is the strongest combined pull: 0.75× speed plus four semitones down plus a wide 45% room. Choose it when you want the syrupy, weight-forward Houston character in one press, as a 0.75x slowed and reverb starting point you can then tune."
+          "body": "This chopped and screwed preset is the strongest combined pull: 0.75× speed plus four semitones down plus the preset's wide room. Choose it when you want the syrupy, weight-forward Houston character in one press, as a 0.75x slowed and reverb starting point you can then tune."
         },
         {
           "title": "A longer pause between beats",
@@ -223,7 +223,7 @@
         },
         {
           "title": "Decided already?",
-          "body": "[Jump back to the preset tool](/chopped-and-screwed-preset/#tool) at the top of this page, drop in your track, and hear the 0.75× / −4 st / 45% render before you export."
+          "body": "[Jump back to the preset tool](/chopped-and-screwed-preset/#tool) at the top of this page, drop in your track, and hear the preset's render before you export."
         }
       ]
     },
