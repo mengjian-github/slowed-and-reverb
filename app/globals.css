@@ -1155,15 +1155,32 @@ li {
   min-width: 0;
 }
 
-/* Two to a row on the home page's walkthrough, and three plan notes side by
-   side, so the page keeps its facts without stacking them into screens. */
+/* Desktop composition (owner decisions O1/O2, QA desktop-column finding):
+   only four-item lists pair into two columns, while steps, three-item lists
+   and five-item lists stay one column. A plain section has nothing beside its
+   prose, so its reading column is centred in the container at 80ch instead
+   of hugging the left edge and leaving half the screen empty. */
 @media (min-width: 861px) {
-  #how-to-use-the-tool .steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 1.8rem;
+  .section:not(.split):not(.band):not(#faq):not(#related) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
-  #free-and-paid .item-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .section:not(.split):not(.band):not(#faq):not(#related) > * {
+    width: 100%;
+    max-width: min(80ch, var(--content));
+  }
+  .section:not(.split):not(.band) .item-list:has(> li:nth-child(4)):not(:has(> li:nth-child(5))) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: var(--content);
+  }
+  .section:not(.split):not(.band):not(#faq):not(#related) > .item-list:has(> li:nth-child(4)):not(:has(> li:nth-child(5))),
+  .section:not(.split):not(.band):not(#faq):not(#related) > .ss-scroll {
+    max-width: var(--content);
+  }
+  .section:not(.split):not(.band):not(#faq):not(#related) .body,
+  .section:not(.split):not(.band):not(#faq):not(#related) .body p {
+    max-width: 80ch;
   }
 }
 
@@ -3757,7 +3774,7 @@ li {
   border-color: transparent;
   font-size: 1.0625rem;
 }
-#tool.console .drop .file-pick::after { content: ""; position: absolute; inset: 0; }
+#tool.console .drop { cursor: pointer; }
 #tool.console .drop:hover .file-pick { background: var(--amber-hi); }
 #tool.console .settings-summary {
   min-height: 52px;

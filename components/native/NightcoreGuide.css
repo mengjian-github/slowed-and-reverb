@@ -1,0 +1,17 @@
+
+/* Slowed and Reverb guide sections, scoped to the Nightcore maker structure. */
+@media (min-width: 58rem) {
+  main.site-main.nightcore-guide > .section:has(> .item-list, > .steps) {
+    max-width: calc(76ch + 2 * var(--gutter));
+    --measure: 66ch;
+  }
+  main.site-main.nightcore-guide > .section > .item-list:has(> li:nth-child(4):last-child) {
+    max-width: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+  }
+  main.site-main.nightcore-guide > .section > .item-list > li > strong {
+    display: block;
+    margin-block-end: .25rem;
+  }
+}

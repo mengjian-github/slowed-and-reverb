@@ -2,7 +2,7 @@
   "title": "Slowed and Reverb — Slow Any Song Free in Your Browser",
   "description": "Make slowed and reverb tracks free in your browser. Adjust speed, pitch and reverb, preview the full song, and export WAV with no account needed.",
   "h1": "Slowed and Reverb, made your way",
-  "heroText": "Drop in a song and hear it slowed and reverb-treated in your browser, with nothing uploaded to a processing server and no sign-up needed for full-song preview. Start from a preset or fine-tune speed, pitch and reverb, then download up to 3 full-song 16-bit WAV exports each month from tracks up to 25 MB and 10 minutes long.",
+  "heroText": "Make a slowed and reverb edit from a recording on your device. Pick a preset, change the speed, pitch and room sound, then play the full result in your browser. Check the finished duration and your remaining allowance before you save a WAV.",
   "ctas": [
     {
       "label": "Choose a song to slow down",
@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "From upload to first listen",
-      "body": "The tool turns one audio file into a new version you can hear and download on the same page. Your original file remains untouched.",
+      "body": "Start a slowed and reverb track with one audio file. Preview it and download a separate copy from this page. Your original stays untouched.",
       "items": [
         {
           "title": "Duration follows speed",
@@ -48,7 +48,7 @@
     {
       "id": "sound-shape",
       "title": "Speed, pitch and space",
-      "body": "A convincing slowed version depends on three musical decisions that listeners often confuse. Changing one does not automatically mean choosing the others well.",
+      "body": "In a slowed and reverb mix, listen for three things. When do the beats land? How low does the voice sit? How long does each sound linger?",
       "items": [
         {
           "title": "Playback speed changes time",
@@ -60,7 +60,7 @@
         },
         {
           "title": "Reverb changes perceived distance",
-          "body": "Reverb simulates reflections arriving after the direct sound. Low amounts add polish around dry vocals; higher amounts create a distant, dreamlike wash. Because decaying reflections fill the gaps between drum hits, a dense mix usually needs less reverb than an exposed solo vocal."
+          "body": "Reverb simulates reflections arriving after the direct sound. Low amounts add polish around dry vocals; higher amounts create a distant, dreamlike wash. Because decaying reflections fill the gaps between drum hits, a dense mix usually needs less reverb than an exposed solo vocal, and when you want that space without touching tempo or key, you can [add reverb to a song](/reverb-adder/) on its own page."
         },
         {
           "title": "Speed and tuning interact",
@@ -71,7 +71,7 @@
     {
       "id": "presets",
       "title": "Five starting sounds, not fixed rules",
-      "body": "Presets load a complete starting balance into the tool; every value can still be adjusted for the song in front of you. Pick by mood, then judge the chorus.",
+      "body": "The slowed and reverb controls show the values loaded by a preset. Note the speed before switching sounds so you can return to the same pace for a comparison.",
       "items": [
         {
           "title": "Slowed + Reverb",
@@ -79,11 +79,11 @@
         },
         {
           "title": "Nightcore",
-          "body": "Nightcore runs around 1.25x speed with raised pitch and a lighter touch of space, giving vocals a bright, animated edge. If that sound is your main destination, the [nightcore maker](/nightcore-maker/) opens a page dedicated to it."
+          "body": "Nightcore opens at 1× speed with Pitch at +5 semitones and Reverb at 15%. To shorten the song as well, raise Speed yourself. If that sound is your main destination, the [nightcore maker](/nightcore-maker/) opens a page dedicated to it."
         },
         {
           "title": "Sped Up",
-          "body": "A clean starting lift near 1.15× speed with neutral pitch adjustment and modest ambience. Use it when you want extra momentum for a short clip; visit the [sped up song maker](/sped-up-song-maker/) for a focused workflow."
+          "body": "At 1.15× speed the notes rise even with Pitch at zero. Reverb starts at 15%. Use it when you want extra momentum for a short clip; visit the [sped up song maker](/sped-up-song-maker/) for a focused workflow."
         },
         {
           "title": "Daycore",
@@ -98,7 +98,7 @@
     {
       "id": "worked-example",
       "title": "A worked example you can check",
-      "body": "Take a three-minute song at 120 beats per minute. The numbers below show what to expect before you listen, so you can tell an intentional change from a rendering mistake.",
+      "body": "For a slowed and reverb timing check, take a three-minute song at 120 beats per minute. The numbers below show what to expect before you listen, so you can tell an intentional change from a rendering mistake.",
       "steps": [
         {
           "title": "Start at 0.85× speed",
@@ -121,7 +121,7 @@
     {
       "id": "files-and-exports",
       "title": "Files, formats and memory",
-      "body": "Compressed downloads are convenient for transport, while uncompressed exports are predictable to render and edit. Browser decoding and available device memory set the practical boundaries.",
+      "body": "A compressed source is easy to store for a slowed and reverb project, while uncompressed exports are predictable to render and edit. Browser decoding and available device memory set the practical boundaries.",
       "items": [
         {
           "title": "Common input formats",
@@ -133,7 +133,7 @@
         },
         {
           "title": "When you need more",
-          "body": "Paid plans add higher-resolution 24-bit WAV, 320 kbps MP3 export and finer tone shaping alongside larger monthly allowances. Current plan prices and limits live on the [plans and account page](/pricing/), so you can check them only when a free export no longer fits the job."
+          "body": "The Export WAV button here saves a 16-bit file. Keep that WAV as your editing copy. If you need a longer track or more exports, compare the limits on the [plans and account page](/pricing/). A 24-bit WAV or 320 kbps MP3 requires an export option that names that format."
         },
         {
           "title": "Move a clip between apps",
@@ -144,7 +144,7 @@
     {
       "id": "clean-sound",
       "title": "Cleaner sound, fewer surprises",
-      "body": "Most disappointing results come from excessive settings or from judging an unrendered passage. A small checklist catches the common faults before you share a track.",
+      "body": "A rough edge in a slowed and reverb export can come from the source or the effect settings. Check the same instant in both files. A small checklist catches the common faults before you share a track.",
       "items": [
         {
           "title": "Mud in the low mids",
@@ -167,7 +167,7 @@
     {
       "id": "creative-uses",
       "title": "Pick the sound for the moment",
-      "body": "Different listeners arrive with different destinations. Matching the preset family to the use case keeps you from over-processing material that only needed one small nudge.",
+      "body": "Decide where you will play the slowed and reverb track. Matching the preset family to the use case keeps you from over-processing material that only needed one small nudge.",
       "items": [
         {
           "title": "Late-night listening",

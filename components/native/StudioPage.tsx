@@ -53,7 +53,7 @@ export function StudioPage({ content, config }: NativeRouteProps) {
         <Faq entries={content.faq} />
         <Closing
           title="Tune the next song here"
-          body="The panel on this page does the whole job: pick a file from your device, move the four axes until it matches the edit in your head, then export the WAV."
+          body="Choose a file, adjust speed, pitch and reverb, then preview the result before you export the WAV."
           actionLabel={strings.slowASong}
           actionHref="#tool"
         />

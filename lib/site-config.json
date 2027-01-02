@@ -42,7 +42,7 @@
       ],
       "copyContractRef": "copy:c60c999a04b6fe065df6bc65a9ce29dc4420638f447c6032d0c944ef44dbcdaf",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
+      "lastModified": "2027-01-01"
     },
     {
       "path": "/nightcore-maker/",
@@ -70,7 +70,7 @@
       ],
       "copyContractRef": "copy:77c6e5447393162a99552edb1592c1874b7252a61c4a78ad3eed20e7c3d527af",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
+      "lastModified": "2027-01-01"
     },
     {
       "path": "/sped-up-song-maker/",
@@ -98,7 +98,7 @@
       ],
       "copyContractRef": "copy:7c831cd7dbe785920279bb5dfa9b486b9f8004ad7377474fae79cdb12be4b6ad",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
+      "lastModified": "2027-01-01"
     },
     {
       "path": "/daycore-maker/",
@@ -126,7 +126,7 @@
       ],
       "copyContractRef": "copy:b4d6ee1601099abc40c386fa7dedfa0c4f25bb7290a20ec275cd52b4a0bde996",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
+      "lastModified": "2027-01-01"
     },
     {
       "path": "/reverb-adder/",
@@ -210,7 +210,7 @@
       ],
       "copyContractRef": "copy:c33f2833bc12554ccbb58efd0963c8475b6b15947da457430605735e9260e291",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
+      "lastModified": "2027-01-01"
     },
     {
       "path": "/chopped-and-screwed-preset/",
@@ -238,7 +238,7 @@
       ],
       "copyContractRef": "copy:7adff53eb921c00b42fc7ef40ecb2e295dffc04c10a74e8d60a74bb541a153d4",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
+      "lastModified": "2027-01-01"
     },
     {
       "path": "/account/",
@@ -448,7 +448,7 @@
       "title": "Slowed and Reverb — Request a Refund",
       "description": "Request a refund from Slowed and Reverb: find the details on your Stripe receipt and send your request from your account page or the contact form.",
       "index": false,
-      "canonical": "/https://slowed-and-reverb.com/refunds/",
+      "canonical": "/refunds/",
       "navLabel": "Slowed and Reverb — Request a Refund",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
@@ -2534,6 +2534,7 @@
     }
   ],
   "footerNote": "Slowed and Reverb is an independent site run by its owner, with no affiliation with TikTok, YouTube or the artists and labels whose recordings you process. Your audio is processed locally in your browser and never uploaded.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-R3NNXJN6KF",
     "clarity": "zqejy4tpob",

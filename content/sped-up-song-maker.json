@@ -2,7 +2,8 @@
   "title": "Sped Up Song Maker — Speed Up Songs | Slowed and Reverb",
   "description": "Use this free sped up song maker in your browser to raise tempo, tune pitch and reverb, preview the result and export the full track as a WAV.",
   "h1": "Sped Up Song Maker",
-  "heroText": "Start from a bright, brisk preset at 1.15x speed, the original key and 15% reverb, then shape it to suit your track. This free sped up song maker runs on your own device and exports a WAV you can drop straight into a video edit or playlist.",
+  "heroText": "The sped up song maker opens at 1.15× speed, 0 semitones and 15% reverb. Zero means there is no extra pitch adjustment. Playing the recording faster already lifts the pitch. If you need a particular key, check a sustained note against your source and adjust Pitch before saving.",
+  "updated": "2026-12-26",
   "ctas": [
     {
       "label": "Speed up a song",
@@ -19,7 +20,7 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Bring a song you want to hear at a brisker pace and leave with a finished audio file. Slowed and Reverb handles the change on your device, so you can listen and adjust until the energy feels right.",
+      "body": "Load a short recording in the sped up song maker to check how the faster pace changes a familiar phrase. Slowed and Reverb handles the change on your device, so you can listen and adjust until the energy feels right.",
       "steps": [
         {
           "title": "Load your track",
@@ -38,7 +39,7 @@
     {
       "id": "speed-and-pitch",
       "title": "Speed and pitch explained",
-      "body": "Tempo and pitch describe two different things, and treating them separately gives you far cleaner results. A higher tempo shortens the song, while a semitone shift moves the notes up or down without changing the beat count.",
+      "body": "Speed in the sped up song maker affects both tempo and pitch. The Pitch slider lets you adjust the notes further. A higher tempo shortens the song, while a semitone shift moves the notes up or down without changing the beat count.\n\nWith a four-second test tone at 440 Hz, the sped up song maker produced a 3.48-second WAV at 506 Hz. Both stereo channels had the same main frequency. To hear a reference at the original speed, set Speed to 1×, Pitch to 0 and Reverb to 0%. The button changes to Apply effects. After processing, the player should run for four seconds again. If a brief clip sounds too bright, try a smaller speed increase before adding reverb.",
       "steps": [
         {
           "title": "Calculate the new tempo",
@@ -57,14 +58,14 @@
     {
       "id": "worked-example",
       "title": "A worked example",
-      "body": "Take a 120 BPM pop song that runs four minutes, with a clear lead vocal and punchy snare. Here are three starting recipes you can reproduce on that track, depending on where the result will play.",
+      "body": "Try the sped up song maker with a four-minute track at 120 BPM. A clear lead vocal and a punchy snare make useful reference points. Here are three starting recipes you can reproduce on that track, depending on where the result will play.",
       "steps": [
         {
           "title": "Subtle lift for a car playlist",
           "body": "Set the pace to 1.10x and pull the pitch down by one semitone if the singer's voice sounds noticeably tighter than the original recording. Keep ambience low, around 10%, so the bass line stays defined. The tempo rises to 132 BPM, a change most listeners feel as extra drive rather than an obvious effect."
         },
         {
-          "title": "Social clip at 1.25x",
+          "title": "Social clip at 1.2x",
           "body": "Use 1.2x with zero semitone compensation for the classic bright short-form sound, and leave the room setting near 15%. The track moves to 144 BPM and lasts 3 minutes 20 seconds. Listen to the singer's loudest notes in the chorus, because high harmonies are where a slight pitch lift becomes most obvious."
         },
         {
@@ -99,7 +100,7 @@
     {
       "id": "listening-checks",
       "title": "Listening checks before export",
-      "body": "Numbers on a screen cannot tell you whether a snare drum crackles or an 's' sound turns harsh. A short listening routine catches problems that only show up after you post the clip.",
+      "body": "The sped up song maker settings alone cannot tell you whether a snare drum crackles or an 's' sound turns harsh. A short listening routine catches problems that only show up after you post the clip.",
       "steps": [
         {
           "title": "Test the busiest ten seconds",
@@ -125,8 +126,8 @@
           "body": "You can load MP3, WAV, M4A, AAC, OGG, OGA, OPUS, FLAC or WebM audio, including WebM files that carry an audio track. Keep each source file under 40 MB. If a phone recording refuses to open, re-save it from your recorder app in M4A or WAV first, then choose it again."
         },
         {
-          "title": "Free daily and length ceilings",
-          "body": "The free tier allows 10 exports per day on tracks up to 10 minutes long, which is plenty for testing several versions of a pop song. If you regularly export long mixes or need a higher monthly volume and larger upload allowance, check the options on the [plans and account page](/pricing/)."
+          "title": "Free exports and track length",
+          "body": "Check the finished track against the ten-minute limit before exporting. Free includes three exports a month in this browser. For longer mixes or more frequent exports, compare the options on the [plans and account page](/pricing/)."
         },
         {
           "title": "Why the download is a WAV",

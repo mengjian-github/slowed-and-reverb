@@ -28,9 +28,6 @@ export function ChoppedAndScrewedPresetPage({ content, config }: NativeRouteProp
                 Last updated <time dateTime={content.updated}>{formatUpdated(content.updated)}</time>
               </p>
             ) : null}
-            <p className="hero-lede">
-              <Rich text={content.heroText} />
-            </p>
           </div>
         </section>
         <section className="tool">
@@ -38,14 +35,16 @@ export function ChoppedAndScrewedPresetPage({ content, config }: NativeRouteProp
             <SlowTool strings={strings} capability="preset-and-guide-loader" initialPreset="chopped" />
           </div>
         </section>
+        {content.heroText ? (
+          <section className="section" id="preset-intro">
+            <div className="body">
+              <p>
+                <Rich text={content.heroText} />
+              </p>
+            </div>
+          </section>
+        ) : null}
         <Sections sections={content.sections} />
-        <Faq entries={content.faq} />
-        <Closing
-          title="Make one now"
-          body="The panel is at the top of this page: pick a song and the preset is already set."
-          actionLabel={primaryCta?.label ?? "Back to the tool"}
-          actionHref={primaryCta?.href ?? "/chopped-and-screwed-preset/"}
-        />
         <section className="section" id="related">
           <div className="body">
             <p>
@@ -56,6 +55,13 @@ export function ChoppedAndScrewedPresetPage({ content, config }: NativeRouteProp
             </p>
           </div>
         </section>
+        <Faq entries={content.faq} />
+        <Closing
+          title="Make one now"
+          body="The panel is at the top of this page: pick a song and the preset is already set."
+          actionLabel={primaryCta?.label ?? "Back to the tool"}
+          actionHref="#tool"
+        />
       </main>
       <SiteFooter config={config} strings={strings} />
     </>

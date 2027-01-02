@@ -3,6 +3,7 @@
   "description": "Use a free slowed and reverb studio in your browser: slow or speed up a song, shape pitch and reverb, preview instantly and export WAV without uploading files.",
   "h1": "Slowed and Reverb Studio",
   "heroText": "This slowed and reverb studio processes your song directly inside your browser tab: pick a speed, shape pitch and reverb, listen back immediately and export a WAV of the whole track. It is free to start, needs no sign-up, and keeps your audio on your own device.",
+  "updated": "2026-12-26",
   "ctas": [
     {
       "label": "Slow my song now",
@@ -19,7 +20,7 @@
     {
       "id": "sound-workspace",
       "title": "One connected workspace",
-      "body": "Speed runs from 0.5× to 1.5×, pitch shifts between −6 and +6 semitones, and reverb blends from 0% to 100%. Each export lasts exactly the source length divided by the speed factor.",
+      "body": "Speed runs from 0.5× to 2×, pitch shifts between −6 and +6 semitones, and reverb blends from 0% to 100%. Estimate the finished length by dividing the source time by the selected speed.",
       "items": [
         {
           "title": "Slower, lower and spacious",
@@ -27,7 +28,7 @@
         },
         {
           "title": "Independent pitch control",
-          "body": "Lowering pitch darkens vocals and bass; raising it brightens them. Pitch and speed are set independently so you can tune the mood."
+          "body": "Lowering pitch darkens vocals and bass; raising it brightens them. The sliders move separately, but changing Speed also affects the pitch you hear. Compare with the original when tuning a voice."
         },
         {
           "title": "Room-sized reverb",
@@ -38,7 +39,7 @@
     {
       "id": "files-and-limits",
       "title": "Files and free limits",
-      "body": "The studio reads MP3, WAV, M4A, AAC, OGG, OGA, Opus, FLAC and WebM files. Free use covers uploads up to 40 MB and tracks up to 10 minutes long, with 10 free exports a day.",
+      "body": "The studio reads MP3, WAV, M4A, AAC, OGG, OGA, Opus, FLAC and WebM files. The free panel shows a 40 MB input limit. Its ten-minute limit applies to the finished recording. Check the available exports before saving.",
       "items": [
         {
           "title": "16-bit WAV output",
@@ -46,7 +47,7 @@
         },
         {
           "title": "Paid headroom",
-          "body": "If your library has larger masters or longer mixes, Pro and Studio lift the size, duration and monthly export caps through [your account](/account/)."
+          "body": "Pro allows longer tracks and more exports each month. If you already have a subscription, check [your account](/account/) for the limits that apply to your existing plan."
         }
       ]
     },
@@ -69,7 +70,7 @@
         },
         {
           "title": "Nightcore",
-          "body": "1.0× speed, +5 semitones and 15% reverb, or open the [nightcore maker](/nightcore-maker/) for faster, higher presets."
+          "body": "1.0× speed, +5 semitones and 15% reverb, or open the [nightcore maker](/nightcore-maker/) and raise Speed if you want a shorter track."
         }
       ]
     },
@@ -91,6 +92,36 @@
           "body": "Once the balance sounds right, render and download the full-length WAV to your device."
         }
       ]
+    },
+    {
+      "id": "studio-check-1",
+      "title": "Start with one sound you know well",
+      "body": "Bring a short recording of your own into the slowed and reverb studio. A voice counting over a steady pulse gives you two useful points of reference. Listen for the beginning of a word and the silence before the next beat. If the voice already carries a strong echo, choose another passage with a shorter tail. It is much easier to hear how the room changes when the original has a little silence between sounds.\n\nUse Choose file or drop the recording into the panel. Check the summary next to Settings. The initial combination is 0.85× speed, −2 semitones and 35% reverb. Press Slow it down and play the result. Let it reach the end once. Then go back to a quiet moment between two phrases. That short gap can tell you more about the mix than the loudest part of the recording.\n\nWrite down what you want to change before you touch a slider. “The count is easy to follow but the last syllable disappears” is a useful note. It suggests leaving the pace alone while you work on the sound around the voice. “The last word arrives after the cut” points to a timing problem. For that one, start with Speed and leave the other controls where they are."
+    },
+    {
+      "id": "studio-check-2",
+      "title": "Match a cue to a particular moment",
+      "body": "A useful way to set the pace in the slowed and reverb studio is to work back from a cue. Suppose you have recorded a short introduction for a video. The first clear tap comes seventeen seconds into the source. You want it to land twenty seconds into the video. Divide seventeen by twenty to get 0.85. At that speed the tap should move close to the point you chose, assuming both files begin together.\n\nListen to the section before the tap. If it contains two seconds of silence, the silence stretches too. Removing that pause in another editor changes the calculation. The tap would then be fifteen seconds from the beginning. A speed of 0.75× would put it back at twenty seconds. Make the edit to the source before you settle on the settings for the rest of the recording.\n\nTwo cues provide a stronger check. At 0.85×, a second tap at thirty-four seconds should arrive at forty seconds. If the first tap fits but the second misses, check whether the distance between them really doubles in your source. A single speed setting scales every interval by the same amount. For a performance that changes pace, decide which cue matters most or prepare individual passages in a separate editor."
+    },
+    {
+      "id": "studio-check-3",
+      "title": "Verify the full speed range with a short file",
+      "body": "We used a four-second test tone to check the player in the slowed and reverb studio. On desktop and mobile widths, the initial setting produced a playback time of about 4.71 seconds. We then moved Speed to 2× while leaving Pitch at −2 and Reverb at 35%. The action changed to Speed it up. After processing, playback took two seconds. These measurements describe the player. A rounded time display may show fewer digits.\n\nTo repeat a timing check without a tone generator, make a recording of four evenly spaced taps followed by a short pause. Read its total length in a player before you begin. A file that lasts eight seconds should take about sixteen seconds at the lower speed limit of 0.5×. At 2× it should take about four seconds. Use the full length for this calculation, including any pause after the last tap.\n\nWhen a timing result looks surprising, check the source name and the speed shown above the player. A preset changes several settings together. Selecting one after you set the pace by hand can replace the value you meant to test. Apply the new settings and compare the first and last sounds with the original. This also helps distinguish an unexpected tempo change from an old result still playing in a different tab."
+    },
+    {
+      "id": "studio-check-4",
+      "title": "Keep the words clear as you add space",
+      "body": "Once the pace fits, set Reverb to zero in the slowed and reverb studio and listen to the dry result. Choose one short word at the end of a line. Pay attention to its last consonant. Bring Reverb up to 15% and listen again. Try the opening value of 35% for a third comparison. A little room can soften the transition into silence, but a long wash can mask the start of the following line.\n\nIf the word is already hard to understand in the dry version, look at Pitch. Keep the same speed and try −1 instead of −2. Listen to a low vowel followed by a sharper sound. Raising the setting by one step can bring more of the voice into the range of a small speaker. You can test that adjustment without changing the point at which your cue arrives.\n\nFor a reference at the original pitch, play the unprocessed file alongside your notes. Speed affects pitch as well as time. A Pitch value of zero means you have asked for no additional shift. It does not guarantee that a note will match the source after a speed change. If another instrument needs to play along, compare a sustained note with that instrument before you commit to an export."
+    },
+    {
+      "id": "studio-check-5",
+      "title": "Decide which version will travel well",
+      "body": "Listen at a similar volume on each pass. A louder version often seems clearer at first, particularly when comparing a dry recording with one that has a long tail. Turn the playback level down until you can follow the voice comfortably. If you lose the pulse as the sound gets quieter, try the drier version again. The best setting for a spoken introduction may be much lighter than the one you prefer for a long instrumental passage.\n\nBefore exporting from the slowed and reverb studio, check the running time against the limit shown for the finished track. A source lasting nine minutes becomes roughly ten minutes and thirty-five seconds at 0.85×. An eight-minute source at the same setting becomes about nine minutes and twenty-five seconds. The difference matters when your allowance stops at ten minutes. File size and finished duration are separate checks.\n\nA short trial can also reveal a problem in the input. Play the loudest section in the original first. If a crackle is already there, a slower pass will tend to make it easier to hear. If the crackle appears only after processing, lower the effect level and listen again. For a recording you made yourself, a quieter copy from the original session gives you another way to test the same peak."
+    },
+    {
+      "id": "studio-check-6",
+      "title": "Save a result you can reproduce",
+      "body": "Use Export WAV when the processed preview sounds right. Find the file on your device and open it in a separate player. Listen for the first sound, the cue you timed and the last complete phrase. If the file is intended for a video, import it into your editing project and line up the opening frame before checking the cue. A small offset at the beginning can make every later sound appear late.\n\nKeep the source and the exported WAV under distinct names. A short note such as intro-085-minus2-room15 records enough information to rebuild the settings later. Include the source filename in your project notes if you tried several cuts. A timing calculation made from the untrimmed file will give a different result when applied to the shorter version.\n\nWhen you return to the slowed and reverb studio for a revision, load the original recording again. Applying the same speed to an already slowed file compounds the change. Two passes at 0.85× give an effective rate of 0.7225×. The new version would last about thirty-eight percent longer than the source. Starting from the original keeps a small adjustment to the room sound from turning into an accidental second slowdown.\n\nIf the result will not open, check that the download finished and that your player accepts WAV. Try a short recording you control before processing the entire project again. When the short file works, compare the size and playing time of the two recordings. Keep the working copy until you have verified the longer one in the place where you intend to use it."
     },
     {
       "id": "start-slowed-and-reverb",

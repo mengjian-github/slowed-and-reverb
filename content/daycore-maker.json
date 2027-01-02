@@ -3,6 +3,7 @@
   "description": "Use this daycore maker to slow a song to 0.7x, lower pitch by 3 semitones and add 35% reverb, then preview and export a WAV locally in your browser.",
   "h1": "Daycore Maker for slower songs",
   "heroText": "This daycore maker opens on the classic slow, low and spacious starting point: 0.7× speed, 3 semitones down and 35% reverb. Drop in a song to hear the change in your browser, adjust the balance until the vocal sits right, and export the whole result as a WAV. Your file is processed on your own device rather than sent to a remote studio queue.",
+  "updated": "2026-12-26",
   "ctas": [
     {
       "label": "Make a daycore version",
@@ -19,15 +20,15 @@
     {
       "id": "how-it-works",
       "title": "How daycore changes a song",
-      "body": "Daycore combines slower playback, a lower key and a longer sense of space. In this tool those three choices are separate musical decisions, so a darker vocal does not have to mean a washed-out mix, and a slower tempo does not force you to accept a specific pitch offset.",
+      "body": "The daycore maker gives you a speed control, an additional pitch shift and a choice of how much room sound to add. Start with the pacing. If a pause feels too long, raising the pitch alone will leave that pause in place.",
       "steps": [
         {
           "title": "Slow tempo and hear time stretch",
-          "body": "The daycore preset starts at 0.7× speed, meaning every second of source music takes 1 ÷ 0.7, or about 1.43 seconds, to play. A three-minute track therefore becomes roughly 4 minutes 17 seconds long, and the exported file runs for that full stretched duration. People sometimes call very slow audio half speed, but literal half speed is 0.5× and makes a track twice as long; daycore sits noticeably faster than that. The speed range runs from 0.5× to 1.5×, giving you room to test anything from an extreme crawl to a gentle relaxation of the original groove without touching the other settings."
+          "body": "The daycore maker starts at 0.7× speed, meaning every second of source music takes 1 ÷ 0.7, or about 1.43 seconds, to play. A three-minute track therefore becomes roughly 4 minutes 17 seconds long, and the exported file runs for that full stretched duration. People sometimes call very slow audio half speed, but literal half speed is 0.5× and makes a track twice as long; daycore sits noticeably faster than that. The speed range runs from 0.5× to 2×, giving you room to test anything from an extreme crawl to a gentle relaxation of the original groove without touching the other settings."
         },
         {
           "title": "Lower pitch independently of tempo",
-          "body": "The preset pairs its tempo with a shift of 3 semitones down. One semitone is one step on a piano keyboard, so moving down 3 semitones takes A to F♯ and turns a bright major-key refrain into a noticeably more melancholy colour. Because pitch is handled as its own setting here, you can test a lower vocal register without changing the running time again. The available pitch range runs from 6 semitones down to 6 semitones up. Start at the preset value, then try 2 semitones down if the singer's voice becomes too muffled or 4 semitones down if you want a deeper, more cartoon-heavy weight. Jot down the combinations you prefer rather than chasing an extreme number."
+          "body": "With the daycore maker at 0.7×, the slower playback already lowers a sustained note. The −3 setting adds a further downward shift. Try −2 at the same speed if the words become hard to follow. To hear the pitch control in isolation, return Speed to 1× and Reverb to zero. At that speed, moving Pitch down three semitones takes A to F sharp. The slider goes from −6 to +6. Write down the value that lets you hear both the low voice and the bass line."
         },
         {
           "title": "Shape the space with reverb",
@@ -38,7 +39,7 @@
     {
       "id": "starting-points",
       "title": "Presets and when to leave them",
-      "body": "The preset chip is a starting balance, not a rule about what a finished edit must sound like. These four built-in combinations show how speed, pitch and reverb pull in different directions; pick the one nearest your intention and adjust from there.",
+      "body": "Use this table to compare four sounds. You can enter the values by hand in the daycore maker. Check the three controls before listening, especially if you switched presets after adjusting a slider.",
       "steps": [
         {
           "title": "Stay near daycore for melodic songs with space",
@@ -46,7 +47,7 @@
         },
         {
           "title": "Move toward chopped or heavier territory deliberately",
-          "body": "Chopped starts faster than daycore at 0.75×, yet drops pitch further to −4 semitones and raises reverb to 45%. That difference is useful when a beat feels too sluggish at very low tempo but you still want the menacing, low-register vocal colour. Try changing one variable at a time from the daycore chip: first nudge speed up from 0.7× to 0.75× while leaving everything else fixed, then decide whether pitch or room size is responsible for the muddiness you hear. Our [chopped and screwed preset page](/chopped-and-screwed-preset/) explores that heavier direction in more detail, so you do not have to push reverb upward blindly on a dense hip-hop mix."
+          "body": "Chopped uses 0.75× speed, an additional pitch shift of −4 semitones and 45% reverb. That difference is useful when a beat feels too sluggish at very low tempo but you still want the menacing, low-register vocal colour. Try changing one variable at a time from the daycore chip: first nudge speed up from 0.7× to 0.75× while leaving everything else fixed, then decide whether pitch or room size is responsible for the muddiness you hear. Our [chopped and screwed preset page](/chopped-and-screwed-preset/) explores that heavier direction in more detail, so you do not have to push reverb upward blindly on a dense hip-hop mix."
         },
         {
           "title": "Avoid borrowing settings from faster styles",
@@ -96,7 +97,7 @@
               "1.15×",
               "0 semitones",
               "15%",
-              "Faster energy with the original key preserved and only a light room tail"
+              "A quicker pace raises the pitch even with no extra shift"
             ]
           }
         ]
@@ -105,7 +106,7 @@
     {
       "id": "worked-example",
       "title": "A worked example from start to WAV",
-      "body": "Take a 3 minute 30 second stereo song, which is 210 seconds long, as a concrete test. With the daycore preset applied unchanged, the arithmetic and the listening checks below give you a clear standard for judging whether your export behaved correctly.",
+      "body": "Try a 210-second stereo recording in the daycore maker. That gives you three minutes and thirty seconds of source audio. With the daycore preset applied unchanged, the arithmetic and the listening checks below give you a clear standard for judging whether your export behaved correctly.\n\nWe used a four-second tone in the daycore maker. At 0.70×, with Pitch at −3 and Reverb at 35%, the player reached the end in about 5.71 seconds on both screen sizes. A display rounded to six seconds is consistent with that result. To make the difference easier to judge, use a seven-second recording of your own. At the same speed it should last about ten seconds.",
       "steps": [
         {
           "title": "Predict the output length before exporting",
@@ -117,7 +118,7 @@
         },
         {
           "title": "Run one controlled pitch experiment",
-          "body": "Once the unchanged preset is familiar, render or preview a second pass at the same 0.7× speed with pitch changed from −3 to −2 semitones and reverb left at 35%. A semitone difference is subtle enough to compare honestly but large enough to hear on sustained vowels and keyboard chords. Notice whether the vocal feels more natural or merely less distinctive. If you play an instrument along with the track, the −3 semitone version also transposes the music into a different key from the original recording. Choose a starting pitch that matches how you intend to use the WAV, whether that is casual listening, a personal edit or practice in a comfortable register."
+          "body": "For your next pass in the daycore maker, process the same source at the same 0.7× speed with pitch changed from −3 to −2 semitones and reverb left at 35%. A semitone difference is subtle enough to compare honestly but large enough to hear on sustained vowels and keyboard chords. Notice whether the vocal feels more natural or merely less distinctive. If you play an instrument along with the track, the −3 semitone version also transposes the music into a different key from the original recording. Choose a starting pitch that matches how you intend to use the WAV, whether that is casual listening, a personal edit or practice in a comfortable register."
         },
         {
           "title": "Export WAV and verify the downloaded file",
@@ -147,15 +148,15 @@
     {
       "id": "troubleshooting",
       "title": "Fix muddy or tiring results",
-      "body": "When a daycore edit sounds wrong, the cause is usually a clash between room tail, bass weight and source density rather than a need for maximum settings. Diagnose one element at a time with a short, familiar section before exporting the full track.",
+      "body": "When the daycore maker preview sounds crowded, the cause is usually a clash between room tail, bass weight and source density rather than a need for maximum settings. Diagnose one element at a time with a short, familiar section before exporting the full track.",
       "steps": [
         {
           "title": "When vocals disappear into the reverb",
-          "body": "Lower reverb first, ideally from 35% down toward 25% or 20%, and leave speed and pitch untouched for one comparison. Dense pad chords, stacked backing vocals and wide synth arpeggios all generate overlapping reflections, so the space that sounded lush on a solo piano intro can swallow the chorus hook. If reducing reverb clears the lead vocal but makes the drum intro feel dry, accept a middle setting such as 28% rather than treating the preset number as sacred. Listen on more than one playback device when possible; small phone speakers hide low-mid mud that headphones or studio monitors reveal immediately."
+          "body": "Use the Reverb slider in the daycore maker to move from 35% down toward 25% or 20%, and leave speed and pitch untouched for one comparison. Dense pad chords, stacked backing vocals and wide synth arpeggios all generate overlapping reflections, so the space that sounded lush on a solo piano intro can swallow the chorus hook. If reducing reverb clears the lead vocal but makes the drum intro feel dry, accept a middle setting such as 28% rather than treating the preset number as sacred. Listen on more than one playback device when possible; small phone speakers hide low-mid mud that headphones or studio monitors reveal immediately."
         },
         {
           "title": "When bass and vocals sound too thick",
-          "body": "A 3 semitone drop moves low instruments downward into a range where small speakers produce little fundamental energy while larger speakers exaggerate warmth. If the mix turns woolly, raise pitch back to −2 semitones before touching tempo. You can also test slightly faster playback such as 0.75×, which shortens the overlap between sustained bass notes without making the track feel bright. Avoid compensating by adding more reverb to create separation, since a longer tail adds low-frequency wash alongside the highs. Clean separation in the source arrangement matters more than any single preset value."
+          "body": "A downward shift in the daycore maker moves low instruments into a range where small speakers produce little fundamental energy while larger speakers exaggerate warmth. If the mix turns woolly, raise pitch back to −2 semitones before touching tempo. You can also test slightly faster playback such as 0.75×, which shortens the overlap between sustained bass notes without making the track feel bright. Avoid compensating by adding more reverb to create separation, since a longer tail adds low-frequency wash alongside the highs. Clean separation in the source arrangement matters more than any single preset value."
         },
         {
           "title": "When drums lose punch or sound grainy",
@@ -163,14 +164,14 @@
         },
         {
           "title": "When export fails or playback stops",
-          "body": "Confirm first that the file is genuinely audio and stays under the 40 MB size limit, since a renamed video container or oversized lossless rip will fail before useful processing begins. If an error message reports that the track is too long, choose a shorter recording rather than repeatedly pressing export on the same file. For a stalled preview or an interrupted render, keep the tab in the foreground and pause other audio apps that may compete for output. When a full song still renders badly, test whether the issue follows the file or follows one parameter combination by returning temporarily to the unmodified daycore preset."
+          "body": "If the daycore maker cannot open your file, confirm first that it is genuinely audio and stays under the 40 MB size limit, since a renamed video container or oversized lossless rip will fail before useful processing begins. If an error message reports that the track is too long, choose a shorter recording rather than repeatedly pressing export on the same file. For a stalled preview or an interrupted render, keep the tab in the foreground and pause other audio apps that may compete for output. When a full song still renders badly, test whether the issue follows the file or follows one parameter combination by returning temporarily to the unmodified daycore preset."
         }
       ]
     },
     {
       "id": "comparisons-and-next",
       "title": "Daycore next to neighbouring styles",
-      "body": "Daycore sits inside the wider family of slowed edits, but its lower key and deliberate tempo make it a distinct listening experience. Choosing between neighbours is easier when you name the feeling you want rather than treating the labels as interchangeable.",
+      "body": "Choose the daycore maker for a deliberately low, slow version. For a gentler change, compare the same recording at 0.85×. Choosing between neighbours is easier when you name the feeling you want rather than treating the labels as interchangeable.",
       "steps": [
         {
           "title": "Against slowed and reverb and chopped edits",

@@ -32,8 +32,13 @@ function isProduction(env) {
 }
 
 function siteOrigin(env, request) {
-  const configured = String(env.NEXT_PUBLIC_SITE_URL ?? "").trim();
-  if (configured) return configured.replace(/\/+$/, "");
+  // Only production trusts the configured canonical origin. A preview runs on
+  // its own deployment host: redirecting back to a configured placeholder host
+  // (or the production domain) sends the browser to an origin it cannot reach.
+  if (isProduction(env)) {
+    const configured = String(env.NEXT_PUBLIC_SITE_URL ?? "").trim();
+    if (configured) return configured.replace(/\/+$/, "");
+  }
   return new URL(request.url).origin;
 }
 
@@ -504,27 +509,57 @@ async function stripeList(env, path) {
   return data;
 }
 
+// The owner's Stripe account holds the products of every site they run, far
+// more than one page. A list is paged through until Stripe says there is no
+// more, so this site's own tagged products are always found and never a
+// neighbour's.
+async function stripeListAll(env, path, maxPages = 20) {
+  const joiner = path.includes("?") ? "&" : "?";
+  const out = [];
+  let cursor = "";
+  for (let page = 0; page < maxPages; page += 1) {
+    const listed = await stripeList(env, `${path}${joiner}limit=100${cursor ? `&starting_after=${encodeURIComponent(cursor)}` : ""}`);
+    const data = Array.isArray(listed?.data) ? listed.data : [];
+    out.push(...data);
+    if (!listed?.has_more || data.length === 0) return { data: out, has_more: false };
+    cursor = data[data.length - 1]?.id ?? "";
+    if (!cursor) return { data: out, has_more: false };
+  }
+  // The page cap was reached: the caller must not treat a partial list as the
+  // whole catalog.
+  return { data: out, has_more: true };
+}
+
 // The site's products carry metadata.shipsite_project_id / shipsite_tier_id.
 // The price for a plan is the active USD price of that product and interval.
 async function findPrice(env, tierId, interval, amount) {
-  const products = await stripeList(env, "products?active=true&limit=100");
+  const project = String(env.SHIPSITE_PROJECT_ID ?? "").trim();
+  // No project id, no ownership: the Worker never charges a price it cannot
+  // tie to this site.
+  if (!project) return null;
+  const products = await stripeListAll(env, "products?active=true");
+  if (products.has_more) return null;
   // An annual tier is its own product in the pricing contract (pro-annual), so
   // a yearly row looks there as well as at the monthly product.
   const wanted = interval === "year" ? [tierId, `${tierId}-annual`] : [tierId];
-  const candidates = (products.data ?? []).filter(
-    (item) => wanted.includes(item?.metadata?.shipsite_tier_id) || wanted.includes(item?.metadata?.tier),
-  );
-  for (const product of candidates) {
+  const matches = [];
+  for (const product of products.data ?? []) {
+    const tags = product?.metadata ?? {};
+    // Another site's product with the same tier and the same amount is not
+    // this site's product.
+    if (String(tags.shipsite_project_id ?? "").trim() !== project) continue;
+    if (!wanted.includes(tags.shipsite_tier_id) && !wanted.includes(tags.tier)) continue;
     const prices = await stripeList(env, `prices?active=true&limit=100&product=${encodeURIComponent(product.id)}`);
-    const match = (prices.data ?? []).find(
-      (price) =>
-        price?.currency === "usd" &&
-        price?.unit_amount === amount &&
-        (price?.recurring?.interval ?? "") === interval,
-    );
-    if (match) return { priceId: match.id, productId: product.id };
+    for (const price of prices.data ?? []) {
+      if (price?.currency === "usd" && price?.unit_amount === amount && (price?.recurring?.interval ?? "") === interval) {
+        matches.push({ priceId: price.id, productId: product.id });
+      }
+    }
   }
-  return null;
+  const unique = [...new Map(matches.map((match) => [match.priceId, match])).values()];
+  // Two prices that both fit one plan make the charge ambiguous: checkout stops
+  // before Stripe rather than guess which one the owner sells.
+  return unique.length === 1 ? unique[0] : null;
 }
 
 // The products this site's checkout charges with, keyed by tier id, read from
@@ -533,7 +568,10 @@ async function findPrice(env, tierId, interval, amount) {
 async function productsFor(env) {
   const project = String(env.SHIPSITE_PROJECT_ID ?? "").trim();
   if (!project || !stripeKey(env)) return {};
-  const listed = await stripeList(env, "products?active=true&limit=100");
+  const listed = await stripeListAll(env, "products?active=true");
+  // A catalog too large to read in full is not this site's catalog: report none
+  // rather than a partial answer.
+  if (listed.has_more) return {};
   const out = {};
   for (const product of listed.data ?? []) {
     const meta = product?.metadata ?? {};
@@ -659,6 +697,11 @@ async function processRelayEvent(env, event, eventId) {
   if (!project || String(metadata.shipsite_project_id ?? "") !== project) {
     throw relayFailure("project_mismatch");
   }
+  // The environment is the one this Worker's keys charge in: a test session
+  // never grants a plan on the live site, nor a live one on preview.
+  if (object?.livemode !== undefined && Boolean(object.livemode) !== (stripeMode(env) === "live")) {
+    throw relayFailure("environment_mismatch");
+  }
   const order = await loadRelayOrder(env, object);
   if (!order || order.project_id !== project) throw relayFailure("order_not_found");
   const orderId = String(metadata.shipsite_order_id ?? order.id);
@@ -676,18 +719,22 @@ async function processRelayEvent(env, event, eventId) {
   const visitor = String(order.visitor_id);
 
   if (type === "checkout.session.completed") {
-    if (object.id !== order.provider_session_id || object.status !== "complete" || object.payment_status !== "paid") throw relayFailure("checkout_state_invalid");
+    if (object.id !== order.provider_session_id || object.status !== "complete" || object.payment_status !== "paid" || object.mode !== "subscription") throw relayFailure("checkout_state_invalid");
+    // The callback can reach this Worker before the browser returns, so the
+    // buyer is resolved here from the signed session; once the order names a
+    // buyer, every event must name the same one.
     const sessionBuyer = String(object?.customer_details?.email ?? object?.customer_email ?? "").trim().toLowerCase();
-    if (!buyer || sessionBuyer !== buyer || !customer || !subscription || !paymentIntent) throw relayFailure("buyer_or_reference_missing");
+    const paidBuyer = buyer || sessionBuyer;
+    if (!paidBuyer || sessionBuyer !== paidBuyer || !customer || !subscription || !paymentIntent) throw relayFailure("buyer_or_reference_missing");
     if (amount !== order.checkout_amount_cents || currency !== "usd") throw relayFailure("amount_or_currency_mismatch");
     const price = object?.line_items?.data?.[0]?.price ?? object?.subscription?.items?.data?.[0]?.price;
     if (price && (price.id !== order.price_id || Number(price.unit_amount) !== order.amount_cents || String(price.currency).toLowerCase() !== "usd")) throw relayFailure("price_mismatch");
     const periodEnd = typeof object.subscription === "object" && object.subscription.current_period_end
       ? new Date(object.subscription.current_period_end * 1000).toISOString() : null;
     statements.push(
-      { sql: "UPDATE payment_orders SET status = 'active', provider_customer_id = ?2, provider_subscription_id = ?3, provider_payment_intent_id = ?4, buyer_email = ?5, current_period_end = COALESCE(?6, current_period_end), last_subscription_event_at = ?7, updated_at = ?8 WHERE id = ?1", params: [order.id, customer, subscription, paymentIntent, buyer, periodEnd, Number(event.created), at] },
-      { sql: "INSERT INTO visitors (id, tier, plan_id, period, status, provider_customer_id, provider_subscription_id, current_period_end, created_at, updated_at) VALUES (?1, ?2, ?2, ?3, 'active', ?4, ?5, ?6, ?7, ?7) ON CONFLICT(id) DO UPDATE SET tier = ?2, plan_id = ?2, period = ?3, status = 'active', provider_customer_id = ?4, provider_subscription_id = ?5, current_period_end = COALESCE(?6, current_period_end), updated_at = ?7", params: [visitor, tier, period, customer, subscription, periodEnd, at] },
-      { sql: "INSERT INTO guest_purchases (email, tier, period, status, provider_customer_id, provider_subscription_id, current_period_end, created_at, updated_at) VALUES (?1, ?2, ?3, 'active', ?4, ?5, ?6, ?7, ?7) ON CONFLICT(email) DO UPDATE SET tier = ?2, period = ?3, status = 'active', provider_customer_id = ?4, provider_subscription_id = ?5, current_period_end = COALESCE(?6, current_period_end), updated_at = ?7", params: [buyer, tier, period, customer, subscription, periodEnd, at] },
+      { sql: "UPDATE payment_orders SET status = 'active', provider_customer_id = ?2, provider_subscription_id = ?3, provider_payment_intent_id = ?4, buyer_email = ?5, current_period_end = COALESCE(?6, current_period_end), last_subscription_event_at = ?7, updated_at = ?8 WHERE id = ?1", params: [order.id, customer, subscription, paymentIntent, paidBuyer, periodEnd, Number(event.created), at] },
+      { sql: "INSERT INTO visitors (id, tier, plan_id, period, status, stripe_customer_id, stripe_subscription_id, current_period_end, created_at, updated_at) VALUES (?1, ?2, ?2, ?3, 'active', ?4, ?5, ?6, ?7, ?7) ON CONFLICT(id) DO UPDATE SET tier = ?2, plan_id = ?2, period = ?3, status = 'active', stripe_customer_id = ?4, stripe_subscription_id = ?5, current_period_end = COALESCE(?6, current_period_end), updated_at = ?7", params: [visitor, tier, period, customer, subscription, periodEnd, at] },
+      { sql: "INSERT INTO guest_purchases (email, tier, period, status, stripe_customer_id, stripe_subscription_id, current_period_end, created_at, updated_at) VALUES (?1, ?2, ?3, 'active', ?4, ?5, ?6, ?7, ?7) ON CONFLICT(email) DO UPDATE SET tier = ?2, period = ?3, status = 'active', stripe_customer_id = ?4, stripe_subscription_id = ?5, current_period_end = COALESCE(?6, current_period_end), updated_at = ?7", params: [paidBuyer, tier, period, customer, subscription, periodEnd, at] },
       { sql: "INSERT INTO events (id, visitor_id, name, props, created_at) VALUES (?1, ?2, 'purchase', ?3, ?4)", params: [`e_${crypto.randomUUID().replaceAll("-", "").slice(0, 16)}`, visitor, JSON.stringify({ amount_usd: amount / 100, tier, order: order.id }), at] },
       { sql: "UPDATE abandoned_checkouts SET resolved_at = ?2, outcome = 'purchased' WHERE visitor_id = ?1 AND resolved_at IS NULL", params: [visitor, at] },
     );
@@ -703,8 +750,8 @@ async function processRelayEvent(env, event, eventId) {
     statements.push({ sql: "UPDATE payment_orders SET status = ?2, current_period_end = COALESCE(?3, current_period_end), last_subscription_event_at = ?4, updated_at = ?5 WHERE id = ?1", params: [order.id, active ? "active" : "cancelled", periodEnd, Number(event.created), at] });
     if (newer) {
       statements.push(
-        { sql: "UPDATE visitors SET tier = ?2, status = ?3, current_period_end = COALESCE(?4, current_period_end), updated_at = ?5 WHERE provider_subscription_id = ?1", params: [order.provider_subscription_id, active ? tier : "free", active ? "active" : "cancelled", periodEnd, at] },
-        { sql: "UPDATE guest_purchases SET tier = ?2, status = ?3, current_period_end = COALESCE(?4, current_period_end), updated_at = ?5 WHERE provider_subscription_id = ?1", params: [order.provider_subscription_id, active ? tier : "free", active ? "active" : "cancelled", periodEnd, at] },
+        { sql: "UPDATE visitors SET tier = ?2, status = ?3, current_period_end = COALESCE(?4, current_period_end), updated_at = ?5 WHERE stripe_subscription_id = ?1", params: [order.provider_subscription_id, active ? tier : "free", active ? "active" : "cancelled", periodEnd, at] },
+        { sql: "UPDATE guest_purchases SET tier = ?2, status = ?3, current_period_end = COALESCE(?4, current_period_end), updated_at = ?5 WHERE stripe_subscription_id = ?1", params: [order.provider_subscription_id, active ? tier : "free", active ? "active" : "cancelled", periodEnd, at] },
       );
     }
     if (type === "customer.subscription.updated") {
@@ -718,8 +765,8 @@ async function processRelayEvent(env, event, eventId) {
     statements.push(
       { sql: "INSERT INTO payment_refunds (provider_refund_id, order_id, provider_charge_id, amount_cents, currency, status, event_created, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, 'usd', ?5, ?6, ?7, ?7) ON CONFLICT(provider_refund_id) DO UPDATE SET amount_cents = excluded.amount_cents, status = excluded.status, event_created = excluded.event_created, updated_at = excluded.updated_at", params: [providerRefund, order.id, charge ?? null, amount, String(object.status ?? "succeeded"), Number(event.created), at] },
       { sql: "UPDATE payment_orders SET status = 'refunded', refunded_amount_cents = refunded_amount_cents + ?2, last_subscription_event_at = ?3, updated_at = ?4 WHERE id = ?1", params: [order.id, amount, Number(event.created), at] },
-      { sql: "UPDATE visitors SET tier = 'free', status = 'refunded', updated_at = ?2 WHERE provider_customer_id = ?1", params: [order.provider_customer_id, at] },
-      { sql: "UPDATE guest_purchases SET tier = 'free', status = 'refunded', updated_at = ?2 WHERE provider_customer_id = ?1", params: [order.provider_customer_id, at] },
+      { sql: "UPDATE visitors SET tier = 'free', status = 'refunded', updated_at = ?2 WHERE stripe_customer_id = ?1", params: [order.provider_customer_id, at] },
+      { sql: "UPDATE guest_purchases SET tier = 'free', status = 'refunded', updated_at = ?2 WHERE stripe_customer_id = ?1", params: [order.provider_customer_id, at] },
       { sql: "INSERT INTO events (id, visitor_id, name, props, created_at) VALUES (?1, ?2, 'refund', ?3, ?4)", params: [`e_${crypto.randomUUID().replaceAll("-", "").slice(0, 16)}`, visitor, JSON.stringify({ amount_usd: amount / 100, tier, order: order.id }), at] },
     );
   } else {
@@ -1042,6 +1089,9 @@ async function handleApi(request, env, url) {
       }
       const orderId = `ord_${crypto.randomUUID().replaceAll("-", "")}`;
       const params = {
+        // Every plan is a recurring price: Stripe is told so, not left to
+        // infer it from the price.
+        mode: "subscription",
         // The session lives 2 hours; when it expires Stripe's own recovery link
         // can complete it, and the buyer opts into that at checkout
         // (consent_collection.promotions), so the recovery is consented once.
@@ -1077,13 +1127,20 @@ async function handleApi(request, env, url) {
       if (account?.user_email) params.customer_email = account.user_email;
       let checkoutAmount = row.amount;
       if (row.key === "pro-month") {
+        // The approved terms promise $1 first month. Without the intro
+        // promotion the session would charge the full $6 under that promise,
+        // so checkout stops here instead of charging a different amount.
+        let promoId;
         try {
-          params["discounts[0][promotion_code]"] = await introPromo(env);
-          delete params.allow_promotion_codes;
-          checkoutAmount = Math.max(0, row.amount - 500);
+          promoId = await introPromo(env);
         } catch (error) {
           console.warn(`intro-promo-unavailable: ${error?.message ?? error}`);
+          await recordSiteEvent(env, "checkout_error", "/api/pay/checkout", { reason: "intro_unavailable", plan: row.tierId, period: row.interval });
+          return redirect(`${siteOrigin(env, request)}/pricing/?checkout=unavailable`);
         }
+        params["discounts[0][promotion_code]"] = promoId;
+        delete params.allow_promotion_codes;
+        checkoutAmount = Math.max(0, row.amount - 500);
       }
       const now = nowIso();
       await env.DB.prepare(
@@ -1095,6 +1152,15 @@ async function handleApi(request, env, url) {
         .bind(orderId, String(env.SHIPSITE_PROJECT_ID ?? ""), visitor.id, row.tierId, row.interval, row.amount, checkoutAmount, found.priceId, now)
         .run();
       const session = await stripe(env, "checkout/sessions", params);
+      // The session's own total is what the buyer pays: the plan's price, or
+      // the first-period price when the intro discount applied. Anything else
+      // is expired before a buyer can reach it.
+      if (session?.mode !== "subscription" || Number(session?.amount_total) !== checkoutAmount || String(session?.currency ?? "").toLowerCase() !== "usd") {
+        await stripe(env, `checkout/sessions/${session.id}/expire`, {}).catch(() => {});
+        await env.DB.prepare("UPDATE payment_orders SET status = 'failed', updated_at = ?2 WHERE id = ?1").bind(orderId, nowIso()).run();
+        await recordSiteEvent(env, "checkout_error", "/api/pay/checkout", { reason: "total_mismatch", plan: row.tierId, period: row.interval });
+        return redirect(`${siteOrigin(env, request)}/pricing/?checkout=error`);
+      }
       await env.DB.prepare("UPDATE payment_orders SET provider_session_id = ?2, updated_at = ?3 WHERE id = ?1")
         .bind(orderId, session.id, nowIso())
         .run();
@@ -1119,51 +1185,75 @@ async function handleApi(request, env, url) {
   if (path === "/api/pay/return" && method === "GET") {
     const status = url.searchParams.get("status") === "success" ? "success" : "cancelled";
     const sessionId = String(url.searchParams.get("session_id") ?? "").trim();
+    let granted = false;
     if (status === "success" && /^cs_[A-Za-z0-9_]{10,}$/.test(sessionId) && stripeKey(env)) {
       try {
-        const session = await stripeList(env, `checkout/sessions/${sessionId}?expand[]=subscription`);
-        if (session?.status === "complete") {
-          const tierId = String(session?.metadata?.shipsite_tier_id ?? "pro");
-          const period = String(session?.metadata?.shipsite_period ?? "month");
-          const customer = typeof session.customer === "string" ? session.customer : session?.customer?.id ?? null;
-          const subscription =
-            typeof session.subscription === "string" ? session.subscription : session?.subscription ?? null;
-          const subscriptionId = typeof subscription === "string" ? subscription : subscription?.id ?? null;
-          const buyerId = String(session?.client_reference_id ?? session?.metadata?.visitor_id ?? visitor.id);
-          const buyerEmail = String(session?.customer_details?.email ?? session?.customer_email ?? "")
-            .trim()
-            .toLowerCase();
-          const periodEnd =
-            typeof subscription === "object" && subscription?.current_period_end
-              ? new Date(subscription.current_period_end * 1000).toISOString()
-              : null;
-          await ensureVisitor(env, buyerId);
-          await env.DB.prepare(
-            "UPDATE visitors SET tier = ?2, plan_id = ?2, period = ?3, status = 'active', stripe_customer_id = ?4, stripe_subscription_id = ?5, current_period_end = COALESCE(?6, current_period_end), updated_at = ?7 WHERE id = ?1",
-          )
-            .bind(buyerId, tierId, period, customer, subscriptionId, periodEnd, nowIso())
-            .run();
-          if (buyerEmail) {
-            await env.DB.prepare(
-              "INSERT INTO guest_purchases (email, tier, period, status, stripe_customer_id, stripe_subscription_id, current_period_end, created_at, updated_at) VALUES (?1, ?2, ?3, 'active', ?4, ?5, ?6, ?7, ?7) ON CONFLICT(email) DO UPDATE SET tier = ?2, period = COALESCE(?3, guest_purchases.period), status = 'active', stripe_customer_id = COALESCE(?4, guest_purchases.stripe_customer_id), stripe_subscription_id = COALESCE(?5, guest_purchases.stripe_subscription_id), current_period_end = COALESCE(?6, guest_purchases.current_period_end), updated_at = ?7",
-            )
-              .bind(buyerEmail, tierId, period, customer, subscriptionId, periodEnd, nowIso())
-              .run();
+        // The webhook is the usual way a payment becomes a plan, but the
+        // owner's Stripe account already holds its 16 live endpoints, so the
+        // return reads the session back from Stripe (never trusted from the
+        // URL) and grants it the same way. A session alone grants nothing: it
+        // must be paid, and bound to this project's own order, buyer, plan,
+        // price, currency and total.
+        const session = await stripeList(env, `checkout/sessions/${sessionId}?expand[]=subscription&expand[]=line_items.data.price`);
+        const metadata = session?.metadata ?? {};
+        const project = String(env.SHIPSITE_PROJECT_ID ?? "").trim();
+        const orderId = String(metadata.shipsite_order_id ?? "");
+        const order = /^ord_[a-f0-9]{32}$/.test(orderId)
+          ? await env.DB.prepare("SELECT * FROM payment_orders WHERE id = ?1").bind(orderId).first()
+          : null;
+        const idOf = (value) => (typeof value === "string" ? value : value?.id ?? null);
+        const customer = idOf(session?.customer);
+        const subscription = idOf(session?.subscription);
+        const paymentIntent = idOf(session?.payment_intent);
+        const subscriptionObject = session?.subscription && typeof session.subscription === "object" ? session.subscription : null;
+        const price = session?.line_items?.data?.[0]?.price ?? subscriptionObject?.items?.data?.[0]?.price ?? null;
+        const amount = Number(session?.amount_total ?? 0);
+        const currency = String(session?.currency ?? "").toLowerCase();
+        const tierId = String(metadata.shipsite_tier_id ?? "");
+        const period = String(metadata.shipsite_period ?? "");
+        const buyerId = String(order?.visitor_id ?? "");
+        // The buyer is the address Stripe settled the session with, read back
+        // from Stripe.
+        const buyerEmail = String(session?.customer_details?.email ?? session?.customer_email ?? "").trim().toLowerCase();
+        const settled = session?.status === "complete" && session?.payment_status === "paid" && session?.mode === "subscription";
+        const owned = Boolean(project) && String(metadata.shipsite_project_id ?? "") === project && Boolean(order) && String(order.project_id) === project;
+        const bound = Boolean(order) && session?.id === order.provider_session_id && String(session?.client_reference_id ?? "") === buyerId && String(metadata.visitor_id ?? "") === buyerId;
+        const sameEnvironment = Boolean(session?.livemode) === (stripeMode(env) === "live");
+        const samePlan = Boolean(order) && tierId === String(order.tier_id) && period === String(order.period) && currency === String(order.currency ?? "").toLowerCase() && amount === Number(order.checkout_amount_cents);
+        const samePrice = Boolean(price) && price.id === order.price_id && Number(price.unit_amount) === Number(order.amount_cents) && String(price.currency ?? "").toLowerCase() === "usd";
+        const sameBuyer = Boolean(buyerEmail) && (!order?.buyer_email || String(order.buyer_email).trim().toLowerCase() === buyerEmail);
+        if (settled && owned && bound && sameEnvironment && samePlan && samePrice && sameBuyer && customer && subscription && paymentIntent) {
+          if (order.status === "pending") {
+            const at = nowIso();
+            const periodEnd = subscriptionObject?.current_period_end ? new Date(subscriptionObject.current_period_end * 1000).toISOString() : null;
+            const digest = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify({ id: session.id, order: order.id, amount, currency, tierId, period, buyerEmail }))))]
+              .map((byte) => byte.toString(16).padStart(2, "0")).join("");
+            await ensureVisitor(env, buyerId);
+            // Receipt, payment and access in one D1 batch: a grant is complete
+            // or absent, and a second return finds the receipt and adds nothing.
+            await env.DB.batch([
+              env.DB.prepare("INSERT INTO payment_event_receipts (event_id, payload_hash, event_type, project_id, order_id, source, status, created_at, updated_at) VALUES (?1, ?2, 'checkout.session.return', ?3, ?4, 'return', 'committed', ?5, ?5)")
+                .bind(`ret_${session.id}`, digest, project, order.id, at),
+              env.DB.prepare("UPDATE payment_orders SET status = 'active', provider_customer_id = ?2, provider_subscription_id = ?3, provider_payment_intent_id = ?4, buyer_email = ?5, paid_amount_cents = ?6, current_period_end = COALESCE(?7, current_period_end), updated_at = ?8 WHERE id = ?1 AND status = 'pending'")
+                .bind(order.id, customer, subscription, paymentIntent, buyerEmail, amount, periodEnd, at),
+              env.DB.prepare("INSERT INTO visitors (id, tier, plan_id, period, status, stripe_customer_id, stripe_subscription_id, current_period_end, created_at, updated_at) VALUES (?1, ?2, ?2, ?3, 'active', ?4, ?5, ?6, ?7, ?7) ON CONFLICT(id) DO UPDATE SET tier = ?2, plan_id = ?2, period = ?3, status = 'active', stripe_customer_id = ?4, stripe_subscription_id = ?5, current_period_end = COALESCE(?6, current_period_end), updated_at = ?7")
+                .bind(buyerId, tierId, period, customer, subscription, periodEnd, at),
+              env.DB.prepare("INSERT INTO guest_purchases (email, tier, period, status, stripe_customer_id, stripe_subscription_id, current_period_end, created_at, updated_at) VALUES (?1, ?2, ?3, 'active', ?4, ?5, ?6, ?7, ?7) ON CONFLICT(email) DO UPDATE SET tier = ?2, period = ?3, status = 'active', stripe_customer_id = ?4, stripe_subscription_id = ?5, current_period_end = COALESCE(?6, guest_purchases.current_period_end), updated_at = ?7")
+                .bind(buyerEmail, tierId, period, customer, subscription, periodEnd, at),
+              env.DB.prepare("INSERT INTO events (id, visitor_id, name, props, created_at) VALUES (?1, ?2, 'purchase', ?3, ?4)")
+                .bind(`e_${crypto.randomUUID().replaceAll("-", "").slice(0, 16)}`, buyerId, JSON.stringify({ amount_usd: amount / 100, tier: tierId, order: order.id }), at),
+              env.DB.prepare("UPDATE abandoned_checkouts SET resolved_at = ?2, outcome = 'purchased' WHERE visitor_id = ?1 AND resolved_at IS NULL")
+                .bind(buyerId, at),
+            ]);
+            granted = true;
+            await recordSiteEvent(env, "purchase", "/api/pay/return", { plan: tierId, period, amount_usd: amount / 100 });
+          } else if (order.status === "active") {
+            // Already granted by the signed callback: the return adds nothing.
+            granted = true;
           }
-          await recordSiteEvent(env, "purchase", "/api/pay/return", {
-            plan: tierId,
-            period,
-            amount_usd: Number(session?.amount_total ?? 0) / 100,
-          });
-          try {
-            await env.DB.prepare(
-              "UPDATE abandoned_checkouts SET resolved_at = ?2, outcome = 'purchased' WHERE visitor_id = ?1 AND resolved_at IS NULL",
-            )
-              .bind(buyerId, nowIso())
-              .run();
-          } catch (err) {
-            console.warn(`abandoned-resolve-failed: ${err?.message ?? err}`);
-          }
+          // A refunded or cancelled order stays as it is.
+        } else {
+          await recordSiteEvent(env, "checkout_error", "/api/pay/return", { reason: "return_unverified" });
         }
       } catch (error) {
         console.warn(`return-verify-failed: ${error?.message ?? error}`);
@@ -1172,7 +1262,9 @@ async function handleApi(request, env, url) {
       await recordSiteEvent(env, "checkout_cancelled", "/api/pay/return", {});
       // The row stays open: this browser can still be shown the plan it left.
     }
-    return redirect(`${siteOrigin(env, request)}/account/?checkout=${status}`, 303);
+    // Only a plan this Worker actually granted is reported as a success.
+    const outcome = status === "success" && !granted ? "pending" : status;
+    return redirect(`${siteOrigin(env, request)}/account/?checkout=${outcome}`, 303);
   }
 
   if (path === "/api/pay/portal" && method === "GET") {
@@ -1279,7 +1371,7 @@ async function handleApi(request, env, url) {
   }
 
   if (path === "/api/auth/config" && method === "GET") {
-    return json({ sign_in_ready: Boolean(googleClient(env)), provider: "google" }, 200, cookie);
+    return json({ sign_in_ready: Boolean(googleClient(env)) }, 200, cookie);
   }
 
   if (path === "/api/auth/google/start" && method === "GET") {

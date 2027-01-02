@@ -3,6 +3,7 @@
   "description": "Use this reverb adder at original speed and pitch. Shape a small room or a wide hall, preview locally in your browser, and export your song as a WAV.",
   "h1": "Reverb Adder for Songs at Original Speed",
   "heroText": "This reverb adder opens at 1× speed and 0 semitones, so your song keeps its original tempo and key while you shape the surrounding space. Choose a track up to 40 MB, listen to the result as you go, and export a WAV from your browser. Processing happens on your device, and you can try it free before deciding whether a paid plan fits your workflow.",
+  "updated": "2026-12-26",
   "ctas": [
     {
       "label": "Add reverb to my song",

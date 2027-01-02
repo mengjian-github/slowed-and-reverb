@@ -56,7 +56,7 @@ export function DaycoreMakerPage({ content, config }: NativeRouteProps) {
               and reverb</a> for the walkthrough. They run in the same panel
               this one uses, and the{" "}
               <a href="/slowed-and-reverb-studio/">slow and reverb studio</a>{" "}
-              opens that panel with all four axes left open for fine tuning.
+              lets you adjust speed, pitch and reverb in one panel.
             </p>
           </div>
         </section>

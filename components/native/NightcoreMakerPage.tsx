@@ -1,3 +1,4 @@
+import "./NightcoreGuide.css";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Rich } from "@/components/site/Rich";
 import { formatUpdated } from "@/lib/format-updated";
@@ -19,7 +20,7 @@ export function NightcoreMakerPage({ content, config }: NativeRouteProps) {
   return (
     <>
       <SiteHeader config={config} strings={strings} currentPath="/nightcore-maker/" />
-      <main id="main" className="site-main">
+      <main id="main" className="site-main nightcore-guide">
         <section className="hero">
           <div className="hero-inner">
             <h1>{content.h1}</h1>

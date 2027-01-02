@@ -2,7 +2,8 @@
   "title": "Chopped and Screwed Preset — Slowed Audio Effect Online",
   "description": "Open a chopped and screwed preset at 0.75× speed, −4 semitones pitch and 45% reverb. Preview your track in the browser and export the slowed WAV free.",
   "h1": "Chopped and Screwed Preset",
-  "heroText": "This chopped and screwed preset opens at 0.75× speed, −4 semitones of pitch and 45% reverb for a deep, heavy, wide sound. Upload a song to hear it in your browser and export the slowed result as a WAV — free, local and without an account.",
+  "heroText": "This chopped and screwed preset opens at 0.75× speed and −4 semitones of pitch with a long reverb tail. Upload a song to hear it and export the WAV.",
+  "updated": "2026-12-26",
   "ctas": [
     {
       "label": "Try the preset on my song",
@@ -27,11 +28,11 @@
         },
         {
           "title": "−4 semitones of pitch",
-          "body": "Four semitones below the original drops vocal and bass weight noticeably while staying above a muddy sub-bass register."
+          "body": "This is an extra downward adjustment. Speed also affects the notes you hear. Check whether the lowest bass notes remain distinct."
         },
         {
           "title": "45% reverb",
-          "body": "Just under half wet signal surrounds drums and vocals with space so the slower tempo feels deliberate rather than empty."
+          "body": "Listen for the tail of the drum sound at this setting. Reduce the amount if it covers the next word."
         }
       ]
     },
@@ -103,7 +104,7 @@
         },
         {
           "title": "The low end turns muddy",
-          "body": "Pull reverb down from 45% toward 25–30% so bass notes decay before the next kick lands."
+          "body": "Pull reverb down toward 25–30% so bass notes decay before the next kick lands."
         },
         {
           "title": "You want it heavier still",
@@ -115,6 +116,116 @@
       "id": "export-and-rights",
       "title": "Local preview and WAV export",
       "body": "Audio is processed in this browser tab and exported as a 16-bit WAV whose running time matches the slower speed. Only process recordings you own or have permission to modify; slowing a track does not transfer copyright."
+    },
+    {
+      "id": "worked-example",
+      "title": "A full chorus preset run from upload to export",
+      "body": "Imagine a 3:30 recording of your own with a chorus that begins at 1:05. You can use this chopped and screwed preset to predict where the chorus will land. The preset stays at its opening settings the whole way — 0.75× speed, −4 semitones and 45% reverb — so every number below is arithmetic you can repeat on your own file, not a measured result from this particular song.\n\nThe single most useful calculation is the export length. A 3:30 track is 210 seconds, and at 0.75× speed the file runs 210 ÷ 0.75 = 280 seconds, which is 4:40. So plan for roughly a third more runtime than your source, and remember the preview you hear before export already plays at the slowed rate, so the playhead numbers you see in the result are export numbers, not source numbers.",
+      "steps": [
+        {
+          "title": "Load the file.",
+          "body": "Choose a recording you have permission to edit. Drop the file into the panel or use Choose file. For this example, check that the original plays for three minutes and thirty seconds. Allow time for decoding before you start playback."
+        },
+        {
+          "title": "Confirm the preset numbers.",
+          "body": "The page opens with the chopped and screwed preset already selected: speed 0.75×, pitch −4 st, reverb 45%. Read the three sliders once before pressing anything, so you know you are judging the preset and not an earlier edit you left in another tab."
+        },
+        {
+          "title": "Press Slow it down and listen for the chorus.",
+          "body": "Speed changes the length and pitch of the recording. The −4 setting adds a further downward shift. Move the playhead to 1:25, just before the expected chorus. A phrase starting at 1:05 in the source begins about 87 seconds into this version. Divide 65 by 0.75 to check that estimate."
+        },
+        {
+          "title": "Export the WAV.",
+          "body": "Use Export WAV and open the saved 16-bit file in a separate player. Check for the opening sound, the chorus near 1:27 and the ending near 4:40. Keep the original recording for comparison."
+        }
+      ],
+      "items": [
+        {
+          "title": "How it differs from the dry original",
+          "body": "Against the untouched mix you should hear three things: the tempo lands a beat-and-a-half slower, so drum hits spread out; voices and basslines sit roughly four semitones lower, darker and heavier; and reverb at 45% puts a noticeable room around snare hits and vocal phrases that the dry original does not have."
+        },
+        {
+          "title": "Limitations to expect",
+          "body": "The pitch shift can slightly soften consonants on fast rap flows, and 45% reverb can blur closely mic'd vocals. A long sustained note can also pump the reverb audibly. These are inherent to time-stretch, pitch-shift and wet-mix processing, not signs of a broken render."
+        },
+        {
+          "title": "How to verify the run",
+          "body": "Two checks cost ten seconds: the exported file's duration should read 4:40 in any player (the 280-second arithmetic), and A/B the first ten seconds against the source — if the export sounds identical to the original, the sliders were not at 0.75× / −4 st / 45% when you rendered."
+        }
+      ]
+    },
+    {
+      "id": "listening-checkpoints",
+      "title": "Checking slowdown, bass weight and reverb tail by timestamp",
+      "body": "Once the 4:40 result is in front of you, a pass through five checkpoints tells you whether the preset landed the way a chopped and screwed preset should. These are checkpoints to perform, not measured findings — what you hear depends on your song's mix.",
+      "items": [
+        {
+          "title": "0:00–0:15 — tempo",
+          "body": "Count the kick drum against the source intro at the same timestamp. You should count about three hits where the original counts four: that is the 0.75× rate showing itself in the rhythm rather than in pitch."
+        },
+        {
+          "title": "0:30–0:45 — bass weight",
+          "body": "Listen to the lowest bass note of the verse. At −4 st it should read clearly lower and rounder, but still a pitched note — if it collapses into an undifferentiated rumble, the mix's low end was already close to the floor before shifting."
+        },
+        {
+          "title": "1:25–1:45 — chorus placement",
+          "body": "The source chorus at 1:05 should be playing here. If your chorus hook sounds in-place and only lower and slower, the preset matched the song; if it drags past the point where the vocal phrase ends, consider the tuning suggestions further down the page."
+        },
+        {
+          "title": "2:10–2:20 — reverb tail",
+          "body": "After a snare hit or the last word of a line, the room should decay within roughly a second at 45%. A tail that still sounds when the next kick lands means the mix is dense; that is the case for pulling reverb down, covered in the next section."
+        },
+        {
+          "title": "4:30–4:40 — the ending",
+          "body": "Confirm the final chord or fade completes and the file ends cleanly at 4:40. A clipped or silent ending usually means the source file itself ended early, not that the render cut audio off."
+        }
+      ]
+    },
+    {
+      "id": "not-auto-chopping",
+      "title": "Why this preset does not chop beats automatically",
+      "body": "The word 'chopped' promises more than a tempo-pitch-reverb chain delivers, so it is worth being precise about the boundary. This preset is a 0.75x slowed and reverb starting point: it changes how the whole song plays, not how its beats are cut.\n\nChopping, in the Houston sense, is an arrangement decision — skipping back two beats, holding a phrase, repeating a hook — made live on turntables or in an audio editor with a timeline. An automatic preset cannot decide where your song's musical seams are, and guessing them would produce skips in the wrong places far more often than the right ones. So this tool intentionally keeps the arrangement untouched and leaves the cut to you.",
+      "items": [
+        {
+          "title": "What the preset does apply",
+          "body": "Three whole-track changes: playback speed at 0.75×, pitch four semitones down, and 45% reverb. Applied together they give the screwed character — the slow, low, roomy sound listeners recognise first."
+        },
+        {
+          "title": "What it deliberately does not do",
+          "body": "No beat slicing, no repeats, no stutter or skip effects, no per-section automation. Every second of the source appears exactly once in the export, in order."
+        },
+        {
+          "title": "How to add the chopped half yourself",
+          "body": "Export the WAV, then open it in any audio editor that shows a waveform: cut at musical boundaries (usually on or just before a kick), duplicate the hook region, and crossfade short overlaps so joins do not click. Chopping the exported slowed file keeps your cuts in tune with the already-slowed tempo, which is easier than chopping the original and re-rendering."
+        }
+      ]
+    },
+    {
+      "id": "choosing-related",
+      "title": "Choosing between this preset, Daycore and pure reverb",
+      "body": "For a slower beat, compare the speeds below. If the timing already fits, you can add room sound alone. Keep a copy of the original so that every comparison starts with the same recording.",
+      "items": [
+        {
+          "title": "Stay here for the deep, heavy sound",
+          "body": "This chopped and screwed preset is the strongest combined pull: 0.75× speed plus four semitones down plus a wide 45% room. Choose it when you want the syrupy, weight-forward Houston character in one press, as a 0.75x slowed and reverb starting point you can then tune."
+        },
+        {
+          "title": "A longer pause between beats",
+          "body": "Try [Daycore](/daycore-maker/) at 0.70× speed, −3 semitones and 35% reverb. It gives you a longer running time with a smaller extra pitch shift. Listen for more room between sung phrases."
+        },
+        {
+          "title": "Space at the original tempo",
+          "body": "Use the [Reverb adder](/reverb-adder/) when the recording already plays at the right pace. Its initial speed is 1× and Pitch is zero. Start with the original if you want to compare reverberation without the slower tempo."
+        },
+        {
+          "title": "How to balance the controls",
+          "body": "[The full guide](/how-to-make-slowed-and-reverb/) walks you through the controls. Follow it with your own recording to learn which change makes the words clearer or the pauses longer."
+        },
+        {
+          "title": "Decided already?",
+          "body": "[Jump back to the preset tool](/chopped-and-screwed-preset/#tool) at the top of this page, drop in your track, and hear the 0.75× / −4 st / 45% render before you export."
+        }
+      ]
     },
     {
       "id": "make-slowed-preset",

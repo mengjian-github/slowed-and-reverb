@@ -11,19 +11,19 @@ import { formatUpdated } from "@/lib/format-updated";
 // played in, the cassette the sound is named after, the phone that filmed it,
 // the earbuds it plays through on the way home.
 const ART: Record<string, SectionArt> = {
-  "what-slowed-and-reverb-means": {
+  "how-it-works": {
     src: "/images/cassette-j-card.png",
     alt: "A cassette J-card printed with a hand-written track list, lying next to the tape it belongs to.",
     caption: "The sound this tool copies came from tapes played back slowly, with the tape's own tail behind every hit.",
     layout: "split",
   },
-  "four-versions": {
+  "creative-uses": {
     src: "/images/phone-filming-at-night.png",
     alt: "A phone propped up in a dark room, filming a speaker while a song plays.",
     caption: "Most versions of these songs reach people as phone footage, sped up or slowed down before they are uploaded.",
     layout: "band",
   },
-  "formats-and-limits": {
+  "files-and-exports": {
     src: "/images/earbuds-on-the-commute.png",
     alt: "Wired earbuds resting on a train seat beside a phone showing a track playing.",
     caption: "A whole song takes a minute on a laptop and longer on a phone; the WAV it writes plays anywhere.",

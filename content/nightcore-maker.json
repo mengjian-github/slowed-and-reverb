@@ -2,7 +2,8 @@
   "title": "Nightcore Maker — Make Nightcore Songs Free | Slowed and Reverb",
   "description": "Use this free nightcore maker to speed up and pitch up any song in your browser. Preview the bright, fast sound and save a WAV file, all on your own device.",
   "h1": "Nightcore Maker for Fast, Bright Songs",
-  "heroText": "Nightcore is a fast, bright remix style that speeds a song up and lifts its pitch, with just a touch of space around the sound. This nightcore maker opens ready at about 1.25x speed with the pitch raised, so you hear the effect before adjusting anything. Your song is processed in your browser on this device rather than uploaded to a server, and you can listen right away and save the result as a WAV file.",
+  "heroText": "The nightcore maker starts at 1× speed with Pitch at +5 semitones and Reverb at 15%. You can hear the lift without shortening the recording. Choose 1.25× yourself if you also want a faster cut.",
+  "updated": "2026-12-26",
   "ctas": [
     {
       "label": "Upload a song to make nightcore",
@@ -14,7 +15,7 @@
     {
       "id": "how-it-works",
       "title": "How the nightcore maker works",
-      "body": "Drop in a song above and the nightcore maker prepares the faster, higher-pitched version in this tab. You shape the feel by listening, then save a finished audio file to your device.",
+      "body": "Load your recording in the nightcore maker and press Apply effects to hear the higher voice at its original pace. Compare that result with a faster pass before saving a WAV.",
       "steps": [
         {
           "title": "Load a track from your device",
@@ -22,11 +23,11 @@
         },
         {
           "title": "Preview and tune by ear",
-          "body": "Press play to hear the preset sound over the intro and chorus. Small changes to speed, pitch or reverb update the playback so you can compare by ear. Loop the chorus while you judge whether the vocals still feel natural at the new height."
+          "body": "Play the processed result in the nightcore maker. Listen to a quiet line and the chorus. Change just one setting, apply the effect and return to the same passage to compare."
         },
         {
           "title": "Export the whole song as WAV",
-          "body": "When the chorus and bridge both sound right, export the full track as a WAV. The exported length equals the original length divided by the speed factor: a four-minute song at 1.2x speed comes out at 3 minutes 20 seconds, which matters when cutting video."
+          "body": "When the chorus and bridge both sound right, use Export WAV in the nightcore maker. The exported length equals the original length divided by the speed factor: a four-minute song at 1.2x speed comes out at 3 minutes 20 seconds, which matters when cutting video."
         }
       ]
     },
@@ -56,7 +57,7 @@
     {
       "id": "speed-and-pitch",
       "title": "Speed and pitch, explained plainly",
-      "body": "On a turntable, speeding a record raises its key at the same time. Software can move those two together for the classic tape-like effect, or separate them when you only want one.",
+      "body": "A faster turntable raises the key along with the tempo. Speed in the nightcore maker also changes pitch. Use the Pitch slider to add a further shift or bring a high voice down a little.\n\nWe tried a four-second, 440 Hz tone in the nightcore maker. With the initial settings, Apply effects produced a WAV lasting four seconds with a main frequency near 587 Hz. To try a shorter edit, keep Pitch at +5, turn Reverb down to 0% and set Speed to 1.25×. Choose Speed it up. Our four-second example then ran for 3.2 seconds in the player. Compare the end of your phrase with the cut in your video. If the last sound lands early, bring Speed back towards 1× and listen again.",
       "steps": [
         {
           "title": "How speed changes tempo and key together",
@@ -68,7 +69,7 @@
         },
         {
           "title": "Working inside the tool's ranges",
-          "body": "The processor handles speed from 0.5 to 1.5 times original, pitch from minus 6 to plus 6 semitones, and reverb from 0 to 100 percent. Nightcore recipes live near the upper half of that speed span, leaving headroom to nudge either way."
+          "body": "The nightcore maker accepts 0.5× to 2× speed, −6 to +6 semitones and 0% to 100% reverb. Check the summary after selecting a preset, since it can change more than one control."
         },
         {
           "title": "When to unlink pitch from speed",
@@ -79,7 +80,7 @@
     {
       "id": "nightcore-vs-sped-up",
       "title": "Nightcore, sped up, daycore and slowed compared",
-      "body": "These four labels get mixed together in search, but they describe different combinations of tempo, key and room sound. Pick the page that matches the result you actually want.",
+      "body": "Compare the nightcore maker with the other starting points below. Decide whether the part you want to change is the length of the recording, the register of the voice or the space between notes.",
       "items": [
         {
           "title": "Nightcore versus plain sped up",
@@ -102,7 +103,7 @@
     {
       "id": "choosing-a-song",
       "title": "Choosing a song that survives acceleration",
-      "body": "Not every recording improves when pushed faster. Songs with clean vocals, a clear backbeat and uncluttered arrangements give the most convincing nightcore result.",
+      "body": "For a first listen in the nightcore maker, choose a recording with space between drum hits. Songs with clean vocals, a clear backbeat and uncluttered arrangements give the most convincing nightcore result.",
       "items": [
         {
           "title": "Check the starting tempo",
@@ -125,7 +126,7 @@
     {
       "id": "reverb-settings",
       "title": "Reverb and space at higher speeds",
-      "body": "Reverb behaves differently once a song runs faster, because every rhythmic gap shrinks while the reverb tail stays just as long.",
+      "body": "When you increase Speed in the nightcore maker, the gaps between notes get shorter. Check whether a trailing sound now covers the start of the next phrase.",
       "items": [
         {
           "title": "Keep the tail shorter than the phrase",
@@ -148,7 +149,7 @@
     {
       "id": "starting-recipes",
       "title": "Three starting recipes to try",
-      "body": "Use these combinations as starting points and adjust them against the song in front of you. Each one aims at a different corner of the nightcore palette.",
+      "body": "Enter these combinations in the nightcore maker by hand. Keep the original handy so you can decide whether the extra brightness is worth the shorter running time.",
       "steps": [
         {
           "title": "Melodic pop lift: 1.18x, +3 semitones, 12% reverb",
@@ -167,7 +168,7 @@
     {
       "id": "listening-checks",
       "title": "Checks before you keep the file",
-      "body": "A preset that sounds exciting for ten seconds can tire you over a full song. Run these four quick checks on headphones or plain speakers before exporting.",
+      "body": "Play the whole nightcore maker preview once before exporting. A setting that sounds exciting for ten seconds can tire you over a full song.",
       "items": [
         {
           "title": "Listen to the quietest verse",
@@ -190,7 +191,7 @@
     {
       "id": "fixing-common-problems",
       "title": "Fixing common nightcore problems",
-      "body": "Most disappointing nightcore edits trace back to three causes: too much pitch, a crowded source recording, or too much ambience. Here is how to isolate each one.",
+      "body": "If the nightcore maker result sounds harsh, check the pitch lift, the original recording and the amount of room sound separately.",
       "items": [
         {
           "title": "Vocals sound cartoonish or chipmunk-like",
@@ -236,7 +237,7 @@
       "items": [
         {
           "title": "Add more atmosphere on its own",
-          "body": "If you like the tempo but want a bigger room around the drums or synths, the [reverb adder](/reverb-adder/) focuses on spatial character so you can hear ambience changes without chasing key shifts."
+          "body": "If you like the tempo but want a bigger room around the drums or synths, the page where you [add reverb to a song](/reverb-adder/) focuses on spatial character so you can hear ambience changes without chasing key shifts."
         },
         {
           "title": "Flip the mood in the other direction",
